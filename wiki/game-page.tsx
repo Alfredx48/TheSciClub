@@ -61,6 +61,9 @@ interface GameData {
 }
 const PAGES: Readonly<Record<GameSlug, GameData>> = pages;
 
+/** Games, as all court sports are. The others are done, not played. */
+const PLAYED_ON_ICE: ReadonlySet<GameSlug> = new Set(['sled-hockey', 'wheelchair-curling']);
+
 function modelsOf({ sport }: Game, models: GameData['models']): Item[] {
   if (!models) return [];
   const { types = [], only, without, items } = models;
@@ -145,7 +148,9 @@ function GameGuide({ game, day, guide }: GameProps & { guide: Guide }) {
   const said = guide.sports?.find((one) => one.id === id);
   const models = modelsOf(game, data.models);
   const extras = (guide.accessories ?? []).filter((one) => data.extras?.includes(one.id));
-  const all = sportName(sport).toLowerCase();
+  const all = sportName(sport);
+  const played = sport === 'court' || PLAYED_ON_ICE.has(slug);
+  const others = GAMES.filter((one) => one.sport === sport && one.slug !== slug);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink
@@ -153,16 +158,20 @@ function GameGuide({ game, day, guide }: GameProps & { guide: Guide }) {
         part="#games"
         className={`${LINK} inline-flex min-h-11 items-center`}
       >
-        All {all}
+        {sport === 'court' ? `All ${all.toLowerCase()}` : all}
       </PageLink>
       <SportTop sport={sport} game={{ name, photo: inUse(sport, `game-${id}`) }}>
-        {said?.about} Offered by {countsOfActivity(activity).organizations} organizations.
+        {said?.about} Offered by {countsOfActivity(activity).organizations} organizations worldwide.
       </SportTop>
       <section id="map" className="mt-9 sm:mt-10">
         <h2 className={`${HEADING} mb-4`}>Where to go</h2>
         <Find kind={sport} activity={activity} />
         {data.ask && (
-          <p className="mt-3 text-ink2">Not every group here plays seated. Ask before you go.</p>
+          <p className="mt-3 text-ink2">
+            {played
+              ? 'Not every group here plays seated. Ask before you go.'
+              : 'Not every group here does it seated. Ask before you go.'}
+          </p>
         )}
       </section>
       <Chair game={game} guide={guide} data={data} />
@@ -188,14 +197,14 @@ function GameGuide({ game, day, guide }: GameProps & { guide: Guide }) {
       )}
       {said && (
         <section id="play" className={SECTION}>
-          <h2 className={HEADING}>How to play</h2>
+          <h2 className={HEADING}>{played ? 'How to play' : 'How it works'}</h2>
           <div className={`${CARD} mt-5 grid gap-5 sm:grid-cols-2 sm:gap-x-8`}>
             <div>
-              <h3 className="font-bold">The game</h3>
+              <h3 className="font-bold">{played ? 'The game' : 'What you do'}</h3>
               <p>{said.how}</p>
             </div>
             <div>
-              <h3 className="font-bold">Who can play</h3>
+              <h3 className="font-bold">{played ? 'Who can play' : 'Who can do it'}</h3>
               <p>{said.who}</p>
             </div>
           </div>
@@ -219,21 +228,25 @@ function GameGuide({ game, day, guide }: GameProps & { guide: Guide }) {
       </section>
       <Camps day={day} sport={sport} activity={activity} />
       <Paying day={day} />
-      <section className={SECTION}>
-        <h2 className={HEADING}>Other {all}</h2>
-        <ul className="mt-4 flex flex-wrap gap-2">
-          {GAMES.filter((one) => one.sport === sport && one.slug !== slug).map((one) => (
-            <li key={one.slug}>
-              <PageLink
-                page={`sport=${one.slug}`}
-                className="flex min-h-12 items-center rounded-full border border-line bg-paper px-4 font-bold hover:border-emphasis"
-              >
-                {one.name}
-              </PageLink>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {others.length > 0 && (
+        <section className={SECTION}>
+          <h2 className={HEADING}>
+            {sport === 'court' ? `Other ${all.toLowerCase()}` : `More in ${all.toLowerCase()}`}
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {others.map((one) => (
+              <li key={one.slug}>
+                <PageLink
+                  page={`sport=${one.slug}`}
+                  className="flex min-h-12 items-center rounded-full border border-line bg-paper px-4 font-bold hover:border-emphasis"
+                >
+                  {one.name}
+                </PageLink>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <Join />
     </main>
   );

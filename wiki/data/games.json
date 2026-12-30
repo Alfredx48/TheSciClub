@@ -1062,5 +1062,1707 @@
         "url": "https://www.thewchl.com/faq"
       }
     ]
+  },
+  "kayaking": {
+    "chair": {
+      "heading": "Kayaks",
+      "about": "Choose a wide, short one. A seat with side pads and floats on both sides make it steadier still.",
+      "points": [
+        "A mounted paddle works with one arm or a weak grip",
+        "A wristband holds the paddle, and slides out if you fall in",
+        "A cart brings the boat up to wheelchair height for the transfer"
+      ],
+      "starting": "Sit in front in a tandem, with a guide behind you.",
+      "price": {
+        "from": 599,
+        "to": 1249,
+        "currency": "USD",
+        "note": "new, without adaptations."
+      }
+    },
+    "gear": ["tandem-kayak", "sit-inside", "sit-on-top"],
+    "models": {
+      "types": ["tandem-kayak", "sit-inside", "sit-on-top"]
+    },
+    "extras": [
+      "outriggers",
+      "support-seat",
+      "paddle-mount",
+      "wristband",
+      "transfer-bench",
+      "skin-padding"
+    ],
+    "start": [
+      "Go out with an adaptive program. They have boats, seats and helpers.",
+      "Try the boat on land, and practice the transfer both ways.",
+      "Practice tipping over with a helper in warm, shallow water.",
+      "Ask about a grant before you buy your own."
+    ],
+    "safety": [
+      "Wear a life jacket that fits, always.",
+      "Never tie or strap yourself into a kayak.",
+      "Never paddle alone.",
+      "Dress for the water’s temperature, not the air’s."
+    ],
+    "videos": [
+      {
+        "title": "Adaptive Kayaking: Angle Oar Overview",
+        "by": "Angle Oar",
+        "url": "https://www.youtube.com/watch?v=oKPSgz-gt2c",
+        "about": "How a mounted paddle works",
+        "poster": "/guide/e0979d9ba6410c81.webp"
+      },
+      {
+        "title": "Cal Poly Adaptive Paddling Weekend March 2018",
+        "by": "Angle Oar",
+        "url": "https://www.youtube.com/watch?v=B7vAjrzsSs0",
+        "about": "People paddling with different equipment",
+        "poster": "/guide/a975b3f74679ba37.webp"
+      },
+      {
+        "title": "What is an Adaptive Kayak Boat Launch",
+        "by": "BoardSafe Docks",
+        "url": "https://www.youtube.com/watch?v=aUPBXvWV4p4",
+        "about": "Transferring at an adaptive dock",
+        "poster": "/guide/1b6492c3422ec384.webp"
+      },
+      {
+        "title": "Tech Review - Versa Paddle",
+        "by": "Ability360",
+        "url": "https://www.youtube.com/watch?v=vVclTT1T03g",
+        "about": "An independent living center tries it",
+        "poster": "/guide/b5342b7884a21212.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Adapting a Kayak: free guide",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/adaptive-kayaking-guide",
+        "about": "One family’s eight months of adapting a kayak (asks for your email)"
+      },
+      {
+        "title": "Budget calculator",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/adaptive-kayaking-budget-calculator",
+        "about": "Adds up the cost of the parts you need"
+      },
+      {
+        "title": "Kayaking: safety, adaptations and kayak types",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/resources/enhancing-your-kayaking-experience-safety-adaptations-and-kayak-varieties/",
+        "about": "Short overview"
+      },
+      {
+        "title": "Paracanoe",
+        "by": "U.S. Olympic & Paralympic Committee",
+        "url": "https://www.usopc.org/paracanoe",
+        "about": "Racing classes and clubs"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive Kayaks: Recommended Recreational Kayaks",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/adaptive-kayaks"
+      },
+      {
+        "title": "Shop",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/shop"
+      },
+      {
+        "title": "Kayak and Canoe Outriggers",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/outriggers"
+      },
+      {
+        "title": "Versa Paddle System",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/adaptive-kayak-paddle-versa"
+      },
+      {
+        "title": "Seating Systems",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/seating-systems/"
+      },
+      {
+        "title": "Paddle Adaptations",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/paddle-adaptations/"
+      },
+      {
+        "title": "Enhancing Your Kayaking Experience",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/resources/enhancing-your-kayaking-experience-safety-adaptations-and-kayak-varieties/"
+      },
+      {
+        "title": "Adaptive Paddling",
+        "by": "Cornell University",
+        "url": "https://scl.cornell.edu/coe/accessibility-coe/adaptive-paddling"
+      },
+      {
+        "title": "Kayaking Volunteer Manual and Policies",
+        "by": "Outdoors for All",
+        "url": "https://outdoorsforall.org/wp-content/uploads/2024/07/Kayaking-Volunteer-Manual-and-Policies-2022.pdf"
+      },
+      {
+        "title": "Adaptive Kayaking and Canoeing Get More People on the Water",
+        "by": "Bending Branches",
+        "url": "https://bendingbranches.com/blogs/resources/adaptive-kayaking-and-canoeing-get-more-people-on-the-water"
+      },
+      {
+        "title": "Lessons from the River: Adaptive Kayaking Takes a Village",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-kayaking/"
+      }
+    ]
+  },
+  "canoeing": {
+    "chair": {
+      "heading": "Canoes and seats",
+      "type": "canoe",
+      "about": "The benches have no backs, so bring a seat that clamps on. Floats made for kayaks fit many canoes too.",
+      "points": [
+        "A paddle with one blade can suit one arm",
+        "A high seat makes a canoe tippy, so sit low",
+        "A strap-on grip holds the paddle for you"
+      ],
+      "starting": "Sit in the middle or in front, with somebody who can steer behind you."
+    },
+    "models": {
+      "heading": "Seats, paddles and floats for canoes",
+      "items": [
+        "creating-ability-universal-paddling-seat",
+        "dillenschneider-designs-one-arm-freedom-canoe-paddle",
+        "wave-armor-canoe-kayak-stabilizer-floats",
+        "creating-ability-stabilizing-outriggers"
+      ]
+    },
+    "extras": ["support-seat", "outriggers", "back-of-hand", "skin-padding"],
+    "start": [
+      "Go out with an adaptive program on a calm lake.",
+      "Try the seat on land first.",
+      "Begin with an hour, close to the shore."
+    ],
+    "safety": [
+      "Wear a life jacket that fits, always.",
+      "Never tie or strap yourself to the boat.",
+      "Never paddle alone."
+    ],
+    "videos": [
+      {
+        "title": "Wheelchair canoe",
+        "by": "WheelChair Mafia",
+        "url": "https://www.youtube.com/watch?v=MfmBHatorQc",
+        "about": "A wheelchair user gets a canoe to the water and paddles off alone.",
+        "poster": "/guide/c3797e20843b3b7d.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Paddle adaptations",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/paddle-adaptations/",
+        "about": "Grips for limited hand function"
+      },
+      {
+        "title": "Paracanoe",
+        "by": "U.S. Olympic & Paralympic Committee",
+        "url": "https://www.usopc.org/paracanoe",
+        "about": "Racing classes and clubs"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Seating Systems",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/seating-systems/"
+      },
+      {
+        "title": "Paddle Adaptations",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/paddle-adaptations/"
+      },
+      {
+        "title": "Adaptive Paddling",
+        "by": "Cornell University",
+        "url": "https://scl.cornell.edu/coe/accessibility-coe/adaptive-paddling"
+      },
+      {
+        "title": "Adaptive Kayaking Gives Freedom to People with Disabilities",
+        "by": "Aqua Bound",
+        "url": "https://aquabound.com/blogs/resources/adaptive-kayaking-offers-freedom-for-people-with-disabilities"
+      },
+      {
+        "title": "Kayak and Canoe Outriggers",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/outriggers"
+      },
+      {
+        "title": "Adaptive Kayaking and Canoeing Get More People on the Water",
+        "by": "Bending Branches",
+        "url": "https://bendingbranches.com/blogs/resources/adaptive-kayaking-and-canoeing-get-more-people-on-the-water"
+      },
+      {
+        "title": "Paracanoe",
+        "by": "U.S. Olympic & Paralympic Committee",
+        "url": "https://www.usopc.org/paracanoe"
+      }
+    ]
+  },
+  "paddleboarding": {
+    "chair": {
+      "heading": "Boards",
+      "type": "paddleboard",
+      "about": "There are three ways: a seat on a normal wide board, kneeling, or a big board that takes your wheelchair.",
+      "points": [
+        "A flat board makes for a simple transfer",
+        "On a board for wheelchairs, the chair locks on and must be able to come free",
+        "Wind pushes a board around, so choose a still day"
+      ],
+      "starting": "Sit on a big board with a helper, in warm, flat water."
+    },
+    "models": {
+      "types": ["paddleboard"]
+    },
+    "extras": ["paddle-mount", "wristband", "skin-padding"],
+    "start": [
+      "Look for a program that has a large inflatable board.",
+      "Practice getting on at the beach, before the board floats.",
+      "Learn how to fall off and get back on with a helper beside you."
+    ],
+    "safety": [
+      "Wear a life jacket that fits, always.",
+      "Never belt yourself to a wheelchair on the water.",
+      "Stay close to the shore, and turn back when the wind picks up."
+    ],
+    "videos": [
+      {
+        "title": "Adaptive Paddleboarding",
+        "by": "Accessible Media Inc.",
+        "url": "https://www.youtube.com/watch?v=K25W_zS706c",
+        "about": "A rider in a wheelchair with an instructor behind.",
+        "poster": "/guide/f4a9c3a166c868dd.webp"
+      },
+      {
+        "title": "How to paralysed Paddle Board from a wheelchair",
+        "by": "James A K Price",
+        "url": "https://www.youtube.com/watch?v=WYoXKxCGLao",
+        "about": "A man with a C6 injury gets from his wheelchair onto the board.",
+        "poster": "/guide/e786c60e0ffffdfc.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "The Trident Adaptive Paddle Board",
+        "by": "Access Revolution",
+        "url": "https://jordan-kerton.squarespace.com/products-1/the-trident-adaptive-paddle-board",
+        "about": "A board that takes a wheelchair."
+      },
+      {
+        "title": "Kayaking: safety, adaptations and kayak types",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/resources/enhancing-your-kayaking-experience-safety-adaptations-and-kayak-varieties/",
+        "about": "Short overview"
+      }
+    ],
+    "sources": [
+      {
+        "title": "The Trident Adaptive Paddle Board",
+        "by": "Access Revolution",
+        "url": "https://jordan-kerton.squarespace.com/products-1/the-trident-adaptive-paddle-board"
+      },
+      {
+        "title": "Onit Ability Boards",
+        "by": "Abilities Expo",
+        "url": "https://www.abilities.com/community/buzz/buzz62-onit.html"
+      },
+      {
+        "title": "Adaptive Paddling",
+        "by": "Cornell University",
+        "url": "https://scl.cornell.edu/coe/accessibility-coe/adaptive-paddling"
+      },
+      {
+        "title": "Adaptive Kayaking Gives Freedom to People with Disabilities",
+        "by": "Aqua Bound",
+        "url": "https://aquabound.com/blogs/resources/adaptive-kayaking-offers-freedom-for-people-with-disabilities"
+      },
+      {
+        "title": "Shop",
+        "by": "Angle Oar",
+        "url": "https://www.angleoar.com/shop"
+      }
+    ]
+  },
+  "rafting": {
+    "chair": {
+      "heading": "How you sit",
+      "type": "raft",
+      "about": "You leave your wheelchair, and sit in the raft or in a seat with a back that is fixed to it.",
+      "points": [
+        "Riverbanks and toilets are the hard part, not the river",
+        "You may be carried to the boat",
+        "Ask how your wheelchair travels to the end of the trip"
+      ],
+      "starting": "Take a half-day trip on calm water."
+    },
+    "extras": ["skin-padding"],
+    "start": [
+      "Call ahead. Ask about the boat ramp, the seat, the helpers and the toilet.",
+      "Ask how rough the river is on your day.",
+      "Tell them how you transfer, and what support you need to sit up."
+    ],
+    "safety": [
+      "Wear a life jacket that fits, always. On rapids, wear a helmet too.",
+      "Never tie or strap yourself to the raft.",
+      "Bring sun protection and warm, dry clothes.",
+      "Pad your seat, and shift your weight often on long days."
+    ],
+    "videos": [
+      {
+        "title": "Adaptive Rafting in Moab",
+        "by": "National Ability Center",
+        "url": "https://www.youtube.com/watch?v=qEIWE78_6xs",
+        "about": "A trip on the Colorado River.",
+        "poster": "/guide/a7cb039e7ed18f37.webp"
+      },
+      {
+        "title": "Paraplegic Goes White Water Rafting!",
+        "by": "Joci Scott",
+        "url": "https://www.youtube.com/watch?v=u1kfrkfGEYk",
+        "about": "A first trip after a spinal cord injury.",
+        "poster": "/guide/9484acf3904ae800.webp"
+      },
+      {
+        "title": "Accessible Whitewater Rafting in Letchworth State Park",
+        "by": "Chris Muller",
+        "url": "https://www.youtube.com/watch?v=sK0_Ybx3sK0",
+        "about": "A family trip in New York.",
+        "poster": "/guide/51474d8ce80fe1c4.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Rafting for all abilities",
+        "by": "Visit Utah",
+        "url": "https://www.visitutah.com/articles/adaptive-recreation-rafting-utah",
+        "about": "How a trip near Moab is run."
+      },
+      {
+        "title": "Rafting the Colorado River with a wheelchair",
+        "by": "WheelchairTraveling.com",
+        "url": "https://wheelchairtraveling.com/rafting-colorado-river-wheelchair-adventure-travel/",
+        "about": "What a wheelchair user learned."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Utah Adaptive Recreation: Rafting for All Abilities",
+        "by": "Visit Utah",
+        "url": "https://www.visitutah.com/articles/adaptive-recreation-rafting-utah"
+      },
+      {
+        "title": "Rafting the Colorado River with a Wheelchair",
+        "by": "WheelchairTraveling.com",
+        "url": "https://wheelchairtraveling.com/rafting-colorado-river-wheelchair-adventure-travel/"
+      },
+      {
+        "title": "Accessible Whitewater Rafting in Colorado",
+        "by": "Raft Masters",
+        "url": "https://raftmasters.com/accessibility-accommodations/"
+      },
+      {
+        "title": "Lessons from the River: Adaptive Kayaking Takes a Village",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-kayaking/"
+      }
+    ]
+  },
+  "rowing": {
+    "chair": {
+      "heading": "Rowing boats and machines",
+      "type": "rowing-shell",
+      "about": "Clubs have the boats. A rowing machine with a fixed seat trains the same stroke, indoors and all winter.",
+      "points": [
+        "Races have three classes: arms and shoulders, arms and trunk, and legs too",
+        "A cuff can hold your hand around the handle",
+        "Bring your own cushion, if it fits"
+      ],
+      "starting": "Try a rowing machine at a club, with the seat locked in place.",
+      "picture": {
+        "src": "/guide/9264aee0a70a7555.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+        "alt": "A rower sits on the dock next to a wheelchair.",
+        "fills": true
+      }
+    },
+    "models": {
+      "types": ["rowing-shell"]
+    },
+    "extras": ["skin-padding"],
+    "start": [
+      "Find a club with an adaptive boat and a coach.",
+      "Learn the stroke on a rowing machine.",
+      "Go out in a double, with an experienced rower."
+    ],
+    "safety": [
+      "Straps must open at once if the boat turns over. Check them with your coach before you go out.",
+      "Row with a coach’s boat close by.",
+      "Never row alone."
+    ],
+    "videos": [
+      {
+        "title": "Sport A-Z: Rowing",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=JjHZn9tYqks",
+        "about": "The sport in two minutes.",
+        "poster": "/guide/afffc14ed6ddc99a.webp"
+      },
+      {
+        "title": "Paralympic Rowing: the Boat Classes Explained",
+        "by": "World Rowing",
+        "url": "https://www.youtube.com/watch?v=CtsxsNX3phg",
+        "about": "Who rows in which boat.",
+        "poster": "/guide/f9eb80f0d7852a6c.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Guide to Adaptive Rowing",
+        "by": "USRowing",
+        "url": "https://www.bayada.com/upload/Guide-to-Adaptive-Rowing.pdf",
+        "about": "Long guide for rowers, coaches and clubs"
+      },
+      {
+        "title": "Seize the Oar",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+        "about": "Paraplegic women on learning to row"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive Rowing Equipment",
+        "by": "British Rowing",
+        "url": "https://www.britishrowing.org/wp-content/uploads/2018/02/Adaptive-Rowing-Equipment-SG.pdf"
+      },
+      {
+        "title": "Guide to Adaptive Rowing",
+        "by": "USRowing, hosted by BAYADA",
+        "url": "https://www.bayada.com/upload/Guide-to-Adaptive-Rowing.pdf"
+      },
+      {
+        "title": "Seize the Oar: The Joys of Adaptive Rowing",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/the-joys-of-adaptive-rowing/"
+      },
+      {
+        "title": "Adaptive Classifications",
+        "by": "Concept2",
+        "url": "https://concept2.com/training/adaptive/classifications"
+      },
+      {
+        "title": "Para rowing single",
+        "by": "Empacher",
+        "url": "https://www.empacher.com/en/products/boats-for-recreational-and-pararowing/para-rowing-single-adaptive-scull"
+      }
+    ]
+  },
+  "sled-hockey": {
+    "chair": {
+      "heading": "Hockey sleds",
+      "about": "A seat on two skate blades, with a long frame for your legs. Learn in one you can adjust. A custom one is lighter and faster.",
+      "points": [
+        "Set the blades wide apart at first, and closer as your balance improves",
+        "Sit too far back, and the sled flips backward",
+        "A higher back helps if your stomach muscles are weak"
+      ],
+      "starting": "Clubs lend a sled, sticks and a helmet at a try-it day.",
+      "price": {
+        "to": 1000,
+        "currency": "USD",
+        "note": "about the most a high-quality sled costs, says the Canadian Paralympic Committee."
+      }
+    },
+    "gear": ["hockey-sled", "performance-sled"],
+    "models": {
+      "types": ["hockey-sled", "performance-sled"]
+    },
+    "extras": ["sled-sticks", "protective-gear", "high-back", "push-handle", "sled-chariot"],
+    "start": [
+      "Go to a try-it day.",
+      "Ask the rink where you transfer, and if there is a warm changing room.",
+      "Play a season before you buy a sled.",
+      "Ask about a grant before you buy your own."
+    ],
+    "safety": [
+      "Wear a helmet with a face cage.",
+      "Watch the picks at the ends of the sticks. They are sharp.",
+      "Strap your legs and feet inside the frame before you move.",
+      "Check your feet, legs and hips for cold and red marks."
+    ],
+    "videos": [
+      {
+        "title": "Hockey: Jordan (T4)",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/329198708",
+        "about": "A player with a T4 injury, in one minute.",
+        "poster": "/guide/8b4a74a3bbe6cbbf.webp"
+      },
+      {
+        "title": "Sled Hockey: Equipment",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/1069684286",
+        "about": "A player shows the sled and the gear.",
+        "poster": "/guide/af4a389a4e6140e0.webp"
+      },
+      {
+        "title": "Sled Hockey: Transferring In",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/1069683456",
+        "about": "From wheelchair to sled.",
+        "poster": "/guide/1a232e584204a24e.webp"
+      },
+      {
+        "title": "Transferring Out of Sled with an electric lift",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/1069687320",
+        "about": "Getting back up from the floor.",
+        "poster": "/guide/fda54f738578657d.webp"
+      },
+      {
+        "title": "Sled Hockey Rules",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/1069679987",
+        "about": "The rules in about a minute.",
+        "poster": "/guide/9a0b0c750ff56c21.webp"
+      },
+      {
+        "title": "Para Ice Hockey: Sports of the Paralympic Winter Games",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=RP38GZ6GaNE",
+        "about": "The sport at its top level.",
+        "poster": "/guide/f807a6a1af85e93e.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Sled Hockey",
+        "by": "USA Hockey",
+        "url": "https://www.usahockey.com/sledhockey",
+        "about": "Teams, camps and tournaments."
+      },
+      {
+        "title": "Unique Inventions",
+        "by": "Unique Inventions",
+        "url": "https://www.uniqueinventionsinc.com/",
+        "about": "Sled maker in Canada. Orders by phone or email."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Hockey",
+        "by": "Kelly Brush Foundation",
+        "url": "https://kbf.org/activeproject/hockey/"
+      },
+      {
+        "title": "Sled Hockey",
+        "by": "Kelly Brush Foundation, Adaptive Rec Hub",
+        "url": "https://activeproject.kellybrushfoundation.org/?p=4763"
+      },
+      {
+        "title": "Sled Hockey",
+        "by": "USA Hockey",
+        "url": "https://www.usahockey.com/sledhockey"
+      },
+      {
+        "title": "Sled Hockey 101",
+        "by": "Challenged Athletes Foundation",
+        "url": "https://www.challengedathletes.org/adaptive-sports/sled-hockey/"
+      },
+      {
+        "title": "Trying Out a Para Ice Hockey Sled",
+        "by": "Canadian Paralympic Committee",
+        "url": "https://paralympic.ca/news/focus-para-equipment-trying-out-para-ice-hockey-sled"
+      },
+      {
+        "title": "An Overview of Sled Hockey for Wheelchair Users",
+        "by": "Quantum Rehab",
+        "url": "https://www.quantumrehab.com/resources/consumer-article-sled-hockey-for-wheelchair-users.asp"
+      },
+      {
+        "title": "Ice sled rental",
+        "by": "Northeast Passage",
+        "url": "https://www.nepassage.org/resource/unique-inventions-ice-sled-sticks"
+      },
+      {
+        "title": "Warrior Composite Sled Hockey Stick",
+        "by": "Inline Warehouse",
+        "url": "https://www.inlinewarehouse.com/Warrior_Composite_Sledge/descpage-WSLDSTK.html"
+      },
+      {
+        "title": "CCM Composite Sled Hockey Stick",
+        "by": "Ice Warehouse",
+        "url": "https://www.icewarehouse.com/CCM_Composite_Sled/descpage-CSLDSTK.html"
+      },
+      {
+        "title": "Sled Hockey Chariot",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/sled-hockey/"
+      }
+    ]
+  },
+  "wheelchair-curling": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Your own wheelchair, with the brakes locked. A teammate holds it from behind while you push.",
+      "points": [
+        "A stone weighs about 44 pounds (20 kg), but you never lift it",
+        "The stick fits over the handle, and a small turn of your wrist makes the stone curve",
+        "Clean your wheels, and let them cool for five minutes, or they mark the ice"
+      ],
+      "starting": "Come in your own chair. The club has the stones and the sticks."
+    },
+    "extras": ["delivery-stick"],
+    "start": [
+      "Call the club first about ramps, sticks and restrooms.",
+      "Go to an open day. Many are free.",
+      "Play with people who stand. They can use a stick too."
+    ],
+    "safety": [
+      "Dress in warm layers, with gloves and thick socks. You sit still in the cold.",
+      "Wear a seat belt if your balance is weak.",
+      "Warm up every 45 minutes or so."
+    ],
+    "videos": [
+      {
+        "title": "Wheelchair Curling Explained",
+        "by": "World Curling",
+        "url": "https://www.youtube.com/watch?v=OVfiWDXNnZE",
+        "about": "How the game is played.",
+        "poster": "/guide/48bc966a4687c18d.webp"
+      },
+      {
+        "title": "Wheelchair Curling: Sports of the Paralympic Winter Games",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=iA27m26nuk8",
+        "about": "The sport at its top level.",
+        "poster": "/guide/f140407b13100aa2.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Adaptive Curling",
+        "by": "USA Curling",
+        "url": "https://www.usacurling.org/adaptive-curling",
+        "about": "Clubs and championships."
+      },
+      {
+        "title": "Wheelchair Curling Instruction Manual",
+        "by": "Curling Canada",
+        "url": "https://www.curling.ca/wp-content/uploads/2010/03/Instruction-Manual.pdf",
+        "about": "A full guide for players and coaches. Free."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wheelchair Curling",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/wheelchair-curling/"
+      },
+      {
+        "title": "Wheelchair Curling 101",
+        "by": "Challenged Athletes Foundation",
+        "url": "https://www.challengedathletes.org/adaptive-sports/wheelchair-curling/"
+      },
+      {
+        "title": "Wheelchair Curling Instruction Manual",
+        "by": "Curling Canada",
+        "url": "https://www.curling.ca/wp-content/uploads/2010/03/Instruction-Manual.pdf"
+      },
+      {
+        "title": "Adaptive Curling",
+        "by": "USA Curling",
+        "url": "https://www.usacurling.org/adaptive-curling"
+      },
+      {
+        "title": "Wheelchair curling",
+        "by": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wheelchair_curling"
+      }
+    ]
+  },
+  "ice-skating": {
+    "chair": {
+      "heading": "Ways to skate",
+      "about": "A sled with a push handle holds you best. Your own chair needs no transfer. A frame is for those who can stand for a while.",
+      "points": [
+        "Many sleds are made for hockey clubs, and can be borrowed for open skating",
+        "Clean your tires first, because dirt damages the ice",
+        "Whoever pushes you must be steady on the ice"
+      ],
+      "starting": "Ask the rink for a quiet hour, and bring a friend who skates well."
+    },
+    "gear": ["push-sled", "wheelchair-on-ice", "standing-support"],
+    "extras": ["push-handle", "high-back"],
+    "start": [
+      "Call the rink. Ask for an adaptive sled, and if wheelchairs may go on the ice.",
+      "Transfer on the rubber floor beside the rink, not on the ice.",
+      "Take one slow round, then rest."
+    ],
+    "safety": [
+      "Wear a helmet.",
+      "In your own chair, buckle your belt, keep the anti-tip wheels on, and have your helper hold on all the time.",
+      "Wear gloves, and check your feet for cold and red marks."
+    ],
+    "videos": [
+      {
+        "title": "Skating with a wheelchair",
+        "by": "lepatinlibre",
+        "url": "https://www.youtube.com/watch?v=AFcAZaZnO7Y",
+        "about": "Skaters push wheelchairs across the ice.",
+        "poster": "/guide/8b0dd445d8acb73e.webp"
+      },
+      {
+        "title": "Adaptive Ice Skating at Herbert Wells Ice Rink",
+        "by": "Prince George’s County Parks and Recreation",
+        "url": "https://www.youtube.com/watch?v=2RNFyGs357g",
+        "about": "A session at a public rink in Maryland.",
+        "poster": "/guide/2cec97ebb7ff0fb7.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Introduction to adaptive ice skating",
+        "by": "Riedell Skates",
+        "url": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/",
+        "about": "Sleds, walkers and wheelchairs."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Introduction to Adaptive Ice Skating",
+        "by": "Riedell Skates",
+        "url": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/"
+      },
+      {
+        "title": "Adaptive Ice Sport Sled Information",
+        "by": "SUNY Oswego",
+        "url": "https://www.oswego.edu/campus-life/sites/www.oswego.edu.campus-life/files/adaptiveicesportsledinformation.pdf"
+      },
+      {
+        "title": "Adaptive Sleds for Ice and Roller Skating",
+        "by": "Metroparks Toledo",
+        "url": "https://metroparkstoledo.com/recreation-equipment-catalog/recreation-equipment-catalog/adaptive-sleds-for-ice-skating-roller-skating/"
+      },
+      {
+        "title": "Ice sled rental",
+        "by": "Northeast Passage",
+        "url": "https://www.nepassage.org/resource/unique-inventions-ice-sled-sticks"
+      }
+    ],
+    "ask": true
+  },
+  "adaptive-yoga": {
+    "chair": {
+      "heading": "What you need",
+      "about": "Your own chair. Everything else you have at home, or the class has it.",
+      "points": [
+        "A strap or a long belt reaches what your hands can’t",
+        "A block, or a thick book, brings the floor closer",
+        "A pillow supports weak muscles, on the mat or in the chair"
+      ],
+      "starting": "Follow a class online in your chair, with a table or a wall near you."
+    },
+    "extras": ["strap"],
+    "start": [
+      "Do one class online in your chair.",
+      "Look for a teacher who has taught wheelchair users, and ask if there are helpers for the mat.",
+      "Repeat the same class a few times before you change it."
+    ],
+    "safety": [
+      "Lock your brakes.",
+      "Skip any pose that doesn’t feel right.",
+      "On the mat, put padding under your hips and heels."
+    ],
+    "videos": [
+      {
+        "title": "Adaptive Yoga with Nina, Class 1",
+        "by": "WheelPower",
+        "url": "https://www.youtube.com/watch?v=amiNhmeGe3U",
+        "about": "A full class in your chair.",
+        "poster": "/guide/a9965034f4c1e5e9.webp"
+      },
+      {
+        "title": "Adaptive Wheelchair Yoga",
+        "by": "Yoga Vista",
+        "url": "https://www.youtube.com/watch?v=DYj0Y-QmJc8",
+        "about": "Another class, with two teachers.",
+        "poster": "/guide/03c16efce6ae4f69.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Yoga for your health",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.christopherreeve.org/living-with-paralysis/health/staying-active/video-series-yoga-for-your-health",
+        "about": "A series of videos."
+      }
+    ],
+    "sources": [
+      {
+        "title": "The basics of adaptive yoga",
+        "by": "SpinalCord.com",
+        "url": "https://www.spinalcord.com/blog/the-basics-of-adaptive-yoga"
+      },
+      {
+        "title": "Foundations of adaptive yoga, part 1",
+        "by": "Shirley Ryan AbilityLab",
+        "url": "https://www.sralab.org/articles/blog/foundations-adaptive-yoga-part-1"
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-dance": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Your everyday chair, manual or power.",
+      "points": [
+        "Power chairs may take part in competitions too",
+        "Your partner’s pull turns the chair, so agree on signals",
+        "Standard dances, Latin dances and freestyle all work"
+      ],
+      "starting": "Come as you are. A smooth floor is all you need."
+    },
+    "start": [
+      "Follow a beginner’s video at home.",
+      "Look for a class, or ask a dance school if they would try it with you.",
+      "Bring a partner if you have one. Many classes find you one."
+    ],
+    "safety": ["Wear your belt for quick turns.", "Begin slowly, with space around you."],
+    "videos": [
+      {
+        "title": "Wheelchair Dancing Tutorial (Beginner)",
+        "by": "Chelsie Hill",
+        "url": "https://www.youtube.com/watch?v=ujC-kNgPg08",
+        "about": "A first routine.",
+        "poster": "/guide/69fde0e6e31e07d3.webp"
+      },
+      {
+        "title": "Can’t Stop The Feeling: Wheelchair Dance Fitness",
+        "by": "Sit Down AJ",
+        "url": "https://www.youtube.com/watch?v=4zww0h9cHu0",
+        "about": "One song to work up a sweat.",
+        "poster": "/guide/1ca78081e75cccab.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Para dance sport",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/dance-sport/about",
+        "about": "The dances, and how it is danced."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wheelchair dancing",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/983/5217/Wheelchair~Dancing",
+        "gone": true
+      },
+      {
+        "title": "About para dance sport",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/dance-sport/about"
+      }
+    ],
+    "ask": true
+  },
+  "adaptive-boxing": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Your own wheelchair, manual or power. In many gyms a board on the floor holds it still. In others it rolls.",
+      "points": [
+        "With the chair held, it is all timing, speed and hands",
+        "Extra straps can hold your trunk"
+      ],
+      "starting": "Train without contact first. A gym lends you gloves."
+    },
+    "start": [
+      "Ask a coach first how they will keep you safe.",
+      "Learn the punches on pads and bags.",
+      "Move on to contact only with your coach."
+    ],
+    "safety": [
+      "Headgear, a mouthpiece and gloves are a must for contact.",
+      "Ask your doctor before you take a hit.",
+      "Train your back as well, to spare your shoulders."
+    ],
+    "videos": [
+      {
+        "title": "Wheelchair Adaptive Boxing: Home Workout",
+        "by": "Spinal Cord Injury BC",
+        "url": "https://www.youtube.com/watch?v=O_Nmg7z1ntg",
+        "about": "A workout at home, without gloves.",
+        "poster": "/guide/8b4b318b0d9db31c.webp"
+      },
+      {
+        "title": "Adaptive Boxing at Brighton ABC",
+        "by": "Fox&Fifth",
+        "url": "https://www.youtube.com/watch?v=8SnfUQjRrY8",
+        "about": "Two wheelchair users train in a club’s ring.",
+        "poster": "/guide/4fdeb6cb53531075.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Para and adaptive boxing",
+        "by": "Boxing Canada",
+        "url": "https://boxingcanada.org/para-and-adaptive-boxing/",
+        "about": "The way from a first class to a match."
+      },
+      {
+        "title": "Adaptive boxing rolls into the ring",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-boxing-rolls-into-the-ring/",
+        "about": "The people who built it up."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive boxing rolls into the ring",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-boxing-rolls-into-the-ring/"
+      },
+      {
+        "title": "Para and adaptive boxing",
+        "by": "Boxing Canada",
+        "url": "https://boxingcanada.org/para-and-adaptive-boxing/"
+      }
+    ]
+  },
+  "martial-arts": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Your own wheelchair. In a good class it is part of the move, not in the way.",
+      "points": [
+        "Karate has competitions for wheelchair users",
+        "Nearly any martial art can be changed to fit, from tai chi to mixed martial arts",
+        "Self-defense is also your voice, and keeping your distance"
+      ],
+      "starting": "Come in your everyday chair, and tell the teacher what you can move."
+    },
+    "start": [
+      "Call a few schools, and talk to the teacher.",
+      "Watch a class, then try one. Leave if it doesn’t feel right.",
+      "Ask how you get onto the mat, and if wheelchairs are allowed on it."
+    ],
+    "safety": [
+      "Agree that nobody touches or moves your chair without asking.",
+      "Learn early what to do if you fall out of it."
+    ],
+    "videos": [
+      {
+        "title": "Wheelchair Self-Defense",
+        "by": "Craig Hospital",
+        "url": "https://www.youtube.com/watch?v=QMN1l_2jRn0",
+        "about": "A rehab hospital shows the basics.",
+        "poster": "/guide/f23d75ba70fa865f.webp"
+      },
+      {
+        "title": "Adaptive Martial Arts Demo: Wheelchair Self Defense",
+        "by": "jgords",
+        "url": "https://www.youtube.com/watch?v=ImIcY1-2wf0",
+        "about": "A demonstration in a wheelchair.",
+        "poster": "/guide/c06f3be9af87a150.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Self-defense for people with disabilities",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.christopherreeve.org/wp-content/uploads/2024/04/Self-Defense-for-People-with-Disabilities-2-24-A.pdf",
+        "about": "A booklet to print."
+      },
+      {
+        "title": "Martial arts for wheelers",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/martial-arts-for-wheelers/",
+        "about": "Wheelchair users on how they chose a school."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Martial arts for wheelers",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/martial-arts-for-wheelers/"
+      },
+      {
+        "title": "Disability and accessibility guide (2026)",
+        "by": "English Karate Federation",
+        "url": "https://www.englishkaratefederation.com/uploads/documents/EKF_Disability__Accessibility_Guide_2026.pdf"
+      }
+    ],
+    "ask": true
+  },
+  "swimming-lessons": {
+    "chair": {
+      "heading": "Getting in and staying up",
+      "about": "First a way in, such as a lift or a ramp. Then something that floats, until you don’t need it.",
+      "points": [
+        "Your legs may float or sink in a new way after an injury",
+        "The wrong float can tip you face down, so test each one with a helper",
+        "Webbed gloves give more push when your legs don’t kick"
+      ],
+      "starting": "Go to a warm pool with a lift or a ramp, and a friend who gets in with you."
+    },
+    "gear": ["pool-lift", "pool-wheelchair", "water-steps", "float-aids"],
+    "models": {
+      "types": ["pool-lift", "pool-wheelchair", "water-steps", "float-aids"],
+      "heading": "Lifts, chairs and floats"
+    },
+    "extras": ["webbed-gloves", "ankle-floats", "thin-wetsuit", "water-shoes"],
+    "start": [
+      "Call the pool. Ask about the lift or ramp, the water temperature and an accessible changing room.",
+      "Ask for adaptive aquatics or disability swimming when you look for lessons.",
+      "Learn to float on your back and to roll over before anything else."
+    ],
+    "safety": [
+      "Never swim alone.",
+      "Warm water is better for most people with a spinal cord injury. Get out if you shiver or feel unwell."
+    ],
+    "videos": [
+      {
+        "title": "Start Swimming: Learn to Float",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.youtube.com/watch?v=8Nlz9Hz80pA",
+        "about": "First steps, by a man with paraplegia.",
+        "poster": "/guide/400ad49b533fb0ed.webp"
+      },
+      {
+        "title": "Paralyzed Swimming with Ali",
+        "by": "Quirky Quad with Ali Ingersoll",
+        "url": "https://www.youtube.com/watch?v=FVkEUfsNCBY",
+        "about": "How a woman with a C6 injury swims.",
+        "poster": "/guide/f82ebdd84e1e1fe8.webp"
+      },
+      {
+        "title": "Start Swimming: Getting in the Pool by Yourself",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.youtube.com/watch?v=fUEkZoKY7Vc",
+        "about": "From the floor into the water without gear.",
+        "poster": "/guide/aad23421cb050da2.webp"
+      },
+      {
+        "title": "Start Swimming: Using a Chair Lift",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.youtube.com/watch?v=gvhx4pgViwA",
+        "about": "How a pool lift works.",
+        "poster": "/guide/44b3ec274b3934af.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Find a program",
+        "by": "Move United",
+        "url": "https://moveunitedsport.org",
+        "about": "Adaptive swimming and other sports near you."
+      },
+      {
+        "title": "Taking Back the Water",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/taking-back-the-water/",
+        "about": "Two swimmers with quadriplegia on how they learned."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Taking Back the Water",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/taking-back-the-water/"
+      },
+      {
+        "title": "Start Swimming",
+        "by": "United Spinal Association",
+        "url": "https://unitedspinal.org/?p=87613"
+      },
+      {
+        "title": "Swimming and Yoga after SCI",
+        "by": "University of Washington",
+        "url": "https://sci.washington.edu/info/forums/reports/swim_yoga.asp"
+      },
+      {
+        "title": "The Benefits of Adaptive Swimming",
+        "by": "Mass General Brigham",
+        "url": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/benefits-adaptive-swimming"
+      },
+      {
+        "title": "Adaptive Devices to Help You Swim Again",
+        "by": "SpinalCord.com",
+        "url": "https://www.spinalcord.com/blog/adaptive-devices-to-help-you-swim-again"
+      },
+      {
+        "title": "My Experience As a Quadriplegic Competitive Swimmer",
+        "by": "Live Quickie",
+        "url": "https://www.sunrisemedical.com/LiveQuickie/Blog/January-2024/My-Experience-As-Quadriplegic-Competitive-Swimmer"
+      },
+      {
+        "title": "Aquatic Head Float",
+        "by": "Rehabmart",
+        "url": "https://www.rehabmart.com/product/aquatic-head-float-10194.html"
+      },
+      {
+        "title": "Power EZ 2 Pool Lift",
+        "by": "Sportaid",
+        "url": "https://sportaid.com/power-ez-2-pool-lift-aqua-creek.html"
+      },
+      {
+        "title": "Pool Access Chairs",
+        "by": "Vitality Medical",
+        "url": "https://www.vitalitymedical.com/pool-access-chairs.html"
+      },
+      {
+        "title": "SideStep and SwimStep",
+        "by": "Creating Ability",
+        "url": "https://www.creatingability.com/sidestep/"
+      }
+    ]
+  },
+  "scuba-diving": {
+    "chair": {
+      "heading": "Diving gear",
+      "about": "Mostly the same as for everybody. Webbed gloves or arm fins take the place of leg fins.",
+      "points": [
+        "A small float on the tank keeps it from rolling you to one side",
+        "A harness with rings on the chest lets the crew lift you back into the boat",
+        "Trained buddies can handle your gear and your depth"
+      ],
+      "starting": "Try it once in a pool. The nonprofit Diveheart says its trial dives are normally free.",
+      "picture": {
+        "src": "/guide/8b4cb2a523b0a918.webp",
+        "from": "Milwaukee VA Medical Center on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/milwaukeeva/52974337092/",
+        "alt": "Scuba instructors teach a veteran in a pool.",
+        "fills": true
+      }
+    },
+    "extras": ["webbed-gloves"],
+    "start": [
+      "Ask your doctor, and bring the form that the dive center gives you.",
+      "Do a trial dive in a pool, with an instructor trained for adaptive diving.",
+      "Choose a resort with ramps to the boats and a crew used to lifting divers."
+    ],
+    "safety": [
+      "Dive only with buddies who are trained for it.",
+      "Come up slowly, as you were taught, every time.",
+      "Wear a wetsuit against the cold, and padding against scrapes."
+    ],
+    "videos": [
+      {
+        "title": "Scuba Diving with Diveheart",
+        "by": "Mason Ellis",
+        "url": "https://www.youtube.com/watch?v=lk6BRJPmx9k",
+        "about": "A man with a C5 injury tries it.",
+        "poster": "/guide/a2fc9e656ec5639d.webp"
+      },
+      {
+        "title": "Quadriplegic man completes scuba dive training",
+        "by": "BYU Universe",
+        "url": "https://www.youtube.com/watch?v=PK7bFYjUtUQ",
+        "about": "A diver and the nonprofit that taught him.",
+        "poster": "/guide/6a37b005b71e9cdf.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Diveheart",
+        "by": "Diveheart",
+        "url": "https://www.diveheart.org",
+        "about": "Trial dives, courses and trips."
+      },
+      {
+        "title": "Innovations in adaptive diving",
+        "by": "Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/innovations-in-adaptive-diving/",
+        "about": "Gear and methods."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive Scuba",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-scuba"
+      },
+      {
+        "title": "Innovations in Adaptive Diving",
+        "by": "Divers Alert Network",
+        "url": "https://dan.org/alert-diver/article/innovations-in-adaptive-diving/"
+      },
+      {
+        "title": "Empowering Adaptive Divers",
+        "by": "Divers Alert Network",
+        "url": "https://dan.org/?p=40603"
+      },
+      {
+        "title": "Helpful Resources for Disabled Divers",
+        "by": "Scuba Diving",
+        "url": "https://www.scubadiving.com/helpful-resources-for-disabled-divers"
+      }
+    ]
+  },
+  "surfing": {
+    "chair": {
+      "heading": "Surfboards",
+      "about": "Three kinds do most of it: a long board for two, one you lie on, and one with a seat that you paddle.",
+      "points": [
+        "On a tandem board, the person behind paddles and steers",
+        "A lying-down board needs no paddle and no grip",
+        "A waveski needs balance, grip, and practice at getting back on"
+      ],
+      "starting": "Your first waves are best on a tandem board, at a surf day."
+    },
+    "gear": ["tandem-board", "prone-board", "waveski", "electric-board"],
+    "models": {
+      "types": ["prone-board", "waveski"]
+    },
+    "extras": ["chest-wedge", "leg-straps"],
+    "start": [
+      "Go to a surf day. The boards and the crew are there, and many are free or cheap.",
+      "Ask how they get you across the sand.",
+      "Try more than one kind of board before you buy. They are made to your size."
+    ],
+    "safety": [
+      "Practice rolling face up in your life vest, in calm water.",
+      "Practice opening your belt under water, with somebody beside you.",
+      "Begin with slow, soft waves and little wind."
+    ],
+    "videos": [
+      {
+        "title": "Adaptive Electric Surfing with Dariel Meléndez",
+        "by": "High Fives Foundation",
+        "url": "https://www.youtube.com/watch?v=vZLTz-DuV6s",
+        "about": "An adaptive surfer tries an electric board on flat water.",
+        "poster": "/guide/b1013ad75362885a.webp"
+      },
+      {
+        "title": "Jesse Billauer: Life Rolls On",
+        "by": "CBS LA",
+        "url": "https://www.youtube.com/watch?v=_DIxo6IHLNQ",
+        "about": "The founder of the first adaptive surf program.",
+        "poster": "/guide/7ab323d7d8a7fcc5.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Life Rolls On",
+        "by": "Life Rolls On",
+        "url": "https://liferollson.org",
+        "about": "Free surf days in the United States."
+      },
+      {
+        "title": "Adaptive surfing",
+        "by": "High Fives Foundation",
+        "url": "https://highfivesfoundation.org/adaptive-sport/surf/",
+        "about": "Surf camps and grants."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Zen and the Art of Adaptive Surfing",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-surfing-and-wave-skiing/"
+      },
+      {
+        "title": "Wave Skis for Disabled",
+        "by": "Infinity Surfboards",
+        "url": "https://infinitysurf.com/pages/wave-skis-for-disabled"
+      },
+      {
+        "title": "Turning the Tide: Flagler County Waveski Designer",
+        "by": "Observer Local News",
+        "url": "https://www.observerlocalnews.com/news/2025/mar/26/turning-the-tide-flagler-county-waveski-designer-putting-all-his-money-and-energy-into-helping-adaptive-surfers"
+      },
+      {
+        "title": "New Surfboard Technology Opens Lineups to Paraplegic Surfers",
+        "by": "WHYY",
+        "url": "https://whyy.org/segments/new-surfboard-technology-opens-lineups-to-paraplegic-surfers"
+      },
+      {
+        "title": "Adaptive Electric Surfing",
+        "by": "High Fives Foundation",
+        "url": "https://highfivesfoundation.org/?p=69969"
+      },
+      {
+        "title": "Adaptive Surfing",
+        "by": "High Fives Foundation",
+        "url": "https://highfivesfoundation.org/adaptive-sport/surf/"
+      },
+      {
+        "title": "Adaptive Surfing for Wheelchair Users",
+        "by": "Quantum Rehab",
+        "url": "https://www.quantumrehab.com/resources/consumer-article-adaptive-surfing-for-wheelchair-users.asp"
+      },
+      {
+        "title": "Para surfing",
+        "by": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Para_surfing"
+      }
+    ]
+  },
+  "water-skiing": {
+    "chair": {
+      "heading": "Sit water skis",
+      "type": "sit-water-ski",
+      "starting": "At a clinic you are fitted on land first. A beginner’s ski is wide."
+    },
+    "models": {
+      "types": ["sit-water-ski"]
+    },
+    "extras": ["easy-up-block", "quad-back", "ski-outriggers", "delgar-sling"],
+    "start": [
+      "Go to a clinic. The ski, the boat and the crew are there.",
+      "Send them your weight and hip width, so that the seat fits.",
+      "Ask how they get you across the dock.",
+      "Ask about a grant before you buy your own."
+    ],
+    "safety": [
+      "Practice rolling face up in your life vest, in calm water.",
+      "Practice opening every strap under water.",
+      "Agree on hand signs for faster, slower and stop."
+    ],
+    "videos": [
+      {
+        "title": "Canadian Adaptive Water Ski Camp 2015",
+        "by": "johndiamond101",
+        "url": "https://www.youtube.com/watch?v=R22GyYzo7VU",
+        "about": "Seated water skiers at a camp in Florida.",
+        "poster": "/guide/b0d381f55aaf96b8.webp"
+      },
+      {
+        "title": "BWSW Inclusive Watersports",
+        "by": "British Water Ski & Wakeboard",
+        "url": "https://www.youtube.com/watch?v=6JbDiR95jcI",
+        "about": "Water skiing and wakeboarding for people with different disabilities.",
+        "poster": "/guide/1689ff581d2b08e5.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Adaptive water skiing",
+        "by": "USA Water Ski & Wake Sports",
+        "url": "https://www.usawaterski.org/adaptive-water-skiing",
+        "about": "The national body, with contests and rankings."
+      },
+      {
+        "title": "Clinic locator",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/clinic-locator/",
+        "about": "Where to find a water ski clinic."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Explore Adapted Water Skiing",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/resources/water-skiing/"
+      },
+      {
+        "title": "Adaptive Water Skiing for Wheelchair Users",
+        "by": "Quantum Rehab",
+        "url": "https://www.quantumrehab.com/resources/consumer-article-adaptive-water-skiing-for-wheelchair-users.asp"
+      },
+      {
+        "title": "Water Skiing and Wakeboarding",
+        "by": "Kelly Brush Foundation, Adaptive Rec Hub",
+        "url": "https://activeproject.kellybrushfoundation.org/?p=3235"
+      },
+      {
+        "title": "FreshStart Ski",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/shop/freshstart-ski/"
+      },
+      {
+        "title": "Water Skis",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/product-category/water-skis/"
+      },
+      {
+        "title": "Ski Seats",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/product-category/ski-seats/"
+      },
+      {
+        "title": "Quad Back",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/shop/quad-back/"
+      },
+      {
+        "title": "Easy-Up-Block",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/shop/easy-up-block/"
+      },
+      {
+        "title": "Delgar Sling",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/shop/delgar-sling/"
+      },
+      {
+        "title": "Liquid Access Fresh Start rental",
+        "by": "Northeast Passage",
+        "url": "https://nepassage.org/resource/liquid-access-fresh-start"
+      }
+    ]
+  },
+  "wakeboarding": {
+    "chair": {
+      "heading": "Sit wakeboards",
+      "type": "sit-wakeboard",
+      "starting": "Learn on a wide sit ski first. It is easier to balance."
+    },
+    "models": {
+      "types": ["sit-wakeboard"]
+    },
+    "start": [
+      "Learn to sit ski first.",
+      "Ask a cable park if they have a seat, and who helps you in the water.",
+      "Start without jumps."
+    ],
+    "safety": [
+      "Wear a helmet and a life vest.",
+      "Practice opening every strap under water.",
+      "Agree on hand signs for faster, slower and stop."
+    ],
+    "videos": [
+      {
+        "title": "SWAIK, adaptive wakeboard, Meme Pagnini in action",
+        "by": "Tessier",
+        "url": "https://www.youtube.com/watch?v=aaLyh6oIj34",
+        "about": "A world champion on a sit wakeboard.",
+        "poster": "/guide/c10911d34ad81663.webp"
+      },
+      {
+        "title": "BWSW Inclusive Watersports",
+        "by": "British Water Ski & Wakeboard",
+        "url": "https://www.youtube.com/watch?v=6JbDiR95jcI",
+        "about": "Water skiing and wakeboarding for people with different disabilities.",
+        "poster": "/guide/1689ff581d2b08e5.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Adaptive water skiing",
+        "by": "USA Water Ski & Wake Sports",
+        "url": "https://www.usawaterski.org/adaptive-water-skiing",
+        "about": "The national body, with contests and rankings."
+      },
+      {
+        "title": "Clinic locator",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/clinic-locator/",
+        "about": "Where to find a water ski clinic."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wakeboard Seat",
+        "by": "Liquid Access",
+        "url": "https://liquidaccess.org/shop/wakeboard-seat/"
+      },
+      {
+        "title": "Swaik (in French)",
+        "by": "Tessier",
+        "url": "https://www.tessier.sport/eau/swaik/"
+      },
+      {
+        "title": "Swaik Air (in French)",
+        "by": "Tessier",
+        "url": "https://www.tessier.sport/eau/swaik-air/"
+      },
+      {
+        "title": "Water Skiing and Wakeboarding",
+        "by": "Kelly Brush Foundation, Adaptive Rec Hub",
+        "url": "https://activeproject.kellybrushfoundation.org/?p=3235"
+      },
+      {
+        "title": "Water Skiing and Wakeboarding",
+        "by": "WheelPower",
+        "url": "https://www.wheelpower.org.uk/sports/water-skiing-and-waterboarding/"
+      },
+      {
+        "title": "Zen and the Art of Adaptive Surfing",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/adaptive-surfing-and-wave-skiing/"
+      }
+    ]
+  },
+  "cross-country-skiing": {
+    "chair": {
+      "heading": "Cross-country sit-skis",
+      "type": "cross-country-sit-ski",
+      "starting": "Borrow one from a program or a ski center, on a flat, groomed loop."
+    },
+    "models": {
+      "types": ["cross-country-sit-ski"]
+    },
+    "start": [
+      "Call a ski center or an adaptive program, and ask for a sit-ski.",
+      "Learn on flat ground, with short poles.",
+      "Go with a partner who can help you on hills.",
+      "Ask about a grant before you buy your own."
+    ],
+    "safety": [
+      "Dress in light layers. You will sweat.",
+      "Check your feet and hands often. You may not feel frostbite.",
+      "Stay off steep, icy downhills. It is hard to stop."
+    ],
+    "videos": [
+      {
+        "title": "Cross Country Sit Skiing Equipment with Candace Cable",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.youtube.com/watch?v=GnllHn5wGK0",
+        "about": "The parts of a cross-country sit-ski",
+        "poster": "/guide/7fc4767946afb183.webp"
+      },
+      {
+        "title": "Cross Country Sit Skiing (Snow) with Candace Cable",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.youtube.com/watch?v=cub4-HuwXI8",
+        "about": "On the snow",
+        "poster": "/guide/b117698e8a16f798.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Sit Ski Instructor Manual",
+        "by": "Nordic sit-ski instructors",
+        "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt8cfef5b6c57fb40b/654a901c67092b040a94ef03/88182_Sit_Ski_Instructor_Manual2_FINAL-ua_(2).pdf",
+        "about": "Detailed manual on fitting and teaching cross-country sit-skiing"
+      },
+      {
+        "title": "Wintertime Fun Sport Options",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/wintertime-fun-sport-options/",
+        "about": "Skiers with paralysis on downhill, cross-country and snowmobiling"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wintertime Fun Sport Options",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/wintertime-fun-sport-options/"
+      },
+      {
+        "title": "Sit Ski Instructor Manual (Nordic)",
+        "by": "Nordic sit-ski instructors, hosted by contentstack.io",
+        "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt8cfef5b6c57fb40b/654a901c67092b040a94ef03/88182_Sit_Ski_Instructor_Manual2_FINAL-ua_(2).pdf"
+      },
+      {
+        "title": "Adaptive Cross-Country Skiing",
+        "by": "Live Quickie, Sunrise Medical",
+        "url": "https://www.sunrisemedical.com/livequickie/blog/february-2017/adaptive-cross-country-skiing"
+      },
+      {
+        "title": "Spike Snow",
+        "by": "Disability Snowsport UK",
+        "url": "https://www.disabilitysnowsport.org.uk/product/spike-snow"
+      },
+      {
+        "title": "Cross Country Sit Ski",
+        "by": "Enabling Technologies",
+        "url": "https://enablingtech.com/collections/cross-country-sit-ski"
+      },
+      {
+        "title": "Winter Sports",
+        "by": "Christopher & Dana Reeve Foundation",
+        "url": "https://www.christopherreeve.org/todays-care/living-with-paralysis/health/staying-active/winter-sports-for-people-with-paralysis/"
+      }
+    ],
+    "ask": true
+  },
+  "snowboarding": {
+    "chair": {
+      "heading": "Boards and supports",
+      "type": "sit-snowboard",
+      "about": "Most people ride a normal board and add what they need.",
+      "points": [
+        "A rider bar gives you something to hold on to while you learn",
+        "Prosthetic knees and feet with springs are made for riding",
+        "On a sit-snowboard you ride sideways, as if you stood"
+      ],
+      "starting": "Take a lesson. The program brings the bar, the rope and the outriggers."
+    },
+    "models": {
+      "types": ["sit-snowboard"]
+    },
+    "extras": ["rider-bar", "snow-prosthetics"],
+    "start": [
+      "Book a lesson with an adaptive program.",
+      "Tell them how you stand, and what you use to walk.",
+      "Try different supports before you buy any."
+    ],
+    "safety": [
+      "Wear a helmet and wrist guards.",
+      "Check your feet and hands often. You may not feel frostbite.",
+      "Ride with a partner."
+    ],
+    "videos": [
+      {
+        "title": "Adaptive snowboarding",
+        "by": "Adaptive snowboarding Twinrider",
+        "url": "https://www.youtube.com/watch?v=-VakG1S0G4o",
+        "about": "The Twinrider sit-snowboard in use",
+        "poster": "/guide/d2204df846ddc3fb.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "How adaptive snowboarders enjoy the slopes",
+        "by": "Mass General Brigham",
+        "url": "https://www.massgeneralbrigham.org/en/health-wellness/adaptive-snowboarding",
+        "about": "Equipment, and how to begin."
+      },
+      {
+        "title": "What is Adaptive Snowboarding?",
+        "by": "Burton",
+        "url": "https://www.burton.com/blogs/the-burton-blog/adaptive-snowboarding"
+      },
+      {
+        "title": "Adaptive snowsports guide",
+        "by": "Nordic Mountain",
+        "url": "https://www.nordicmountain.com/node/326",
+        "about": "Equipment and teaching aids by disability"
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive snowsports: teaching aids, equipment and conditions",
+        "by": "Nordic Mountain",
+        "url": "https://www.nordicmountain.com/node/326"
+      },
+      {
+        "title": "What is Adaptive Snowboarding?",
+        "by": "Burton",
+        "url": "https://www.burton.com/blogs/the-burton-blog/adaptive-snowboarding"
+      },
+      {
+        "title": "This Adaptive Snowboard Rig Is Brilliant (Twinrider)",
+        "by": "Unofficial Networks",
+        "url": "https://unofficialnetworks.com/2025/02/03/this-adaptive-snowboard-rig-is-brilliant"
+      },
+      {
+        "title": "About the Twinrider",
+        "by": "Prodaptive",
+        "url": "https://prodaptive.nl/about-the-twinrider/"
+      },
+      {
+        "title": "Adaptive snowboarding",
+        "by": "Mass General Brigham",
+        "url": "https://www.massgeneralbrigham.org/en/health-wellness/adaptive-snowboarding"
+      }
+    ],
+    "ask": true
   }
 }

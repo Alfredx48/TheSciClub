@@ -1071,5 +1071,21 @@
       "url": "https://sci-bc.ca/resource/wheelblades/",
       "read": "2026-12-23"
     }
+  ],
+  "sports": [
+    {
+      "id": "cross-country",
+      "name": "Cross-country skiing",
+      "about": "Quiet trails under your own power, in a light seat on two narrow skis.",
+      "who": "Paraplegics, amputees, and quadriplegics with arm strength. Those who can stand ski with poles or a frame.",
+      "how": "Plant both poles, and pull yourself past them. On a groomed trail it takes less force than wheeling. No lift, and no lift ticket."
+    },
+    {
+      "id": "snowboarding",
+      "name": "Snowboarding",
+      "about": "Down the slope on one board, standing with support or sitting on a frame.",
+      "who": "Mostly people who can stand, amputees among them. Boards with a seat are new and rare.",
+      "how": "Standing, you hold a bar on the board or two outriggers while you learn, and an instructor can hold you on a rope. Sitting, you lean and steer with two handlebars, or with outriggers."
+    }
   ]
 }

@@ -90,5 +90,10 @@
   "scherma in carrozzina": "wheelchair fencing",
   "badminton in carrozzina": "wheelchair badminton",
   "pallamano in carrozzina": "wheelchair handball",
-  "hockey in carrozzina elettrica": "power hockey"
+  "hockey in carrozzina elettrica": "power hockey",
+  "pugilato": "boxing",
+  "boxe": "boxing",
+  "sup": "paddleboarding",
+  "arti marziali": "martial arts",
+  "wakeboard": "wakeboarding"
 }

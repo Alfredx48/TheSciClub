@@ -142,6 +142,20 @@
         "page": "https://newmobility.com/wintertime-fun-sport-options/",
         "alt": "Snowmobiles cross a snowy valley below a mountain.",
         "fills": true
+      },
+      "game-cross-country": {
+        "src": "/guide/757f70008b5a7cda.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier.sport/neige/eskaip/",
+        "alt": "A man pushes a cross-country sit-ski with two poles.",
+        "fills": true
+      },
+      "game-snowboarding": {
+        "src": "/guide/526d220c28b2cccc.webp",
+        "from": "burton.com",
+        "page": "https://www.burton.com/blogs/the-burton-blog/adaptive-snowboarding",
+        "alt": "An adaptive snowboarder turns on fresh snow.",
+        "fills": true
       }
     },
     "trails": {
@@ -323,6 +337,41 @@
         "page": "https://tambien.org/deportes/parasurfing/",
         "alt": "Two people cheer with their paddles up on a sit-on-top kayak.",
         "fills": true
+      },
+      "game-kayaking": {
+        "src": "/guide/53ad2609161b46a5.webp",
+        "from": "City of Greenville, North Carolina on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/cityofgreenvillenc/54859189211/",
+        "alt": "A paddler in a sit-inside kayak, seen from behind.",
+        "fills": true
+      },
+      "game-rafting": {
+        "src": "/guide/072c625faeba561d.webp",
+        "from": "Raft Masters",
+        "page": "https://raftmasters.com/accessibility-accommodations/",
+        "alt": "A family in a raft with a guide at the oars.",
+        "fills": true
+      },
+      "game-rowing": {
+        "src": "/guide/97ca931ee77f2119.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+        "alt": "Two rowers in a double with fixed seats and floats on the sides.",
+        "fills": true
+      },
+      "game-paddleboarding": {
+        "src": "/guide/249728b625d37707.webp",
+        "from": "Cornell Outdoor Education",
+        "page": "https://scl.cornell.edu/coe/accessibility-coe/adaptive-paddling",
+        "alt": "A woman sits on a paddleboard and uses a kayak paddle.",
+        "fills": true
+      },
+      "game-canoeing": {
+        "src": "/guide/175b7a4063299aaf.webp",
+        "from": "Senator Tim Kaine on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/94393826@N02/9670856847/",
+        "alt": "A group in canoes on a wide river.",
+        "fills": true
       }
     },
     "surf": {
@@ -380,6 +429,27 @@
         "from": "World Sailing",
         "page": "https://sailing.org/2024/06/18/flying-on-wings-a-promising-new-para-sport-on-the-horizon",
         "alt": "A seated kitesurfer rides across a lake on a foil board.",
+        "fills": true
+      },
+      "game-surfing": {
+        "src": "/guide/6ed461843f5ca886.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+        "alt": "A surfer rides a wave lying on a prone board.",
+        "fills": true
+      },
+      "game-water-skiing": {
+        "src": "/guide/1627d10d8eb3fb39.webp",
+        "from": "Melissa MB Wilkins on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/melissambwilkins/27803572556/",
+        "alt": "A sit-skier between two water skiers.",
+        "fills": true
+      },
+      "game-wakeboarding": {
+        "src": "/guide/c43e6ed9f90c773f.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier-adaptive-sports.com/en/product/swaik/",
+        "alt": "A sit wakeboarder in the air above a ramp at a cable park.",
         "fills": true
       }
     },
@@ -439,6 +509,20 @@
         "page": "https://newmobility.com/adaptive-scuba/",
         "alt": "Two scuba divers side by side under water.",
         "fills": true
+      },
+      "game-scuba": {
+        "src": "/guide/ada74c2c3cff38a1.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-scuba/",
+        "alt": "Two scuba divers side by side under water.",
+        "fills": true
+      },
+      "game-swimming": {
+        "src": "/guide/c726604859c1c2ac.webp",
+        "from": "U.S. Department of Defense Current Photos on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/39955793@N07/27061725343/",
+        "alt": "A swimmer does the backstroke.",
+        "fills": true
       }
     },
     "ice": {
@@ -482,6 +566,27 @@
         "from": "adrian8_8 on Flickr, CC BY 2.0",
         "page": "https://www.flickr.com/photos/26349479@N07/3299918347/",
         "alt": "A wheelchair curler slides a stone with a stick.",
+        "fills": true
+      },
+      "game-sled-hockey": {
+        "src": "/guide/ebf47e10e59cfa23.webp",
+        "from": "Tony Webster on Flickr, CC BY-SA 4.0",
+        "page": "https://www.flickr.com/photos/diversey/5607778364/",
+        "alt": "A sled hockey player skates toward the camera.",
+        "fills": true
+      },
+      "game-wheelchair-curling": {
+        "src": "/guide/64d881c507e485cc.webp",
+        "from": "adrian8_8 on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/26349479@N07/3299918347/",
+        "alt": "A wheelchair curler slides a stone with a stick.",
+        "fills": true
+      },
+      "game-ice-skating": {
+        "src": "/guide/d5a768095403c4cb.webp",
+        "from": "Riedell Skates",
+        "page": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/",
+        "alt": "A skater pushes a person in a wheelchair across the ice.",
         "fills": true
       }
     },
@@ -848,6 +953,20 @@
         "from": "chaelisports.co.za",
         "page": "https://chaelisports.co.za/outreach-and-training-gallery/",
         "alt": "Dancers, one in a wheelchair.",
+        "fills": true
+      },
+      "game-boxing": {
+        "src": "/guide/d62b740ea7d170ce.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-boxing-rolls-into-the-ring/",
+        "alt": "Two wheelchair users box in a ring, their chairs held by a board.",
+        "fills": true
+      },
+      "game-martial-arts": {
+        "src": "/guide/58e3484d209ddac5.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/martial-arts-for-wheelers/",
+        "alt": "A wheelchair user holds off a standing partner in a self-defense class.",
         "fills": true
       }
     },

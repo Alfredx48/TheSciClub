@@ -596,5 +596,28 @@
       "url": "https://en.wikipedia.org/wiki/Wheelchair_curling",
       "read": "2026-12-23"
     }
+  ],
+  "sports": [
+    {
+      "id": "sled-hockey",
+      "name": "Sled hockey",
+      "about": "Ice hockey sitting in a sled, with a short stick in each hand. Also called para ice hockey.",
+      "who": "People who can’t skate standing up: paraplegics, amputees and others. Most teams need you to hold both sticks.",
+      "how": "Six on each side, on a full rink with full-size goals. You push yourself with the picks on your sticks, and pass and shoot with the blades. Body checks are allowed."
+    },
+    {
+      "id": "wheelchair-curling",
+      "name": "Wheelchair curling",
+      "about": "Slide a heavy stone to a target from your own wheelchair, with a long stick.",
+      "who": "Paraplegics, and quadriplegics with good control of one arm.",
+      "how": "Two teams slide stones by turns, and the ones closest to the middle count. Nobody sweeps in wheelchair curling, so your aim has to be right."
+    },
+    {
+      "id": "ice-skating",
+      "name": "Ice skating",
+      "about": "Glide around the rink in a sled, in your own wheelchair or behind a frame.",
+      "who": "Everybody. Somebody on skates can push you, or you push yourself with two short sticks.",
+      "how": "Public rinks have open skating, and some have adaptive sessions with sleds to borrow. In the United States, some skating schools take students with a sled, a walker or custom skates."
+    }
   ]
 }

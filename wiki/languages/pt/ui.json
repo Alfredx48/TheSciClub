@@ -1236,5 +1236,17 @@
   },
   "softball": "softbol",
   "baseball": "basebol",
-  "Not every group here plays seated. Ask before you go.": "Nem todos os grupos jogam sentados. Pergunte antes de ir."
+  "Not every group here plays seated. Ask before you go.": "Nem todos os grupos jogam sentados. Pergunte antes de ir.",
+  "More in {x}": "Mais: {x}",
+  "Also on snow": "Também na neve",
+  "What you do": "O que se faz",
+  "Who can do it": "Quem o pode fazer",
+  "Not every group here does it seated. Ask before you go.": "Nem todos os grupos aqui o fazem sentados. Pergunte antes de ir.",
+  "paddleboarding": "stand up paddle",
+  "boxing": "boxe",
+  "cross-country skiing": "esqui de fundo",
+  "{x} Offered by {n} organizations worldwide.": {
+    "one": "{x} Oferecido por {n} organização em todo o mundo.",
+    "other": "{x} Oferecido por {n} organizações em todo o mundo."
+  }
 }

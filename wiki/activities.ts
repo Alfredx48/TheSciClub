@@ -108,6 +108,13 @@ export const ACTIVITIES = [
     said: /kayak/i,
   },
   { id: 'canoeing', sport: 'paddling', name: 'canoeing', words: ['canoe'], said: /cano(?:e|ing)/i },
+  {
+    id: 'paddleboarding',
+    sport: 'paddling',
+    name: 'paddleboarding',
+    words: ['paddleboard', 'paddle boarding', 'paddle board', 'stand up paddling'],
+    said: /paddle[- ]?board|stand[- ]?up[- ]paddl|\bSUP\b/i,
+  },
   { id: 'rafting', sport: 'paddling', name: 'rafting', words: ['raft'], said: /\braft/i },
   {
     id: 'rowing',
@@ -138,6 +145,13 @@ export const ACTIVITIES = [
     name: 'dance',
     words: ['dancing', 'wheelchair dance', 'wheelchair dancing'],
     said: /danc(?:e|ing)/i,
+  },
+  {
+    id: 'boxing',
+    sport: 'fitness',
+    name: 'boxing',
+    words: ['wheelchair boxing'],
+    said: /\b(?:kick)?box(?:ing|ers?|e)\b/i,
   },
   {
     id: 'martial-arts',
@@ -175,6 +189,20 @@ export const ACTIVITIES = [
     name: 'wakeboarding',
     words: ['wakeboard'],
     said: /wakeboard/i,
+  },
+  {
+    id: 'cross-country',
+    sport: 'snow',
+    name: 'cross-country skiing',
+    words: ['cross country', 'cross country ski', 'nordic skiing', 'nordic ski'],
+    said: /cross[- ]?country|\bnordic|langlauf|ski de fond/i,
+  },
+  {
+    id: 'snowboarding',
+    sport: 'snow',
+    name: 'snowboarding',
+    words: ['snowboard'],
+    said: /snowboard/i,
   },
 ] as const satisfies readonly Activity[];
 

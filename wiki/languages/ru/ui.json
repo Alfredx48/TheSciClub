@@ -1268,5 +1268,18 @@
   },
   "softball": "софтбол",
   "baseball": "бейсбол",
-  "Not every group here plays seated. Ask before you go.": "Не все группы играют сидя. Спросите, прежде чем ехать."
+  "Not every group here plays seated. Ask before you go.": "Не все группы играют сидя. Спросите, прежде чем ехать.",
+  "More in {x}": "Ещё: {x}",
+  "Also on snow": "Ещё на снегу",
+  "What you do": "Что вы делаете",
+  "Who can do it": "Кому это подходит",
+  "Not every group here does it seated. Ask before you go.": "Не все группы здесь занимаются этим сидя. Спросите, прежде чем ехать.",
+  "paddleboarding": "сапбординг",
+  "boxing": "бокс",
+  "cross-country skiing": "беговые лыжи",
+  "{x} Offered by {n} organizations worldwide.": {
+    "one": "{x} Предлагает {n} организация по всему миру.",
+    "few": "{x} Предлагают {n} организации по всему миру.",
+    "many": "{x} Предлагают {n} организаций по всему миру."
+  }
 }

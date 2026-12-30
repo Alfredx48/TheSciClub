@@ -1236,5 +1236,17 @@
   },
   "softball": "σόφτμπολ",
   "baseball": "μπέιζμπολ",
-  "Not every group here plays seated. Ask before you go.": "Δεν παίζουν όλες οι ομάδες καθιστές. Ρωτήστε πριν πάτε."
+  "Not every group here plays seated. Ask before you go.": "Δεν παίζουν όλες οι ομάδες καθιστές. Ρωτήστε πριν πάτε.",
+  "More in {x}": "Περισσότερα: {x}",
+  "Also on snow": "Και στο χιόνι",
+  "What you do": "Τι κάνετε",
+  "Who can do it": "Ποιος μπορεί να το κάνει",
+  "Not every group here does it seated. Ask before you go.": "Δεν το κάνουν όλες οι ομάδες εδώ καθιστά. Ρωτήστε πριν πάτε.",
+  "paddleboarding": "SUP",
+  "boxing": "πυγμαχία",
+  "cross-country skiing": "σκι αντοχής",
+  "{x} Offered by {n} organizations worldwide.": {
+    "one": "{x} Προσφέρεται από {n} οργάνωση σε όλο τον κόσμο.",
+    "other": "{x} Προσφέρεται από {n} οργανώσεις σε όλο τον κόσμο."
+  }
 }

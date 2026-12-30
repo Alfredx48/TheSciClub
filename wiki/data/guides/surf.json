@@ -745,5 +745,28 @@
       "url": "https://community.paraplegie.ch/en/blog/travel-leisure/adaptive-kitesurfing-with-spinal-cord-injury",
       "read": "2026-12-23"
     }
+  ],
+  "sports": [
+    {
+      "id": "surfing",
+      "name": "Surfing",
+      "about": "Ride waves lying down, sitting up or with a partner.",
+      "who": "Everybody, with the right board and crew. Quadriplegics surf in tandem or lying down, with helpers.",
+      "how": "Helpers bring you out and push you into a wave. Contests have three classes for wheelchair users: sitting, lying down, and lying down with help."
+    },
+    {
+      "id": "water-skiing",
+      "name": "Water skiing",
+      "about": "Sit in a padded seat on one wide ski, behind a boat.",
+      "who": "Paraplegics and quadriplegics. A block on the ski can hold the rope, so you need no grip.",
+      "how": "Helpers hold you in the water until the boat pulls you up. You steer by leaning. Skiers ride beside you at first."
+    },
+    {
+      "id": "wakeboarding",
+      "name": "Wakeboarding",
+      "about": "A seat on a wakeboard, behind a boat or at a cable park.",
+      "who": "Paraplegics who already sit ski, or who are athletic. A higher injury needs a high seat.",
+      "how": "A cable or a boat pulls you by a rope. You steer with your upper body, and jump off ramps or the boat’s wave."
+    }
   ]
 }
