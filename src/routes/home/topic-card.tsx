@@ -120,7 +120,7 @@ export function TopicCard({
         <div
           className={
             topic.isQuestion
-              ? 'mt-2.5 rounded-[14px] bg-gradient-to-br from-plate to-plate-hover px-4 pt-3.5 pb-6 text-center text-white ring-1 ring-plate-edge/50 ring-inset'
+              ? 'mt-2.5 rounded-[14px] bg-gradient-to-br from-plate to-plate-hover px-4 pt-3 pb-4 text-center text-white ring-1 ring-plate-edge/50 ring-inset'
               : 'mt-2'
           }
         >
@@ -139,7 +139,7 @@ export function TopicCard({
           <p
             className={
               topic.isQuestion
-                ? 'mt-3 font-extrabold font-head text-[1.375rem] leading-[1.3] [overflow-wrap:anywhere] [&_a]:relative [&_a]:z-[1]'
+                ? 'mt-1.5 font-extrabold font-head text-[1.375rem] leading-[1.3] [overflow-wrap:anywhere] [&_a]:relative [&_a]:z-[1]'
                 : 'font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] [&_a]:relative [&_a]:z-[1]'
             }
           >
@@ -153,12 +153,12 @@ export function TopicCard({
           to={`/chat/rooms/${topic.roomId}/topics/${topic.id}`}
           state={linkState}
           // The outline is for dark, where the band is close to the card.
-          className="mt-2.5 block rounded-[14px] bg-gradient-to-br from-plate to-plate-hover px-4 pt-3.5 pb-6 text-center text-white ring-1 ring-plate-edge/50 ring-inset after:absolute after:inset-0 after:rounded-[17px]"
+          className="mt-2.5 block rounded-[14px] bg-gradient-to-br from-plate to-plate-hover px-4 pt-3 pb-4 text-center text-white ring-1 ring-plate-edge/50 ring-inset after:absolute after:inset-0 after:rounded-[17px]"
         >
           <span className="block text-left font-bold text-[0.6875rem] text-gold-hi uppercase tracking-[0.12em]">
             Question
           </span>
-          <span className="mt-3 block font-extrabold font-head text-[1.375rem] leading-[1.3] [overflow-wrap:anywhere]">
+          <span className="mt-1.5 block font-extrabold font-head text-[1.375rem] leading-[1.3] [overflow-wrap:anywhere]">
             {topic.title}
           </span>
         </Link>
@@ -368,7 +368,7 @@ function QuotedReply({
           </span>
         </span>
       </p>
-      <p className="mt-1.5 line-clamp-4 whitespace-pre-line text-[0.875rem] text-ink2 leading-[1.52] [&_a]:relative [&_a]:z-[1]">
+      <p className="mt-1.5 line-clamp-2 whitespace-pre-line text-[0.875rem] text-ink2 leading-[1.52] [&_a]:relative [&_a]:z-[1]">
         {reply.post.body ? (
           <LinkedText text={markdownToPlain(reply.post.body)} />
         ) : (
@@ -376,7 +376,7 @@ function QuotedReply({
         )}
       </p>
       {reply.post.linkPreview ? (
-        <LinkPreviewCard preview={reply.post.linkPreview} className="relative" />
+        <LinkPreviewCard preview={reply.post.linkPreview} compact className="relative" />
       ) : null}
     </div>
   );
@@ -466,7 +466,7 @@ export function RoomTag({ room, linkState }: { room: ChatRoom; linkState?: unkno
         >
           {room.icon ?? room.name.charAt(0)}
         </span>
-        {room.name}
+        <span className="truncate">{room.name}</span>
       </Link>
     </p>
   );

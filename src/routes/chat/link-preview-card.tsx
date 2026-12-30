@@ -40,8 +40,14 @@ const SMALL_PICTURE = 320;
 export function LinkPreviewCard({
   preview,
   className,
+  compact = false,
 }: {
   preview: LinkPreview;
+  /**
+   * A row with a small picture and no description, on Home beside a post's own photographs or
+   * under a quoted reply (2026-12-30). A video keeps its player.
+   */
+  compact?: boolean;
   /** `relative` on Home, where the card's own link is stretched over it. */
   className?: string;
 }) {
@@ -49,7 +55,8 @@ export function LinkPreviewCard({
   // picture) is drawn as a thumbnail beside the words instead of blown up.
   // Known only once it has loaded, so the card starts as a banner and may
   // become a row; a held conversation keeps its place through that.
-  const [small, setSmall] = useState(false);
+  const [tiny, setTiny] = useState(false);
+  const small = compact || tiny;
   const videos: LinkVideo[] = preview.youtubeId
     ? [
         {
@@ -96,11 +103,16 @@ export function LinkPreviewCard({
       <span className="block font-semibold text-[0.71875rem] text-grey uppercase tracking-[0.06em] [overflow-wrap:anywhere]">
         {site}
       </span>
-      <span className="mt-0.5 line-clamp-3 block font-bold font-head text-[0.875rem] text-ink leading-[1.35]">
+      <span
+        className={cn(
+          'mt-0.5 font-bold font-head text-[0.875rem] text-ink leading-[1.35]',
+          compact ? 'line-clamp-1' : 'line-clamp-3',
+        )}
+      >
         {title}
       </span>
-      {preview.description && !video ? (
-        <span className="mt-1 line-clamp-2 block text-[0.78125rem] text-ink2 leading-[1.45]">
+      {preview.description && !video && !compact ? (
+        <span className="mt-1 line-clamp-2 text-[0.78125rem] text-ink2 leading-[1.45]">
           {preview.description}
         </span>
       ) : null}
@@ -113,7 +125,10 @@ export function LinkPreviewCard({
         className={cn(
           'block bg-tint',
           small
-            ? 'm-3 mr-0 h-[4.5rem] w-[4.5rem] flex-none overflow-hidden rounded-[9px]'
+            ? cn(
+                'flex-none overflow-hidden rounded-[9px]',
+                compact ? 'm-2 mr-0 h-12 w-12' : 'm-3 mr-0 h-[4.5rem] w-[4.5rem]',
+              )
             : 'aspect-[1.91/1] w-full',
         )}
       >
@@ -125,7 +140,7 @@ export function LinkPreviewCard({
             ref={debugMediaShown}
             onLoad={(event) => {
               debugMediaLoaded('link picture', site, event.currentTarget, true);
-              if (event.currentTarget.naturalWidth < SMALL_PICTURE) setSmall(true);
+              if (event.currentTarget.naturalWidth < SMALL_PICTURE) setTiny(true);
             }}
             onError={(event) => {
               debugMediaLoaded('link picture', site, event.currentTarget, false);
@@ -139,7 +154,8 @@ export function LinkPreviewCard({
   return (
     <div
       className={cn(
-        'mt-2 w-full max-w-[420px] overflow-hidden rounded-[13px] border border-line bg-paper text-left',
+        'mt-2 w-full overflow-hidden rounded-[13px] border border-line bg-paper text-left',
+        (!compact || video) && 'max-w-[420px]',
         className,
       )}
     >
@@ -156,7 +172,11 @@ export function LinkPreviewCard({
         target="_blank"
         rel="noopener noreferrer nofollow ugc"
         title={preview.url}
-        className={cn('block hover:bg-tint', small && !video && 'flex items-start')}
+        className={cn(
+          'block hover:bg-tint',
+          small && !video && 'flex items-start',
+          compact && 'items-center',
+        )}
       >
         {image}
         {words}
