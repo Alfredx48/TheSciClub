@@ -10,6 +10,8 @@ import { comingUp, forEquipment, GRANT_COUNT } from './grants';
 import { HEADING, LINK, PageLink } from './shell';
 import type { SportId } from './sports';
 
+/** A heading that opens the page it names. */
+const UNDERLINED = 'underline decoration-2 underline-offset-[0.2em] hover:decoration-4';
 const NEXT_CAMPS = 6;
 const NEXT_OF_SPORT = 4;
 
@@ -35,7 +37,11 @@ export function Camps({
   const more = !activity && coming.length > next.length;
   return (
     <section id="camps" className="mt-14 sm:mt-16">
-      <h2 className={HEADING}>Multi-day camps</h2>
+      <h2 className={HEADING}>
+        <PageLink page={`camps=${more ? (sport ?? '') : ''}`} className={UNDERLINED}>
+          Multi-day camps
+        </PageLink>
+      </h2>
       <CampLists coming={next} before={[]} />
       <PageLink
         page={`camps=${more ? (sport ?? '') : ''}`}
@@ -52,11 +58,15 @@ export function Camps({
 export function Grants({ day }: { day: string }) {
   return (
     <section id="grants" className="mt-14 sm:mt-16">
-      <h2 className={HEADING}>Grant guide</h2>
+      <h2 className={HEADING}>
+        <PageLink page="grants=" className={UNDERLINED}>
+          Grant guide
+        </PageLink>
+      </h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
-        Help paying for equipment, lessons, camps and therapy. Soonest deadlines first.
+        You can get grants for adaptive sports equipment such as a handcycle, and for lessons, camps
+        and therapy. See who can apply, the deadlines, and which grants you can combine.
       </p>
-      <Get1Help2 />
       <GrantCards grants={comingUp(day, 6)} />
       <PageLink
         page="grants="

@@ -32,10 +32,11 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
       <p className="mt-3 max-w-[42rem] text-[1.125rem]">
         {GRANT_COUNT} grants from {GIVERS.length} organizations.
       </p>
+      <Get1Help2 />
       <PageLink
         page="map=grants"
         part="#map"
-        className={`${LINK} inline-flex min-h-11 items-center`}
+        className={`${LINK} mt-3 inline-flex min-h-11 items-center`}
       >
         See grant organizations on the map
       </PageLink>
@@ -49,7 +50,6 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
         <p className="mt-6 text-[1.0625rem]">No grant fits all of that. Clear a filter.</p>
       )}
       <GrantCalendar grants={grants} day={day} />
-      <Get1Help2 />
       {GROUPS.map(({ state, name }) => {
         const group = grants.filter((one) => one.state === state);
         return (
