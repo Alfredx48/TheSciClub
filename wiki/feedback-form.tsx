@@ -7,7 +7,7 @@ import { PRIVACY } from './privacy';
  * whose src/components/Feedback.astro is this for ablebodied.org. Change both.
  */
 const SAVES =
-  'https://script.google.com/macros/s/AKfycbyiY526OKk4za0hsRONaZoML7Q_Z_l6UYx2gKFhDHZQum0uHqg6S2P4N24TmOBKNqULpQ/exec';
+  'https://script.google.com/macros/s/AKfycbwL-iPsM6Z0u7gXOvbP5d4IRGj0O4-lwvELjwhgS1FmywmXbU4w121LEkHF6Ol0YR5QMg/exec';
 const FIELD =
   'mt-1 block w-full rounded-xl font-normal border border-ink2 bg-paper px-3.5 py-2.5 text-ink text-[1rem]';
 
