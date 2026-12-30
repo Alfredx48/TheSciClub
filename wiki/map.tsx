@@ -345,6 +345,17 @@ export function WikiMap<T extends Point>({
       if (map.current !== made) return;
       addLayers(made, images);
       ready.current = true;
+      // Where to open was known only after the map was made.
+      const { focus, full } = latest.current;
+      if (focus !== fitted.current) {
+        fitted.current = focus;
+        if (focus.length > 0)
+          made.fitBounds(around(focus), {
+            padding: paddingIn(box.current, full),
+            maxZoom: 9,
+            animate: false,
+          });
+      }
       void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(latest.current));
       tellView();
     };
