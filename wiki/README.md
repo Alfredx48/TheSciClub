@@ -17,6 +17,8 @@ site is: a change here never makes an installed app reload.
   there is a sitemap.
 - `public/_redirects` sends the old wiki's addresses to their pages here, and those
   with no page here to the front page.
+- `public/new-version.js` is for the minutes after a release, when a page can still name scripts
+  that are gone: it waits for the new ones and loads the page again, once. Keep its name.
 - **It never reads members' data.** It has no Supabase client and no sign-in,
   and must not import anything that has one. Everything it shows is in `data/`
   or beside it, and is public already.

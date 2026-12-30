@@ -142,6 +142,9 @@ function headersFile(): Plugin {
             '  ! Cache-Control',
             '  Cache-Control: public, max-age=604800',
           ]),
+          '/new-version.js',
+          '  ! Cache-Control',
+          '  Cache-Control: public, max-age=604800',
           '',
         ].join('\n'),
       });
