@@ -10,7 +10,7 @@ import { SeveralSports } from './icons';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
 import { MapCredit } from './map-credit';
-import { apart, aroundSpot, useNear } from './near';
+import { apart, aroundSpot, enoughAround, useNear } from './near';
 import {
   byOrganization,
   isPlaced,
@@ -198,7 +198,10 @@ function Row({ organization, here, kind, onSport, plain, onAll }: RowProps) {
 const ONE_SPORT = COUNTED_SPORTS.length === 1;
 const EVERY = [...ORGANIZATIONS, ...MAKERS, ...ONLY_FUNDERS];
 const LOADING = <p className="p-4 text-ink2">Loading the map…</p>;
-/** The corners of the United States without Alaska and Hawaii, and up to Calgary: where the map opens. */
+/**
+ * The corners of the United States without Alaska and Hawaii, and up to Calgary: where the map
+ * opens, unless enough is near the visitor.
+ */
 const LOWER_48 = [
   { latitude: 24.5, longitude: -125 },
   { latitude: 51.5, longitude: -66.9 },
@@ -208,7 +211,7 @@ const REGIONS: readonly { is: Region; name: string }[] = [
   { is: 'usa', name: 'USA' },
   { is: 'world', name: 'World' },
 ];
-const goTo = (is: Region) => ({ is, usa: [...LOWER_48] });
+const goTo = (is: Region | null) => ({ is, usa: [...LOWER_48] });
 const nameOf = (place: Place) => place.organization.name;
 
 /** What the filters need to know, kept once it has come, so that Back has it from the start. */
@@ -237,16 +240,17 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
     before ? before.kind : !always && ONE_SPORT && isSport(first) ? null : first,
   );
   const [words, setWords] = useState(before?.words ?? '');
-  const near = useNear();
-  /** The makers are few and far apart. New corners each time, to go back to where the map was moved from. */
-  const [region, setRegion] = useState(() =>
-    goTo(
-      before?.region ??
-        (always === 'makers' || (activity && countsOfActivity(activity).inUsa < FEW)
-          ? 'world'
-          : 'usa'),
-    ),
-  );
+  const near = useNear(before?.near);
+  /** Null until one is chosen. New corners each time, to go back to where the map was moved from. */
+  const [region, setRegion] = useState(() => goTo(before?.region ?? null));
+  /** By what the page began with, so that a filter does not change it. The makers are few and far apart. */
+  const opensOn = useMemo<Region>(() => {
+    if (near && enoughAround(near, matching(first, '', activity))) return 'near';
+    return always === 'makers' || (activity && countsOfActivity(activity).inUsa < FEW)
+      ? 'world'
+      : 'usa';
+  }, [near, first, always, activity]);
+  const shownRegion = region.is ?? opensOn;
   const [inView, setInView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(before?.shown ?? FEW);
@@ -330,9 +334,9 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
   const everywhere = meant !== null && meant.rest === '' && !only;
   const searched = only !== null || (words.trim() !== '' && !everywhere);
   const guides = useMemo(() => (kind === 'makers' ? [] : guidesFor(words)), [kind, words]);
-  const spot = region.is === 'near' ? near : null;
+  const spot = shownRegion === 'near' ? near : null;
   // Where the map stays the same for whatever is on it, a filter does not move it.
-  const spots = searched || region.is === 'world' || spot ? onMap : null;
+  const spots = searched || shownRegion === 'world' || spot ? onMap : null;
   const { usa } = region;
   const focus = useMemo(() => {
     if (!spots) return usa;
@@ -370,14 +374,15 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
       kind,
       filters,
       words,
-      region: region.is,
+      region: shownRegion,
+      near,
       only: only?.id ?? null,
       shown,
       camera,
       full,
       asList,
     });
-  }, [kind, filters, words, region, only, shown, camera, full, asList]);
+  }, [kind, filters, words, shownRegion, near, only, shown, camera, full, asList]);
   const onFail = useCallback(() => {
     setFailed(true);
   }, []);
@@ -559,11 +564,11 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
         <button
           key={one.is}
           type="button"
-          aria-pressed={one.is === region.is}
+          aria-pressed={one.is === shownRegion}
           onClick={() => {
             setRegion(goTo(one.is));
           }}
-          className={`min-h-11 min-w-11 rounded-full px-3.5 font-bold ${one.is === region.is ? 'bg-navy text-white' : 'text-emphasis hover:bg-tint'}`}
+          className={`min-h-11 min-w-11 rounded-full px-3.5 font-bold ${one.is === shownRegion ? 'bg-navy text-white' : 'text-emphasis hover:bg-tint'}`}
         >
           {one.name}
         </button>
