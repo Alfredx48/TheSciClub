@@ -657,8 +657,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
             address={address}
             social={social}
           />
-          <LatestNews posts={postsOf(organization, details)} name={name} />
           <FillIn missing={missing} href={form} />
+          <LatestNews posts={postsOf(organization, details)} name={name} />
         </aside>
       </div>
       <Join />
