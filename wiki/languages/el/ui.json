@@ -1260,5 +1260,15 @@
     "other": "{n} σελίδες εξοπλισμού"
   },
   "Nothing near {x} yet. The nearest are on the map.": "Δεν υπάρχει ακόμη τίποτα κοντά: {x}. Τα πλησιέστερα είναι στον χάρτη.",
-  "Map: © <0>, <1>, <2>, <3>, <4>": "Χάρτης: © <0>, <1>, <2>, <3>, <4>"
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Χάρτης: © <0>, <1>, <2>, <3>, <4>",
+  "Give feedback": "Στείλτε σχόλια",
+  "What’s wrong, or what could be better?": "Τι δεν πάει καλά ή τι θα μπορούσε να βελτιωθεί;",
+  "Your email (optional), if we may write back": "Το email σας (προαιρετικό), αν μπορούμε να απαντήσουμε",
+  "We also get this page’s address and your browser’s name and size.": "Λαμβάνουμε επίσης τη διεύθυνση αυτής της σελίδας και το όνομα και το μέγεθος του προγράμματος περιήγησής σας.",
+  "That didn’t go through. Please try again, or <0>.": "Η αποστολή απέτυχε. Δοκιμάστε ξανά ή <0>.",
+  "email us": "γράψτε μας",
+  "Sending…": "Αποστολή…",
+  "Send feedback": "Αποστολή σχολίων",
+  "Thank you!": "Ευχαριστούμε!",
+  "We got your feedback.": "Λάβαμε τα σχόλιά σας."
 }

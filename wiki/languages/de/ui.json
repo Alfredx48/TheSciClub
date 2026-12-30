@@ -1260,5 +1260,15 @@
     "other": "{n} Ausrüstungsseiten"
   },
   "Nothing near {x} yet. The nearest are on the map.": "In der Nähe von {x} ist noch nichts. Das Nächstgelegene ist auf der Karte.",
-  "Map: © <0>, <1>, <2>, <3>, <4>": "Karte: © <0>, <1>, <2>, <3>, <4>"
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Karte: © <0>, <1>, <2>, <3>, <4>",
+  "Give feedback": "Feedback geben",
+  "What’s wrong, or what could be better?": "Was stimmt nicht, oder was könnte besser sein?",
+  "Your email (optional), if we may write back": "Deine E-Mail (freiwillig), falls wir antworten dürfen",
+  "We also get this page’s address and your browser’s name and size.": "Wir erhalten auch die Adresse dieser Seite sowie Namen und Fenstergröße deines Browsers.",
+  "That didn’t go through. Please try again, or <0>.": "Das hat nicht geklappt. Bitte versuche es noch einmal oder <0>.",
+  "email us": "schreib uns eine E-Mail",
+  "Sending…": "Wird gesendet…",
+  "Send feedback": "Feedback senden",
+  "Thank you!": "Danke!",
+  "We got your feedback.": "Dein Feedback ist bei uns angekommen."
 }

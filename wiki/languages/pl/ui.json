@@ -1295,5 +1295,15 @@
     "many": "{n} stron o sprzęcie"
   },
   "Nothing near {x} yet. The nearest are on the map.": "W pobliżu: {x} nic jeszcze nie ma. Najbliższe miejsca są na mapie.",
-  "Map: © <0>, <1>, <2>, <3>, <4>": "Mapa: © <0>, <1>, <2>, <3>, <4>"
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Mapa: © <0>, <1>, <2>, <3>, <4>",
+  "Give feedback": "Prześlij opinię",
+  "What’s wrong, or what could be better?": "Co jest nie tak albo co można poprawić?",
+  "Your email (optional), if we may write back": "Twój e-mail (opcjonalnie), jeśli możemy odpisać",
+  "We also get this page’s address and your browser’s name and size.": "Otrzymamy też adres tej strony oraz nazwę przeglądarki i rozmiar jej okna.",
+  "That didn’t go through. Please try again, or <0>.": "Nie udało się wysłać. Spróbuj ponownie albo <0>.",
+  "email us": "napisz do nas",
+  "Sending…": "Wysyłanie…",
+  "Send feedback": "Wyślij opinię",
+  "Thank you!": "Dziękujemy!",
+  "We got your feedback.": "Mamy Twoją opinię."
 }

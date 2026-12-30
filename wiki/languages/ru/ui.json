@@ -1295,5 +1295,15 @@
     "many": "{n} страниц о снаряжении"
   },
   "Nothing near {x} yet. The nearest are on the map.": "Рядом ({x}) пока ничего нет. Ближайшие места есть на карте.",
-  "Map: © <0>, <1>, <2>, <3>, <4>": "Карта: © <0>, <1>, <2>, <3>, <4>"
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Карта: © <0>, <1>, <2>, <3>, <4>",
+  "Give feedback": "Оставить отзыв",
+  "What’s wrong, or what could be better?": "Что не так или что можно улучшить?",
+  "Your email (optional), if we may write back": "Ваш e-mail (необязательно), если вам можно ответить",
+  "We also get this page’s address and your browser’s name and size.": "Мы также получаем адрес этой страницы, название браузера и размер его окна.",
+  "That didn’t go through. Please try again, or <0>.": "Не удалось отправить. Попробуйте ещё раз или <0>.",
+  "email us": "напишите нам",
+  "Sending…": "Отправка…",
+  "Send feedback": "Отправить отзыв",
+  "Thank you!": "Спасибо!",
+  "We got your feedback.": "Мы получили ваш отзыв."
 }
