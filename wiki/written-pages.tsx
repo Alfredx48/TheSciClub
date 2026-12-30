@@ -25,6 +25,7 @@ import {
 } from './languages/words';
 import { EVERY_MAKER, MAKERS } from './organization';
 import { EVERY_ORGANIZATION, ORGANIZATIONS } from './organizations';
+import { previewOf, type SizeOf } from './preview';
 import { robotsTxt } from './robots';
 import { SUGGEST } from './shell';
 import { HANDCYCLING_ONLY, isOpen, SPORTS } from './sports';
@@ -44,6 +45,12 @@ const ROOT = '<div id="root"></div>';
 const FRONT = HANDCYCLING_ONLY
   ? 'Find handcycling near you: places to ride, handcycles and what they cost, multi-day camps, and grants that help pay for equipment.'
   : 'Find adaptive sports near you: places to go, equipment and what it costs, multi-day camps, and grants that help pay for it.';
+/** What a link to the front page says in a message, under its picture. */
+const FRONT_SHARED = {
+  title: `Find ${HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you or when you travel`,
+  about:
+    'Places to go, equipment and what it costs, multi-day camps, and grants that help pay for it.',
+};
 const MAKERS_ABOUT = `Companies that make ${HANDCYCLING_ONLY ? 'handcycles' : 'adaptive sports equipment'}, what they sell and for how much.`;
 
 interface Written {
@@ -221,8 +228,36 @@ export function toldShares(): [file: string, json: string][] {
 const dataIn = (id: string, data: unknown) =>
   `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 
+/** What Messenger, WhatsApp, iMessage and the like show of a link to it. */
+function sharedAs(page: Page, title: string, words: string, sizeOf: SizeOf): string {
+  const { src, width, height } = previewOf(page, sizeOf);
+  const name = translate(': Able Bodied Wiki');
+  const tags = {
+    'og:site_name': 'Able Bodied Wiki',
+    'og:type': 'website',
+    'og:url': `${SITE}${hrefOf(page)}`,
+    'og:title': page ? title.replace(name, '') : translate(FRONT_SHARED.title),
+    'og:description': page ? words : translate(FRONT_SHARED.about),
+    'og:image': `${SITE}${src}`,
+    'og:image:width': width,
+    'og:image:height': height,
+  };
+  return [
+    ...Object.entries(tags).map(
+      ([property, content]) =>
+        `<meta property="${property}" content="${escaped(String(content))}" />`,
+    ),
+    '<meta name="twitter:card" content="summary_large_image" />',
+  ].join('');
+}
+
 /** Its HTML, in the built index.html, whose scripts then take over. */
-export async function write(shell: string, { page, about, hidden }: Written, live: boolean) {
+export async function write(
+  shell: string,
+  { page, about, hidden }: Written,
+  live: boolean,
+  sizeOf: SizeOf,
+) {
   const seen = { used: new Set<string>(), missed: new Set<string>() };
   watching(seen);
   const { prelude } = await prerender(
@@ -233,9 +268,11 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
     { progressiveChunkSize: Number.POSITIVE_INFINITY },
   );
   const markup = await new Response(prelude).text();
-  const title = escaped(titleOf(page, DAY));
+  const title = titleOf(page, DAY);
   const said = translate(about);
-  const words = escaped(said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said);
+  const short = said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said;
+  const words = escaped(short);
+  const shared = sharedAs(page, title, short, sizeOf);
   for (const text of textsIn(dataOf(page))) if (Object.hasOwn(own, text)) seen.used.add(text);
   watching(null);
   for (const text of seen.used) used.add(text);
@@ -252,7 +289,7 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
     (id) => `<link rel="alternate" hreflang="${id}" href="${SITE}${hrefOf(page, '', id)}" />`,
   );
   const written = shell
-    .replace(TITLE, () => `<title>${title}</title>`)
+    .replace(TITLE, () => `<title>${escaped(title)}</title>${shared}`)
     .replace(ABOUT, () => `<meta name="description" content="${words}" />`)
     .replace(ROBOTS, (meta) =>
       live && !hidden

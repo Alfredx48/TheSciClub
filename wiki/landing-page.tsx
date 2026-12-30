@@ -133,7 +133,7 @@ export function LandingPage({ day, kind }: { day: string; kind: Kind }) {
     <main className={`${WIDTH} pt-4 pb-14 sm:pt-5`}>
       <About />
       <h2 className="mt-7 font-bold font-display text-[1.625rem] text-emphasis leading-[1.1] sm:mt-9 sm:text-[2rem]">
-        Find {HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you
+        Find {HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you or when you travel
       </h2>
       <p className="mt-1.5 hidden max-w-[42rem] sm:block">
         {COUNTS.places.toLocaleString('en-US')} places to {HANDCYCLING_ONLY ? 'ride' : 'go'}, from{' '}

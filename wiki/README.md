@@ -11,6 +11,8 @@ site is: a change here never makes an installed app reload.
 - Every page has an address of its own, such as `/org/able-bodied-inc` (`address.ts`),
   and is written as HTML at build time, with its title and description
   (`written-pages.tsx`, `scripts/prerender-wiki.mjs`). The older `?org=` kind still works.
+- Each page also says what a message app shows of a link to it (`preview.ts`): its own picture where
+  that is wide enough, else `public/preview/front.jpg`.
 - It is also in other languages, at `/pl/` and so on: `languages/README.md`. Pages and data are
   written in English only.
 - `VITE_WIKI_LIVE=1` builds it for its real address: search engines are let in, and
