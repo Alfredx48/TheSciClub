@@ -23,6 +23,10 @@ export function MapCredit() {
       <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" className={LINK}>
         Mapzen
       </a>
+      ,{' '}
+      <a href="https://www.geonames.org/" className={LINK}>
+        GeoNames
+      </a>
     </p>
   );
 }

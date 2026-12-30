@@ -156,9 +156,20 @@ export function byOrganization(places: readonly Place[]): [Organization, Place[]
 }
 
 /** Regions are kept as codes: "CO" is read, and searched for, as "Colorado". */
-const regionNames: Readonly<Record<string, Readonly<Record<string, string>>>> = {
+export const regionNames: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   USA: Object.fromEntries(US_STATES),
-  Canada: { AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', ON: 'Ontario', QC: 'Quebec' },
+  Canada: {
+    AB: 'Alberta',
+    BC: 'British Columbia',
+    MB: 'Manitoba',
+    NB: 'New Brunswick',
+    NL: 'Newfoundland and Labrador',
+    NS: 'Nova Scotia',
+    ON: 'Ontario',
+    PE: 'Prince Edward Island',
+    QC: 'Quebec',
+    SK: 'Saskatchewan',
+  },
   Australia: {
     NSW: 'New South Wales',
     QLD: 'Queensland',
@@ -166,10 +177,10 @@ const regionNames: Readonly<Record<string, Readonly<Record<string, string>>>> = 
     WA: 'Western Australia',
   },
 };
-export const regionOf = ({ country = '', region = '' }: Place) =>
+export const regionOf = ({ country = '', region = '' }: Pick<Place, 'country' | 'region'>) =>
   regionNames[country]?.[region] ?? region;
 
 /** "Denver, Colorado", or "Leeds, UK": the country is left out for the United States. */
-export const townOf = (o: Place): string =>
+export const townOf = (o: Pick<Place, 'city' | 'region' | 'country'>): string =>
   [o.city, regionOf(o), o.country === 'USA' ? '' : o.country].filter(Boolean).join(', ') ||
   (o.country === 'USA' ? 'United States' : '');

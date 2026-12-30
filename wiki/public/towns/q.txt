@@ -1,0 +1,672 @@
+qabala|Qabala||AZ|40.98|47.85|11867
+qabalan|Qabalān||PS|32.10|35.29|7043
+qabatiyah|Qabāţīyah||PS|32.41|35.28|19127
+qabbasin|Qabbāsīn||SY|36.31|38.16|12000
+qabilanbek|Qabilanbek||KZ|41.49|69.28|6447
+qabqa|Qabqa||CN|36.28|100.61|46907
+qabula|Qabula||PK|30.18|73.07|52495
+qachas nek|Qacha’s Nek||LS|-30.12|28.69|25573
+qaderabad|Qāderābād||IR|30.28|53.27|14973
+qadian|Qadian||IN|31.82|75.38|23632
+qadirpur ran|Qadirpur Ran||PK|30.29|71.67|200000
+qaem shahr|Qā’em Shahr||IR|36.47|52.87|204953
+qaemiyeh|Qā’emīyeh||IR|29.85|51.59|26918
+qaen|Qā’en||IR|33.73|59.18|42323
+qaffin|Qaffīn||PS|32.43|35.08|8489
+qaha|Qahā||EG|30.28|31.21|36225
+qahderijan|Qahderījān||IR|32.58|51.45|29392
+qahirə|Cairo||EG|30.06|31.25|9606916
+qahjavarestan|Qahjāvarestān||IR|32.70|51.84|9712
+qahremanshahr|Kermanshah||IR|34.31|47.06|621100
+qahrh|Cairo||EG|30.06|31.25|9606916
+qaisariye|Kayseri||TR|38.73|35.49|1452458
+qaisumah|Qaisumah||SA|28.31|46.13|20685
+qal ah ye shahr|Qal‘ah-ye Shahr||AF|35.55|65.57|7756
+qal at salih|Qal‘at Şāliḩ||IQ|31.53|47.29|39698
+qal at sukkar|Qal‘at Sukkar||IQ|31.86|46.07|110000
+qal eh now khaleseh|Qal‘eh Now Khāleseh||IR|35.51|51.52|5352
+qala i naw|Qala i Naw||AF|34.99|63.13|9000
+qalah ye shahr|Qal‘ah-ye Shahr||AF|35.55|65.57|7756
+qalansuwa|Qalansuwa||IL|32.28|34.98|16898
+qalaqayin|Qalaqayın||AZ|39.98|48.48|7631
+qalat|Qalāt||AF|32.11|66.91|12191
+qalat az zarqa|Zarqa||JO|32.07|36.09|792665
+qalat salih|Qal‘at Şāliḩ||IQ|31.53|47.29|39698
+qalat sukkar|Qal‘at Sukkar||IQ|31.86|46.07|110000
+qaleh now khaleseh|Qal‘eh Now Khāleseh||IR|35.51|51.52|5352
+qalqilyah|Qalqīlyah||PS|32.19|34.97|43212
+qalyub|Qalyub||EG|30.18|31.21|156363
+qamdo|Qamdo||CN|31.13|97.18|86280
+qaminis|Qamīnis||LY|31.66|20.02|8688
+qana|Qâna||LB|33.21|35.30|10000
+qanavat|Qanavāt||IR|34.61|51.03|11667
+qanawat|Qanawāt||SY|32.75|36.61|8324
+qandahar|Kandahār||AF|31.61|65.71|523300
+qandahor|Kandahār||AF|31.61|65.71|523300
+qandala|Qandala||SO|11.47|49.87|19300
+qandulah|Qandūlah||LY|32.54|21.58|7760
+qanidahari|Kandahār||AF|31.61|65.71|523300
+qaqortoq|Qaqortoq||GL|60.72|-46.04|3224
+qarabalyq|Qarabalyq||KZ|53.75|62.06|9838
+qaracuxur|Qaraçuxur||AZ|40.40|49.97|87349
+qarah|Qārah||SY|34.16|36.74|20656
+qarah bagh|Qarah Bāgh||AF|34.94|61.78|12412
+qarah chopoq|Qarah Chopoq||IR|37.32|46.02|5456
+qarah zia od din|Qarah Ẕīā’ od Dīn||IR|38.89|45.03|26767
+qaraotkel|Astana||KZ|51.18|71.45|1544142
+qaraqash|Qaraqash||CN|37.27|79.73|66541
+qarasu|Qarasu||CN|44.20|80.42|71446
+qarawul|Qarāwul||AF|37.22|68.78|24544
+qarazhal|Qarazhal||KZ|48.01|70.80|13807
+qarchak|Qarchak||IR|35.43|51.58|251834
+qarchi gak|Qarchī Gak||AF|37.04|66.79|8942
+qarek|Qarek||CN|38.37|76.99|29946
+qarne shomeron|Qarne Shomeron||PS|32.17|35.08|7713
+qarqaraly|Qarqaraly||KZ|49.41|75.47|8195
+qarqin|Qarqīn||AF|37.42|66.04|15018
+qarquzah|Qarqūzah||LY|32.75|12.84|17350
+qarshi|Qarshi||UZ|38.86|65.79|278300
+qaryat al bayyadah|Qaryat al Bayyāḑah||LY|32.57|21.25|5538
+qaryat manarat shabak|Qaryat Manārat Shabak||IQ|36.32|43.33|7745
+qaryat suluq|Qaryat Sulūq||LY|31.67|20.25|19918
+qaryat umar al mukhtar|Qaryat ‘Umar al Mukhtār||LY|32.63|21.68|8031
+qasabeh e karaj|Karaj||IR|35.83|50.99|1448075
+qasabihi karaj|Karaj||IR|35.83|50.99|1448075
+qashar|Qashar||KZ|53.37|62.87|10285
+qashqar|Kashgar||CN|39.47|75.99|506640
+qasqar|Kashgar||CN|39.47|75.99|506640
+qasr al qarabulli|Qaşr al Qarabūllī||LY|32.75|13.71|49610
+qasr bin ghashir|Qaşr Bin Ghashīr||LY|32.68|13.18|100069
+qasr e qand|Qaşr-e Qand||IR|26.25|60.75|37722
+qasr e shirin|Qaşr-e Shīrīn||IR|34.52|45.58|18473
+qasr khiyar|Qaşr Khiyār||LY|32.70|13.85|16708
+qasr libiya|Qaşr Lībiyā||LY|32.63|21.42|5975
+qatana|Qaţanā||SY|33.44|36.08|18511
+qatanah|Qaţanah||PS|31.83|35.12|7274
+qax|Qax||AZ|41.42|46.92|11992
+qayroqqum|Qayroqqum||TJ|40.27|69.80|49200
+qayseri|Kayseri||TR|38.73|35.49|1452458
+qazan|Kazan||RU|55.79|49.12|1243500
+qazianteb|Gaziantep||TR|37.06|37.38|2222415
+qaziantep|Gaziantep||TR|37.06|37.38|2222415
+qazigund|Qāzigund||IN|33.64|75.14|9871
+qazvin|Qazvin||IR|36.27|50.00|333635
+qdwnh|Kaduna||NG|10.53|7.44|1850000
+qeladize|Qeładizê||IQ|36.18|45.13|140688
+qerbelaja|Karbala||IQ|32.62|44.02|1218732
+qeshlaq e jitu|Qeshlāq-e Jītū||IR|35.45|51.61|7909
+qeshlaq e malard|Qeshlāq-e Malārd||IR|35.64|50.98|5110
+qeshlaq e pain|Qeshlāq-e Pā’īn||IR|35.40|51.58|6177
+qeshm|Qeshm||IR|26.95|56.27|25000
+qeshqer|Kashgar||CN|39.47|75.99|506640
+qeshqer shehiri|Kashgar||CN|39.47|75.99|506640
+qəndəhər|Kandahār||AF|31.61|65.71|523300
+qhyr|Cairo||EG|30.06|31.25|9606916
+qi ka pa|Tshikapa||CD|-6.42|20.80|634529
+qi ke la yue|Chiclayo||PE|-6.77|-79.85|609400
+qi mu ken te|Shymkent||KZ|42.31|69.60|1200000
+qi qi ha er|Qiqihar||CN|47.34|123.96|882364
+qi qi ha er shi|Qiqihar||CN|47.34|123.96|882364
+qi wa wa shi|Chihuahua||MX|28.64|-106.09|925762
+qiaerbage|Qia'erbage||CN|38.34|77.31|12972
+qiamdasht|Qīāmdasht||IR|35.52|51.65|36446
+qian ye|Chiba||JP|35.60|140.12|979768
+qian ye shi|Chiba||JP|35.60|140.12|979768
+qiancheng|Qiancheng||CN|27.19|109.77|9260
+qianhai bay area|Qianhai Bay Area||CN|22.54|113.89|14239
+qianhu|Qianhu||CN|34.80|105.58|18501
+qianjiang|Qianjiang||CN|30.42|112.89|179079
+qianjiang|Qianjiang||CN|29.53|108.77|143727
+qianliu|Qianliu||CN|22.90|100.20|48090
+qiantang|Qiantang||CN|30.18|106.32|65894
+qiao si|Jos||NG|9.93|8.89|1040000
+qiaoguan|Qiaoguan||CN|36.56|118.88|82467
+qiaotou|Qiaotou||CN|36.94|101.67|114712
+qiaotou|Qiaotou||CN|33.11|104.81|21273
+qiaotou|Qiaotou||CN|30.11|108.26|7744
+qiaotou|Qiaotou||CN|34.14|105.03|12649
+qiaotou community|Qiaotou Community||CN|22.69|113.81|6018
+qiaozi|Qiaozi||CN|29.41|108.39|8773
+qibah|Qibah||SA|27.40|44.33|11506
+qibao|Qibao||CN|31.15|121.36|283352
+qibray|Qibray||UZ|41.39|69.47|27750
+qidar|Qīdar||IR|36.11|48.59|34921
+qidu|Qidu||CN|26.77|119.55|7770
+qiemo|Qiemo||CN|38.13|85.53|18893
+qift|Qifţ||EG|26.00|32.82|24010
+qihama|Qihama||CN|33.38|101.99|5658
+qila sheikhupura|Shekhupura||PK|31.71|73.99|591424
+qilian|Qilian||CN|38.18|100.24|25603
+qillin|Qillīn||EG|31.05|30.85|48233
+qilong|Qilong||CN|29.35|107.22|6249
+qin huang dao|Qinhuangdao||CN|39.94|119.59|759718
+qin huang dao shi|Qinhuangdao||CN|39.94|119.59|759718
+qin ju shi|Cần Thơ||VN|10.04|105.79|1507187
+qin zhou|Qinzhou||CN|21.98|108.65|1296300
+qin zhou shi|Qinzhou||CN|21.98|108.65|1296300
+qina|Qina||CN|26.31|100.63|36823
+qina|Qina||EG|26.16|32.73|252883
+qincheng|Qincheng||CN|27.21|116.53|99987
+qing dao|Qingdao||CN|36.06|120.38|7172451
+qing dao shi|Qingdao||CN|36.06|120.38|7172451
+qing hua shi|Thanh Hóa||VN|19.80|105.77|850000
+qing nai|Chennai||IN|13.09|80.28|4681087
+qing pu|Qingpu||CN|31.15|121.11|1271424
+qing yang|Jinjiang||CN|24.82|118.57|1416151
+qing yang|Qingyang||CN|35.71|107.64|2125400
+qing yang shi|Qingyang||CN|35.71|107.64|2125400
+qing yang zhen|Jinjiang||CN|24.82|118.57|1416151
+qing yuan|Qingyuan||CN|23.70|113.03|1738424
+qing yuan shi|Qingyuan||CN|23.70|113.03|1738424
+qing zhou shi|Cheongju-si||KR|36.64|127.49|852147
+qingan|Qing’an||CN|33.97|117.88|48234
+qingcheng|Qingyuan||CN|23.70|113.03|1738424
+qingdao|Qingdao||CN|36.06|120.38|7172451
+qingdao shi|Qingdao||CN|36.06|120.38|7172451
+qingfeng|Qingfeng||CN|29.34|105.83|19627
+qingfu|Qingfu||CN|28.44|104.52|56650
+qinggang|Qinggang||CN|46.70|126.09|64182
+qinggang|Qinggang||CN|29.47|106.24|78582
+qingguang|Qingguang||CN|39.20|117.03|7448
+qingjiang|Huai'an||CN|33.59|119.02|4556230
+qingjiang|Qingjiang||CN|29.28|105.47|9928
+qinglian|Qinglian||CN|31.19|109.24|26969
+qingliu|Qingliu||CN|29.59|105.33|9172
+qinglong|Qinglong||CN|30.78|109.26|15335
+qinglong|Qinglong||CN|30.17|107.78|9327
+qinglong|Qinglong||CN|29.78|106.14|9087
+qingnian|Qingnian||CN|36.84|115.71|110046
+qingnian|Qingnian||CN|28.87|106.84|22162
+qingping|Qingping||CN|29.98|106.52|21160
+qingpu|Qingpu||CN|31.15|121.11|1271424
+qingquan|Qingquan||CN|30.45|115.26|76154
+qingquan|Qingquan||CN|28.80|108.39|5459
+qingshan|Qingshan||CN|40.66|109.88|719255
+qingshan qu|Qingshan||CN|40.66|109.88|719255
+qingshanquan|Qingshanquan||CN|34.42|117.36|44314
+qingsheng|Qingsheng||CN|29.32|105.51|13636
+qingshizui|Qingshizui||CN|37.47|101.43|28561
+qingshui|Qingshui||CN|24.94|98.46|14986
+qingshuping|Qingshuping||CN|27.38|112.02|62800
+qingxi|Qingxi||CN|29.80|107.46|29285
+qingxichang|Qingxichang||CN|28.40|108.90|53552
+qingyang|Jinjiang||CN|24.82|118.57|1416151
+qingyang|Qingyang||CN|37.50|121.26|65622
+qingyang|Qingyang||CN|29.53|107.20|16197
+qingyang|Qingyang||CN|35.71|107.64|2125400
+qingyang zhen|Jinjiang||CN|24.82|118.57|1416151
+qingyuan|Qingyuan||CN|23.70|113.03|1738424
+qingyuan|Qingyuan||CN|28.95|107.36|7407
+qingzhou|Qingzhou||CN|36.70|118.48|236406
+qinhuangdao|Qinhuangdao||CN|39.94|119.59|759718
+qinnan|Qinnan||CN|33.25|119.91|55975
+qinting|Qinting||CN|34.73|106.35|13478
+qinzhou|Qinzhou||CN|21.98|108.65|1296300
+qiong hai|Qionghai||CN|19.24|110.46|528238
+qiong hai shi|Qionghai||CN|19.24|110.46|528238
+qionghai|Qionghai||CN|19.24|110.46|528238
+qionghai shi|Qionghai||CN|19.24|110.46|528238
+qionghu|Qionghu||CN|28.84|112.36|66145
+qiongkulecun|Qiongkulecun||CN|38.09|85.54|5455
+qiongshan|Qiongshan||CN|20.01|110.35|87657
+qipan|Qipan||CN|34.24|118.22|66419
+qiqihaer|Qiqihar||CN|47.34|123.96|882364
+qiqihaer shi|Qiqihar||CN|47.34|123.96|882364
+qiqihar|Qiqihar||CN|47.34|123.96|882364
+qiqihar chhi|Qiqihar||CN|47.34|123.96|882364
+qiqihar shi|Qiqihar||CN|47.34|123.96|882364
+qir|Qīr||IR|28.48|53.03|20010
+qir moav|Qīr Moāv||JO|31.18|35.70|22581
+qirah|Qīrah||LY|27.59|14.35|6997
+qirmisin|Kermanshah||IR|34.31|47.06|621100
+qiryat ata|Qiryat Ata||IL|32.81|35.11|62585
+qiryat bialik|Qiryat Bialik||IL|32.83|35.09|47073
+qiryat eqron|Qiryat ‘Eqron||IL|31.86|34.82|11283
+qiryat hayovel|Qiryat HaYovel||IL|31.77|35.17|25000
+qiryat malakhi|Qiryat Mal’akhi||IL|31.73|34.75|27959
+qiryat motsqin|Qiryat Motsqin||IL|32.84|35.08|51488
+qiryat shmona|Qiryat Shmona||IL|33.21|35.57|24437
+qiryat tiv on|Qiryat Tiv‘on||IL|32.71|35.13|19158
+qiryat tivon|Qiryat Tiv‘on||IL|32.71|35.13|19158
+qiryat yam|Qiryat Yam||IL|32.85|35.07|41957
+qiryat ye arim|Qiryat Ye‘arim||IL|31.80|35.10|7839
+qiryat yearim|Qiryat Ye‘arim||IL|31.80|35.10|7839
+qisha|Qisha||CN|21.58|108.48|44561
+qishan|Qishan||CN|34.63|116.80|51750
+qishan|Qishan||CN|29.84|117.72|55500
+qishan|Qishan||CN|34.23|105.40|14945
+qitaihe|Qitaihe||CN|45.77|131.00|345033
+qitang|Qitang||CN|29.78|106.29|21185
+qiu ming|Tyumen||RU|57.15|65.53|768358
+qiuji|Qiuji||CN|33.80|118.00|76343
+qiushan|Qiushan||CN|34.36|104.90|10310
+qixing|Qixing||CN|30.68|107.48|7804
+qiziltepa|Qiziltepa||UZ|40.03|64.85|12200
+qlazqo|Glasgow||GB|55.87|-4.26|626410
+qlgry|Calgary|AB|CA|51.05|-114.09|1306784
+qlwnyt|Köln||DE|50.93|6.95|1024621
+qmplh|Kampala||UG|0.32|32.58|1680600
+qmrwbw|Kemerovo||RU|55.35|86.10|558973
+qndhar|Kandahār||AF|31.61|65.71|523300
+qnqwn|Cancún||MX|21.17|-86.85|888797
+qo qon|Qo‘qon||UZ|40.53|70.94|259700
+qo rg ontepa|Qo‘rg‘ontepa||UZ|40.73|72.76|25861
+qobustan|Qobustan||AZ|40.08|49.41|13398
+qods|Qods||IR|35.72|51.11|309605
+qom|Qom||IR|34.64|50.88|900000
+qonce|Qonce||ZA|-32.88|27.39|93072
+qongkur|Qongkur||CN|48.12|87.11|11850
+qonia|Konya||TR|37.87|32.48|1433861
+qonya|Konya||TR|37.87|32.48|1433861
+qonye|Konya||TR|37.87|32.48|1433861
+qoqon|Qo‘qon||UZ|40.53|70.94|259700
+qorasuv|Qorasuv||UZ|40.73|72.89|33000
+qormi|Qormi||MT|35.88|14.47|16801
+qorof|Qorof||ET|6.58|46.43|37080
+qoroq|Qoroq||IR|36.59|53.05|10704
+qoroq|Qoroq||IR|36.89|54.71|6701
+qorovulbozor|Qorovulbozor||UZ|39.50|64.79|9200
+qorqi ye sofla|Qorqī-ye Soflá||IR|36.39|59.67|11952
+qorveh|Qorveh||IR|35.17|47.81|87953
+qorveh ye dargazin|Qorveh-ye Dargazīn||IR|35.31|49.10|9540
+qoryooley|Qoryooley||SO|1.79|44.53|51720
+qoshkopir|Qo’shko’pir||UZ|41.53|60.35|17800
+qotbabad|Qoţbābād||IR|28.64|53.64|7476
+qozon|Kazan||RU|55.79|49.12|1243500
+qrendi|Qrendi||MT|35.83|14.46|3148
+qrqwb|Kraków||PL|50.06|19.94|816614
+qrsnwdr|Krasnodar||RU|45.05|38.98|899541
+qrtajnt kwlwmbya|Cartagena||CO|10.40|-75.49|914552
+qrthnh|Cartagena||CO|10.40|-75.49|914552
+qrtrw|Santiago de Querétaro||MX|20.59|-100.39|1594212
+qryby ryh|Kryvyy Rih||UA|47.91|33.39|603904
+qtmndw|Kathmandu||NP|27.70|85.32|1442271
+qu jing|Qujing||CN|25.48|103.78|1408500
+qu jing shi|Qujing||CN|25.48|103.78|1408500
+qu zhou|Quzhou||CN|28.96|118.87|902767
+qu zhou shi|Quzhou||CN|28.96|118.87|902767
+quadrivio|Quadrivio||IT|40.62|15.10|6061
+quail|Quail|TX|US|34.91|-100.40|19
+quail creek|Quail Creek|TX|US|28.78|-97.08|1628
+quail hill|Quail Hill|CA|US|33.65|-117.78|7651
+quail ridge|Quail Ridge|FL|US|28.35|-82.56|1040
+quakake|Quakake|PA|US|40.85|-76.04|
+quakenbruck|Quakenbrück||DE|52.67|7.95|12727
+quakenbrueck|Quakenbrück||DE|52.67|7.95|12727
+quaker city|Quaker City|OH|US|39.97|-81.30|490
+quaker hill|Quaker Hill|CT|US|41.40|-72.11|
+quaker street|Quaker Street|NY|US|42.73|-74.19|
+quakertown|Quakertown|NJ|US|40.57|-74.94|
+quakertown|Quakertown|PA|US|40.44|-75.34|8855
+qualiano|Qualiano||IT|40.92|14.15|23752
+qualicum beach|Qualicum Beach|BC|CA|49.35|-124.44|9303
+quamba|Quamba|MN|US|45.92|-93.17|128
+quan ba|Quận Ba||VN|10.77|106.69|220375
+quan bon|Quận Bốn||VN|10.77|106.71|199329
+quan duc thinh|Quận Đức Thịnh||VN|10.31|105.74|132000
+quan gjuc thinh|Quận Đức Thịnh||VN|10.31|105.74|132000
+quan hanh|Quán Hành||VN|18.78|105.65|5114
+quan hau|Quán Hàu||VN|17.40|106.64|36210
+quan muoi|Quận Mười||VN|10.77|106.67|399000
+quan muoi mot|Quận Mười Một||VN|10.76|106.64|332536
+quan nam|Quận Năm||VN|10.76|106.67|187510
+quan sau|Quận Sáu||VN|10.75|106.65|271050
+quan zhou|Quanzhou||CN|24.91|118.59|1469157
+quan zhou|Jeonju||KR|35.82|127.15|638421
+quan zhou shi|Quanzhou||CN|24.91|118.59|1469157
+quan zhou shi|Jeonju||KR|35.82|127.15|638421
+quanah|Quanah|TX|US|34.30|-99.74|2438
+quancheum|Guangzhou||CN|23.12|113.25|18676605
+quancjou|Guangzhou||CN|23.12|113.25|18676605
+quang chau|Guangzhou||CN|23.12|113.25|18676605
+quang loc|Quang Lộc||VN|18.40|105.77|6084
+quang minh|Quang Minh||VN|21.19|105.77|25000
+quang ngai|Quảng Ngãi||VN|15.12|108.79|278496
+quang nguyen|Guangyuan||CN|32.44|105.82|516424
+quang phu|Quảng Phú||VN|12.82|108.08|26733
+quankou|Quankou||CN|37.35|101.74|18308
+quansua|Gwangju||KR|35.15|126.92|1401235
+quantico|Quantico|MD|US|38.37|-75.74|133
+quantico|Quantico|VA|US|38.52|-77.29|480
+quantsjou|Quanzhou||CN|24.91|118.59|1469157
+quanzhou|Quanzhou||CN|24.91|118.59|1469157
+quapaw|Quapaw|OK|US|36.95|-94.79|906
+quarai|Quaraí||BR|-30.39|-56.45|22607
+quaregnon|Quaregnon||BE|50.44|3.87|18491
+quarrata|Quarrata||IT|43.85|10.98|9805
+quarry bay|Quarry Bay||HK|22.29|114.21|11198
+quarryville|Quarryville|PA|US|39.90|-76.16|2736
+quart de poblet|Quart de Poblet||ES|39.48|-0.44|25499
+quarteira|Quarteira||PT|37.07|-8.10|24420
+quartier militaire|Quartier Militaire||MU|-20.25|57.60|6424
+quarto|Quarto||IT|40.88|14.14|37683
+quarto daltino|Quarto d'Altino||IT|45.58|12.37|5880
+quarto oggiaro|Quarto Oggiaro||IT|45.51|9.14|182118
+quartu santelena|Quartu Sant'Elena||IT|39.23|9.25|66620
+quartucciu|Quartucciu||IT|39.25|9.18|11347
+quartz hill|Quartz Hill|CA|US|34.65|-118.22|10912
+quartzsite|Quartzsite|AZ|US|33.66|-114.23|3626
+quasqueton|Quasqueton|IA|US|42.39|-91.76|547
+quata|Quatá||BR|-22.25|-50.70|13163
+quatigua|Quatiguá||BR|-23.57|-49.91|8099
+quatipuru|Quatipuru||BR|-0.90|-47.01|13702
+quatis|Quatis||BR|-22.41|-44.26|14158
+quatre bornes|Quatre Bornes||MU|-20.26|57.48|77308
+quatre cocos|Quatre Cocos||MU|-20.20|57.77|5724
+quatro barras|Quatro Barras||BR|-25.37|-49.08|23911
+quattromiglia|Quattromiglia||IT|39.34|16.24|22889
+quay|Quay|OK|US|36.16|-96.71|44
+quay|Quay|NM|US|34.93|-103.76|
+quay county|Quay County|NM|US|35.10|-103.55|9041
+quba|Quba||AZ|41.36|48.51|22405
+qubadli|Qubadlı||AZ|39.34|46.58|6890
+qubo saeed khan|Qubo Saeed Khan||PK|27.87|67.71|99308
+quchan|Qūchān||IR|37.11|58.51|111752
+quchapampa|Cochabamba||BO|-17.38|-66.16|841276
+quchi|Quchi||CN|31.04|109.75|12728
+qucranvala|Gujranwala||PK|32.16|74.19|2511118
+quddus|Jerusalem||IL|31.77|35.22|971800
+quds|Jerusalem||IL|31.77|35.22|971800
+qudus|Jerusalem||IL|31.77|35.22|971800
+que lam|Guilin||CN|25.28|110.30|1572300
+queanbeyan|Queanbeyan||AU|-35.35|149.23|6296
+quebec|Québec|QC|CA|46.81|-71.21|531902
+quebec ceety|Québec|QC|CA|46.81|-71.21|531902
+quebec chhi|Québec|QC|CA|46.81|-71.21|531902
+quebec city|Québec|QC|CA|46.81|-71.21|531902
+quebec hiria|Québec|QC|CA|46.81|-71.21|531902
+quebec llaqta|Québec|QC|CA|46.81|-71.21|531902
+quebec su|Québec|QC|CA|46.81|-71.21|531902
+quebecborg|Québec|QC|CA|46.81|-71.21|531902
+quebecceaster|Québec|QC|CA|46.81|-71.21|531902
+quebeck|Quebeck|TN|US|35.82|-85.57|
+quebecstad|Québec|QC|CA|46.81|-71.21|531902
+quebecum urbs|Québec|QC|CA|46.81|-71.21|531902
+quebo|Quebo||GW|11.33|-14.93|7072
+quebradillas|Quebradillas||PR|18.47|-66.94|5620
+quebrangulo|Quebrangulo||BR|-9.32|-36.47|11248
+quechee|Quechee|VT|US|43.65|-72.42|656
+quecholac|Quecholac||MX|18.95|-97.66|10216
+quechultenango|Quechultenango||MX|17.41|-99.24|5720
+quecreek|Quecreek|PA|US|40.09|-79.08|
+quedas do iguacu|Quedas do Iguaçu||BR|-25.45|-52.90|30738
+quedlinburg|Quedlinburg||DE|51.79|11.15|23139
+queds|Jerusalem||IL|31.77|35.22|971800
+queen|Queen|PA|US|40.26|-78.51|
+queen anne|Queen Anne|MD|US|38.90|-76.68|1280
+queen annes county|Queen Anne's County|MD|US|39.04|-76.09|47798
+queen city|Queen City|TX|US|33.15|-94.15|1468
+queen city|Queen City|MO|US|40.41|-92.57|593
+queen city of the plains|Denver|CO|US|39.74|-104.98|729019
+queen creek|Queen Creek|AZ|US|33.25|-111.63|34614
+queen valley|Queen Valley|AZ|US|33.30|-111.29|788
+queen village|Queen Village|PA|US|39.93|-75.15|6077
+queenland|Queenland|MD|US|38.81|-76.79|1929
+queens|Queens|NY|US|40.68|-73.84|2316841
+queens county|Queens|NY|US|40.68|-73.84|2316841
+queens village|Queens Village|NY|US|40.73|-73.74|51919
+queensbury|Queensbury|NY|US|43.38|-73.61|27703
+queensbury|Queensbury||GB|53.77|-1.85|8912
+queensdale|Queensdale||ZA|-31.87|26.98|20009
+queensferry|Queensferry||GB|55.99|-3.40|8960
+queenstown|Queenstown|MD|US|38.99|-76.16|652
+queenstown|Queenstown||NZ|-45.03|168.66|10442
+queenstown|Queenstown||ZA|-31.90|26.88|118599
+queenstown estate|Queenstown Estate||SG|1.29|103.80|101480
+queenswood heights|Queenswood Heights|ON|CA|45.47|-75.51|12000
+queets|Queets|WA|US|47.54|-124.33|174
+queijas|Queijas||PT|38.72|-9.26|8828
+queimada nova|Queimada Nova||BR|-8.58|-41.42|8738
+queimadas|Queimadas||BR|-7.36|-35.90|47658
+queimadas|Queimadas||BR|-10.98|-39.63|25433
+queimados|Queimados||BR|-22.72|-43.56|149093
+queiyanga|Guiyang||CN|26.58|106.72|4506134
+quelele|Quelele||GW|11.87|-15.63|28898
+quelfes|Quelfes||PT|37.06|-7.82|17253
+quelimane|Quelimane||MZ|-17.88|36.89|349842
+quellon|Quellón||CL|-43.12|-73.62|21823
+queluz|Queluz||BR|-22.54|-44.77|9159
+queluz|Queluz||PT|38.76|-9.25|103399
+quemado|Quemado|NM|US|34.34|-108.50|228
+quemado|Quemado|TX|US|28.95|-100.62|230
+quemado de gueines|Quemado de Güines||CU|22.79|-80.25|12736
+quemado de guines|Quemado de Güines||CU|22.79|-80.25|12736
+quenemo|Quenemo|KS|US|38.58|-95.53|370
+quentin|Quentin|PA|US|40.28|-76.44|594
+quepem|Quepem||IN|15.21|74.08|14795
+quepos|Quepos||CR|9.43|-84.16|7810
+quequenakee|Philadelphia|PA|US|39.95|-75.16|1573916
+querecotillo|Querecotillo||PE|-4.84|-80.65|25396
+querencia|Querência||BR|-12.60|-52.20|17937
+querencia do norte|Querência do Norte||BR|-23.08|-53.48|12232
+querendaro|Queréndaro||MX|19.81|-100.89|9105
+queretaro|Santiago de Querétaro||MX|20.59|-100.39|1594212
+queretaro city|Santiago de Querétaro||MX|20.59|-100.39|1594212
+queretarum|Santiago de Querétaro||MX|20.59|-100.39|1594212
+querfurt|Querfurt||DE|51.38|11.60|9019
+querqueville|Querqueville||FR|49.66|-1.69|5670
+quesada|Quesada||CR|10.33|-84.43|27310
+quesada|Quesada||ES|37.84|-3.07|5987
+queseria|Quesería||MX|19.39|-103.57|8611
+quesnel|Quesnel|BC|CA|52.98|-122.49|9879
+quesnoy sur deule|Quesnoy-sur-Deûle||FR|50.71|3.00|6496
+questa|Questa|NM|US|36.70|-105.60|1753
+questembert|Questembert||FR|47.66|-2.45|6392
+quetigny|Quetigny||FR|47.32|5.12|10372
+quetta|Quetta||PK|30.18|67.00|1565546
+quetzaltenango|Quetzaltenango||GT|14.84|-91.52|180706
+queula|Queula||IN|15.39|73.99|6852
+quevedo|Quevedo||EC|-1.03|-79.46|213842
+queven|Quéven||FR|47.79|-3.42|9316
+quevy le petit|Quévy-le-Petit||BE|50.37|3.94|7689
+quezaltepeque|Quezaltepeque||SV|13.83|-89.27|28886
+quezon|Quezon City||PH|14.65|121.05|3084270
+quezon|Quezon||PH|17.31|121.61|9485
+quezon|Quezon||PH|16.50|121.27|5080
+quezon|Quezon||PH|15.55|120.81|18451
+quezon|Quezon||PH|14.01|122.18|6804
+quezon|Quezon||PH|10.44|123.26|11681
+quezon|Quezon||PH|9.24|118.03|7860
+quezon|Quezon||PH|7.73|125.10|114521
+quezon city|Quezon City||PH|14.65|121.05|3084270
+quezon stadt|Quezon City||PH|14.65|121.05|3084270
+qufu|Qufu||CN|35.60|116.99|85144
+qugaona|Qugaona||CN|33.43|104.63|11581
+qui nhan|Qui Nhon||VN|13.78|109.22|519208
+qui nhon|Qui Nhon||VN|13.78|109.22|519208
+quiage|Quiage||AO|-8.51|14.95|5635
+quibala|Quibala||AO|-10.73|14.98|27128
+quibaxe|Quibaxe||AO|-8.50|14.59|8268
+quibdo|Quibdó||CO|5.69|-76.66|129237
+quiberon|Quiberon||FR|47.48|-3.12|5430
+quibor|Quíbor||VE|9.93|-69.62|51377
+quicabo|Quicabo||AO|-8.31|13.83|10852
+quickborn|Quickborn||DE|53.73|9.91|20410
+quicksburg|Quicksburg|VA|US|38.69|-78.68|
+quicolo|Kikolo||AO|-8.78|13.33|728205
+quicunzo|Quicunzo||AO|-8.18|14.45|13761
+quierschied|Quierschied||DE|49.32|7.05|14545
+quievrain|Quiévrain||BE|50.41|3.68|6560
+quievrechain|Quiévrechain||FR|50.39|3.67|6201
+quiindy|Quiindy||PY|-25.98|-57.23|5137
+quijingue|Quijingue||BR|-10.75|-39.21|27626
+quila|Quilá||MX|24.42|-107.22|5793
+quilali|Quilalí||NI|13.57|-86.03|5625
+quilcene|Quilcene|WA|US|47.82|-122.88|596
+quilenda|Quilenda||AO|-11.47|14.13|13726
+quilicura|Quilicura||CL|-33.37|-70.71|210410
+quilla|Barranquilla||CO|10.97|-74.78|1206319
+quillabamba|Quillabamba||PE|-12.86|-72.69|25300
+quillacollo|Quillacollo||BO|-17.39|-66.28|172405
+quillon|Quillón||CL|-36.75|-72.47|17485
+quillota|Quillota||CL|-32.88|-71.25|67779
+quilmana|Quilmaná||PE|-12.95|-76.38|6442
+quilmes|Quilmes||AR|-34.72|-58.25|262379
+quilo quilo|Quilo-quilo||PH|13.86|121.22|7126
+quilombo|Quilombo||BR|-26.73|-52.72|11022
+quilpue|Quilpué||CL|-33.05|-71.44|130263
+quimbaya|Quimbaya||CO|4.62|-75.76|35350
+quimby|Quimby|IA|US|42.63|-95.64|303
+quimili|Quimilí||AR|-27.65|-62.42|10959
+quimistan|Quimistán||HN|15.35|-88.41|47993
+quimoh|Quimoh||IN|33.72|75.09|13138
+quimper|Quimper||FR|48.00|-4.10|63849
+quimperle|Quimperlé||FR|47.87|-3.55|12312
+quinault|Quinault|WA|US|47.47|-123.85|
+quinby|Quinby|SC|US|34.24|-79.73|943
+quinby|Quinby|VA|US|37.55|-75.73|282
+quinchia|Quinchía||CO|5.34|-75.73|34069
+quincy|Quincy|FL|US|30.59|-84.58|7830
+quincy|Quincy|IL|US|39.94|-91.41|40780
+quincy|Quincy|IN|US|39.45|-86.71|
+quincy|Quincy|KY|US|38.62|-83.13|
+quincy|Quincy|MO|US|38.01|-93.47|
+quincy|Quincy|PA|US|39.80|-77.57|
+quincy|Quincy|MA|US|42.25|-71.00|93618
+quincy|Quincy|MI|US|41.94|-84.88|1640
+quincy|Quincy|OH|US|40.30|-83.97|687
+quincy|Quincy|CA|US|39.94|-120.95|1728
+quincy|Quincy|WA|US|47.23|-119.85|7365
+quincy sous senart|Quincy-sous-Sénart||FR|48.67|2.53|7808
+quincy voisins|Quincy-Voisins||FR|48.90|2.88|5018
+quinebaug|Quinebaug|CT|US|42.02|-71.95|1133
+quinhagak|Quinhagak|AK|US|59.75|-161.92|706
+quinhamel|Quinhámel||GW|11.89|-15.86|6602
+quinlan|Quinlan|OK|US|36.45|-99.05|22
+quinlan|Quinlan|TX|US|32.91|-96.14|1439
+quinn|Quinn|SD|US|43.99|-102.13|57
+quinn yan|Qui Nhon||VN|13.78|109.22|519208
+quinnesec|Quinnesec|MI|US|45.81|-87.99|1191
+quinns rocks|Quinns Rocks||AU|-31.67|115.70|8442
+quinque|Quinque|VA|US|38.25|-78.40|
+quinta de santo antonio|Quinta de Santo António||PT|38.65|-9.24|5154
+quinta de tilcoco|Quinta de Tilcoco||CL|-34.36|-70.97|7626
+quinta del cedro|Quinta del Cedro||MX|32.44|-117.07|5704
+quinta do anjo|Quinta do Anjo||PT|38.57|-8.94|9124
+quinta do conde|Quinta Do Conde||PT|38.57|-9.04|25606
+quinta do gato|Quinta do Gato||PT|40.63|-8.62|8026
+quinta do sol|Quinta do Sol||BR|-23.85|-52.13|5001
+quintana|Quintana|TX|US|28.93|-95.31|65
+quintana|Quintana||BR|-22.07|-50.31|7038
+quintana de la serena|Quintana de la Serena||ES|38.75|-5.67|5242
+quintanar de la orden|Quintanar de la Orden||ES|39.59|-3.04|12736
+quintanar del rey|Quintanar del Rey||ES|39.33|-1.93|7539
+quinte west|Quinte West|ON|CA|44.11|-77.57|43577
+quinter|Quinter|KS|US|39.07|-100.23|948
+quintero|Quintero||CL|-32.79|-71.53|22174
+quintin arauz|Quintín Arauz||MX|18.37|-93.21|5178
+quinto barrio ejido cahuacan|Quinto Barrio (Ejido Cahuacán)||MX|19.62|-99.42|5795
+quinto di treviso|Quinto di Treviso||IT|45.64|12.17|6796
+quinton|Quinton|AL|US|33.67|-87.07|
+quinton|Quinton|NJ|US|39.55|-75.41|588
+quinton|Quinton|OK|US|35.12|-95.37|1009
+quinton|Quinton|VA|US|37.53|-77.12|
+quinton|Qui Nhon||VN|13.78|109.22|519208
+quinwood|Quinwood|WV|US|38.06|-80.71|288
+quinxassa|Kinshasa||CD|-4.33|15.31|16000000
+quinzano doglio|Quinzano d'Oglio||IT|45.31|10.01|6062
+quinze vingts|Quinze-Vingts||FR|48.85|2.37|26265
+quiogue|Quiogue|NY|US|40.82|-72.63|816
+quioto|Kyoto||JP|35.02|135.75|1463723
+quipapa|Quipapá||BR|-8.83|-36.01|17731
+quipungo|Quipungo||AO|-14.82|14.54|23014
+quirihue|Quirihue||CL|-36.28|-72.54|8000
+quirinopolis|Quirinópolis||BR|-18.45|-50.45|22334
+quiroga|Quiroga||MX|19.66|-101.52|14669
+quiruvilca|Quiruvilca||PE|-7.97|-78.20|9226
+quisao|Quisao||PH|14.43|121.33|10989
+quispamsis|Quispamsis|NB|CA|45.42|-65.95|18768
+quisqueya|Quisqueya||DO|18.56|-69.41|17694
+quissama|Quissamã||BR|-22.11|-41.47|23126
+quissecula|Quissecula||AO|-11.39|15.09|90000
+quissico|Quissico||MZ|-24.72|34.74|12070
+quitandinha|Quitandinha||BR|-25.87|-49.50|18398
+quitaque|Quitaque|TX|US|34.37|-101.06|378
+quiterianopolis|Quiterianópolis||BR|-5.84|-40.70|20213
+quitilipi|Quitilipi||AR|-26.87|-60.22|32083
+quitman|Quitman|AR|US|35.38|-92.22|742
+quitman|Quitman|GA|US|30.78|-83.56|3871
+quitman|Quitman|LA|US|32.35|-92.72|174
+quitman|Quitman|MS|US|32.04|-88.73|2209
+quitman|Quitman|TX|US|32.80|-95.45|1827
+quitman|Quitman|MO|US|40.37|-95.08|43
+quitman county|Quitman County|GA|US|31.87|-85.02|2279
+quitman county|Quitman County|MS|US|34.25|-90.29|7051
+quito|Quito||EC|-0.23|-78.52|2781641
+quitu|Quito||EC|-0.23|-78.52|2781641
+quitum|Quito||EC|-0.23|-78.52|2781641
+quivican|Quivicán||CU|22.82|-82.36|12919
+quixaba|Quixabá||BR|-7.72|-37.85|6554
+quixabeira|Quixabeira||BR|-11.41|-40.13|9461
+quixada|Quixadá||BR|-4.97|-39.02|88321
+quixelo|Quixelô||BR|-6.25|-39.20|15910
+quixeramobim|Quixeramobim||BR|-5.20|-39.29|82177
+quixere|Quixeré||BR|-5.07|-37.99|22293
+quixico|Quixico||AO|-7.99|14.42|14531
+qujing|Qujing||CN|25.48|103.78|1408500
+qujing hiria|Qujing||CN|25.48|103.78|1408500
+qukou|Qukou||CN|31.14|108.48|14437
+qulin|Qulin|MO|US|36.60|-90.25|453
+qulonji|Qūlonjī||IR|37.93|44.99|5192
+qulsary|Qulsary||KZ|46.95|54.02|51216
+qulukay|Qulukay||CN|43.96|81.66|10447
+quluniat|Köln||DE|50.93|6.95|1024621
+qumaym|Qumaym||JO|32.57|35.73|5111
+qumbu|Qumbu||ZA|-31.16|28.87|5904
+qunghirot|Qŭnghirot||UZ|43.04|58.84|80090
+qunli|Qunli||CN|30.30|105.84|10951
+quogue|Quogue|NY|US|40.82|-72.61|991
+quonochontaug|Quonochontaug|RI|US|41.34|-71.71|333
+quorndon|Quorndon||GB|52.74|-1.17|5071
+qurayyat|Qurayyāt||OM|23.26|58.92|63133
+qurayyat|Qurayyat||SA|31.33|37.34|102903
+qus|Qūş||EG|25.92|32.76|84386
+qusar|Qusar||AZ|41.43|48.43|16022
+qushi|Qushi||CN|25.22|98.60|42380
+qushui|Qushui||CN|30.68|108.02|10359
+qusmuryn|Qusmuryn||KZ|52.45|64.62|8049
+quthbullapur|Quthbullapur||IN|17.50|78.46|225816
+quthing|Quthing||LS|-30.40|27.70|33910
+qutur|Quţūr||EG|30.97|30.96|32043
+quva|Quva||UZ|40.52|72.07|46400
+quvasoy|Quvasoy||UZ|40.30|71.98|96900
+quwaysina|Quwaysinā||EG|30.56|31.16|65690
+quxian|Quzhou||CN|28.96|118.87|902767
+quxu|Quxu||CN|29.36|90.73|41851
+quy cang|Guigang||CN|23.12|109.59|1086327
+quy duong|Guiyang||CN|26.58|106.72|4506134
+quy nhon|Qui Nhon||VN|13.78|109.22|519208
+quyinq|Guiyang||CN|26.58|106.72|4506134
+quynh loi|Quỳnh Lôi||VN|20.98|105.87|14970
+quzhang|Quzhang||CN|21.85|109.57|12441
+quzhou|Quzhou||CN|28.96|118.87|902767
+qvadalaxara|Guadalajara||MX|20.68|-103.35|1385629
+qwbh|Kobe||JP|34.69|135.18|1525152
+qwlqth|Kolkata||IN|22.56|88.36|4631392
+qwlwmbw|Colombo||LK|6.94|79.85|648034
+qwlwmbws|Columbus|OH|US|39.96|-83.00|913175
+qwnmyng|Kunming||CN|25.04|102.72|5950578
+qwnyh|Konya||TR|37.87|32.48|1433861
+qwnyt|Konya||TR|37.87|32.48|1433861
+qwpnhgn|Copenhagen||DK|55.68|12.57|1153615
+qwrdwbh|Córdoba||AR|-31.41|-64.19|2106734
+qwrqan|Gurugram||IN|28.46|77.03|886519
+qwrytybh|Curitiba||BR|-25.43|-49.27|1948626
+qwth|Kota||IN|25.18|75.84|1001694
+qwtwnw|Cotonou||BJ|6.37|2.42|679012
+qwwybq syty|Québec|QC|CA|46.81|-71.21|531902
+qwzbmbh|Cochabamba||BO|-17.38|-66.16|841276
+qwzy|Kochi||IN|9.94|76.26|633553
+qwzyqwd|Kozhikode||IN|11.25|75.78|550440
+qyqbyt|Kikwit||CD|-5.04|18.82|509367
+qyrwb|Kirov||RU|58.60|49.66|507155
+qysry|Kayseri||TR|38.73|35.49|1452458
+qysryh|Kayseri||TR|38.73|35.49|1452458
+qysryt|Kayseri||TR|38.73|35.49|1452458
+qysynb|Chisinau||MD|47.01|28.86|635994
+qytw|Quito||EC|-0.23|-78.52|2781641
+qywtw|Kyoto||JP|35.02|135.75|1463723
+qyyb|Kyiv||UA|50.45|30.52|2952301
+qyysry|Kayseri||TR|38.73|35.49|1452458
+qyzylorda|Qyzylorda||KZ|44.85|65.51|354800
+qzblnqh|Casablanca||MA|33.59|-7.61|3665954

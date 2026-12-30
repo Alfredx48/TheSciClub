@@ -1,0 +1,3004 @@
+06875|Redding Center|CT|US|41.31|-73.36|
+06777|New Preston Marble Dale|CT|US|41.69|-73.31|
+06794|Washington Depot|CT|US|41.66|-73.33|
+06481|Rockfall|CT|US|41.53|-72.70|
+06333|East Lyme|CT|US|41.37|-72.23|
+06334|Bozrah|CT|US|41.55|-72.17|
+06066|Vernon Rockville|CT|US|41.85|-72.46|
+06268|Storrs Mansfield|CT|US|41.80|-72.25|
+06269|Storrs Mansfield|CT|US|41.81|-72.25|
+06279|Willington|CT|US|41.90|-72.26|
+06255|North Grosvenordale|CT|US|41.98|-71.90|
+06001|Avon|CT|US|41.79|-72.87|
+06002|Bloomfield|CT|US|41.83|-72.72|
+06006|Windsor|CT|US|41.85|-72.64|
+06016|Broad Brook|CT|US|41.90|-72.54|
+06019|Canton|CT|US|41.84|-72.90|
+06020|Canton Center|CT|US|41.85|-72.90|
+06022|Collinsville|CT|US|41.85|-72.93|
+06023|East Berlin|CT|US|41.61|-72.72|
+06025|East Glastonbury|CT|US|41.69|-72.53|
+06026|East Granby|CT|US|41.93|-72.75|
+06028|East Windsor Hill|CT|US|41.86|-72.60|
+06029|Ellington|CT|US|41.91|-72.46|
+06030|Farmington|CT|US|41.79|-72.72|
+06032|Farmington|CT|US|41.73|-72.84|
+06033|Glastonbury|CT|US|41.71|-72.57|
+06034|Farmington|CT|US|41.79|-72.72|
+06035|Granby|CT|US|41.96|-72.80|
+06037|Berlin|CT|US|41.62|-72.75|
+06040|Manchester|CT|US|41.78|-72.52|
+06041|Manchester|CT|US|41.78|-72.52|
+06042|Manchester|CT|US|41.80|-72.53|
+06043|Bolton|CT|US|41.77|-72.44|
+06045|Manchester|CT|US|41.78|-72.52|
+06050|New Britain|CT|US|41.67|-72.78|
+06051|New Britain|CT|US|41.67|-72.77|
+06052|New Britain|CT|US|41.66|-72.80|
+06053|New Britain|CT|US|41.69|-72.79|
+06059|North Canton|CT|US|41.90|-72.89|
+06060|North Granby|CT|US|42.02|-72.84|
+06062|Plainville|CT|US|41.67|-72.86|
+06064|Poquonock|CT|US|41.90|-72.68|
+06067|Rocky Hill|CT|US|41.66|-72.66|
+06070|Simsbury|CT|US|41.88|-72.80|
+06071|Somers|CT|US|42.00|-72.46|
+06072|Somersville|CT|US|41.98|-72.49|
+06073|South Glastonbury|CT|US|41.66|-72.57|
+06074|South Windsor|CT|US|41.83|-72.56|
+06075|Stafford|CT|US|41.98|-72.29|
+06076|Stafford Springs|CT|US|41.97|-72.29|
+06077|Staffordville|CT|US|41.99|-72.26|
+06078|Suffield|CT|US|41.99|-72.64|
+06080|Suffield|CT|US|41.98|-72.65|
+06081|Tariffville|CT|US|41.91|-72.77|
+06082|Enfield|CT|US|41.99|-72.57|
+06083|Enfield|CT|US|41.98|-72.59|
+06084|Tolland|CT|US|41.87|-72.37|
+06085|Unionville|CT|US|41.75|-72.89|
+06087|Unionville|CT|US|41.76|-72.89|
+06088|East Windsor|CT|US|41.91|-72.60|
+06089|Weatogue|CT|US|41.84|-72.83|
+06090|West Granby|CT|US|41.96|-72.86|
+06092|West Simsbury|CT|US|41.87|-72.86|
+06093|West Suffield|CT|US|42.01|-72.74|
+06095|Windsor|CT|US|41.86|-72.66|
+06096|Windsor Locks|CT|US|41.93|-72.65|
+06101|Hartford|CT|US|41.78|-72.68|
+06102|Hartford|CT|US|41.79|-72.72|
+06103|Hartford|CT|US|41.77|-72.68|
+06104|Hartford|CT|US|41.79|-72.72|
+06105|Hartford|CT|US|41.77|-72.70|
+06106|Hartford|CT|US|41.75|-72.69|
+06107|West Hartford|CT|US|41.76|-72.75|
+06108|East Hartford|CT|US|41.78|-72.62|
+06109|Wethersfield|CT|US|41.70|-72.68|
+06110|West Hartford|CT|US|41.73|-72.73|
+06111|Newington|CT|US|41.69|-72.73|
+06112|Hartford|CT|US|41.79|-72.70|
+06114|Hartford|CT|US|41.74|-72.68|
+06115|Hartford|CT|US|41.76|-72.68|
+06117|West Hartford|CT|US|41.79|-72.75|
+06118|East Hartford|CT|US|41.75|-72.61|
+06119|West Hartford|CT|US|41.76|-72.73|
+06120|Hartford|CT|US|41.79|-72.68|
+06123|Hartford|CT|US|41.76|-72.69|
+06126|Hartford|CT|US|41.76|-72.69|
+06127|West Hartford|CT|US|41.79|-72.72|
+06128|East Hartford|CT|US|41.79|-72.72|
+06129|Wethersfield|CT|US|41.79|-72.72|
+06131|Newington|CT|US|41.79|-72.72|
+06132|Hartford|CT|US|41.76|-72.69|
+06133|West Hartford|CT|US|41.79|-72.72|
+06134|Hartford|CT|US|41.76|-72.69|
+06137|West Hartford|CT|US|41.79|-72.72|
+06138|East Hartford|CT|US|41.79|-72.72|
+06140|Hartford|CT|US|41.79|-72.72|
+06141|Hartford|CT|US|41.79|-72.72|
+06142|Hartford|CT|US|41.79|-72.72|
+06143|Hartford|CT|US|41.79|-72.72|
+06144|Hartford|CT|US|41.79|-72.72|
+06145|Hartford|CT|US|41.79|-72.72|
+06146|Hartford|CT|US|41.79|-72.72|
+06147|Hartford|CT|US|41.79|-72.72|
+06150|Hartford|CT|US|41.79|-72.72|
+06151|Hartford|CT|US|41.79|-72.72|
+06152|Hartford|CT|US|41.76|-72.69|
+06153|Hartford|CT|US|41.79|-72.72|
+06154|Hartford|CT|US|41.77|-72.69|
+06155|Hartford|CT|US|41.77|-72.69|
+06156|Hartford|CT|US|41.77|-72.69|
+06160|Hartford|CT|US|41.77|-72.69|
+06161|Hartford|CT|US|41.77|-72.67|
+06167|Hartford|CT|US|41.76|-72.69|
+06176|Hartford|CT|US|41.79|-72.72|
+06180|Hartford|CT|US|41.79|-72.72|
+06183|Hartford|CT|US|41.76|-72.67|
+06199|Hartford|CT|US|41.93|-72.68|
+06231|Amston|CT|US|41.63|-72.36|
+06232|Andover|CT|US|41.73|-72.38|
+06237|Columbia|CT|US|41.70|-72.31|
+06238|Coventry|CT|US|41.78|-72.33|
+06248|Hebron|CT|US|41.68|-72.40|
+06250|Mansfield Center|CT|US|41.77|-72.20|
+06251|Mansfield Depot|CT|US|41.80|-72.31|
+06265|South Willington|CT|US|41.86|-72.30|
+06444|Marion|CT|US|41.56|-72.93|
+06447|Marlborough|CT|US|41.64|-72.46|
+06467|Milldale|CT|US|41.57|-72.89|
+06479|Plantsville|CT|US|41.58|-72.90|
+06489|Southington|CT|US|41.61|-72.87|
+06468|Monroe|CT|US|41.33|-73.22|
+06491|Stevenson|CT|US|41.39|-73.19|
+06601|Bridgeport|CT|US|41.17|-73.20|
+06602|Bridgeport|CT|US|41.18|-73.19|
+06604|Bridgeport|CT|US|41.18|-73.20|
+06605|Bridgeport|CT|US|41.17|-73.22|
+06606|Bridgeport|CT|US|41.21|-73.21|
+06607|Bridgeport|CT|US|41.18|-73.17|
+06608|Bridgeport|CT|US|41.19|-73.18|
+06610|Bridgeport|CT|US|41.20|-73.17|
+06611|Trumbull|CT|US|41.26|-73.21|
+06612|Easton|CT|US|41.25|-73.29|
+06614|Stratford|CT|US|41.22|-73.13|
+06615|Stratford|CT|US|41.18|-73.13|
+06673|Bridgeport|CT|US|41.17|-73.20|
+06699|Bridgeport|CT|US|41.17|-73.20|
+06824|Fairfield|CT|US|41.17|-73.27|
+06825|Fairfield|CT|US|41.19|-73.24|
+06828|Fairfield|CT|US|41.17|-73.23|
+06890|Southport|CT|US|41.14|-73.29|
+06371|Old Lyme|CT|US|41.33|-72.31|
+06376|South Lyme|CT|US|41.30|-72.26|
+06409|Centerbrook|CT|US|41.35|-72.42|
+06412|Chester|CT|US|41.40|-72.46|
+06413|Clinton|CT|US|41.29|-72.53|
+06414|Cobalt|CT|US|41.57|-72.56|
+06416|Cromwell|CT|US|41.61|-72.67|
+06417|Deep River|CT|US|41.38|-72.45|
+06419|Killingworth|CT|US|41.37|-72.57|
+06422|Durham|CT|US|41.47|-72.69|
+06423|East Haddam|CT|US|41.47|-72.41|
+06424|East Hampton|CT|US|41.58|-72.51|
+06426|Essex|CT|US|41.35|-72.40|
+06438|Haddam|CT|US|41.46|-72.50|
+06439|Hadlyme|CT|US|41.42|-72.41|
+06441|Higganum|CT|US|41.47|-72.58|
+06442|Ivoryton|CT|US|41.34|-72.44|
+06455|Middlefield|CT|US|41.52|-72.72|
+06456|Middle Haddam|CT|US|41.55|-72.55|
+06457|Middletown|CT|US|41.56|-72.67|
+06459|Middletown|CT|US|41.56|-72.66|
+06469|Moodus|CT|US|41.51|-72.44|
+06475|Old Saybrook|CT|US|41.29|-72.39|
+06480|Portland|CT|US|41.59|-72.61|
+06498|Westbrook|CT|US|41.29|-72.46|
+06010|Bristol|CT|US|41.68|-72.93|
+06011|Bristol|CT|US|41.67|-72.95|
+06401|Ansonia|CT|US|41.34|-73.07|
+06403|Beacon Falls|CT|US|41.44|-73.06|
+06408|Cheshire|CT|US|41.37|-72.93|
+06410|Cheshire|CT|US|41.51|-72.91|
+06411|Cheshire|CT|US|41.50|-72.90|
+06418|Derby|CT|US|41.32|-73.08|
+06478|Oxford|CT|US|41.42|-73.13|
+06483|Seymour|CT|US|41.39|-73.08|
+06484|Shelton|CT|US|41.30|-73.13|
+06487|South Britain|CT|US|41.47|-73.25|
+06488|Southbury|CT|US|41.48|-73.22|
+06701|Waterbury|CT|US|41.56|-73.05|
+06702|Waterbury|CT|US|41.56|-73.04|
+06703|Waterbury|CT|US|41.56|-73.05|
+06704|Waterbury|CT|US|41.58|-73.03|
+06705|Waterbury|CT|US|41.55|-73.00|
+06706|Waterbury|CT|US|41.54|-73.03|
+06708|Waterbury|CT|US|41.55|-73.06|
+06710|Waterbury|CT|US|41.57|-73.05|
+06712|Prospect|CT|US|41.50|-72.98|
+06716|Wolcott|CT|US|41.60|-72.98|
+06720|Waterbury|CT|US|41.56|-73.05|
+06721|Waterbury|CT|US|41.56|-73.05|
+06722|Waterbury|CT|US|41.56|-73.05|
+06723|Waterbury|CT|US|41.56|-73.05|
+06724|Waterbury|CT|US|41.56|-73.05|
+06725|Waterbury|CT|US|41.56|-73.05|
+06726|Waterbury|CT|US|41.56|-73.05|
+06749|Waterbury|CT|US|41.56|-73.05|
+06751|Bethlehem|CT|US|41.64|-73.21|
+06762|Middlebury|CT|US|41.53|-73.11|
+06770|Naugatuck|CT|US|41.49|-73.05|
+06779|Oakville|CT|US|41.59|-73.09|
+06781|Pequabuck|CT|US|41.67|-72.99|
+06782|Plymouth|CT|US|41.66|-73.04|
+06786|Terryville|CT|US|41.68|-73.01|
+06787|Thomaston|CT|US|41.68|-73.09|
+06795|Watertown|CT|US|41.61|-73.12|
+06798|Woodbury|CT|US|41.55|-73.21|
+06230|Abington|CT|US|41.85|-72.03|
+06233|Ballouville|CT|US|41.88|-71.86|
+06234|Brooklyn|CT|US|41.78|-71.95|
+06235|Chaplin|CT|US|41.80|-72.14|
+06239|Danielson|CT|US|41.80|-71.88|
+06241|Dayville|CT|US|41.85|-71.87|
+06242|Eastford|CT|US|41.88|-72.09|
+06243|East Killingly|CT|US|41.85|-71.80|
+06244|East Woodstock|CT|US|41.98|-71.98|
+06245|Fabyan|CT|US|42.02|-71.94|
+06246|Grosvenor Dale|CT|US|41.97|-71.89|
+06247|Hampton|CT|US|41.77|-72.07|
+06258|Pomfret|CT|US|41.89|-71.97|
+06259|Pomfret Center|CT|US|41.87|-71.98|
+06260|Putnam|CT|US|41.92|-71.90|
+06262|Quinebaug|CT|US|42.02|-71.94|
+06263|Rogers|CT|US|41.84|-71.91|
+06264|Scotland|CT|US|41.70|-72.09|
+06267|South Woodstock|CT|US|41.94|-71.95|
+06277|Thompson|CT|US|41.98|-71.84|
+06278|Ashford|CT|US|41.89|-72.15|
+06281|Woodstock|CT|US|41.96|-72.00|
+06282|Woodstock Valley|CT|US|41.92|-72.09|
+06331|Canterbury|CT|US|41.68|-72.00|
+06332|Central Village|CT|US|41.72|-71.91|
+06354|Moosup|CT|US|41.72|-71.89|
+06373|Oneco|CT|US|41.69|-71.81|
+06374|Plainfield|CT|US|41.68|-71.92|
+06377|Sterling|CT|US|41.72|-71.82|
+06384|Voluntown|CT|US|41.58|-71.86|
+06387|Wauregan|CT|US|41.74|-71.91|
+06013|Burlington|CT|US|41.76|-72.94|
+06018|Canaan|CT|US|42.02|-73.32|
+06021|Colebrook|CT|US|41.99|-73.10|
+06024|East Canaan|CT|US|42.02|-73.29|
+06027|East Hartland|CT|US|42.00|-72.92|
+06031|Falls Village|CT|US|41.96|-73.36|
+06039|Lakeville|CT|US|41.95|-73.44|
+06057|New Hartford|CT|US|41.85|-73.01|
+06058|Norfolk|CT|US|41.99|-73.20|
+06061|Pine Meadow|CT|US|41.88|-72.97|
+06063|Barkhamsted|CT|US|41.93|-72.91|
+06065|Riverton|CT|US|41.97|-73.01|
+06068|Salisbury|CT|US|42.00|-73.42|
+06069|Sharon|CT|US|41.87|-73.46|
+06079|Taconic|CT|US|42.03|-73.40|
+06091|West Hartland|CT|US|42.01|-72.97|
+06094|Winchester Center|CT|US|41.90|-73.15|
+06098|Winsted|CT|US|41.93|-73.07|
+06750|Bantam|CT|US|41.72|-73.25|
+06753|Cornwall|CT|US|41.83|-73.33|
+06754|Cornwall Bridge|CT|US|41.82|-73.37|
+06756|Goshen|CT|US|41.83|-73.24|
+06757|Kent|CT|US|41.73|-73.46|
+06758|Lakeside|CT|US|41.68|-73.24|
+06759|Litchfield|CT|US|41.75|-73.20|
+06763|Morris|CT|US|41.69|-73.18|
+06778|Northfield|CT|US|41.71|-73.11|
+06783|Roxbury|CT|US|41.55|-73.30|
+06785|South Kent|CT|US|41.70|-73.47|
+06790|Torrington|CT|US|41.81|-73.12|
+06791|Harwinton|CT|US|41.77|-73.07|
+06792|Torrington|CT|US|41.75|-73.06|
+06793|Washington|CT|US|41.63|-73.29|
+06796|West Cornwall|CT|US|41.87|-73.33|
+06405|Branford|CT|US|41.28|-72.81|
+06437|Guilford|CT|US|41.32|-72.70|
+06443|Madison|CT|US|41.31|-72.62|
+06450|Meriden|CT|US|41.53|-72.80|
+06451|Meriden|CT|US|41.54|-72.82|
+06460|Milford|CT|US|41.22|-73.05|
+06461|Milford|CT|US|41.23|-73.07|
+06471|North Branford|CT|US|41.33|-72.78|
+06472|Northford|CT|US|41.40|-72.78|
+06473|North Haven|CT|US|41.38|-72.86|
+06477|Orange|CT|US|41.28|-73.03|
+06492|Wallingford|CT|US|41.46|-72.82|
+06493|Wallingford|CT|US|41.37|-72.93|
+06494|Wallingford|CT|US|41.37|-72.93|
+06495|Wallingford|CT|US|41.39|-72.88|
+06501|New Haven|CT|US|41.31|-72.93|
+06502|New Haven|CT|US|41.31|-72.93|
+06503|New Haven|CT|US|41.31|-72.93|
+06504|New Haven|CT|US|41.37|-72.93|
+06505|New Haven|CT|US|41.31|-72.93|
+06506|New Haven|CT|US|41.31|-72.93|
+06507|New Haven|CT|US|41.31|-72.93|
+06508|New Haven|CT|US|41.31|-72.93|
+06509|New Haven|CT|US|41.31|-72.93|
+06510|New Haven|CT|US|41.31|-72.93|
+06511|New Haven|CT|US|41.32|-72.93|
+06512|New Haven|CT|US|41.31|-72.93|
+06513|New Haven|CT|US|41.31|-72.87|
+06514|Hamden|CT|US|41.36|-72.94|
+06515|New Haven|CT|US|41.33|-72.97|
+06516|West Haven|CT|US|41.27|-72.96|
+06517|Hamden|CT|US|41.35|-72.91|
+06518|Hamden|CT|US|41.41|-72.91|
+06519|New Haven|CT|US|41.30|-72.94|
+06520|New Haven|CT|US|41.31|-72.93|
+06521|New Haven|CT|US|41.31|-72.93|
+06524|Bethany|CT|US|41.43|-73.00|
+06525|New Haven|CT|US|41.31|-72.93|
+06530|New Haven|CT|US|41.31|-72.93|
+06531|New Haven|CT|US|41.31|-72.93|
+06532|New Haven|CT|US|41.31|-72.93|
+06533|New Haven|CT|US|41.31|-72.93|
+06534|New Haven|CT|US|41.31|-72.93|
+06535|New Haven|CT|US|41.31|-72.93|
+06536|New Haven|CT|US|41.31|-72.93|
+06537|New Haven|CT|US|41.37|-72.93|
+06538|New Haven|CT|US|41.37|-72.93|
+06540|New Haven|CT|US|41.30|-72.92|
+06226|Willimantic|CT|US|41.71|-72.21|
+06249|Lebanon|CT|US|41.63|-72.24|
+06254|North Franklin|CT|US|41.62|-72.14|
+06256|North Windham|CT|US|41.75|-72.16|
+06266|South Windham|CT|US|41.67|-72.17|
+06280|Windham|CT|US|41.70|-72.15|
+06320|New London|CT|US|41.35|-72.11|
+06330|Baltic|CT|US|41.63|-72.08|
+06335|Gales Ferry|CT|US|41.43|-72.07|
+06336|Gilman|CT|US|41.58|-72.20|
+06338|Mashantucket|CT|US|41.48|-71.96|
+06339|Ledyard|CT|US|41.44|-72.00|
+06340|Groton|CT|US|41.36|-72.06|
+06349|Groton|CT|US|41.40|-72.09|
+06350|Hanover|CT|US|41.64|-72.07|
+06351|Jewett City|CT|US|41.61|-71.98|
+06353|Montville|CT|US|41.48|-72.15|
+06355|Mystic|CT|US|41.36|-71.98|
+06357|Niantic|CT|US|41.33|-72.21|
+06359|North Stonington|CT|US|41.45|-71.87|
+06360|Norwich|CT|US|41.54|-72.08|
+06365|Preston|CT|US|41.52|-71.99|
+06370|Oakdale|CT|US|41.47|-72.19|
+06372|Old Mystic|CT|US|41.39|-71.95|
+06375|Quaker Hill|CT|US|41.40|-72.12|
+06378|Stonington|CT|US|41.37|-71.92|
+06379|Pawcatuck|CT|US|41.37|-71.85|
+06380|Taftville|CT|US|41.57|-72.05|
+06382|Uncasville|CT|US|41.46|-72.11|
+06383|Versailles|CT|US|41.60|-72.04|
+06385|Waterford|CT|US|41.35|-72.15|
+06388|West Mystic|CT|US|41.34|-71.98|
+06389|Yantic|CT|US|41.56|-72.12|
+06415|Colchester|CT|US|41.57|-72.34|
+06420|Salem|CT|US|41.50|-72.27|
+06474|North Westchester|CT|US|41.58|-72.40|
+06404|Botsford|CT|US|41.37|-73.26|
+06440|Hawleyville|CT|US|41.43|-73.36|
+06470|Newtown|CT|US|41.39|-73.32|
+06482|Sandy Hook|CT|US|41.41|-73.25|
+06752|Bridgewater|CT|US|41.53|-73.36|
+06755|Gaylordsville|CT|US|41.65|-73.48|
+06776|New Milford|CT|US|41.58|-73.41|
+06784|Sherman|CT|US|41.57|-73.49|
+06801|Bethel|CT|US|41.38|-73.40|
+06804|Brookfield|CT|US|41.47|-73.40|
+06807|Cos Cob|CT|US|41.05|-73.59|
+06810|Danbury|CT|US|41.39|-73.45|
+06811|Danbury|CT|US|41.42|-73.47|
+06812|New Fairfield|CT|US|41.47|-73.50|
+06813|Danbury|CT|US|41.39|-73.45|
+06814|Danbury|CT|US|41.31|-73.36|
+06816|Danbury|CT|US|41.31|-73.36|
+06817|Danbury|CT|US|41.39|-73.45|
+06820|Darien|CT|US|41.08|-73.49|
+06829|Georgetown|CT|US|41.26|-73.43|
+06830|Greenwich|CT|US|41.04|-73.63|
+06831|Greenwich|CT|US|41.05|-73.66|
+06836|Greenwich|CT|US|41.03|-73.63|
+06838|Greens Farms|CT|US|41.12|-73.32|
+06840|New Canaan|CT|US|41.15|-73.49|
+06850|Norwalk|CT|US|41.12|-73.44|
+06851|Norwalk|CT|US|41.13|-73.41|
+06852|Norwalk|CT|US|41.31|-73.36|
+06853|Norwalk|CT|US|41.07|-73.44|
+06854|Norwalk|CT|US|41.10|-73.43|
+06855|Norwalk|CT|US|41.10|-73.40|
+06856|Norwalk|CT|US|41.11|-73.42|
+06857|Norwalk|CT|US|41.31|-73.36|
+06858|Norwalk|CT|US|41.11|-73.42|
+06860|Norwalk|CT|US|41.31|-73.36|
+06870|Old Greenwich|CT|US|41.04|-73.57|
+06876|Redding Ridge|CT|US|41.31|-73.35|
+06877|Ridgefield|CT|US|41.30|-73.50|
+06878|Riverside|CT|US|41.04|-73.58|
+06879|Ridgefield|CT|US|41.28|-73.50|
+06880|Westport|CT|US|41.14|-73.35|
+06881|Westport|CT|US|41.14|-73.36|
+06883|Weston|CT|US|41.22|-73.37|
+06888|Westport|CT|US|41.31|-73.36|
+06889|Westport|CT|US|41.14|-73.35|
+06896|Redding|CT|US|41.27|-73.39|
+06897|Wilton|CT|US|41.20|-73.44|
+06901|Stamford|CT|US|41.05|-73.54|
+06902|Stamford|CT|US|41.06|-73.54|
+06903|Stamford|CT|US|41.14|-73.57|
+06904|Stamford|CT|US|41.05|-73.54|
+06905|Stamford|CT|US|41.09|-73.54|
+06906|Stamford|CT|US|41.07|-73.52|
+06907|Stamford|CT|US|41.09|-73.52|
+06910|Stamford|CT|US|41.04|-73.56|
+06911|Stamford|CT|US|41.05|-73.54|
+06912|Stamford|CT|US|41.05|-73.54|
+06913|Stamford|CT|US|41.05|-73.54|
+06914|Stamford|CT|US|41.05|-73.54|
+06920|Stamford|CT|US|41.05|-73.54|
+06921|Stamford|CT|US|41.05|-73.54|
+06922|Stamford|CT|US|41.05|-73.51|
+06926|Stamford|CT|US|41.04|-73.54|
+06927|Stamford|CT|US|41.05|-73.54|
+02532|Buzzards Bay|MA|US|41.75|-70.59|
+02534|Cataumet|MA|US|41.67|-70.62|
+02536|East Falmouth|MA|US|41.60|-70.57|
+02537|East Sandwich|MA|US|41.73|-70.44|
+02540|Falmouth|MA|US|41.56|-70.62|
+02541|Falmouth|MA|US|41.55|-70.61|
+02542|Buzzards Bay|MA|US|41.65|-70.55|
+02543|Woods Hole|MA|US|41.53|-70.66|
+02553|Monument Beach|MA|US|41.72|-70.61|
+02556|North Falmouth|MA|US|41.64|-70.62|
+02559|Pocasset|MA|US|41.69|-70.61|
+02561|Sagamore|MA|US|41.77|-70.53|
+02562|Sagamore Beach|MA|US|41.79|-70.52|
+02563|Sandwich|MA|US|41.71|-70.48|
+02574|West Falmouth|MA|US|41.60|-70.64|
+02601|Hyannis|MA|US|41.66|-70.30|
+02630|Barnstable|MA|US|41.70|-70.30|
+02631|Brewster|MA|US|41.75|-70.07|
+02632|Centerville|MA|US|41.66|-70.35|
+02633|Chatham|MA|US|41.69|-69.97|
+02634|Centerville|MA|US|41.65|-70.35|
+02635|Cotuit|MA|US|41.62|-70.44|
+02637|Cummaquid|MA|US|41.70|-70.28|
+02638|Dennis|MA|US|41.73|-70.19|
+02639|Dennis Port|MA|US|41.66|-70.13|
+02641|East Dennis|MA|US|41.74|-70.16|
+02642|Eastham|MA|US|41.84|-69.98|
+02643|East Orleans|MA|US|41.78|-69.96|
+02644|Forestdale|MA|US|41.68|-70.51|
+02645|Harwich|MA|US|41.70|-70.06|
+02646|Harwich Port|MA|US|41.67|-70.07|
+02647|Hyannis Port|MA|US|41.63|-70.31|
+02648|Marstons Mills|MA|US|41.67|-70.42|
+02649|Mashpee|MA|US|41.62|-70.49|
+02650|North Chatham|MA|US|41.70|-69.97|
+02651|North Eastham|MA|US|41.82|-69.98|
+02652|North Truro|MA|US|42.03|-70.09|
+02653|Orleans|MA|US|41.78|-69.98|
+02655|Osterville|MA|US|41.63|-70.38|
+02657|Provincetown|MA|US|42.05|-70.19|
+02659|South Chatham|MA|US|41.68|-70.02|
+02660|South Dennis|MA|US|41.71|-70.16|
+02661|South Harwich|MA|US|41.69|-70.03|
+02662|South Orleans|MA|US|41.76|-69.98|
+02663|South Wellfleet|MA|US|41.92|-70.00|
+02664|South Yarmouth|MA|US|41.67|-70.19|
+02666|Truro|MA|US|42.00|-70.06|
+02667|Wellfleet|MA|US|41.93|-70.02|
+02668|West Barnstable|MA|US|41.70|-70.37|
+02669|West Chatham|MA|US|41.68|-69.99|
+02670|West Dennis|MA|US|41.66|-70.17|
+02671|West Harwich|MA|US|41.67|-70.11|
+02672|West Hyannisport|MA|US|41.64|-70.32|
+02673|West Yarmouth|MA|US|41.66|-70.24|
+02675|Yarmouth Port|MA|US|41.71|-70.23|
+01029|East Otis|MA|US|42.19|-73.05|
+01201|Pittsfield|MA|US|42.45|-73.25|
+01202|Pittsfield|MA|US|42.39|-73.23|
+01203|Pittsfield|MA|US|42.39|-73.23|
+01220|Adams|MA|US|42.62|-73.12|
+01222|Ashley Falls|MA|US|42.06|-73.32|
+01223|Becket|MA|US|42.36|-73.12|
+01224|Berkshire|MA|US|42.51|-73.19|
+01225|Cheshire|MA|US|42.56|-73.16|
+01226|Dalton|MA|US|42.48|-73.16|
+01227|Dalton|MA|US|42.47|-73.17|
+01229|Glendale|MA|US|42.28|-73.34|
+01230|Great Barrington|MA|US|42.20|-73.36|
+01235|Hinsdale|MA|US|42.43|-73.07|
+01236|Housatonic|MA|US|42.27|-73.37|
+01237|Lanesborough|MA|US|42.52|-73.23|
+01238|Lee|MA|US|42.30|-73.23|
+01240|Lenox|MA|US|42.36|-73.27|
+01242|Lenox Dale|MA|US|42.34|-73.25|
+01244|Mill River|MA|US|42.12|-73.25|
+01245|Monterey|MA|US|42.19|-73.21|
+01247|North Adams|MA|US|42.70|-73.08|
+01252|North Egremont|MA|US|42.20|-73.45|
+01253|Otis|MA|US|42.19|-73.09|
+01254|Richmond|MA|US|42.38|-73.36|
+01255|Sandisfield|MA|US|42.11|-73.12|
+01256|Savoy|MA|US|42.58|-73.02|
+01257|Sheffield|MA|US|42.10|-73.36|
+01258|South Egremont|MA|US|42.10|-73.46|
+01259|Southfield|MA|US|42.08|-73.26|
+01260|South Lee|MA|US|42.28|-73.28|
+01262|Stockbridge|MA|US|42.30|-73.32|
+01263|Stockbridge|MA|US|42.39|-73.23|
+01264|Tyringham|MA|US|42.22|-73.20|
+01266|West Stockbridge|MA|US|42.33|-73.38|
+01267|Williamstown|MA|US|42.71|-73.20|
+01270|Windsor|MA|US|42.52|-73.04|
+01343|Drury|MA|US|42.64|-72.99|
+02048|Mansfield|MA|US|42.02|-71.22|
+02334|Easton|MA|US|42.02|-71.13|
+02356|North Easton|MA|US|42.06|-71.11|
+02357|North Easton|MA|US|42.06|-71.09|
+02375|South Easton|MA|US|42.03|-71.10|
+02702|Assonet|MA|US|41.80|-71.06|
+02703|Attleboro|MA|US|41.93|-71.30|
+02712|Chartley|MA|US|41.95|-71.23|
+02714|Dartmouth|MA|US|41.76|-71.07|
+02715|Dighton|MA|US|41.81|-71.14|
+02717|East Freetown|MA|US|41.76|-70.97|
+02718|East Taunton|MA|US|41.87|-71.02|
+02719|Fairhaven|MA|US|41.64|-70.89|
+02720|Fall River|MA|US|41.72|-71.14|
+02721|Fall River|MA|US|41.69|-71.16|
+02722|Fall River|MA|US|41.70|-71.16|
+02723|Fall River|MA|US|41.69|-71.13|
+02724|Fall River|MA|US|41.69|-71.17|
+02725|Somerset|MA|US|41.72|-71.18|
+02726|Somerset|MA|US|41.76|-71.15|
+02740|New Bedford|MA|US|41.63|-70.94|
+02741|New Bedford|MA|US|41.64|-70.93|
+02742|New Bedford|MA|US|41.64|-70.93|
+02743|Acushnet|MA|US|41.70|-70.91|
+02744|New Bedford|MA|US|41.61|-70.92|
+02745|New Bedford|MA|US|41.69|-70.94|
+02746|New Bedford|MA|US|41.66|-70.93|
+02747|North Dartmouth|MA|US|41.63|-71.00|
+02748|South Dartmouth|MA|US|41.57|-70.98|
+02760|North Attleboro|MA|US|41.98|-71.33|
+02761|North Attleboro|MA|US|41.98|-71.33|
+02763|Attleboro Falls|MA|US|41.97|-71.31|
+02764|North Dighton|MA|US|41.85|-71.15|
+02766|Norton|MA|US|41.97|-71.19|
+02767|Raynham|MA|US|41.93|-71.05|
+02768|Raynham Center|MA|US|41.76|-71.07|
+02769|Rehoboth|MA|US|41.85|-71.25|
+02771|Seekonk|MA|US|41.84|-71.32|
+02777|Swansea|MA|US|41.75|-71.21|
+02779|Berkley|MA|US|41.84|-71.08|
+02780|Taunton|MA|US|41.91|-71.10|
+02783|Taunton|MA|US|41.76|-71.07|
+02790|Westport|MA|US|41.62|-71.09|
+02791|Westport Point|MA|US|41.52|-71.07|
+02535|Chilmark|MA|US|41.36|-70.74|
+02539|Edgartown|MA|US|41.39|-70.53|
+02552|Menemsha|MA|US|41.38|-70.64|
+02557|Oak Bluffs|MA|US|41.45|-70.56|
+02568|Vineyard Haven|MA|US|41.45|-70.59|
+02575|West Tisbury|MA|US|41.42|-70.64|
+02713|Cuttyhunk|MA|US|41.42|-70.93|
+01810|Andover|MA|US|42.65|-71.16|
+01812|Andover|MA|US|42.65|-71.18|
+01830|Haverhill|MA|US|42.79|-71.07|
+01831|Haverhill|MA|US|42.77|-71.12|
+01832|Haverhill|MA|US|42.78|-71.11|
+01833|Georgetown|MA|US|42.73|-70.98|
+01834|Groveland|MA|US|42.75|-71.03|
+01835|Haverhill|MA|US|42.75|-71.08|
+01840|Lawrence|MA|US|42.71|-71.16|
+01841|Lawrence|MA|US|42.71|-71.17|
+01842|Lawrence|MA|US|42.71|-71.16|
+01843|Lawrence|MA|US|42.69|-71.16|
+01844|Methuen|MA|US|42.73|-71.18|
+01845|North Andover|MA|US|42.68|-71.11|
+01860|Merrimac|MA|US|42.83|-71.00|
+01885|West Boxford|MA|US|42.71|-71.06|
+01899|Andover|MA|US|42.66|-71.14|
+01901|Lynn|MA|US|42.46|-70.95|
+01902|Lynn|MA|US|42.47|-70.94|
+01903|Lynn|MA|US|42.47|-70.95|
+01904|Lynn|MA|US|42.49|-70.96|
+01905|Lynn|MA|US|42.47|-70.97|
+01906|Saugus|MA|US|42.46|-71.01|
+01907|Swampscott|MA|US|42.47|-70.91|
+01908|Nahant|MA|US|42.43|-70.93|
+01910|Lynn|MA|US|42.45|-70.97|
+01913|Amesbury|MA|US|42.86|-70.94|
+01915|Beverly|MA|US|42.56|-70.88|
+01921|Boxford|MA|US|42.68|-71.01|
+01922|Byfield|MA|US|42.76|-70.94|
+01923|Danvers|MA|US|42.57|-70.94|
+01929|Essex|MA|US|42.63|-70.78|
+01930|Gloucester|MA|US|42.62|-70.67|
+01931|Gloucester|MA|US|42.62|-70.66|
+01936|Hamilton|MA|US|42.64|-70.88|
+01937|Hathorne|MA|US|42.59|-70.97|
+01938|Ipswich|MA|US|42.68|-70.85|
+01940|Lynnfield|MA|US|42.53|-71.03|
+01944|Manchester|MA|US|42.58|-70.77|
+01945|Marblehead|MA|US|42.50|-70.87|
+01949|Middleton|MA|US|42.59|-71.01|
+01950|Newburyport|MA|US|42.81|-70.88|
+01951|Newbury|MA|US|42.78|-70.85|
+01952|Salisbury|MA|US|42.85|-70.86|
+01960|Peabody|MA|US|42.53|-70.96|
+01961|Peabody|MA|US|42.64|-70.88|
+01965|Prides Crossing|MA|US|42.56|-70.83|
+01966|Rockport|MA|US|42.66|-70.62|
+01969|Rowley|MA|US|42.71|-70.91|
+01970|Salem|MA|US|42.52|-70.90|
+01971|Salem|MA|US|42.64|-70.88|
+01982|South Hamilton|MA|US|42.62|-70.86|
+01983|Topsfield|MA|US|42.64|-70.95|
+01984|Wenham|MA|US|42.60|-70.88|
+01985|West Newbury|MA|US|42.79|-70.98|
+05501|Andover|MA|US|42.65|-71.18|
+05544|Andover|MA|US|42.65|-71.18|
+01054|Leverett|MA|US|42.47|-72.50|
+01072|Shutesbury|MA|US|42.48|-72.42|
+01093|Whately|MA|US|42.44|-72.65|
+01301|Greenfield|MA|US|42.60|-72.62|
+01302|Greenfield|MA|US|42.52|-72.62|
+01330|Ashfield|MA|US|42.52|-72.81|
+01337|Bernardston|MA|US|42.70|-72.58|
+01338|Buckland|MA|US|42.57|-72.82|
+01339|Charlemont|MA|US|42.61|-72.89|
+01340|Colrain|MA|US|42.68|-72.73|
+01341|Conway|MA|US|42.51|-72.70|
+01342|Deerfield|MA|US|42.54|-72.61|
+01344|Erving|MA|US|42.61|-72.43|
+01346|Heath|MA|US|42.69|-72.84|
+01347|Lake Pleasant|MA|US|42.56|-72.52|
+01349|Millers Falls|MA|US|42.58|-72.49|
+01350|Monroe Bridge|MA|US|42.72|-72.98|
+01351|Montague|MA|US|42.54|-72.53|
+01354|Gill|MA|US|42.64|-72.50|
+01355|New Salem|MA|US|42.51|-72.31|
+01360|Northfield|MA|US|42.69|-72.45|
+01364|Orange|MA|US|42.61|-72.29|
+01367|Rowe|MA|US|42.70|-72.93|
+01370|Shelburne Falls|MA|US|42.60|-72.74|
+01373|South Deerfield|MA|US|42.48|-72.62|
+01375|Sunderland|MA|US|42.45|-72.57|
+01376|Turners Falls|MA|US|42.60|-72.56|
+01378|Warwick|MA|US|42.67|-72.34|
+01379|Wendell|MA|US|42.57|-72.40|
+01380|Wendell Depot|MA|US|42.55|-72.39|
+01001|Agawam|MA|US|42.07|-72.62|
+01008|Blandford|MA|US|42.18|-72.94|
+01009|Bondsville|MA|US|42.21|-72.34|
+01010|Brimfield|MA|US|42.12|-72.19|
+01011|Chester|MA|US|42.28|-72.99|
+01013|Chicopee|MA|US|42.15|-72.61|
+01014|Chicopee|MA|US|42.17|-72.60|
+01020|Chicopee|MA|US|42.18|-72.58|
+01021|Chicopee|MA|US|42.17|-72.60|
+01022|Chicopee|MA|US|42.19|-72.55|
+01028|East Longmeadow|MA|US|42.07|-72.51|
+01030|Feeding Hills|MA|US|42.07|-72.68|
+01034|Granville|MA|US|42.11|-72.95|
+01036|Hampden|MA|US|42.06|-72.43|
+01040|Holyoke|MA|US|42.20|-72.63|
+01041|Holyoke|MA|US|42.20|-72.62|
+01056|Ludlow|MA|US|42.17|-72.47|
+01057|Monson|MA|US|42.10|-72.32|
+01069|Palmer|MA|US|42.18|-72.33|
+01071|Russell|MA|US|42.15|-72.84|
+01077|Southwick|MA|US|42.05|-72.77|
+01079|Thorndike|MA|US|42.19|-72.33|
+01080|Three Rivers|MA|US|42.18|-72.36|
+01081|Wales|MA|US|42.06|-72.20|
+01085|Westfield|MA|US|42.13|-72.75|
+01086|Westfield|MA|US|42.17|-72.85|
+01089|West Springfield|MA|US|42.12|-72.64|
+01090|West Springfield|MA|US|42.17|-72.60|
+01095|Wilbraham|MA|US|42.12|-72.45|
+01097|Woronoco|MA|US|42.16|-72.83|
+01101|Springfield|MA|US|42.10|-72.59|
+01102|Springfield|MA|US|42.17|-72.60|
+01103|Springfield|MA|US|42.10|-72.59|
+01104|Springfield|MA|US|42.13|-72.58|
+01105|Springfield|MA|US|42.10|-72.58|
+01106|Longmeadow|MA|US|42.05|-72.57|
+01107|Springfield|MA|US|42.12|-72.61|
+01108|Springfield|MA|US|42.09|-72.56|
+01109|Springfield|MA|US|42.11|-72.55|
+01111|Springfield|MA|US|42.17|-72.60|
+01115|Springfield|MA|US|42.10|-72.59|
+01116|Longmeadow|MA|US|42.17|-72.60|
+01118|Springfield|MA|US|42.09|-72.53|
+01119|Springfield|MA|US|42.12|-72.51|
+01128|Springfield|MA|US|42.09|-72.49|
+01129|Springfield|MA|US|42.12|-72.49|
+01138|Springfield|MA|US|42.17|-72.60|
+01139|Springfield|MA|US|42.17|-72.60|
+01144|Springfield|MA|US|42.10|-72.59|
+01151|Indian Orchard|MA|US|42.15|-72.50|
+01152|Springfield|MA|US|42.17|-72.60|
+01199|Springfield|MA|US|42.12|-72.61|
+01521|Holland|MA|US|42.04|-72.15|
+01002|Amherst|MA|US|42.37|-72.46|
+01003|Amherst|MA|US|42.39|-72.52|
+01004|Amherst|MA|US|42.38|-72.51|
+01007|Belchertown|MA|US|42.28|-72.41|
+01012|Chesterfield|MA|US|42.39|-72.83|
+01026|Cummington|MA|US|42.46|-72.92|
+01027|Easthampton|MA|US|42.27|-72.67|
+01032|Goshen|MA|US|42.44|-72.80|
+01033|Granby|MA|US|42.26|-72.52|
+01035|Hadley|MA|US|42.36|-72.57|
+01038|Hatfield|MA|US|42.38|-72.62|
+01039|Haydenville|MA|US|42.38|-72.70|
+01050|Huntington|MA|US|42.27|-72.87|
+01053|Leeds|MA|US|42.35|-72.70|
+01059|North Amherst|MA|US|42.41|-72.53|
+01060|Northampton|MA|US|42.32|-72.63|
+01061|Northampton|MA|US|42.37|-72.64|
+01062|Florence|MA|US|42.32|-72.69|
+01063|Northampton|MA|US|42.32|-72.64|
+01066|North Hatfield|MA|US|42.41|-72.62|
+01070|Plainfield|MA|US|42.51|-72.92|
+01073|Southampton|MA|US|42.22|-72.72|
+01075|South Hadley|MA|US|42.24|-72.58|
+01082|Ware|MA|US|42.26|-72.26|
+01084|West Chesterfield|MA|US|42.39|-72.87|
+01088|West Hatfield|MA|US|42.39|-72.65|
+01096|Williamsburg|MA|US|42.41|-72.78|
+01098|Worthington|MA|US|42.38|-72.93|
+01243|Middlefield|MA|US|42.36|-73.01|
+01431|Ashby|MA|US|42.67|-71.82|
+01432|Ayer|MA|US|42.56|-71.58|
+01450|Groton|MA|US|42.61|-71.56|
+01460|Littleton|MA|US|42.54|-71.49|
+01463|Pepperell|MA|US|42.67|-71.59|
+01464|Shirley|MA|US|42.57|-71.65|
+01469|Townsend|MA|US|42.65|-71.69|
+01470|Groton|MA|US|42.61|-71.57|
+01471|Groton|MA|US|42.61|-71.57|
+01472|West Groton|MA|US|42.60|-71.63|
+01474|West Townsend|MA|US|42.67|-71.75|
+01701|Framingham|MA|US|42.30|-71.43|
+01702|Framingham|MA|US|42.28|-71.43|
+01703|Framingham|MA|US|42.45|-71.46|
+01704|Framingham|MA|US|42.45|-71.46|
+01705|Framingham|MA|US|42.45|-71.46|
+01718|Acton|MA|US|42.49|-71.43|
+01719|Boxborough|MA|US|42.49|-71.52|
+01720|Acton|MA|US|42.48|-71.45|
+01721|Ashland|MA|US|42.25|-71.46|
+01730|Bedford|MA|US|42.48|-71.28|
+01731|Hanscom Afb|MA|US|42.46|-71.28|
+01741|Carlisle|MA|US|42.53|-71.35|
+01742|Concord|MA|US|42.46|-71.37|
+01746|Holliston|MA|US|42.20|-71.44|
+01748|Hopkinton|MA|US|42.22|-71.53|
+01749|Hudson|MA|US|42.39|-71.56|
+01752|Marlborough|MA|US|42.35|-71.54|
+01754|Maynard|MA|US|42.43|-71.45|
+01760|Natick|MA|US|42.29|-71.36|
+01770|Sherborn|MA|US|42.23|-71.38|
+01773|Lincoln|MA|US|42.42|-71.31|
+01775|Stow|MA|US|42.43|-71.52|
+01776|Sudbury|MA|US|42.38|-71.43|
+01778|Wayland|MA|US|42.35|-71.36|
+01784|Woodville|MA|US|42.24|-71.56|
+01801|Woburn|MA|US|42.48|-71.16|
+01803|Burlington|MA|US|42.51|-71.20|
+01805|Burlington|MA|US|42.50|-71.20|
+01813|Woburn|MA|US|42.48|-71.15|
+01815|Woburn|MA|US|42.48|-71.15|
+01821|Billerica|MA|US|42.55|-71.25|
+01822|Billerica|MA|US|42.56|-71.27|
+01824|Chelmsford|MA|US|42.59|-71.36|
+01825|North Reading|MA|US|42.58|-71.08|
+01826|Dracut|MA|US|42.68|-71.32|
+01827|Dunstable|MA|US|42.67|-71.50|
+01850|Lowell|MA|US|42.66|-71.31|
+01851|Lowell|MA|US|42.63|-71.33|
+01852|Lowell|MA|US|42.63|-71.30|
+01853|Lowell|MA|US|42.63|-71.32|
+01854|Lowell|MA|US|42.65|-71.34|
+01862|North Billerica|MA|US|42.58|-71.29|
+01863|North Chelmsford|MA|US|42.63|-71.39|
+01864|North Reading|MA|US|42.58|-71.09|
+01865|Nutting Lake|MA|US|42.54|-71.27|
+01866|Pinehurst|MA|US|42.53|-71.23|
+01867|Reading|MA|US|42.53|-71.11|
+01876|Tewksbury|MA|US|42.60|-71.22|
+01879|Tyngsboro|MA|US|42.67|-71.42|
+01880|Wakefield|MA|US|42.50|-71.07|
+01886|Westford|MA|US|42.59|-71.44|
+01887|Wilmington|MA|US|42.56|-71.17|
+01888|Woburn|MA|US|42.48|-71.15|
+01889|North Reading|MA|US|42.57|-71.11|
+01890|Winchester|MA|US|42.45|-71.14|
+02138|Cambridge|MA|US|42.38|-71.13|
+02139|Cambridge|MA|US|42.36|-71.10|
+02140|Cambridge|MA|US|42.39|-71.13|
+02141|Cambridge|MA|US|42.37|-71.08|
+02142|Cambridge|MA|US|42.36|-71.08|
+02143|Somerville|MA|US|42.38|-71.10|
+02144|Somerville|MA|US|42.40|-71.12|
+02145|Somerville|MA|US|42.39|-71.09|
+02148|Malden|MA|US|42.43|-71.06|
+02149|Everett|MA|US|42.41|-71.05|
+02153|Medford|MA|US|42.42|-71.11|
+02155|Medford|MA|US|42.42|-71.11|
+02156|West Medford|MA|US|42.42|-71.13|
+02176|Melrose|MA|US|42.46|-71.06|
+02180|Stoneham|MA|US|42.48|-71.10|
+02212|Boston|MA|US|42.36|-71.06|
+02238|Cambridge|MA|US|42.38|-71.11|
+02420|Lexington|MA|US|42.46|-71.22|
+02421|Lexington|MA|US|42.44|-71.23|
+02451|Waltham|MA|US|42.40|-71.25|
+02452|Waltham|MA|US|42.39|-71.22|
+02453|Waltham|MA|US|42.37|-71.23|
+02454|Waltham|MA|US|42.36|-71.25|
+02455|North Waltham|MA|US|42.36|-71.21|
+02456|New Town|MA|US|42.45|-71.46|
+02458|Newton|MA|US|42.35|-71.19|
+02459|Newton Center|MA|US|42.33|-71.18|
+02460|Newtonville|MA|US|42.35|-71.21|
+02461|Newton Highlands|MA|US|42.32|-71.21|
+02462|Newton Lower Falls|MA|US|42.33|-71.26|
+02464|Newton Upper Falls|MA|US|42.31|-71.22|
+02465|West Newton|MA|US|42.35|-71.23|
+02466|Auburndale|MA|US|42.34|-71.25|
+02467|Chestnut Hill|MA|US|42.32|-71.16|
+02468|Waban|MA|US|42.33|-71.23|
+02471|Watertown|MA|US|42.37|-71.18|
+02472|Watertown|MA|US|42.37|-71.18|
+02474|Arlington|MA|US|42.42|-71.16|
+02475|Arlington Heights|MA|US|42.42|-71.18|
+02476|Arlington|MA|US|42.42|-71.18|
+02477|Watertown|MA|US|42.37|-71.18|
+02478|Belmont|MA|US|42.40|-71.18|
+02479|Waverley|MA|US|42.39|-71.18|
+02493|Weston|MA|US|42.36|-71.30|
+02495|Nonantum|MA|US|42.36|-71.20|
+02554|Nantucket|MA|US|41.27|-70.09|
+02564|Siasconset|MA|US|41.26|-69.96|
+02584|Nantucket|MA|US|41.28|-70.05|
+02019|Bellingham|MA|US|42.07|-71.48|
+02021|Canton|MA|US|42.16|-71.14|
+02025|Cohasset|MA|US|42.24|-70.81|
+02026|Dedham|MA|US|42.24|-71.16|
+02027|Dedham|MA|US|42.18|-71.09|
+02030|Dover|MA|US|42.24|-71.29|
+02032|East Walpole|MA|US|42.15|-71.22|
+02035|Foxboro|MA|US|42.06|-71.24|
+02038|Franklin|MA|US|42.09|-71.41|
+02052|Medfield|MA|US|42.18|-71.30|
+02053|Medway|MA|US|42.15|-71.42|
+02054|Millis|MA|US|42.17|-71.36|
+02056|Norfolk|MA|US|42.12|-71.33|
+02062|Norwood|MA|US|42.19|-71.20|
+02067|Sharon|MA|US|42.11|-71.18|
+02070|Sheldonville|MA|US|42.03|-71.39|
+02071|South Walpole|MA|US|42.10|-71.28|
+02072|Stoughton|MA|US|42.13|-71.11|
+02081|Walpole|MA|US|42.14|-71.25|
+02090|Westwood|MA|US|42.21|-71.21|
+02093|Wrentham|MA|US|42.06|-71.34|
+02169|Quincy|MA|US|42.25|-71.00|
+02170|Quincy|MA|US|42.27|-71.02|
+02171|Quincy|MA|US|42.28|-71.02|
+02184|Braintree|MA|US|42.21|-71.00|
+02185|Braintree|MA|US|42.18|-71.09|
+02186|Milton|MA|US|42.25|-71.08|
+02187|Milton Village|MA|US|42.27|-71.07|
+02188|Weymouth|MA|US|42.21|-70.96|
+02189|East Weymouth|MA|US|42.21|-70.92|
+02190|South Weymouth|MA|US|42.18|-70.95|
+02191|North Weymouth|MA|US|42.25|-70.95|
+02269|Quincy|MA|US|42.25|-71.00|
+02322|Avon|MA|US|42.13|-71.04|
+02343|Holbrook|MA|US|42.15|-71.01|
+02368|Randolph|MA|US|42.17|-71.05|
+02445|Brookline|MA|US|42.33|-71.13|
+02446|Brookline|MA|US|42.34|-71.12|
+02447|Brookline Village|MA|US|42.33|-71.12|
+02457|Babson Park|MA|US|42.30|-71.26|
+02481|Wellesley Hills|MA|US|42.31|-71.27|
+02482|Wellesley|MA|US|42.29|-71.30|
+02492|Needham|MA|US|42.28|-71.25|
+02494|Needham Heights|MA|US|42.29|-71.23|
+02762|Plainville|MA|US|42.01|-71.33|
+02018|Accord|MA|US|42.17|-70.88|
+02020|Brant Rock|MA|US|42.08|-70.64|
+02040|Greenbush|MA|US|42.18|-70.75|
+02041|Green Harbor|MA|US|42.07|-70.65|
+02043|Hingham|MA|US|42.22|-70.89|
+02044|Hingham|MA|US|42.24|-70.89|
+02045|Hull|MA|US|42.29|-70.88|
+02047|Humarock|MA|US|42.14|-70.69|
+02050|Marshfield|MA|US|42.11|-70.70|
+02051|Marshfield Hills|MA|US|42.15|-70.73|
+02055|Minot|MA|US|42.24|-70.76|
+02059|North Marshfield|MA|US|42.14|-70.77|
+02060|North Scituate|MA|US|42.22|-70.79|
+02061|Norwell|MA|US|42.16|-70.82|
+02065|Ocean Bluff|MA|US|42.10|-70.65|
+02066|Scituate|MA|US|42.20|-70.75|
+02301|Brockton|MA|US|42.08|-71.04|
+02302|Brockton|MA|US|42.08|-71.00|
+02303|Brockton|MA|US|42.08|-71.02|
+02304|Brockton|MA|US|42.08|-71.02|
+02305|Brockton|MA|US|42.08|-71.02|
+02324|Bridgewater|MA|US|41.98|-70.97|
+02325|Bridgewater|MA|US|41.99|-70.97|
+02327|Bryantville|MA|US|42.04|-70.83|
+02330|Carver|MA|US|41.89|-70.77|
+02331|Duxbury|MA|US|41.97|-70.70|
+02332|Duxbury|MA|US|42.04|-70.72|
+02333|East Bridgewater|MA|US|42.03|-70.94|
+02337|Elmwood|MA|US|42.01|-70.96|
+02338|Halifax|MA|US|42.00|-70.84|
+02339|Hanover|MA|US|42.12|-70.86|
+02340|Hanover|MA|US|42.11|-70.82|
+02341|Hanson|MA|US|42.06|-70.87|
+02344|Middleboro|MA|US|41.89|-70.91|
+02345|Manomet|MA|US|41.89|-70.58|
+02346|Middleboro|MA|US|41.89|-70.89|
+02347|Lakeville|MA|US|41.84|-70.96|
+02348|Lakeville|MA|US|41.85|-70.95|
+02349|Middleboro|MA|US|41.89|-70.91|
+02350|Monponsett|MA|US|42.02|-70.85|
+02351|Abington|MA|US|42.12|-70.95|
+02355|North Carver|MA|US|41.92|-70.80|
+02358|North Pembroke|MA|US|42.09|-70.79|
+02359|Pembroke|MA|US|42.06|-70.80|
+02360|Plymouth|MA|US|41.91|-70.64|
+02361|Plymouth|MA|US|41.97|-70.70|
+02362|Plymouth|MA|US|41.96|-70.67|
+02364|Kingston|MA|US|41.99|-70.74|
+02366|South Carver|MA|US|41.85|-70.70|
+02367|Plympton|MA|US|41.97|-70.80|
+02370|Rockland|MA|US|42.13|-70.91|
+02379|West Bridgewater|MA|US|42.03|-71.02|
+02381|White Horse Beach|MA|US|41.93|-70.56|
+02382|Whitman|MA|US|42.08|-70.94|
+02538|East Wareham|MA|US|41.77|-70.65|
+02558|Onset|MA|US|41.75|-70.66|
+02571|Wareham|MA|US|41.75|-70.71|
+02576|West Wareham|MA|US|41.78|-70.76|
+02738|Marion|MA|US|41.71|-70.76|
+02739|Mattapoisett|MA|US|41.66|-70.82|
+02770|Rochester|MA|US|41.76|-70.85|
+02108|Boston|MA|US|42.36|-71.07|
+02109|Boston|MA|US|42.36|-71.05|
+02110|Boston|MA|US|42.36|-71.05|
+02111|Boston|MA|US|42.35|-71.06|
+02112|Boston|MA|US|42.36|-71.06|
+02113|Boston|MA|US|42.37|-71.06|
+02114|Boston|MA|US|42.36|-71.07|
+02115|Boston|MA|US|42.34|-71.09|
+02116|Boston|MA|US|42.35|-71.08|
+02117|Boston|MA|US|42.36|-71.06|
+02118|Boston|MA|US|42.34|-71.07|
+02119|Roxbury|MA|US|42.33|-71.10|
+02120|Roxbury Crossing|MA|US|42.33|-71.09|
+02121|Dorchester|MA|US|42.30|-71.07|
+02122|Dorchester|MA|US|42.30|-71.07|
+02123|Boston|MA|US|42.34|-70.92|
+02124|Dorchester Center|MA|US|42.29|-71.07|
+02125|Dorchester|MA|US|42.30|-71.07|
+02126|Mattapan|MA|US|42.27|-71.09|
+02127|Boston|MA|US|42.33|-71.04|
+02128|Boston|MA|US|42.36|-71.03|
+02129|Charlestown|MA|US|42.38|-71.06|
+02130|Jamaica Plain|MA|US|42.31|-71.11|
+02131|Roslindale|MA|US|42.28|-71.13|
+02132|West Roxbury|MA|US|42.28|-71.16|
+02133|Boston|MA|US|42.36|-71.06|
+02134|Allston|MA|US|42.35|-71.13|
+02135|Brighton|MA|US|42.35|-71.16|
+02136|Hyde Park|MA|US|42.25|-71.13|
+02137|Readville|MA|US|42.24|-71.14|
+02150|Chelsea|MA|US|42.40|-71.03|
+02151|Revere|MA|US|42.41|-71.01|
+02152|Winthrop|MA|US|42.38|-70.98|
+02163|Boston|MA|US|42.33|-71.11|
+02196|Boston|MA|US|42.36|-71.06|
+02199|Boston|MA|US|42.35|-71.08|
+02201|Boston|MA|US|42.36|-71.06|
+02203|Boston|MA|US|42.36|-71.06|
+02204|Boston|MA|US|42.34|-70.92|
+02205|Boston|MA|US|42.35|-71.05|
+02206|Boston|MA|US|42.34|-70.92|
+02210|Boston|MA|US|42.35|-71.05|
+02211|Boston|MA|US|42.36|-71.06|
+02215|Boston|MA|US|42.35|-71.10|
+02217|Boston|MA|US|42.34|-70.92|
+02222|Boston|MA|US|42.36|-71.06|
+02241|Boston|MA|US|42.36|-71.06|
+02266|Boston|MA|US|42.36|-71.06|
+02283|Boston|MA|US|42.34|-70.92|
+02284|Boston|MA|US|42.34|-70.92|
+02293|Boston|MA|US|42.36|-71.06|
+02297|Boston|MA|US|42.36|-71.06|
+02298|Boston|MA|US|42.38|-71.03|
+01005|Barre|MA|US|42.41|-72.11|
+01031|Gilbertville|MA|US|42.33|-72.20|
+01037|Hardwick|MA|US|42.35|-72.23|
+01068|Oakham|MA|US|42.35|-72.05|
+01074|South Barre|MA|US|42.39|-72.10|
+01083|Warren|MA|US|42.20|-72.20|
+01092|West Warren|MA|US|42.20|-72.23|
+01094|Wheelwright|MA|US|42.36|-72.14|
+01331|Athol|MA|US|42.60|-72.23|
+01366|Petersham|MA|US|42.49|-72.19|
+01368|Royalston|MA|US|42.67|-72.20|
+01420|Fitchburg|MA|US|42.58|-71.80|
+01430|Ashburnham|MA|US|42.65|-71.93|
+01434|Devens|MA|US|42.54|-71.61|
+01436|Baldwinville|MA|US|42.59|-72.06|
+01438|East Templeton|MA|US|42.56|-72.04|
+01440|Gardner|MA|US|42.57|-71.99|
+01441|Westminster|MA|US|42.55|-71.91|
+01451|Harvard|MA|US|42.50|-71.58|
+01452|Hubbardston|MA|US|42.49|-72.00|
+01453|Leominster|MA|US|42.53|-71.76|
+01462|Lunenburg|MA|US|42.59|-71.73|
+01467|Still River|MA|US|42.49|-71.61|
+01468|Templeton|MA|US|42.55|-72.06|
+01473|Westminster|MA|US|42.55|-71.91|
+01475|Winchendon|MA|US|42.68|-72.05|
+01501|Auburn|MA|US|42.21|-71.84|
+01503|Berlin|MA|US|42.38|-71.64|
+01504|Blackstone|MA|US|42.03|-71.53|
+01505|Boylston|MA|US|42.34|-71.73|
+01506|Brookfield|MA|US|42.20|-72.10|
+01507|Charlton|MA|US|42.14|-71.97|
+01508|Charlton City|MA|US|42.15|-71.99|
+01509|Charlton Depot|MA|US|42.17|-71.98|
+01510|Clinton|MA|US|42.42|-71.68|
+01515|East Brookfield|MA|US|42.22|-72.05|
+01516|Douglas|MA|US|42.05|-71.75|
+01518|Fiskdale|MA|US|42.12|-72.12|
+01519|Grafton|MA|US|42.20|-71.69|
+01520|Holden|MA|US|42.34|-71.84|
+01522|Jefferson|MA|US|42.38|-71.87|
+01523|Lancaster|MA|US|42.45|-71.69|
+01524|Leicester|MA|US|42.24|-71.92|
+01525|Linwood|MA|US|42.10|-71.64|
+01526|Manchaug|MA|US|42.09|-71.75|
+01527|Millbury|MA|US|42.20|-71.76|
+01529|Millville|MA|US|42.03|-71.58|
+01531|New Braintree|MA|US|42.32|-72.13|
+01532|Northborough|MA|US|42.32|-71.65|
+01534|Northbridge|MA|US|42.15|-71.66|
+01535|North Brookfield|MA|US|42.27|-72.08|
+01536|North Grafton|MA|US|42.23|-71.70|
+01537|North Oxford|MA|US|42.17|-71.89|
+01538|North Uxbridge|MA|US|42.09|-71.64|
+01540|Oxford|MA|US|42.11|-71.87|
+01541|Princeton|MA|US|42.45|-71.88|
+01542|Rochdale|MA|US|42.20|-71.91|
+01543|Rutland|MA|US|42.38|-71.95|
+01545|Shrewsbury|MA|US|42.28|-71.72|
+01546|Shrewsbury|MA|US|42.36|-71.90|
+01550|Southbridge|MA|US|42.08|-72.04|
+01560|South Grafton|MA|US|42.18|-71.69|
+01561|South Lancaster|MA|US|42.44|-71.69|
+01562|Spencer|MA|US|42.24|-71.99|
+01564|Sterling|MA|US|42.44|-71.78|
+01566|Sturbridge|MA|US|42.11|-72.08|
+01568|Upton|MA|US|42.18|-71.60|
+01569|Uxbridge|MA|US|42.07|-71.63|
+01570|Webster|MA|US|42.05|-71.85|
+01571|Dudley|MA|US|42.05|-71.89|
+01581|Westborough|MA|US|42.27|-71.62|
+01583|West Boylston|MA|US|42.36|-71.78|
+01585|West Brookfield|MA|US|42.24|-72.15|
+01586|West Millbury|MA|US|42.17|-71.80|
+01588|Whitinsville|MA|US|42.12|-71.66|
+01590|Sutton|MA|US|42.13|-71.76|
+01601|Worcester|MA|US|42.26|-71.80|
+01602|Worcester|MA|US|42.27|-71.84|
+01603|Worcester|MA|US|42.24|-71.84|
+01604|Worcester|MA|US|42.25|-71.77|
+01605|Worcester|MA|US|42.29|-71.79|
+01606|Worcester|MA|US|42.31|-71.80|
+01607|Worcester|MA|US|42.23|-71.79|
+01608|Worcester|MA|US|42.26|-71.80|
+01609|Worcester|MA|US|42.28|-71.83|
+01610|Worcester|MA|US|42.25|-71.81|
+01611|Cherry Valley|MA|US|42.24|-71.88|
+01612|Paxton|MA|US|42.31|-71.92|
+01613|Worcester|MA|US|42.29|-71.80|
+01614|Worcester|MA|US|42.26|-71.80|
+01615|Worcester|MA|US|42.26|-71.80|
+01653|Worcester|MA|US|42.36|-71.90|
+01655|Worcester|MA|US|42.36|-71.90|
+01740|Bolton|MA|US|42.44|-71.61|
+01745|Fayville|MA|US|42.29|-71.50|
+01747|Hopedale|MA|US|42.13|-71.54|
+01756|Mendon|MA|US|42.10|-71.55|
+01757|Milford|MA|US|42.15|-71.53|
+01772|Southborough|MA|US|42.29|-71.53|
+04210|Auburn|ME|US|44.09|-70.24|
+04211|Auburn|ME|US|44.20|-70.24|
+04212|Auburn|ME|US|44.20|-70.24|
+04222|Durham|ME|US|43.97|-70.18|
+04223|Danville|ME|US|44.02|-70.29|
+04228|East Livermore|ME|US|44.40|-70.13|
+04230|East Poland|ME|US|44.06|-70.33|
+04236|Greene|ME|US|44.19|-70.15|
+04240|Lewiston|ME|US|44.10|-70.19|
+04241|Lewiston|ME|US|44.20|-70.24|
+04243|Lewiston|ME|US|44.20|-70.24|
+04250|Lisbon|ME|US|44.03|-70.11|
+04252|Lisbon Falls|ME|US|44.00|-70.07|
+04253|Livermore|ME|US|44.41|-70.22|
+04254|Livermore Falls|ME|US|44.43|-70.14|
+04256|Mechanic Falls|ME|US|44.11|-70.39|
+04258|Minot|ME|US|44.15|-70.34|
+04263|Leeds|ME|US|44.28|-70.13|
+04266|North Turner|ME|US|44.36|-70.26|
+04274|Poland|ME|US|44.05|-70.39|
+04280|Sabattus|ME|US|44.11|-70.07|
+04282|Turner|ME|US|44.26|-70.25|
+04288|West Minot|ME|US|44.17|-70.37|
+04291|West Poland|ME|US|44.04|-70.45|
+04471|Orient|ME|US|45.89|-67.85|
+04497|Wytopitlock|ME|US|45.66|-68.11|
+04730|Houlton|ME|US|46.12|-67.86|
+04732|Ashland|ME|US|46.62|-68.39|
+04733|Benedicta|ME|US|45.81|-68.41|
+04734|Blaine|ME|US|46.50|-67.87|
+04735|Bridgewater|ME|US|46.42|-67.84|
+04736|Caribou|ME|US|46.87|-68.02|
+04737|Clayton Lake|ME|US|46.61|-69.52|
+04738|Crouseville|ME|US|46.76|-68.10|
+04739|Eagle Lake|ME|US|47.01|-68.69|
+04740|Easton|ME|US|46.64|-67.90|
+04741|Estcourt Station|ME|US|47.46|-69.22|
+04742|Fort Fairfield|ME|US|46.76|-67.84|
+04743|Fort Kent|ME|US|47.26|-68.59|
+04744|Fort Kent Mills|ME|US|47.24|-68.58|
+04745|Frenchville|ME|US|47.28|-68.39|
+04746|Grand Isle|ME|US|47.30|-68.15|
+04747|Island Falls|ME|US|46.02|-68.27|
+04750|Limestone|ME|US|46.92|-67.85|
+04751|Limestone|ME|US|46.89|-67.96|
+04756|Madawaska|ME|US|47.33|-68.33|
+04757|Mapleton|ME|US|46.67|-68.15|
+04758|Mars Hill|ME|US|46.52|-67.86|
+04760|Monticello|ME|US|46.30|-67.84|
+04761|New Limerick|ME|US|46.10|-68.00|
+04762|New Sweden|ME|US|46.96|-68.12|
+04763|Oakfield|ME|US|46.11|-68.13|
+04764|Oxbow|ME|US|46.40|-68.52|
+04766|Perham|ME|US|46.88|-68.24|
+04768|Portage|ME|US|46.78|-68.49|
+04769|Presque Isle|ME|US|46.68|-68.01|
+04772|Saint Agatha|ME|US|47.24|-68.32|
+04773|Saint David|ME|US|47.33|-68.23|
+04774|Saint Francis|ME|US|47.14|-68.95|
+04775|Sheridan|ME|US|46.66|-68.41|
+04776|Sherman|ME|US|45.87|-68.38|
+04779|Sinclair|ME|US|47.12|-68.32|
+04780|Smyrna Mills|ME|US|46.15|-68.21|
+04781|Wallagrass|ME|US|47.13|-68.60|
+04783|Stockholm|ME|US|47.04|-68.14|
+04785|Van Buren|ME|US|47.16|-67.95|
+04786|Washburn|ME|US|46.79|-68.13|
+04787|Westfield|ME|US|46.59|-67.93|
+04003|Bailey Island|ME|US|43.73|-70.00|
+04009|Bridgton|ME|US|44.05|-70.72|
+04011|Brunswick|ME|US|43.90|-69.98|
+04013|Bustins Island|ME|US|43.80|-70.07|
+04015|Casco|ME|US|43.96|-70.53|
+04017|Chebeague Island|ME|US|43.74|-70.12|
+04019|Cliff Island|ME|US|43.70|-70.11|
+04021|Cumberland Center|ME|US|43.80|-70.26|
+04024|East Baldwin|ME|US|43.86|-70.69|
+04029|Sebago|ME|US|43.90|-70.69|
+04032|Freeport|ME|US|43.86|-70.10|
+04033|Freeport|ME|US|43.86|-70.10|
+04034|Freeport|ME|US|43.86|-70.10|
+04038|Gorham|ME|US|43.68|-70.47|
+04039|Gray|ME|US|43.89|-70.34|
+04040|Harrison|ME|US|44.11|-70.65|
+04050|Long Island|ME|US|43.69|-70.16|
+04055|Naples|ME|US|43.97|-70.60|
+04057|North Bridgton|ME|US|44.10|-70.70|
+04062|Windham|ME|US|43.80|-70.41|
+04066|Orrs Island|ME|US|43.77|-69.97|
+04069|Pownal|ME|US|43.89|-70.20|
+04070|Scarborough|ME|US|43.58|-70.27|
+04071|Raymond|ME|US|43.92|-70.45|
+04074|Scarborough|ME|US|43.58|-70.35|
+04077|South Casco|ME|US|43.91|-70.52|
+04078|South Freeport|ME|US|43.82|-70.12|
+04079|Harpswell|ME|US|43.78|-70.00|
+04082|South Windham|ME|US|43.74|-70.42|
+04084|Standish|ME|US|43.81|-70.48|
+04085|Steep Falls|ME|US|43.77|-70.64|
+04091|West Baldwin|ME|US|43.83|-70.75|
+04092|Westbrook|ME|US|43.68|-70.36|
+04096|Yarmouth|ME|US|43.80|-70.17|
+04097|North Yarmouth|ME|US|43.84|-70.20|
+04098|Westbrook|ME|US|43.68|-70.37|
+04101|Portland|ME|US|43.66|-70.26|
+04102|Portland|ME|US|43.66|-70.29|
+04103|Portland|ME|US|43.69|-70.29|
+04104|Portland|ME|US|43.66|-70.26|
+04105|Falmouth|ME|US|43.73|-70.26|
+04106|South Portland|ME|US|43.63|-70.27|
+04107|Cape Elizabeth|ME|US|43.60|-70.23|
+04108|Peaks Island|ME|US|43.66|-70.19|
+04109|Portland|ME|US|43.68|-70.20|
+04110|Cumberland Foreside|ME|US|43.76|-70.20|
+04112|Portland|ME|US|43.66|-70.26|
+04116|South Portland|ME|US|43.64|-70.24|
+04122|Portland|ME|US|43.66|-70.26|
+04123|Portland|ME|US|43.66|-70.26|
+04124|Portland|ME|US|43.66|-70.26|
+04260|New Gloucester|ME|US|43.96|-70.30|
+04225|Dryden|ME|US|44.60|-70.23|
+04227|East Dixfield|ME|US|44.57|-70.30|
+04234|East Wilton|ME|US|44.62|-70.19|
+04239|Jay|ME|US|44.52|-70.21|
+04262|North Jay|ME|US|44.55|-70.24|
+04285|Weld|ME|US|44.70|-70.42|
+04294|Wilton|ME|US|44.59|-70.23|
+04936|Eustis|ME|US|45.34|-70.63|
+04938|Farmington|ME|US|44.67|-70.13|
+04940|Farmington Falls|ME|US|44.62|-70.08|
+04947|Kingfield|ME|US|44.99|-70.18|
+04955|New Sharon|ME|US|44.65|-70.01|
+04956|New Vineyard|ME|US|44.80|-70.12|
+04964|Oquossoc|ME|US|44.97|-70.77|
+04966|Phillips|ME|US|44.84|-70.36|
+04970|Rangeley|ME|US|44.96|-70.67|
+04982|Stratton|ME|US|45.11|-70.42|
+04983|Strong|ME|US|44.82|-70.22|
+04984|Temple|ME|US|44.70|-70.24|
+04992|West Farmington|ME|US|44.66|-70.15|
+04408|Aurora|ME|US|44.89|-68.30|
+04416|Bucksport|ME|US|44.60|-68.78|
+04420|Castine|ME|US|44.41|-68.80|
+04421|Castine|ME|US|44.42|-68.79|
+04431|East Orland|ME|US|44.56|-68.66|
+04472|Orland|ME|US|44.55|-68.73|
+04476|Penobscot|ME|US|44.46|-68.71|
+04605|Ellsworth|ME|US|44.55|-68.41|
+04607|Gouldsboro|ME|US|44.47|-68.09|
+04609|Bar Harbor|ME|US|44.37|-68.24|
+04612|Bernard|ME|US|44.24|-68.36|
+04613|Birch Harbor|ME|US|44.38|-68.03|
+04614|Blue Hill|ME|US|44.43|-68.59|
+04616|Brooklin|ME|US|44.25|-68.56|
+04617|Brooksville|ME|US|44.38|-68.73|
+04624|Corea|ME|US|44.41|-67.98|
+04625|Cranberry Isles|ME|US|44.25|-68.26|
+04627|Deer Isle|ME|US|44.23|-68.64|
+04629|East Blue Hill|ME|US|44.42|-68.52|
+04634|Franklin|ME|US|44.61|-68.24|
+04635|Frenchboro|ME|US|44.12|-68.36|
+04640|Hancock|ME|US|44.50|-68.24|
+04642|Harborside|ME|US|44.33|-68.80|
+04644|Hulls Cove|ME|US|44.42|-68.25|
+04646|Islesford|ME|US|44.26|-68.23|
+04650|Little Deer Isle|ME|US|44.28|-68.71|
+04653|Bass Harbor|ME|US|44.24|-68.34|
+04660|Mount Desert|ME|US|44.33|-68.31|
+04662|Northeast Harbor|ME|US|44.29|-68.28|
+04664|Sullivan|ME|US|44.55|-68.13|
+04669|Prospect Harbor|ME|US|44.41|-68.01|
+04672|Salsbury Cove|ME|US|44.43|-68.28|
+04673|Sargentville|ME|US|44.31|-68.69|
+04674|Seal Cove|ME|US|44.29|-68.40|
+04675|Seal Harbor|ME|US|44.30|-68.25|
+04676|Sedgwick|ME|US|44.34|-68.64|
+04677|Sorrento|ME|US|44.49|-68.18|
+04679|Southwest Harbor|ME|US|44.28|-68.33|
+04681|Stonington|ME|US|44.18|-68.67|
+04683|Sunset|ME|US|44.21|-68.70|
+04684|Surry|ME|US|44.49|-68.51|
+04685|Swans Island|ME|US|44.15|-68.45|
+04693|Winter Harbor|ME|US|44.39|-68.08|
+04259|Monmouth|ME|US|44.22|-70.03|
+04265|North Monmouth|ME|US|44.28|-70.04|
+04284|Wayne|ME|US|44.35|-70.07|
+04330|Augusta|ME|US|44.32|-69.77|
+04332|Augusta|ME|US|44.41|-69.75|
+04333|Augusta|ME|US|44.31|-69.78|
+04336|Augusta|ME|US|44.32|-69.82|
+04338|Augusta|ME|US|44.31|-69.78|
+04343|East Winthrop|ME|US|44.32|-69.90|
+04344|Farmingdale|ME|US|44.25|-69.79|
+04345|Gardiner|ME|US|44.21|-69.79|
+04346|Randolph|ME|US|44.23|-69.75|
+04347|Hallowell|ME|US|44.29|-69.81|
+04349|Kents Hill|ME|US|44.44|-70.07|
+04350|Litchfield|ME|US|44.16|-69.96|
+04351|Manchester|ME|US|44.36|-69.87|
+04352|Mount Vernon|ME|US|44.50|-69.99|
+04355|Readfield|ME|US|44.40|-69.95|
+04358|South China|ME|US|44.40|-69.58|
+04359|South Gardiner|ME|US|44.18|-69.76|
+04360|Vienna|ME|US|44.55|-70.00|
+04363|Windsor|ME|US|44.30|-69.58|
+04364|Winthrop|ME|US|44.32|-69.96|
+04901|Waterville|ME|US|44.55|-69.62|
+04903|Waterville|ME|US|44.55|-69.71|
+04910|Albion|ME|US|44.54|-69.47|
+04917|Belgrade|ME|US|44.47|-69.86|
+04918|Belgrade Lakes|ME|US|44.53|-69.89|
+04926|China Village|ME|US|44.85|-69.50|
+04927|Clinton|ME|US|44.64|-69.53|
+04935|East Vassalboro|ME|US|44.45|-69.61|
+04962|North Vassalboro|ME|US|44.49|-69.62|
+04963|Oakland|ME|US|44.52|-69.74|
+04989|Vassalboro|ME|US|44.44|-69.65|
+04547|Friendship|ME|US|43.98|-69.33|
+04563|Cushing|ME|US|43.99|-69.27|
+04574|Washington|ME|US|44.27|-69.38|
+04645|Isle Au Haut|ME|US|44.06|-68.62|
+04841|Rockland|ME|US|44.11|-69.11|
+04843|Camden|ME|US|44.21|-69.08|
+04847|Hope|ME|US|44.26|-69.15|
+04851|Matinicus|ME|US|43.87|-68.89|
+04853|North Haven|ME|US|44.14|-68.87|
+04854|Owls Head|ME|US|44.07|-69.09|
+04855|Port Clyde|ME|US|43.93|-69.25|
+04856|Rockport|ME|US|44.19|-69.09|
+04858|South Thomaston|ME|US|44.04|-69.14|
+04859|Spruce Head|ME|US|44.01|-69.17|
+04860|Tenants Harbor|ME|US|43.96|-69.23|
+04861|Thomaston|ME|US|44.08|-69.19|
+04862|Union|ME|US|44.26|-69.28|
+04863|Vinalhaven|ME|US|44.04|-68.84|
+04864|Warren|ME|US|44.13|-69.25|
+04865|West Rockport|ME|US|44.19|-69.12|
+04341|Coopers Mills|ME|US|44.26|-69.55|
+04342|Dresden|ME|US|44.08|-69.75|
+04348|Jefferson|ME|US|44.22|-69.51|
+04353|Whitefield|ME|US|44.19|-69.58|
+04535|Alna|ME|US|44.09|-69.63|
+04537|Boothbay|ME|US|43.89|-69.63|
+04538|Boothbay Harbor|ME|US|43.85|-69.63|
+04539|Bristol|ME|US|43.95|-69.50|
+04541|Chamberlain|ME|US|43.88|-69.48|
+04543|Damariscotta|ME|US|44.03|-69.50|
+04544|East Boothbay|ME|US|43.83|-69.59|
+04549|Isle Of Springs|ME|US|44.02|-69.52|
+04551|Bremen|ME|US|44.01|-69.44|
+04553|Newcastle|ME|US|44.05|-69.53|
+04554|New Harbor|ME|US|43.86|-69.51|
+04555|Nobleboro|ME|US|44.09|-69.48|
+04556|Edgecomb|ME|US|43.98|-69.62|
+04558|Pemaquid|ME|US|43.89|-69.53|
+04564|Round Pond|ME|US|43.92|-69.47|
+04568|South Bristol|ME|US|43.87|-69.56|
+04570|Squirrel Island|ME|US|44.02|-69.52|
+04571|Trevett|ME|US|43.88|-69.68|
+04572|Waldoboro|ME|US|44.10|-69.37|
+04573|Walpole|ME|US|43.95|-69.55|
+04575|West Boothbay Harbor|ME|US|43.85|-69.64|
+04576|Southport|ME|US|43.82|-69.66|
+04578|Wiscasset|ME|US|44.01|-69.68|
+04852|Monhegan|ME|US|43.76|-69.32|
+04010|Brownfield|ME|US|43.94|-70.91|
+04016|Center Lovell|ME|US|44.18|-70.89|
+04022|Denmark|ME|US|43.98|-70.79|
+04037|Fryeburg|ME|US|44.03|-70.97|
+04041|Hiram|ME|US|43.86|-70.85|
+04051|Lovell|ME|US|44.16|-70.93|
+04068|Porter|ME|US|43.83|-70.92|
+04088|Waterford|ME|US|44.19|-70.72|
+04216|Andover|ME|US|44.66|-70.80|
+04217|Bethel|ME|US|44.42|-70.80|
+04219|Bryant Pond|ME|US|44.40|-70.64|
+04220|Buckfield|ME|US|44.29|-70.37|
+04221|Canton|ME|US|44.46|-70.30|
+04224|Dixfield|ME|US|44.55|-70.42|
+04226|East Andover|ME|US|44.61|-70.70|
+04231|Stoneham|ME|US|44.26|-70.89|
+04237|Hanover|ME|US|44.50|-70.72|
+04238|Hebron|ME|US|44.20|-70.38|
+04255|Greenwood|ME|US|44.32|-70.65|
+04257|Mexico|ME|US|44.56|-70.54|
+04261|Newry|ME|US|44.69|-71.01|
+04267|North Waterford|ME|US|44.23|-70.77|
+04268|Norway|ME|US|44.21|-70.56|
+04270|Oxford|ME|US|44.11|-70.51|
+04271|Paris|ME|US|44.26|-70.50|
+04275|Roxbury|ME|US|44.66|-70.61|
+04276|Rumford|ME|US|44.54|-70.56|
+04281|South Paris|ME|US|44.22|-70.50|
+04286|West Bethel|ME|US|44.40|-70.86|
+04289|West Paris|ME|US|44.33|-70.57|
+04290|Peru|ME|US|44.49|-70.44|
+04292|Sumner|ME|US|44.37|-70.45|
+04401|Bangor|ME|US|44.82|-68.79|
+04402|Bangor|ME|US|44.80|-68.78|
+04410|Bradford|ME|US|45.09|-68.92|
+04411|Bradley|ME|US|44.90|-68.63|
+04412|Brewer|ME|US|44.79|-68.75|
+04417|Burlington|ME|US|45.23|-68.38|
+04418|Greenbush|ME|US|45.08|-68.65|
+04419|Carmel|ME|US|44.81|-68.99|
+04422|Charleston|ME|US|45.07|-69.09|
+04427|Corinth|ME|US|44.98|-69.01|
+04428|Eddington|ME|US|44.79|-68.58|
+04429|Holden|ME|US|44.72|-68.62|
+04430|East Millinocket|ME|US|45.63|-68.57|
+04434|Etna|ME|US|44.79|-69.13|
+04435|Exeter|ME|US|44.97|-69.11|
+04444|Hampden|ME|US|44.74|-68.87|
+04448|Howland|ME|US|45.25|-68.67|
+04449|Hudson|ME|US|44.99|-68.89|
+04450|Kenduskeag|ME|US|44.92|-68.93|
+04451|Kingman|ME|US|45.60|-68.24|
+04453|Lagrange|ME|US|45.18|-68.83|
+04455|Lee|ME|US|45.36|-68.29|
+04456|Levant|ME|US|44.88|-68.98|
+04457|Lincoln|ME|US|45.35|-68.51|
+04459|Mattawamkeag|ME|US|45.53|-68.35|
+04460|Medway|ME|US|45.61|-68.52|
+04461|Milford|ME|US|44.94|-68.63|
+04462|Millinocket|ME|US|45.66|-68.71|
+04468|Old Town|ME|US|44.94|-68.67|
+04469|Orono|ME|US|45.00|-68.63|
+04473|Orono|ME|US|44.89|-68.72|
+04474|Orrington|ME|US|44.73|-68.79|
+04475|Passadumkeag|ME|US|45.18|-68.59|
+04487|Springfield|ME|US|45.43|-68.11|
+04488|Stetson|ME|US|44.88|-69.11|
+04489|Stillwater|ME|US|44.91|-68.69|
+04493|West Enfield|ME|US|45.24|-68.53|
+04495|Winn|ME|US|45.46|-68.36|
+04765|Patten|ME|US|46.01|-68.46|
+04777|Stacyville|ME|US|45.86|-68.51|
+04928|Corinna|ME|US|44.93|-69.23|
+04930|Dexter|ME|US|45.02|-69.28|
+04932|Dixmont|ME|US|44.70|-69.10|
+04933|East Newport|ME|US|44.82|-69.22|
+04939|Garland|ME|US|45.01|-69.16|
+04953|Newport|ME|US|44.84|-69.27|
+04969|Plymouth|ME|US|44.77|-69.23|
+04406|Abbot|ME|US|45.23|-69.57|
+04414|Brownville|ME|US|45.34|-69.04|
+04415|Brownville Junction|ME|US|45.35|-69.06|
+04426|Dover Foxcroft|ME|US|45.19|-69.20|
+04441|Greenville|ME|US|45.47|-69.58|
+04442|Greenville Junction|ME|US|45.48|-69.69|
+04443|Guilford|ME|US|45.17|-69.40|
+04463|Milo|ME|US|45.24|-68.98|
+04464|Monson|ME|US|45.30|-69.49|
+04479|Sangerville|ME|US|45.14|-69.32|
+04481|Sebec|ME|US|45.25|-69.10|
+04485|Shirley Mills|ME|US|45.36|-69.62|
+04008|Bowdoinham|ME|US|44.01|-69.90|
+04086|Topsham|ME|US|43.98|-69.94|
+04287|Bowdoin|ME|US|44.06|-69.97|
+04357|Richmond|ME|US|44.10|-69.82|
+04530|Bath|ME|US|43.91|-69.83|
+04548|Georgetown|ME|US|43.81|-69.75|
+04562|Phippsburg|ME|US|43.77|-69.81|
+04565|Sebasco Estates|ME|US|43.77|-69.86|
+04579|Woolwich|ME|US|43.95|-69.79|
+04478|Rockwood|ME|US|45.86|-69.88|
+04911|Anson|ME|US|44.78|-69.93|
+04912|Athens|ME|US|44.94|-69.67|
+04920|Bingham|ME|US|45.07|-69.89|
+04923|Cambridge|ME|US|45.05|-69.44|
+04924|Canaan|ME|US|44.74|-69.55|
+04925|Caratunk|ME|US|45.24|-69.94|
+04929|Detroit|ME|US|44.76|-69.32|
+04937|Fairfield|ME|US|44.65|-69.68|
+04942|Harmony|ME|US|44.97|-69.55|
+04943|Hartland|ME|US|44.88|-69.47|
+04944|Hinckley|ME|US|44.68|-69.64|
+04945|Jackman|ME|US|45.64|-70.25|
+04950|Madison|ME|US|44.81|-69.84|
+04954|New Portland|ME|US|44.88|-70.10|
+04957|Norridgewock|ME|US|44.69|-69.83|
+04958|North Anson|ME|US|44.88|-69.91|
+04961|New Portland|ME|US|44.93|-70.02|
+04965|Palmyra|ME|US|44.86|-69.38|
+04967|Pittsfield|ME|US|44.79|-69.40|
+04971|Saint Albans|ME|US|44.93|-69.40|
+04975|Shawmut|ME|US|44.62|-69.59|
+04976|Skowhegan|ME|US|44.78|-69.70|
+04978|Smithfield|ME|US|44.63|-69.81|
+04979|Solon|ME|US|44.97|-69.83|
+04985|West Forks|ME|US|45.38|-69.98|
+04354|Palermo|ME|US|44.38|-69.43|
+04438|Frankfort|ME|US|44.60|-68.93|
+04496|Winterport|ME|US|44.66|-68.89|
+04848|Islesboro|ME|US|44.31|-68.91|
+04849|Lincolnville|ME|US|44.30|-69.08|
+04850|Lincolnville Center|ME|US|44.30|-69.11|
+04915|Belfast|ME|US|44.44|-69.01|
+04921|Brooks|ME|US|44.57|-69.14|
+04922|Burnham|ME|US|44.68|-69.38|
+04941|Freedom|ME|US|44.46|-69.32|
+04949|Liberty|ME|US|44.37|-69.33|
+04951|Monroe|ME|US|44.59|-69.03|
+04952|Morrill|ME|US|44.41|-69.15|
+04972|Sandy Point|ME|US|44.51|-68.81|
+04973|Searsmont|ME|US|44.38|-69.22|
+04974|Searsport|ME|US|44.49|-68.93|
+04981|Stockton Springs|ME|US|44.51|-68.86|
+04986|Thorndike|ME|US|44.57|-69.25|
+04987|Troy|ME|US|44.68|-69.25|
+04988|Unity|ME|US|44.60|-69.33|
+04413|Brookton|ME|US|45.55|-67.74|
+04424|Danforth|ME|US|45.67|-67.87|
+04454|Lambert Lake|ME|US|45.55|-67.53|
+04490|Topsfield|ME|US|45.43|-67.75|
+04491|Vanceboro|ME|US|45.56|-67.43|
+04492|Waite|ME|US|45.35|-67.68|
+04606|Addison|ME|US|44.58|-67.71|
+04611|Beals|ME|US|44.51|-67.61|
+04619|Calais|ME|US|45.17|-67.26|
+04622|Cherryfield|ME|US|44.62|-67.94|
+04623|Columbia Falls|ME|US|44.67|-67.75|
+04626|Cutler|ME|US|44.68|-67.25|
+04628|Dennysville|ME|US|44.90|-67.22|
+04630|East Machias|ME|US|44.74|-67.38|
+04631|Eastport|ME|US|44.92|-67.01|
+04637|Grand Lake Stream|ME|US|45.18|-67.77|
+04643|Harrington|ME|US|44.61|-67.81|
+04648|Jonesboro|ME|US|44.66|-67.58|
+04649|Jonesport|ME|US|44.55|-67.60|
+04652|Lubec|ME|US|44.90|-67.04|
+04654|Machias|ME|US|44.72|-67.48|
+04655|Machiasport|ME|US|44.68|-67.41|
+04657|Meddybemps|ME|US|45.02|-67.38|
+04658|Milbridge|ME|US|44.54|-67.88|
+04666|Pembroke|ME|US|44.97|-67.20|
+04667|Perry|ME|US|44.99|-67.09|
+04668|Princeton|ME|US|45.21|-67.60|
+04671|Robbinston|ME|US|45.07|-67.14|
+04680|Steuben|ME|US|44.50|-67.95|
+04686|Wesley|ME|US|44.99|-67.70|
+04691|Whiting|ME|US|44.76|-67.25|
+04694|Baileyville|ME|US|45.10|-67.47|
+03901|Berwick|ME|US|43.29|-70.86|
+03902|Cape Neddick|ME|US|43.21|-70.64|
+03903|Eliot|ME|US|43.13|-70.78|
+03904|Kittery|ME|US|43.09|-70.74|
+03905|Kittery Point|ME|US|43.10|-70.71|
+03906|North Berwick|ME|US|43.33|-70.72|
+03907|Ogunquit|ME|US|43.25|-70.61|
+03908|South Berwick|ME|US|43.23|-70.79|
+03909|York|ME|US|43.15|-70.66|
+03910|York Beach|ME|US|43.17|-70.61|
+03911|York Harbor|ME|US|43.14|-70.65|
+04001|Acton|ME|US|43.55|-70.93|
+04002|Alfred|ME|US|43.49|-70.70|
+04004|Bar Mills|ME|US|43.61|-70.55|
+04005|Biddeford|ME|US|43.49|-70.49|
+04006|Biddeford Pool|ME|US|43.44|-70.34|
+04007|Biddeford|ME|US|43.46|-70.51|
+04014|Cape Porpoise|ME|US|43.37|-70.60|
+04020|Cornish|ME|US|43.78|-70.78|
+04027|Lebanon|ME|US|43.46|-70.92|
+04028|East Parsonsfield|ME|US|43.73|-70.84|
+04030|East Waterboro|ME|US|43.60|-70.69|
+04042|Hollis Center|ME|US|43.59|-70.61|
+04043|Kennebunk|ME|US|43.39|-70.55|
+04046|Kennebunkport|ME|US|43.39|-70.47|
+04047|Parsonsfield|ME|US|43.74|-70.91|
+04048|Limerick|ME|US|43.70|-70.79|
+04049|Limington|ME|US|43.73|-70.68|
+04054|Moody|ME|US|43.28|-70.60|
+04056|Newfield|ME|US|43.66|-70.87|
+04061|North Waterboro|ME|US|43.64|-70.73|
+04063|Ocean Park|ME|US|43.50|-70.39|
+04064|Old Orchard Beach|ME|US|43.53|-70.39|
+04072|Saco|ME|US|43.52|-70.45|
+04073|Sanford|ME|US|43.43|-70.76|
+04076|Shapleigh|ME|US|43.57|-70.83|
+04083|Springvale|ME|US|43.47|-70.81|
+04087|Waterboro|ME|US|43.57|-70.74|
+04090|Wells|ME|US|43.31|-70.60|
+04093|Buxton|ME|US|43.64|-70.52|
+04094|West Kennebunk|ME|US|43.41|-70.57|
+04095|West Newfield|ME|US|43.60|-70.90|
+03218|Barnstead|NH|US|43.33|-71.29|
+03220|Belmont|NH|US|43.45|-71.49|
+03225|Center Barnstead|NH|US|43.36|-71.24|
+03226|Center Harbor|NH|US|43.71|-71.48|
+03237|Gilmanton|NH|US|43.42|-71.41|
+03246|Laconia|NH|US|43.57|-71.48|
+03247|Laconia|NH|US|43.59|-71.45|
+03249|Gilford|NH|US|43.55|-71.41|
+03252|Lochmere|NH|US|43.47|-71.54|
+03253|Meredith|NH|US|43.63|-71.50|
+03256|New Hampton|NH|US|43.62|-71.64|
+03269|Sanbornton|NH|US|43.55|-71.60|
+03276|Tilton|NH|US|43.46|-71.58|
+03289|Winnisquam|NH|US|43.50|-71.52|
+03298|Tilton|NH|US|43.52|-71.45|
+03299|Tilton|NH|US|43.52|-71.45|
+03809|Alton|NH|US|43.46|-71.23|
+03810|Alton Bay|NH|US|43.48|-71.25|
+03837|Gilmanton Iron Works|NH|US|43.45|-71.30|
+03227|Center Sandwich|NH|US|43.82|-71.45|
+03254|Moultonborough|NH|US|43.73|-71.39|
+03259|North Sandwich|NH|US|43.85|-71.39|
+03812|Bartlett|NH|US|44.08|-71.29|
+03813|Center Conway|NH|US|43.99|-71.06|
+03814|Center Ossipee|NH|US|43.77|-71.13|
+03816|Center Tuftonboro|NH|US|43.68|-71.26|
+03817|Chocorua|NH|US|43.89|-71.24|
+03818|Conway|NH|US|43.97|-71.15|
+03830|East Wakefield|NH|US|43.61|-71.01|
+03832|Eaton Center|NH|US|43.91|-71.08|
+03836|Freedom|NH|US|43.82|-71.06|
+03838|Glen|NH|US|44.10|-71.19|
+03845|Intervale|NH|US|44.10|-71.12|
+03846|Jackson|NH|US|44.17|-71.19|
+03847|Kearsarge|NH|US|44.08|-71.12|
+03849|Madison|NH|US|43.92|-71.13|
+03850|Melvin Village|NH|US|43.71|-71.30|
+03853|Mirror Lake|NH|US|43.64|-71.27|
+03860|North Conway|NH|US|44.03|-71.12|
+03861|Lee|NH|US|43.12|-71.00|
+03864|Ossipee|NH|US|43.69|-71.11|
+03872|Sanbornville|NH|US|43.55|-71.02|
+03875|Silver Lake|NH|US|43.88|-71.19|
+03882|Effingham|NH|US|43.70|-70.98|
+03883|South Tamworth|NH|US|43.81|-71.31|
+03886|Tamworth|NH|US|43.86|-71.26|
+03890|West Ossipee|NH|US|43.81|-71.19|
+03894|Wolfeboro|NH|US|43.59|-71.19|
+03896|Wolfeboro Falls|NH|US|43.59|-71.22|
+03897|Wonalancet|NH|US|43.91|-71.35|
+03431|Keene|NH|US|42.96|-72.30|
+03435|Keene|NH|US|42.93|-72.28|
+03441|Ashuelot|NH|US|42.79|-72.43|
+03443|Chesterfield|NH|US|42.88|-72.45|
+03444|Dublin|NH|US|42.90|-72.05|
+03445|Sullivan|NH|US|43.00|-72.20|
+03446|Swanzey|NH|US|42.84|-72.33|
+03447|Fitzwilliam|NH|US|42.76|-72.14|
+03448|Gilsum|NH|US|43.04|-72.27|
+03450|Harrisville|NH|US|42.94|-72.10|
+03451|Hinsdale|NH|US|42.80|-72.50|
+03452|Jaffrey|NH|US|42.82|-72.03|
+03455|Marlborough|NH|US|42.90|-72.20|
+03456|Marlow|NH|US|43.13|-72.21|
+03457|Nelson|NH|US|42.99|-72.13|
+03461|Rindge|NH|US|42.75|-72.02|
+03462|Spofford|NH|US|42.91|-72.41|
+03464|Stoddard|NH|US|43.07|-72.11|
+03465|Troy|NH|US|42.83|-72.18|
+03466|West Chesterfield|NH|US|42.90|-72.51|
+03467|Westmoreland|NH|US|42.97|-72.44|
+03469|West Swanzey|NH|US|42.87|-72.32|
+03470|Winchester|NH|US|42.78|-72.34|
+03602|Alstead|NH|US|43.13|-72.33|
+03604|Drewsville|NH|US|43.13|-72.39|
+03608|Walpole|NH|US|43.08|-72.42|
+03609|North Walpole|NH|US|43.14|-72.45|
+03570|Berlin|NH|US|44.48|-71.19|
+03575|Bretton Woods|NH|US|44.26|-71.44|
+03576|Colebrook|NH|US|44.91|-71.48|
+03579|Errol|NH|US|44.80|-71.14|
+03581|Gorham|NH|US|44.40|-71.15|
+03582|Groveton|NH|US|44.60|-71.51|
+03583|Jefferson|NH|US|44.40|-71.45|
+03584|Lancaster|NH|US|44.49|-71.56|
+03588|Milan|NH|US|44.59|-71.18|
+03589|Mount Washington|NH|US|44.70|-71.39|
+03590|North Stratford|NH|US|44.71|-71.56|
+03592|Pittsburg|NH|US|45.09|-71.36|
+03593|Randolph|NH|US|44.38|-71.28|
+03595|Twin Mountain|NH|US|44.27|-71.55|
+03597|West Stewartstown|NH|US|44.70|-71.39|
+03598|Whitefield|NH|US|44.37|-71.60|
+03215|Waterville Valley|NH|US|43.95|-71.50|
+03217|Ashland|NH|US|43.70|-71.61|
+03222|Bristol|NH|US|43.61|-71.75|
+03223|Campton|NH|US|43.84|-71.67|
+03238|Glencliff|NH|US|43.98|-71.89|
+03240|Grafton|NH|US|43.57|-71.96|
+03241|Hebron|NH|US|43.72|-71.83|
+03245|Holderness|NH|US|43.74|-71.60|
+03251|Lincoln|NH|US|44.06|-71.67|
+03258|Chichester|NH|US|43.24|-71.41|
+03262|North Woodstock|NH|US|44.04|-71.69|
+03264|Plymouth|NH|US|43.76|-71.69|
+03266|Rumney|NH|US|43.80|-71.85|
+03279|Warren|NH|US|43.94|-71.89|
+03282|Wentworth|NH|US|43.87|-71.91|
+03285|Thornton|NH|US|43.91|-71.65|
+03293|Woodstock|NH|US|43.98|-71.69|
+03561|Littleton|NH|US|44.31|-71.78|
+03574|Bethlehem|NH|US|44.28|-71.68|
+03580|Franconia|NH|US|44.21|-71.75|
+03585|Lisbon|NH|US|44.21|-71.90|
+03586|Sugar Hill|NH|US|44.22|-71.80|
+03740|Bath|NH|US|44.18|-71.98|
+03741|Canaan|NH|US|43.66|-72.03|
+03748|Enfield|NH|US|43.63|-72.13|
+03749|Enfield Center|NH|US|43.58|-72.09|
+03750|Etna|NH|US|43.71|-72.21|
+03755|Hanover|NH|US|43.70|-72.28|
+03756|Lebanon|NH|US|43.64|-72.25|
+03765|Haverhill|NH|US|44.04|-72.06|
+03766|Lebanon|NH|US|43.64|-72.24|
+03768|Lyme|NH|US|43.79|-72.16|
+03769|Lyme Center|NH|US|43.79|-72.12|
+03771|Monroe|NH|US|44.27|-72.03|
+03774|North Haverhill|NH|US|44.10|-72.02|
+03777|Orford|NH|US|43.89|-72.10|
+03779|Piermont|NH|US|43.99|-72.08|
+03780|Pike|NH|US|44.03|-72.01|
+03784|West Lebanon|NH|US|43.64|-72.30|
+03785|Woodsville|NH|US|44.15|-72.04|
+03031|Amherst|NH|US|42.86|-71.61|
+03033|Brookline|NH|US|42.74|-71.67|
+03043|Francestown|NH|US|42.99|-71.81|
+03045|Goffstown|NH|US|43.02|-71.57|
+03047|Greenfield|NH|US|42.95|-71.87|
+03048|Greenville|NH|US|42.75|-71.76|
+03049|Hollis|NH|US|42.75|-71.58|
+03051|Hudson|NH|US|42.77|-71.41|
+03052|Litchfield|NH|US|42.84|-71.45|
+03054|Merrimack|NH|US|42.87|-71.51|
+03055|Milford|NH|US|42.83|-71.66|
+03057|Mont Vernon|NH|US|42.90|-71.68|
+03060|Nashua|NH|US|42.76|-71.47|
+03061|Nashua|NH|US|42.77|-71.47|
+03062|Nashua|NH|US|42.72|-71.49|
+03063|Nashua|NH|US|42.77|-71.51|
+03064|Nashua|NH|US|42.78|-71.47|
+03070|New Boston|NH|US|42.97|-71.69|
+03071|New Ipswich|NH|US|42.75|-71.87|
+03076|Pelham|NH|US|42.73|-71.30|
+03082|Lyndeborough|NH|US|42.90|-71.77|
+03084|Temple|NH|US|42.82|-71.85|
+03086|Wilton|NH|US|42.84|-71.75|
+03101|Manchester|NH|US|42.99|-71.46|
+03102|Manchester|NH|US|42.99|-71.49|
+03103|Manchester|NH|US|42.97|-71.45|
+03104|Manchester|NH|US|43.01|-71.45|
+03105|Manchester|NH|US|43.00|-71.45|
+03108|Manchester|NH|US|43.00|-71.45|
+03109|Manchester|NH|US|42.97|-71.41|
+03110|Bedford|NH|US|42.94|-71.52|
+03111|Manchester|NH|US|43.00|-71.45|
+03244|Hillsborough|NH|US|43.11|-71.90|
+03281|Weare|NH|US|43.07|-71.70|
+03440|Antrim|NH|US|43.06|-71.94|
+03442|Bennington|NH|US|43.01|-71.92|
+03449|Hancock|NH|US|42.98|-71.98|
+03458|Peterborough|NH|US|42.89|-71.95|
+03468|West Peterborough|NH|US|42.89|-71.93|
+03046|Dunbarton|NH|US|43.10|-71.62|
+03106|Hooksett|NH|US|43.06|-71.44|
+03216|Andover|NH|US|43.43|-71.78|
+03221|Bradford|NH|US|43.25|-71.96|
+03224|Canterbury|NH|US|43.36|-71.56|
+03229|Contoocook|NH|US|43.20|-71.70|
+03230|Danbury|NH|US|43.51|-71.87|
+03231|East Andover|NH|US|43.46|-71.75|
+03233|Elkins|NH|US|43.42|-71.94|
+03234|Epsom|NH|US|43.22|-71.35|
+03235|Franklin|NH|US|43.44|-71.65|
+03242|Henniker|NH|US|43.18|-71.82|
+03243|Hill|NH|US|43.53|-71.73|
+03255|Newbury|NH|US|43.32|-72.01|
+03257|New London|NH|US|43.41|-71.99|
+03260|North Sutton|NH|US|43.37|-71.93|
+03263|Pittsfield|NH|US|43.29|-71.33|
+03268|Salisbury|NH|US|43.41|-71.70|
+03272|South Newbury|NH|US|43.30|-72.00|
+03273|South Sutton|NH|US|43.30|-71.93|
+03275|Suncook|NH|US|43.16|-71.42|
+03278|Warner|NH|US|43.30|-71.84|
+03287|Wilmot|NH|US|43.45|-71.92|
+03301|Concord|NH|US|43.22|-71.53|
+03302|Concord|NH|US|43.31|-71.66|
+03303|Concord|NH|US|43.28|-71.66|
+03304|Bow|NH|US|43.14|-71.54|
+03305|Concord|NH|US|43.21|-71.52|
+03307|Loudon|NH|US|43.32|-71.47|
+03032|Auburn|NH|US|42.99|-71.34|
+03034|Candia|NH|US|43.06|-71.30|
+03036|Chester|NH|US|42.97|-71.25|
+03037|Deerfield|NH|US|43.14|-71.25|
+03038|Derry|NH|US|42.89|-71.30|
+03040|East Candia|NH|US|43.05|-71.25|
+03041|East Derry|NH|US|42.89|-71.29|
+03042|Epping|NH|US|43.04|-71.08|
+03044|Fremont|NH|US|42.98|-71.12|
+03053|Londonderry|NH|US|42.87|-71.38|
+03073|North Salem|NH|US|42.84|-71.22|
+03077|Raymond|NH|US|43.03|-71.19|
+03079|Salem|NH|US|42.78|-71.22|
+03087|Windham|NH|US|42.81|-71.31|
+03261|Northwood|NH|US|43.21|-71.20|
+03290|Nottingham|NH|US|43.12|-71.11|
+03291|West Nottingham|NH|US|43.18|-71.14|
+03801|Portsmouth|NH|US|43.07|-70.81|
+03802|Portsmouth|NH|US|43.07|-70.76|
+03803|Portsmouth|NH|US|43.07|-70.76|
+03804|Portsmouth|NH|US|43.07|-70.76|
+03811|Atkinson|NH|US|42.84|-71.16|
+03819|Danville|NH|US|42.92|-71.12|
+03826|East Hampstead|NH|US|42.89|-71.13|
+03827|East Kingston|NH|US|42.91|-70.99|
+03833|Exeter|NH|US|42.98|-70.95|
+03840|Greenland|NH|US|43.04|-70.85|
+03841|Hampstead|NH|US|42.88|-71.18|
+03842|Hampton|NH|US|42.94|-70.82|
+03843|Hampton|NH|US|43.01|-71.01|
+03844|Hampton Falls|NH|US|42.93|-70.89|
+03848|Kingston|NH|US|42.91|-71.06|
+03854|New Castle|NH|US|43.07|-70.72|
+03856|Newfields|NH|US|43.04|-70.98|
+03857|Newmarket|NH|US|43.07|-70.96|
+03858|Newton|NH|US|42.87|-71.04|
+03859|Newton Junction|NH|US|42.86|-71.04|
+03862|North Hampton|NH|US|42.98|-70.83|
+03865|Plaistow|NH|US|42.84|-71.09|
+03870|Rye|NH|US|43.01|-70.77|
+03871|Rye Beach|NH|US|42.98|-70.77|
+03873|Sandown|NH|US|42.93|-71.19|
+03874|Seabrook|NH|US|42.89|-70.86|
+03885|Stratham|NH|US|43.02|-70.90|
+03815|Center Strafford|NH|US|43.26|-71.11|
+03820|Dover|NH|US|43.19|-70.89|
+03821|Dover|NH|US|43.20|-70.87|
+03822|Dover|NH|US|43.20|-70.87|
+03823|Madbury|NH|US|43.17|-70.94|
+03824|Durham|NH|US|43.12|-70.92|
+03825|Barrington|NH|US|43.20|-71.04|
+03835|Farmington|NH|US|43.39|-71.06|
+03839|Rochester|NH|US|43.26|-70.98|
+03851|Milton|NH|US|43.42|-71.01|
+03852|Milton Mills|NH|US|43.50|-70.97|
+03855|New Durham|NH|US|43.44|-71.14|
+03866|Rochester|NH|US|43.30|-70.98|
+03867|Rochester|NH|US|43.30|-70.98|
+03868|Rochester|NH|US|43.32|-70.94|
+03869|Rollinsford|NH|US|43.23|-70.83|
+03878|Somersworth|NH|US|43.25|-70.88|
+03884|Strafford|NH|US|43.25|-71.16|
+03887|Union|NH|US|43.49|-71.06|
+03280|Washington|NH|US|43.17|-72.08|
+03284|Springfield|NH|US|43.49|-72.05|
+03601|Acworth|NH|US|43.20|-72.30|
+03603|Charlestown|NH|US|43.26|-72.41|
+03605|Lempster|NH|US|43.21|-72.20|
+03607|South Acworth|NH|US|43.20|-72.27|
+03743|Claremont|NH|US|43.37|-72.34|
+03745|Cornish|NH|US|43.50|-72.34|
+03746|Cornish Flat|NH|US|43.50|-72.28|
+03751|Georges Mills|NH|US|43.43|-72.07|
+03752|Goshen|NH|US|43.30|-72.12|
+03753|Grantham|NH|US|43.51|-72.13|
+03754|Guild|NH|US|43.38|-72.14|
+03770|Meriden|NH|US|43.53|-72.28|
+03773|Newport|NH|US|43.35|-72.18|
+03781|Plainfield|NH|US|43.55|-72.27|
+03782|Sunapee|NH|US|43.39|-72.09|
+08037|Hammonton|NJ|US|39.64|-74.77|
+08201|Absecon|NJ|US|39.42|-74.49|
+08203|Brigantine|NJ|US|39.41|-74.36|
+08205|Absecon|NJ|US|39.47|-74.46|
+08213|Cologne|NJ|US|39.51|-74.61|
+08215|Egg Harbor City|NJ|US|39.53|-74.62|
+08217|Elwood|NJ|US|39.57|-74.72|
+08220|Leeds Point|NJ|US|39.49|-74.43|
+08221|Linwood|NJ|US|39.35|-74.58|
+08225|Northfield|NJ|US|39.37|-74.56|
+08231|Oceanville|NJ|US|39.47|-74.46|
+08232|Pleasantville|NJ|US|39.39|-74.51|
+08234|Egg Harbor Township|NJ|US|39.37|-74.61|
+08240|Pomona|NJ|US|39.49|-74.55|
+08241|Port Republic|NJ|US|39.53|-74.49|
+08244|Somers Point|NJ|US|39.32|-74.60|
+08310|Buena|NJ|US|39.54|-74.89|
+08317|Dorothy|NJ|US|39.40|-74.83|
+08319|Estell Manor|NJ|US|39.38|-74.82|
+08326|Landisville|NJ|US|39.52|-74.94|
+08330|Mays Landing|NJ|US|39.43|-74.70|
+08340|Milmay|NJ|US|39.45|-74.87|
+08341|Minotola|NJ|US|39.52|-74.95|
+08342|Mizpah|NJ|US|39.50|-74.83|
+08346|Newtonville|NJ|US|39.56|-74.86|
+08350|Richland|NJ|US|39.48|-74.88|
+08401|Atlantic City|NJ|US|39.37|-74.43|
+08402|Margate City|NJ|US|39.33|-74.51|
+08403|Longport|NJ|US|39.32|-74.54|
+08404|Atlantic City|NJ|US|39.36|-74.42|
+08405|Atlantic City|NJ|US|39.36|-74.42|
+08406|Ventnor City|NJ|US|39.35|-74.47|
+07010|Cliffside Park|NJ|US|40.82|-73.99|
+07020|Edgewater|NJ|US|40.83|-73.97|
+07022|Fairview|NJ|US|40.82|-74.00|
+07024|Fort Lee|NJ|US|40.85|-73.97|
+07026|Garfield|NJ|US|40.88|-74.11|
+07031|North Arlington|NJ|US|40.79|-74.13|
+07057|Wallington|NJ|US|40.85|-74.11|
+07070|Rutherford|NJ|US|40.83|-74.11|
+07071|Lyndhurst|NJ|US|40.81|-74.12|
+07072|Carlstadt|NJ|US|40.84|-74.09|
+07073|East Rutherford|NJ|US|40.84|-74.10|
+07074|Moonachie|NJ|US|40.84|-74.06|
+07075|Wood Ridge|NJ|US|40.85|-74.09|
+07401|Allendale|NJ|US|41.03|-74.13|
+07407|Elmwood Park|NJ|US|40.91|-74.12|
+07410|Fair Lawn|NJ|US|40.93|-74.12|
+07417|Franklin Lakes|NJ|US|41.01|-74.21|
+07423|Ho Ho Kus|NJ|US|41.00|-74.10|
+07430|Mahwah|NJ|US|41.08|-74.19|
+07432|Midland Park|NJ|US|41.00|-74.14|
+07436|Oakland|NJ|US|41.03|-74.23|
+07446|Ramsey|NJ|US|41.06|-74.14|
+07450|Ridgewood|NJ|US|40.98|-74.11|
+07451|Ridgewood|NJ|US|40.98|-74.12|
+07452|Glen Rock|NJ|US|40.96|-74.13|
+07458|Saddle River|NJ|US|41.04|-74.10|
+07463|Waldwick|NJ|US|41.01|-74.12|
+07481|Wyckoff|NJ|US|41.00|-74.17|
+07495|Mahwah|NJ|US|41.10|-74.16|
+07601|Hackensack|NJ|US|40.89|-74.05|
+07602|Hackensack|NJ|US|40.89|-74.04|
+07603|Bogota|NJ|US|40.87|-74.03|
+07604|Hasbrouck Heights|NJ|US|40.86|-74.08|
+07605|Leonia|NJ|US|40.86|-73.99|
+07606|South Hackensack|NJ|US|40.86|-74.05|
+07607|Maywood|NJ|US|40.90|-74.06|
+07608|Teterboro|NJ|US|40.86|-74.06|
+07620|Alpine|NJ|US|40.95|-73.93|
+07621|Bergenfield|NJ|US|40.92|-74.00|
+07624|Closter|NJ|US|40.97|-73.96|
+07626|Cresskill|NJ|US|40.94|-73.97|
+07627|Demarest|NJ|US|40.95|-73.96|
+07628|Dumont|NJ|US|40.94|-73.99|
+07630|Emerson|NJ|US|40.98|-74.03|
+07631|Englewood|NJ|US|40.89|-73.98|
+07632|Englewood Cliffs|NJ|US|40.88|-73.95|
+07640|Harrington Park|NJ|US|40.99|-73.98|
+07641|Haworth|NJ|US|40.96|-73.99|
+07642|Hillsdale|NJ|US|41.01|-74.04|
+07643|Little Ferry|NJ|US|40.85|-74.04|
+07644|Lodi|NJ|US|40.88|-74.08|
+07645|Montvale|NJ|US|41.05|-74.04|
+07646|New Milford|NJ|US|40.93|-74.02|
+07647|Northvale|NJ|US|41.01|-73.94|
+07648|Norwood|NJ|US|41.00|-73.96|
+07649|Oradell|NJ|US|40.95|-74.03|
+07650|Palisades Park|NJ|US|40.85|-74.00|
+07652|Paramus|NJ|US|40.95|-74.07|
+07653|Paramus|NJ|US|40.95|-74.08|
+07656|Park Ridge|NJ|US|41.03|-74.04|
+07657|Ridgefield|NJ|US|40.83|-74.00|
+07660|Ridgefield Park|NJ|US|40.86|-74.02|
+07661|River Edge|NJ|US|40.93|-74.04|
+07662|Rochelle Park|NJ|US|40.91|-74.08|
+07663|Saddle Brook|NJ|US|40.90|-74.10|
+07666|Teaneck|NJ|US|40.89|-74.01|
+07670|Tenafly|NJ|US|40.92|-73.97|
+07675|Westwood|NJ|US|41.01|-74.00|
+07676|Township Of Washington|NJ|US|40.99|-74.06|
+07677|Woodcliff Lake|NJ|US|41.02|-74.06|
+07699|Teterboro|NJ|US|40.85|-74.06|
+08010|Beverly|NJ|US|40.06|-74.91|
+08011|Birmingham|NJ|US|39.98|-74.71|
+08015|Browns Mills|NJ|US|39.96|-74.57|
+08016|Burlington|NJ|US|40.07|-74.85|
+08019|Chatsworth|NJ|US|39.80|-74.53|
+08022|Columbus|NJ|US|40.06|-74.69|
+08036|Hainesport|NJ|US|39.99|-74.83|
+08041|Jobstown|NJ|US|40.04|-74.69|
+08042|Juliustown|NJ|US|40.01|-74.66|
+08046|Willingboro|NJ|US|40.03|-74.88|
+08048|Lumberton|NJ|US|39.97|-74.81|
+08052|Maple Shade|NJ|US|39.95|-74.99|
+08053|Marlton|NJ|US|39.88|-74.91|
+08054|Mount Laurel|NJ|US|39.95|-74.90|
+08055|Medford|NJ|US|39.86|-74.82|
+08057|Moorestown|NJ|US|39.97|-74.95|
+08060|Mount Holly|NJ|US|40.01|-74.79|
+08064|New Lisbon|NJ|US|39.96|-74.63|
+08065|Palmyra|NJ|US|40.00|-75.03|
+08068|Pemberton|NJ|US|39.97|-74.67|
+08073|Rancocas|NJ|US|40.01|-74.87|
+08075|Riverside|NJ|US|40.03|-74.95|
+08076|Riverton|NJ|US|40.01|-75.01|
+08077|Riverton|NJ|US|40.00|-75.00|
+08088|Vincentown|NJ|US|39.86|-74.67|
+08224|New Gretna|NJ|US|39.59|-74.45|
+08505|Bordentown|NJ|US|40.14|-74.70|
+08511|Cookstown|NJ|US|40.05|-74.56|
+08515|Chesterfield|NJ|US|40.12|-74.64|
+08518|Florence|NJ|US|40.12|-74.81|
+08554|Roebling|NJ|US|40.12|-74.78|
+08562|Wrightstown|NJ|US|40.07|-74.57|
+08640|Joint Base Mdl|NJ|US|40.22|-74.74|
+08641|Joint Base Mdl|NJ|US|40.22|-74.74|
+08002|Cherry Hill|NJ|US|39.93|-75.02|
+08003|Cherry Hill|NJ|US|39.88|-74.97|
+08004|Atco|NJ|US|39.76|-74.87|
+08007|Barrington|NJ|US|39.87|-75.06|
+08009|Berlin|NJ|US|39.78|-74.93|
+08012|Blackwood|NJ|US|39.79|-75.04|
+08018|Cedar Brook|NJ|US|39.72|-74.90|
+08021|Clementon|NJ|US|39.80|-75.01|
+08026|Gibbsboro|NJ|US|39.84|-74.97|
+08029|Glendora|NJ|US|39.84|-75.07|
+08030|Gloucester City|NJ|US|39.89|-75.12|
+08031|Bellmawr|NJ|US|39.87|-75.09|
+08033|Haddonfield|NJ|US|39.90|-75.04|
+08034|Cherry Hill|NJ|US|39.91|-75.00|
+08035|Haddon Heights|NJ|US|39.88|-75.07|
+08043|Voorhees|NJ|US|39.85|-74.96|
+08045|Lawnside|NJ|US|39.87|-75.03|
+08049|Magnolia|NJ|US|39.85|-75.04|
+08059|Mount Ephraim|NJ|US|39.88|-75.09|
+08078|Runnemede|NJ|US|39.85|-75.07|
+08081|Sicklerville|NJ|US|39.74|-74.99|
+08083|Somerdale|NJ|US|39.84|-75.03|
+08084|Stratford|NJ|US|39.83|-75.01|
+08089|Waterford Works|NJ|US|39.72|-74.86|
+08091|West Berlin|NJ|US|39.81|-74.93|
+08095|Winslow|NJ|US|39.65|-74.87|
+08099|Bellmawr|NJ|US|39.87|-75.09|
+08101|Camden|NJ|US|39.93|-75.12|
+08102|Camden|NJ|US|39.95|-75.12|
+08103|Camden|NJ|US|39.94|-75.11|
+08104|Camden|NJ|US|39.92|-75.11|
+08105|Camden|NJ|US|39.95|-75.09|
+08106|Audubon|NJ|US|39.89|-75.07|
+08107|Oaklyn|NJ|US|39.91|-75.08|
+08108|Collingswood|NJ|US|39.92|-75.06|
+08109|Merchantville|NJ|US|39.95|-75.05|
+08110|Pennsauken|NJ|US|39.97|-75.06|
+08202|Avalon|NJ|US|39.10|-74.73|
+08204|Cape May|NJ|US|38.97|-74.92|
+08210|Cape May Court House|NJ|US|39.14|-74.78|
+08212|Cape May Point|NJ|US|38.94|-74.97|
+08214|Dennisville|NJ|US|39.19|-74.83|
+08218|Goshen|NJ|US|39.14|-74.85|
+08219|Green Creek|NJ|US|39.05|-74.90|
+08223|Marmora|NJ|US|39.26|-74.66|
+08226|Ocean City|NJ|US|39.27|-74.59|
+08230|Ocean View|NJ|US|39.22|-74.71|
+08242|Rio Grande|NJ|US|39.02|-74.88|
+08243|Sea Isle City|NJ|US|39.15|-74.70|
+08245|South Dennis|NJ|US|39.10|-74.85|
+08246|South Seaville|NJ|US|39.18|-74.76|
+08247|Stone Harbor|NJ|US|39.05|-74.76|
+08248|Strathmere|NJ|US|39.20|-74.66|
+08250|Tuckahoe|NJ|US|39.29|-74.75|
+08251|Villas|NJ|US|39.02|-74.94|
+08252|Whitesboro|NJ|US|39.04|-74.86|
+08260|Wildwood|NJ|US|38.99|-74.84|
+08270|Woodbine|NJ|US|39.27|-74.80|
+08302|Bridgeton|NJ|US|39.38|-75.16|
+08311|Cedarville|NJ|US|39.34|-75.20|
+08313|Deerfield Street|NJ|US|39.53|-75.22|
+08314|Delmont|NJ|US|39.20|-74.97|
+08315|Dividing Creek|NJ|US|39.27|-75.09|
+08316|Dorchester|NJ|US|39.27|-74.98|
+08320|Fairton|NJ|US|39.38|-75.22|
+08321|Fortescue|NJ|US|39.22|-75.14|
+08323|Greenwich|NJ|US|39.41|-75.32|
+08324|Heislerville|NJ|US|39.22|-74.99|
+08327|Leesburg|NJ|US|39.26|-74.99|
+08329|Mauricetown|NJ|US|39.29|-75.00|
+08332|Millville|NJ|US|39.37|-75.03|
+08345|Newport|NJ|US|39.28|-75.17|
+08348|Port Elizabeth|NJ|US|39.31|-74.98|
+08349|Port Norris|NJ|US|39.26|-75.05|
+08352|Rosenhayn|NJ|US|39.48|-75.13|
+08353|Shiloh|NJ|US|39.46|-75.30|
+08360|Vineland|NJ|US|39.48|-75.01|
+08361|Vineland|NJ|US|39.47|-74.97|
+08362|Vineland|NJ|US|39.49|-75.03|
+07003|Bloomfield|NJ|US|40.80|-74.19|
+07004|Fairfield|NJ|US|40.88|-74.30|
+07006|Caldwell|NJ|US|40.85|-74.28|
+07007|Caldwell|NJ|US|40.84|-74.28|
+07009|Cedar Grove|NJ|US|40.85|-74.23|
+07017|East Orange|NJ|US|40.77|-74.21|
+07018|East Orange|NJ|US|40.76|-74.22|
+07019|East Orange|NJ|US|40.77|-74.20|
+07021|Essex Fells|NJ|US|40.83|-74.28|
+07028|Glen Ridge|NJ|US|40.80|-74.21|
+07039|Livingston|NJ|US|40.79|-74.32|
+07040|Maplewood|NJ|US|40.73|-74.27|
+07041|Millburn|NJ|US|40.72|-74.30|
+07042|Montclair|NJ|US|40.81|-74.22|
+07043|Montclair|NJ|US|40.84|-74.20|
+07044|Verona|NJ|US|40.83|-74.24|
+07050|Orange|NJ|US|40.77|-74.24|
+07051|Orange|NJ|US|40.79|-74.25|
+07052|West Orange|NJ|US|40.79|-74.26|
+07068|Roseland|NJ|US|40.82|-74.30|
+07078|Short Hills|NJ|US|40.74|-74.33|
+07079|South Orange|NJ|US|40.75|-74.26|
+07101|Newark|NJ|US|40.74|-74.23|
+07102|Newark|NJ|US|40.73|-74.18|
+07103|Newark|NJ|US|40.74|-74.20|
+07104|Newark|NJ|US|40.77|-74.17|
+07105|Newark|NJ|US|40.73|-74.16|
+07106|Newark|NJ|US|40.74|-74.23|
+07107|Newark|NJ|US|40.76|-74.19|
+07108|Newark|NJ|US|40.72|-74.20|
+07109|Belleville|NJ|US|40.79|-74.16|
+07110|Nutley|NJ|US|40.82|-74.16|
+07111|Irvington|NJ|US|40.73|-74.23|
+07112|Newark|NJ|US|40.71|-74.21|
+07114|Newark|NJ|US|40.71|-74.19|
+07175|Newark|NJ|US|40.74|-74.17|
+07184|Newark|NJ|US|40.79|-74.25|
+07188|Newark|NJ|US|40.74|-74.17|
+07189|Newark|NJ|US|40.79|-74.25|
+07191|Newark|NJ|US|40.79|-74.25|
+07192|Newark|NJ|US|40.74|-74.17|
+07193|Newark|NJ|US|40.74|-74.17|
+07195|Newark|NJ|US|40.74|-74.17|
+07198|Newark|NJ|US|40.79|-74.25|
+07199|Newark|NJ|US|40.74|-74.17|
+08014|Bridgeport|NJ|US|39.80|-75.35|
+08020|Clarksboro|NJ|US|39.80|-75.22|
+08025|Ewan|NJ|US|39.70|-75.16|
+08027|Gibbstown|NJ|US|39.82|-75.28|
+08028|Glassboro|NJ|US|39.71|-75.12|
+08032|Grenloch|NJ|US|39.78|-75.06|
+08039|Harrisonville|NJ|US|39.69|-75.27|
+08051|Mantua|NJ|US|39.79|-75.18|
+08056|Mickleton|NJ|US|39.79|-75.25|
+08061|Mount Royal|NJ|US|39.81|-75.21|
+08062|Mullica Hill|NJ|US|39.73|-75.21|
+08063|National Park|NJ|US|39.87|-75.18|
+08066|Paulsboro|NJ|US|39.83|-75.22|
+08071|Pitman|NJ|US|39.73|-75.13|
+08074|Richwood|NJ|US|39.72|-75.17|
+08080|Sewell|NJ|US|39.75|-75.09|
+08085|Swedesboro|NJ|US|39.75|-75.34|
+08086|Thorofare|NJ|US|39.85|-75.19|
+08090|Wenonah|NJ|US|39.80|-75.15|
+08093|Westville|NJ|US|39.86|-75.13|
+08094|Williamstown|NJ|US|39.66|-74.97|
+08096|Deptford|NJ|US|39.75|-75.00|
+08097|Woodbury Heights|NJ|US|39.81|-75.15|
+08312|Clayton|NJ|US|39.66|-75.09|
+08322|Franklinville|NJ|US|39.62|-75.04|
+08328|Malaga|NJ|US|39.58|-75.06|
+08343|Monroeville|NJ|US|39.64|-75.16|
+08344|Newfield|NJ|US|39.56|-75.03|
+07002|Bayonne|NJ|US|40.67|-74.12|
+07029|Harrison|NJ|US|40.74|-74.15|
+07030|Hoboken|NJ|US|40.74|-74.03|
+07032|Kearny|NJ|US|40.76|-74.15|
+07047|North Bergen|NJ|US|40.79|-74.03|
+07086|Weehawken|NJ|US|40.77|-74.02|
+07087|Union City|NJ|US|40.77|-74.03|
+07093|West New York|NJ|US|40.79|-74.01|
+07094|Secaucus|NJ|US|40.79|-74.06|
+07096|Secaucus|NJ|US|40.73|-74.08|
+07097|Jersey City|NJ|US|40.73|-74.08|
+07099|Kearny|NJ|US|40.73|-74.08|
+07302|Jersey City|NJ|US|40.72|-74.05|
+07303|Jersey City|NJ|US|40.73|-74.08|
+07304|Jersey City|NJ|US|40.72|-74.08|
+07305|Jersey City|NJ|US|40.70|-74.09|
+07306|Jersey City|NJ|US|40.73|-74.07|
+07307|Jersey City|NJ|US|40.75|-74.05|
+07308|Jersey City|NJ|US|40.73|-74.08|
+07310|Jersey City|NJ|US|40.73|-74.04|
+07311|Jersey City|NJ|US|40.73|-74.08|
+07395|Jersey City|NJ|US|40.73|-74.08|
+07399|Jersey City|NJ|US|40.73|-74.08|
+07830|Califon|NJ|US|40.72|-74.82|
+07979|Pottersville|NJ|US|40.70|-74.73|
+08530|Lambertville|NJ|US|40.37|-74.93|
+08551|Ringoes|NJ|US|40.45|-74.83|
+08556|Rosemont|NJ|US|40.42|-74.99|
+08557|Sergeantsville|NJ|US|40.45|-74.94|
+08559|Stockton|NJ|US|40.44|-74.96|
+08801|Annandale|NJ|US|40.63|-74.89|
+08803|Baptistown|NJ|US|40.52|-75.01|
+08804|Bloomsbury|NJ|US|40.64|-75.10|
+08809|Clinton|NJ|US|40.64|-74.91|
+08822|Flemington|NJ|US|40.52|-74.85|
+08825|Frenchtown|NJ|US|40.52|-75.03|
+08826|Glen Gardner|NJ|US|40.71|-74.92|
+08827|Hampton|NJ|US|40.68|-74.96|
+08829|High Bridge|NJ|US|40.67|-74.89|
+08833|Lebanon|NJ|US|40.65|-74.83|
+08834|Little York|NJ|US|40.56|-74.95|
+08848|Milford|NJ|US|40.59|-75.10|
+08858|Oldwick|NJ|US|40.67|-74.75|
+08867|Pittstown|NJ|US|40.60|-74.96|
+08868|Quakertown|NJ|US|40.57|-74.94|
+08870|Readington|NJ|US|40.57|-74.74|
+08885|Stanton|NJ|US|40.58|-74.83|
+08887|Three Bridges|NJ|US|40.52|-74.79|
+08888|Whitehouse|NJ|US|40.62|-74.74|
+08889|Whitehouse Station|NJ|US|40.62|-74.77|
+08520|Hightstown|NJ|US|40.27|-74.53|
+08525|Hopewell|NJ|US|40.39|-74.77|
+08534|Pennington|NJ|US|40.33|-74.79|
+08540|Princeton|NJ|US|40.37|-74.64|
+08541|Princeton|NJ|US|40.35|-74.66|
+08542|Princeton|NJ|US|40.35|-74.66|
+08543|Princeton|NJ|US|40.28|-74.71|
+08544|Princeton|NJ|US|40.35|-74.65|
+08550|Princeton Junction|NJ|US|40.27|-74.65|
+08560|Titusville|NJ|US|40.31|-74.87|
+08561|Windsor|NJ|US|40.24|-74.58|
+08601|Trenton|NJ|US|40.28|-74.71|
+08602|Trenton|NJ|US|40.28|-74.71|
+08603|Trenton|NJ|US|40.28|-74.71|
+08604|Trenton|NJ|US|40.28|-74.71|
+08605|Trenton|NJ|US|40.28|-74.71|
+08606|Trenton|NJ|US|40.28|-74.71|
+08607|Trenton|NJ|US|40.28|-74.71|
+08608|Trenton|NJ|US|40.22|-74.76|
+08609|Trenton|NJ|US|40.22|-74.74|
+08610|Trenton|NJ|US|40.20|-74.70|
+08611|Trenton|NJ|US|40.22|-74.74|
+08618|Trenton|NJ|US|40.24|-74.78|
+08619|Trenton|NJ|US|40.24|-74.70|
+08620|Trenton|NJ|US|40.17|-74.65|
+08625|Trenton|NJ|US|40.28|-74.71|
+08628|Trenton|NJ|US|40.27|-74.82|
+08629|Trenton|NJ|US|40.22|-74.73|
+08638|Trenton|NJ|US|40.25|-74.76|
+08644|Trenton|NJ|US|40.22|-74.74|
+08645|Trenton|NJ|US|40.28|-74.71|
+08646|Trenton|NJ|US|40.28|-74.71|
+08647|Trenton|NJ|US|40.28|-74.71|
+08648|Lawrence Township|NJ|US|40.22|-74.74|
+08650|Trenton|NJ|US|40.28|-74.71|
+08666|Trenton|NJ|US|40.28|-74.71|
+08690|Trenton|NJ|US|40.23|-74.66|
+08691|Trenton|NJ|US|40.22|-74.59|
+08695|Trenton|NJ|US|40.28|-74.71|
+07001|Avenel|NJ|US|40.58|-74.28|
+07008|Carteret|NJ|US|40.58|-74.23|
+07064|Port Reading|NJ|US|40.57|-74.25|
+07067|Colonia|NJ|US|40.59|-74.32|
+07077|Sewaren|NJ|US|40.55|-74.26|
+07080|South Plainfield|NJ|US|40.58|-74.41|
+07095|Woodbridge|NJ|US|40.56|-74.28|
+08512|Cranbury|NJ|US|40.30|-74.51|
+08536|Plainsboro|NJ|US|40.33|-74.57|
+08810|Dayton|NJ|US|40.38|-74.51|
+08812|Dunellen|NJ|US|40.59|-74.46|
+08816|East Brunswick|NJ|US|40.43|-74.41|
+08817|Edison|NJ|US|40.52|-74.40|
+08818|Edison|NJ|US|40.43|-74.42|
+08820|Edison|NJ|US|40.58|-74.36|
+08824|Kendall Park|NJ|US|40.42|-74.55|
+08828|Helmetta|NJ|US|40.38|-74.42|
+08830|Iselin|NJ|US|40.57|-74.32|
+08831|Monroe Township|NJ|US|40.32|-74.43|
+08832|Keasbey|NJ|US|40.52|-74.30|
+08837|Edison|NJ|US|40.53|-74.34|
+08840|Metuchen|NJ|US|40.54|-74.35|
+08846|Middlesex|NJ|US|40.58|-74.50|
+08850|Milltown|NJ|US|40.45|-74.44|
+08852|Monmouth Junction|NJ|US|40.39|-74.56|
+08854|Piscataway|NJ|US|40.55|-74.46|
+08855|Piscataway|NJ|US|40.43|-74.42|
+08857|Old Bridge|NJ|US|40.40|-74.32|
+08859|Parlin|NJ|US|40.46|-74.31|
+08861|Perth Amboy|NJ|US|40.52|-74.28|
+08862|Perth Amboy|NJ|US|40.43|-74.42|
+08863|Fords|NJ|US|40.54|-74.31|
+08871|Sayreville|NJ|US|40.43|-74.42|
+08872|Sayreville|NJ|US|40.46|-74.35|
+08879|South Amboy|NJ|US|40.46|-74.27|
+08882|South River|NJ|US|40.44|-74.38|
+08884|Spotswood|NJ|US|40.38|-74.39|
+08899|Edison|NJ|US|40.52|-74.42|
+08901|New Brunswick|NJ|US|40.49|-74.45|
+08902|North Brunswick|NJ|US|40.45|-74.48|
+08903|New Brunswick|NJ|US|40.51|-74.45|
+08904|Highland Park|NJ|US|40.50|-74.43|
+08906|New Brunswick|NJ|US|40.49|-74.45|
+08933|New Brunswick|NJ|US|40.49|-74.45|
+08989|New Brunswick|NJ|US|40.43|-74.42|
+07701|Red Bank|NJ|US|40.36|-74.07|
+07702|Shrewsbury|NJ|US|40.33|-74.06|
+07703|Fort Monmouth|NJ|US|40.32|-74.04|
+07704|Fair Haven|NJ|US|40.36|-74.04|
+07710|Adelphia|NJ|US|40.22|-74.26|
+07711|Allenhurst|NJ|US|40.24|-74.01|
+07712|Asbury Park|NJ|US|40.25|-74.05|
+07715|Belmar|NJ|US|40.18|-74.02|
+07716|Atlantic Highlands|NJ|US|40.40|-74.03|
+07717|Avon By The Sea|NJ|US|40.19|-74.02|
+07718|Belford|NJ|US|40.42|-74.09|
+07719|Belmar|NJ|US|40.17|-74.07|
+07720|Bradley Beach|NJ|US|40.20|-74.01|
+07721|Cliffwood|NJ|US|40.44|-74.24|
+07722|Colts Neck|NJ|US|40.30|-74.18|
+07723|Deal|NJ|US|40.25|-74.00|
+07724|Eatontown|NJ|US|40.30|-74.07|
+07726|Englishtown|NJ|US|40.28|-74.34|
+07727|Farmingdale|NJ|US|40.20|-74.18|
+07728|Freehold|NJ|US|40.25|-74.28|
+07730|Hazlet|NJ|US|40.42|-74.18|
+07731|Howell|NJ|US|40.15|-74.21|
+07732|Highlands|NJ|US|40.40|-73.99|
+07733|Holmdel|NJ|US|40.39|-74.17|
+07734|Keansburg|NJ|US|40.44|-74.13|
+07735|Keyport|NJ|US|40.43|-74.20|
+07737|Leonardo|NJ|US|40.42|-74.06|
+07738|Lincroft|NJ|US|40.34|-74.12|
+07739|Little Silver|NJ|US|40.34|-74.04|
+07740|Long Branch|NJ|US|40.30|-73.99|
+07746|Marlboro|NJ|US|40.32|-74.26|
+07747|Matawan|NJ|US|40.41|-74.24|
+07748|Middletown|NJ|US|40.39|-74.12|
+07750|Monmouth Beach|NJ|US|40.33|-73.98|
+07751|Morganville|NJ|US|40.35|-74.28|
+07752|Navesink|NJ|US|40.40|-74.03|
+07753|Neptune|NJ|US|40.21|-74.07|
+07754|Neptune|NJ|US|40.20|-74.03|
+07755|Oakhurst|NJ|US|40.26|-74.02|
+07756|Ocean Grove|NJ|US|40.21|-74.01|
+07757|Oceanport|NJ|US|40.32|-74.02|
+07758|Port Monmouth|NJ|US|40.43|-74.11|
+07760|Rumson|NJ|US|40.37|-74.01|
+07762|Spring Lake|NJ|US|40.15|-74.04|
+07763|Tennent|NJ|US|40.28|-74.33|
+07764|West Long Branch|NJ|US|40.29|-74.02|
+07765|Wickatunk|NJ|US|40.35|-74.25|
+07799|Eatontown|NJ|US|40.30|-74.25|
+08501|Allentown|NJ|US|40.16|-74.59|
+08510|Millstone Township|NJ|US|40.15|-74.61|
+08514|Cream Ridge|NJ|US|40.14|-74.47|
+08526|Imlaystown|NJ|US|40.16|-74.48|
+08535|Millstone Township|NJ|US|40.27|-74.72|
+08555|Roosevelt|NJ|US|40.22|-74.47|
+08720|Allenwood|NJ|US|40.14|-74.11|
+08730|Brielle|NJ|US|40.11|-74.06|
+08736|Manasquan|NJ|US|40.12|-74.06|
+08750|Sea Girt|NJ|US|40.13|-74.04|
+07005|Boonton|NJ|US|40.91|-74.41|
+07034|Lake Hiawatha|NJ|US|40.88|-74.38|
+07035|Lincoln Park|NJ|US|40.92|-74.30|
+07045|Montville|NJ|US|40.90|-74.36|
+07046|Mountain Lakes|NJ|US|40.89|-74.44|
+07054|Parsippany|NJ|US|40.86|-74.41|
+07058|Pine Brook|NJ|US|40.87|-74.35|
+07082|Towaco|NJ|US|40.93|-74.34|
+07405|Butler|NJ|US|41.00|-74.43|
+07440|Pequannock|NJ|US|40.95|-74.30|
+07444|Pompton Plains|NJ|US|40.97|-74.30|
+07457|Riverdale|NJ|US|40.99|-74.31|
+07801|Dover|NJ|US|40.92|-74.55|
+07802|Dover|NJ|US|40.87|-74.58|
+07803|Mine Hill|NJ|US|40.88|-74.58|
+07806|Picatinny Arsenal|NJ|US|40.87|-74.58|
+07828|Budd Lake|NJ|US|40.87|-74.74|
+07834|Denville|NJ|US|40.89|-74.48|
+07836|Flanders|NJ|US|40.85|-74.70|
+07842|Hibernia|NJ|US|40.94|-74.49|
+07845|Ironia|NJ|US|40.82|-74.63|
+07847|Kenvil|NJ|US|40.88|-74.62|
+07849|Lake Hopatcong|NJ|US|40.95|-74.61|
+07850|Landing|NJ|US|40.91|-74.66|
+07852|Ledgewood|NJ|US|40.88|-74.66|
+07853|Long Valley|NJ|US|40.79|-74.79|
+07856|Mount Arlington|NJ|US|40.93|-74.64|
+07857|Netcong|NJ|US|40.90|-74.70|
+07866|Rockaway|NJ|US|40.92|-74.51|
+07869|Randolph|NJ|US|40.85|-74.57|
+07870|Schooleys Mountain|NJ|US|40.80|-74.81|
+07876|Succasunna|NJ|US|40.85|-74.65|
+07878|Mount Tabor|NJ|US|40.87|-74.48|
+07885|Wharton|NJ|US|40.91|-74.59|
+07926|Brookside|NJ|US|40.80|-74.57|
+07927|Cedar Knolls|NJ|US|40.82|-74.46|
+07928|Chatham|NJ|US|40.73|-74.40|
+07930|Chester|NJ|US|40.79|-74.68|
+07932|Florham Park|NJ|US|40.78|-74.39|
+07933|Gillette|NJ|US|40.69|-74.47|
+07935|Green Village|NJ|US|40.74|-74.45|
+07936|East Hanover|NJ|US|40.82|-74.36|
+07940|Madison|NJ|US|40.76|-74.42|
+07945|Mendham|NJ|US|40.78|-74.60|
+07946|Millington|NJ|US|40.67|-74.52|
+07950|Morris Plains|NJ|US|40.84|-74.48|
+07960|Morristown|NJ|US|40.80|-74.49|
+07961|Convent Station|NJ|US|40.80|-74.48|
+07962|Morristown|NJ|US|40.87|-74.58|
+07963|Morristown|NJ|US|40.80|-74.48|
+07970|Mount Freedom|NJ|US|40.81|-74.57|
+07976|New Vernon|NJ|US|40.73|-74.48|
+07980|Stirling|NJ|US|40.68|-74.50|
+07981|Whippany|NJ|US|40.82|-74.42|
+07999|Whippany|NJ|US|40.87|-74.58|
+08005|Barnegat|NJ|US|39.76|-74.25|
+08006|Barnegat Light|NJ|US|39.75|-74.11|
+08008|Beach Haven|NJ|US|39.64|-74.19|
+08050|Manahawkin|NJ|US|39.70|-74.26|
+08087|Tuckerton|NJ|US|39.59|-74.36|
+08092|West Creek|NJ|US|39.66|-74.29|
+08527|Jackson|NJ|US|40.12|-74.30|
+08533|New Egypt|NJ|US|40.07|-74.51|
+08701|Lakewood|NJ|US|40.09|-74.20|
+08721|Bayville|NJ|US|39.91|-74.15|
+08722|Beachwood|NJ|US|39.93|-74.20|
+08723|Brick|NJ|US|40.04|-74.11|
+08724|Brick|NJ|US|40.09|-74.12|
+08731|Forked River|NJ|US|39.84|-74.20|
+08732|Island Heights|NJ|US|39.94|-74.15|
+08733|Lakehurst|NJ|US|40.03|-74.33|
+08734|Lanoka Harbor|NJ|US|39.86|-74.17|
+08735|Lavallette|NJ|US|39.98|-74.07|
+08738|Mantoloking|NJ|US|40.03|-74.06|
+08739|Normandy Beach|NJ|US|40.00|-74.06|
+08740|Ocean Gate|NJ|US|39.93|-74.14|
+08741|Pine Beach|NJ|US|39.93|-74.17|
+08742|Point Pleasant Beach|NJ|US|40.08|-74.06|
+08751|Seaside Heights|NJ|US|39.95|-74.08|
+08752|Seaside Park|NJ|US|39.92|-74.08|
+08753|Toms River|NJ|US|39.98|-74.16|
+08754|Toms River|NJ|US|40.00|-74.25|
+08755|Toms River|NJ|US|40.00|-74.22|
+08756|Toms River|NJ|US|39.79|-74.19|
+08757|Toms River|NJ|US|39.97|-74.25|
+08758|Waretown|NJ|US|39.79|-74.20|
+08759|Manchester Township|NJ|US|39.95|-74.15|
+07011|Clifton|NJ|US|40.88|-74.14|
+07012|Clifton|NJ|US|40.85|-74.16|
+07013|Clifton|NJ|US|40.87|-74.17|
+07014|Clifton|NJ|US|40.83|-74.14|
+07015|Clifton|NJ|US|40.86|-74.16|
+07055|Passaic|NJ|US|40.86|-74.13|
+07403|Bloomingdale|NJ|US|41.01|-74.33|
+07420|Haskell|NJ|US|41.03|-74.30|
+07421|Hewitt|NJ|US|41.17|-74.37|
+07424|Little Falls|NJ|US|40.88|-74.21|
+07435|Newfoundland|NJ|US|41.06|-74.44|
+07438|Oak Ridge|NJ|US|41.03|-74.52|
+07442|Pompton Lakes|NJ|US|41.00|-74.29|
+07456|Ringwood|NJ|US|41.09|-74.27|
+07465|Wanaque|NJ|US|41.05|-74.28|
+07470|Wayne|NJ|US|40.95|-74.25|
+07474|Wayne|NJ|US|40.95|-74.25|
+07480|West Milford|NJ|US|41.09|-74.38|
+07501|Paterson|NJ|US|40.91|-74.17|
+07502|Paterson|NJ|US|40.92|-74.19|
+07503|Paterson|NJ|US|40.90|-74.16|
+07504|Paterson|NJ|US|40.91|-74.15|
+07505|Paterson|NJ|US|40.92|-74.17|
+07506|Hawthorne|NJ|US|40.96|-74.16|
+07507|Hawthorne|NJ|US|40.95|-74.15|
+07508|Haledon|NJ|US|40.95|-74.18|
+07509|Paterson|NJ|US|40.92|-74.17|
+07510|Paterson|NJ|US|40.92|-74.17|
+07511|Totowa|NJ|US|41.01|-74.30|
+07512|Totowa|NJ|US|40.90|-74.22|
+07513|Paterson|NJ|US|40.91|-74.15|
+07514|Paterson|NJ|US|40.92|-74.15|
+07522|Paterson|NJ|US|40.93|-74.18|
+07524|Paterson|NJ|US|40.93|-74.16|
+07533|Paterson|NJ|US|41.01|-74.30|
+07538|Haledon|NJ|US|40.94|-74.19|
+07543|Paterson|NJ|US|41.01|-74.30|
+07544|Paterson|NJ|US|41.01|-74.30|
+08001|Alloway|NJ|US|39.56|-75.35|
+08023|Deepwater|NJ|US|39.68|-75.49|
+08038|Hancocks Bridge|NJ|US|39.47|-75.49|
+08067|Pedricktown|NJ|US|39.74|-75.41|
+08069|Penns Grove|NJ|US|39.70|-75.45|
+08070|Pennsville|NJ|US|39.65|-75.52|
+08072|Quinton|NJ|US|39.55|-75.41|
+08079|Salem|NJ|US|39.56|-75.45|
+08098|Woodstown|NJ|US|39.65|-75.32|
+08318|Elmer|NJ|US|39.57|-75.16|
+08347|Norma|NJ|US|39.50|-75.08|
+07059|Warren|NJ|US|40.63|-74.51|
+07920|Basking Ridge|NJ|US|40.68|-74.56|
+07921|Bedminster|NJ|US|40.66|-74.64|
+07924|Bernardsville|NJ|US|40.72|-74.58|
+07931|Far Hills|NJ|US|40.70|-74.65|
+07934|Gladstone|NJ|US|40.72|-74.67|
+07938|Liberty Corner|NJ|US|40.66|-74.59|
+07939|Lyons|NJ|US|40.67|-74.55|
+07977|Peapack|NJ|US|40.71|-74.65|
+07978|Pluckemin|NJ|US|40.64|-74.64|
+08502|Belle Mead|NJ|US|40.45|-74.66|
+08504|Blawenburg|NJ|US|40.41|-74.70|
+08528|Kingston|NJ|US|40.38|-74.61|
+08553|Rocky Hill|NJ|US|40.40|-74.64|
+08558|Skillman|NJ|US|40.42|-74.69|
+08805|Bound Brook|NJ|US|40.57|-74.54|
+08807|Bridgewater|NJ|US|40.59|-74.63|
+08821|Flagtown|NJ|US|40.52|-74.68|
+08823|Franklin Park|NJ|US|40.44|-74.54|
+08835|Manville|NJ|US|40.54|-74.59|
+08836|Martinsville|NJ|US|40.60|-74.56|
+08844|Hillsborough|NJ|US|40.48|-74.63|
+08853|Neshanic Station|NJ|US|40.53|-74.74|
+08869|Raritan|NJ|US|40.57|-74.64|
+08873|Somerset|NJ|US|40.50|-74.50|
+08875|Somerset|NJ|US|40.50|-74.49|
+08876|Somerville|NJ|US|40.59|-74.69|
+08880|South Bound Brook|NJ|US|40.55|-74.53|
+08890|Zarephath|NJ|US|40.54|-74.58|
+07416|Franklin|NJ|US|41.12|-74.59|
+07418|Glenwood|NJ|US|41.24|-74.49|
+07419|Hamburg|NJ|US|41.15|-74.59|
+07422|Highland Lakes|NJ|US|41.18|-74.46|
+07428|Mc Afee|NJ|US|41.21|-74.54|
+07439|Ogdensburg|NJ|US|41.08|-74.60|
+07460|Stockholm|NJ|US|41.10|-74.53|
+07461|Sussex|NJ|US|41.23|-74.60|
+07462|Vernon|NJ|US|41.19|-74.53|
+07821|Andover|NJ|US|40.96|-74.75|
+07822|Augusta|NJ|US|41.15|-74.68|
+07826|Branchville|NJ|US|41.17|-74.75|
+07827|Montague|NJ|US|41.30|-74.75|
+07837|Glasser|NJ|US|41.13|-74.68|
+07839|Greendell|NJ|US|40.97|-74.82|
+07843|Hopatcong|NJ|US|40.94|-74.66|
+07848|Lafayette|NJ|US|41.08|-74.69|
+07851|Layton|NJ|US|41.23|-74.85|
+07855|Middleville|NJ|US|41.06|-74.86|
+07860|Newton|NJ|US|41.07|-74.81|
+07871|Sparta|NJ|US|41.03|-74.64|
+07874|Stanhope|NJ|US|40.92|-74.70|
+07875|Stillwater|NJ|US|41.04|-74.87|
+07877|Swartswood|NJ|US|41.10|-74.85|
+07879|Tranquility|NJ|US|40.96|-74.79|
+07881|Wallpack Center|NJ|US|41.13|-74.92|
+07890|Branchville|NJ|US|41.15|-74.75|
+07016|Cranford|NJ|US|40.66|-74.31|
+07023|Fanwood|NJ|US|40.64|-74.39|
+07027|Garwood|NJ|US|40.65|-74.32|
+07033|Kenilworth|NJ|US|40.68|-74.29|
+07036|Linden|NJ|US|40.64|-74.26|
+07060|Plainfield|NJ|US|40.62|-74.42|
+07061|Plainfield|NJ|US|40.67|-74.30|
+07062|Plainfield|NJ|US|40.63|-74.40|
+07063|Plainfield|NJ|US|40.60|-74.44|
+07065|Rahway|NJ|US|40.61|-74.28|
+07066|Clark|NJ|US|40.62|-74.31|
+07069|Watchung|NJ|US|40.64|-74.45|
+07076|Scotch Plains|NJ|US|40.64|-74.37|
+07081|Springfield|NJ|US|40.70|-74.32|
+07083|Union|NJ|US|40.70|-74.27|
+07088|Vauxhall|NJ|US|40.72|-74.28|
+07090|Westfield|NJ|US|40.65|-74.35|
+07091|Westfield|NJ|US|40.67|-74.30|
+07092|Mountainside|NJ|US|40.68|-74.36|
+07201|Elizabeth|NJ|US|40.67|-74.20|
+07202|Elizabeth|NJ|US|40.66|-74.22|
+07203|Roselle|NJ|US|40.65|-74.26|
+07204|Roselle Park|NJ|US|40.67|-74.27|
+07205|Hillside|NJ|US|40.70|-74.23|
+07206|Elizabethport|NJ|US|40.65|-74.19|
+07207|Elizabeth|NJ|US|40.66|-74.21|
+07208|Elizabeth|NJ|US|40.67|-74.22|
+07901|Summit|NJ|US|40.71|-74.36|
+07902|Summit|NJ|US|40.72|-74.36|
+07922|Berkeley Heights|NJ|US|40.68|-74.43|
+07974|New Providence|NJ|US|40.70|-74.40|
+07820|Allamuchy|NJ|US|40.92|-74.81|
+07823|Belvidere|NJ|US|40.83|-75.05|
+07825|Blairstown|NJ|US|40.97|-74.97|
+07829|Buttzville|NJ|US|40.84|-74.99|
+07831|Changewater|NJ|US|40.74|-74.94|
+07832|Columbia|NJ|US|40.94|-75.06|
+07833|Delaware|NJ|US|40.89|-75.06|
+07838|Great Meadows|NJ|US|40.85|-74.94|
+07840|Hackettstown|NJ|US|40.85|-74.83|
+07844|Hope|NJ|US|40.92|-74.98|
+07846|Johnsonburg|NJ|US|40.96|-74.88|
+07863|Oxford|NJ|US|40.81|-75.00|
+07865|Port Murray|NJ|US|40.79|-74.92|
+07880|Vienna|NJ|US|40.86|-74.90|
+07882|Washington|NJ|US|40.76|-74.99|
+08802|Asbury|NJ|US|40.70|-75.03|
+08808|Broadway|NJ|US|40.73|-75.05|
+08865|Phillipsburg|NJ|US|40.71|-75.15|
+08886|Stewartsville|NJ|US|40.69|-75.11|
+00501|Holtsville|NY|US|40.82|-73.05|
+00544|Holtsville|NY|US|40.82|-73.05|
+06390|Fishers Island|NY|US|41.26|-72.02|
+02806|Barrington|RI|US|41.74|-71.32|
+02809|Bristol|RI|US|41.68|-71.27|
+02872|Prudence Island|RI|US|41.71|-71.29|
+02885|Warren|RI|US|41.73|-71.27|
+02816|Coventry|RI|US|41.69|-71.58|
+02817|West Greenwich|RI|US|41.64|-71.64|
+02818|East Greenwich|RI|US|41.65|-71.47|
+02827|Greene|RI|US|41.71|-71.74|
+02886|Warwick|RI|US|41.70|-71.45|
+02887|Warwick|RI|US|41.70|-71.42|
+02888|Warwick|RI|US|41.75|-71.41|
+02889|Warwick|RI|US|41.71|-71.39|
+02893|West Warwick|RI|US|41.70|-71.52|
+02801|Adamsville|RI|US|41.53|-71.28|
+02835|Jamestown|RI|US|41.52|-71.38|
+02837|Little Compton|RI|US|41.52|-71.16|
+02840|Newport|RI|US|41.49|-71.33|
+02841|Newport|RI|US|41.50|-71.30|
+02842|Middletown|RI|US|41.52|-71.27|
+02871|Portsmouth|RI|US|41.59|-71.25|
+02878|Tiverton|RI|US|41.63|-71.18|
+02802|Albion|RI|US|41.95|-71.45|
+02814|Chepachet|RI|US|41.92|-71.68|
+02815|Clayville|RI|US|41.78|-71.67|
+02823|Fiskeville|RI|US|41.73|-71.55|
+02824|Forestdale|RI|US|42.00|-71.56|
+02825|Foster|RI|US|41.78|-71.72|
+02826|Glendale|RI|US|41.98|-71.63|
+02828|Greenville|RI|US|41.87|-71.56|
+02829|Harmony|RI|US|41.88|-71.59|
+02830|Harrisville|RI|US|41.98|-71.65|
+02831|Hope|RI|US|41.75|-71.56|
+02838|Manville|RI|US|41.97|-71.47|
+02839|Mapleville|RI|US|41.94|-71.64|
+02857|North Scituate|RI|US|41.84|-71.62|
+02858|Oakland|RI|US|41.96|-71.65|
+02859|Pascoag|RI|US|41.96|-71.71|
+02860|Pawtucket|RI|US|41.87|-71.39|
+02861|Pawtucket|RI|US|41.88|-71.36|
+02862|Pawtucket|RI|US|41.86|-71.37|
+02863|Central Falls|RI|US|41.89|-71.39|
+02864|Cumberland|RI|US|41.95|-71.42|
+02865|Lincoln|RI|US|41.91|-71.43|
+02876|Slatersville|RI|US|42.00|-71.58|
+02895|Woonsocket|RI|US|41.98|-71.52|
+02896|North Smithfield|RI|US|41.97|-71.55|
+02901|Providence|RI|US|41.82|-71.41|
+02902|Providence|RI|US|41.82|-71.42|
+02903|Providence|RI|US|41.82|-71.42|
+02904|Providence|RI|US|41.85|-71.44|
+02905|Providence|RI|US|41.78|-71.40|
+02906|Providence|RI|US|41.84|-71.40|
+02907|Providence|RI|US|41.80|-71.43|
+02908|Providence|RI|US|41.84|-71.44|
+02909|Providence|RI|US|41.82|-71.44|
+02910|Cranston|RI|US|41.78|-71.44|
+02911|North Providence|RI|US|41.85|-71.47|
+02912|Providence|RI|US|41.82|-71.41|
+02914|East Providence|RI|US|41.81|-71.37|
+02915|Riverside|RI|US|41.77|-71.35|
+02916|Rumford|RI|US|41.84|-71.36|
+02917|Smithfield|RI|US|41.90|-71.52|
+02918|Providence|RI|US|41.84|-71.44|
+02919|Johnston|RI|US|41.83|-71.52|
+02920|Cranston|RI|US|41.77|-71.47|
+02921|Cranston|RI|US|41.76|-71.51|
+02940|Providence|RI|US|41.82|-71.41|
+02804|Ashaway|RI|US|41.42|-71.78|
+02807|Block Island|RI|US|41.17|-71.57|
+02808|Bradford|RI|US|41.41|-71.75|
+02812|Carolina|RI|US|41.47|-71.68|
+02813|Charlestown|RI|US|41.40|-71.66|
+02822|Exeter|RI|US|41.57|-71.61|
+02832|Hope Valley|RI|US|41.51|-71.73|
+02833|Hopkinton|RI|US|41.48|-71.77|
+02836|Kenyon|RI|US|41.45|-71.62|
+02852|North Kingstown|RI|US|41.59|-71.46|
+02873|Rockville|RI|US|41.52|-71.77|
+02874|Saunderstown|RI|US|41.51|-71.44|
+02875|Shannock|RI|US|41.46|-71.64|
+02877|Slocum|RI|US|41.53|-71.53|
+02879|Wakefield|RI|US|41.44|-71.53|
+02880|Wakefield|RI|US|41.38|-71.64|
+02881|Kingston|RI|US|41.48|-71.53|
+02882|Narragansett|RI|US|41.44|-71.46|
+02883|Peace Dale|RI|US|41.45|-71.50|
+02891|Westerly|RI|US|41.37|-71.81|
+02892|West Kingston|RI|US|41.51|-71.62|
+02894|Wood River Junction|RI|US|41.45|-71.71|
+02898|Wyoming|RI|US|41.50|-71.66|
+05443|Bristol|VT|US|44.15|-73.07|
+05456|Ferrisburgh|VT|US|44.21|-73.25|
+05469|Monkton|VT|US|44.24|-73.13|
+05472|New Haven|VT|US|44.11|-73.17|
+05473|North Ferrisburgh|VT|US|44.26|-73.21|
+05487|Starksboro|VT|US|44.23|-73.02|
+05491|Vergennes|VT|US|44.13|-73.28|
+05669|Roxbury|VT|US|44.08|-72.72|
+05734|Bridport|VT|US|43.95|-73.35|
+05740|East Middlebury|VT|US|43.97|-73.11|
+05747|Granville|VT|US|43.98|-72.82|
+05748|Hancock|VT|US|43.91|-72.91|
+05753|Middlebury|VT|US|43.99|-73.17|
+05760|Orwell|VT|US|43.78|-73.29|
+05766|Ripton|VT|US|43.99|-73.02|
+05769|Salisbury|VT|US|43.90|-73.10|
+05770|Shoreham|VT|US|43.89|-73.31|
+05778|Whiting|VT|US|43.89|-73.20|
+05152|Peru|VT|US|43.26|-72.89|
+05201|Bennington|VT|US|42.88|-73.19|
+05250|Arlington|VT|US|43.09|-73.16|
+05251|Dorset|VT|US|43.26|-73.08|
+05252|East Arlington|VT|US|43.07|-73.06|
+05253|East Dorset|VT|US|43.24|-73.01|
+05254|Manchester|VT|US|43.16|-73.07|
+05255|Manchester Center|VT|US|43.17|-73.05|
+05257|North Bennington|VT|US|42.93|-73.24|
+05260|North Pownal|VT|US|42.81|-73.25|
+05261|Pownal|VT|US|42.79|-73.22|
+05262|Shaftsbury|VT|US|42.96|-73.22|
+05340|Bondville|VT|US|43.16|-72.91|
+05350|Readsboro|VT|US|42.78|-72.96|
+05352|Stamford|VT|US|42.76|-73.07|
+05768|Rupert|VT|US|43.26|-73.22|
+05776|West Rupert|VT|US|43.26|-73.19|
+05042|East Ryegate|VT|US|44.23|-72.10|
+05046|Groton|VT|US|44.22|-72.22|
+05050|Mc Indoe Falls|VT|US|44.46|-72.14|
+05069|South Ryegate|VT|US|44.20|-72.11|
+05819|Saint Johnsbury|VT|US|44.43|-72.01|
+05821|Barnet|VT|US|44.32|-72.08|
+05828|Danville|VT|US|44.43|-72.11|
+05832|East Burke|VT|US|44.61|-71.94|
+05836|East Hardwick|VT|US|44.53|-72.30|
+05838|East Saint Johnsbury|VT|US|44.44|-71.95|
+05843|Hardwick|VT|US|44.51|-72.36|
+05848|Lower Waterford|VT|US|44.38|-71.92|
+05849|Lyndon|VT|US|44.50|-71.95|
+05850|Lyndon Center|VT|US|44.54|-72.02|
+05851|Lyndonville|VT|US|44.56|-72.07|
+05861|Passumpsic|VT|US|44.38|-72.03|
+05862|Peacham|VT|US|44.33|-72.17|
+05863|Saint Johnsbury Center|VT|US|44.46|-72.02|
+05866|Sheffield|VT|US|44.62|-72.12|
+05867|Sutton|VT|US|44.65|-72.02|
+05871|West Burke|VT|US|44.66|-71.96|
+05873|West Danville|VT|US|44.45|-72.22|
+05401|Burlington|VT|US|44.48|-73.22|
+05402|Burlington|VT|US|44.44|-73.08|
+05403|South Burlington|VT|US|44.45|-73.18|
+05404|Winooski|VT|US|44.49|-73.19|
+05405|Burlington|VT|US|44.44|-73.08|
+05406|Burlington|VT|US|44.44|-73.08|
+05407|South Burlington|VT|US|44.44|-73.08|
+05408|Burlington|VT|US|44.51|-73.25|
+05439|Colchester|VT|US|44.50|-73.17|
+05445|Charlotte|VT|US|44.31|-73.23|
+05446|Colchester|VT|US|44.54|-73.20|
+05449|Colchester|VT|US|44.54|-73.15|
+05451|Essex|VT|US|44.51|-73.05|
+05452|Essex Junction|VT|US|44.50|-73.09|
+05453|Essex Junction|VT|US|44.44|-73.08|
+05461|Hinesburg|VT|US|44.33|-73.10|
+05462|Huntington|VT|US|44.32|-73.00|
+05465|Jericho|VT|US|44.46|-72.96|
+05466|Jonesville|VT|US|44.38|-72.94|
+05468|Milton|VT|US|44.65|-73.13|
+05477|Richmond|VT|US|44.39|-72.95|
+05482|Shelburne|VT|US|44.39|-73.22|
+05489|Underhill|VT|US|44.54|-72.93|
+05490|Underhill Center|VT|US|44.50|-72.89|
+05494|Westford|VT|US|44.62|-73.01|
+05495|Williston|VT|US|44.44|-73.10|
+05824|Concord|VT|US|44.45|-71.87|
+05837|East Haven|VT|US|44.65|-71.87|
+05840|Granby|VT|US|44.68|-71.72|
+05846|Island Pond|VT|US|44.81|-71.88|
+05858|North Concord|VT|US|44.55|-71.79|
+05901|Averill|VT|US|45.00|-71.71|
+05902|Beecher Falls|VT|US|45.01|-71.49|
+05903|Canaan|VT|US|44.98|-71.56|
+05904|Gilman|VT|US|44.41|-71.72|
+05905|Guildhall|VT|US|44.69|-71.60|
+05906|Lunenburg|VT|US|44.47|-71.69|
+05907|Norton|VT|US|44.99|-71.79|
+05441|Bakersfield|VT|US|44.79|-72.77|
+05447|East Berkshire|VT|US|44.93|-72.70|
+05448|East Fairfield|VT|US|44.74|-72.88|
+05450|Enosburg Falls|VT|US|44.90|-72.79|
+05454|Fairfax|VT|US|44.69|-73.02|
+05455|Fairfield|VT|US|44.78|-73.02|
+05457|Franklin|VT|US|44.96|-72.90|
+05459|Highgate Center|VT|US|44.94|-73.02|
+05460|Highgate Springs|VT|US|44.97|-73.11|
+05470|Montgomery|VT|US|44.90|-72.64|
+05471|Montgomery Center|VT|US|44.88|-72.60|
+05476|Richford|VT|US|44.97|-72.69|
+05478|Saint Albans|VT|US|44.81|-73.09|
+05479|Saint Albans|VT|US|44.81|-73.08|
+05481|Saint Albans Bay|VT|US|44.81|-73.14|
+05483|Sheldon|VT|US|44.89|-72.95|
+05485|Sheldon Springs|VT|US|44.91|-72.98|
+05488|Swanton|VT|US|44.92|-73.12|
+05440|Alburgh|VT|US|44.60|-72.95|
+05458|Grand Isle|VT|US|44.72|-73.31|
+05463|Isle La Motte|VT|US|44.88|-73.34|
+05474|North Hero|VT|US|44.84|-73.28|
+05486|South Hero|VT|US|44.64|-73.31|
+05442|Belvidere Center|VT|US|44.72|-72.70|
+05444|Cambridge|VT|US|44.62|-72.88|
+05464|Jeffersonville|VT|US|44.64|-72.82|
+05492|Waterville|VT|US|44.71|-72.76|
+05652|Eden|VT|US|44.73|-72.59|
+05653|Eden Mills|VT|US|44.69|-72.51|
+05655|Hyde Park|VT|US|44.62|-72.59|
+05656|Johnson|VT|US|44.64|-72.67|
+05657|Lake Elmore|VT|US|44.54|-72.53|
+05661|Morrisville|VT|US|44.55|-72.60|
+05662|Moscow|VT|US|44.44|-72.72|
+05665|North Hyde Park|VT|US|44.67|-72.60|
+05672|Stowe|VT|US|44.47|-72.69|
+05680|Wolcott|VT|US|44.56|-72.48|
+05033|Bradford|VT|US|44.00|-72.14|
+05036|Brookfield|VT|US|44.03|-72.60|
+05038|Chelsea|VT|US|44.00|-72.48|
+05039|Corinth|VT|US|44.03|-72.28|
+05040|East Corinth|VT|US|44.06|-72.22|
+05041|East Randolph|VT|US|43.96|-72.55|
+05043|East Thetford|VT|US|43.81|-72.21|
+05045|Fairlee|VT|US|43.90|-72.19|
+05051|Newbury|VT|US|44.07|-72.12|
+05054|North Thetford|VT|US|43.84|-72.19|
+05058|Post Mills|VT|US|43.89|-72.27|
+05060|Randolph|VT|US|43.94|-72.67|
+05061|Randolph Center|VT|US|43.94|-72.60|
+05070|South Strafford|VT|US|43.83|-72.37|
+05072|Strafford|VT|US|43.87|-72.36|
+05074|Thetford|VT|US|44.00|-72.41|
+05075|Thetford Center|VT|US|43.81|-72.27|
+05076|Topsham|VT|US|43.80|-72.40|
+05077|Tunbridge|VT|US|43.92|-72.48|
+05079|Vershire|VT|US|43.96|-72.32|
+05081|Wells River|VT|US|44.15|-72.05|
+05083|West Fairlee|VT|US|43.92|-72.27|
+05085|West Newbury|VT|US|44.06|-72.12|
+05086|West Topsham|VT|US|44.12|-72.27|
+05675|Washington|VT|US|44.08|-72.43|
+05679|Williamstown|VT|US|44.12|-72.54|
+05820|Albany|VT|US|44.74|-72.36|
+05822|Barton|VT|US|44.74|-72.16|
+05823|Beebe Plain|VT|US|45.01|-72.14|
+05825|Coventry|VT|US|44.87|-72.26|
+05826|Craftsbury|VT|US|44.64|-72.37|
+05827|Craftsbury Common|VT|US|44.68|-72.36|
+05829|Derby|VT|US|44.95|-72.14|
+05830|Derby Line|VT|US|44.99|-72.08|
+05833|East Charleston|VT|US|44.83|-71.98|
+05839|Glover|VT|US|44.67|-72.21|
+05841|Greensboro|VT|US|44.60|-72.28|
+05842|Greensboro Bend|VT|US|44.55|-72.26|
+05845|Irasburg|VT|US|44.81|-72.28|
+05847|Lowell|VT|US|44.80|-72.45|
+05853|Morgan|VT|US|44.88|-71.97|
+05855|Newport|VT|US|44.94|-72.21|
+05857|Newport Center|VT|US|44.94|-72.30|
+05859|North Troy|VT|US|44.94|-72.43|
+05860|Orleans|VT|US|44.82|-72.10|
+05868|Troy|VT|US|44.90|-72.40|
+05872|West Charleston|VT|US|44.87|-72.05|
+05874|Westfield|VT|US|44.88|-72.44|
+05875|Barton|VT|US|44.75|-72.18|
+05701|Rutland|VT|US|43.61|-72.97|
+05702|Rutland|VT|US|43.61|-72.97|
+05730|Belmont|VT|US|43.43|-72.83|
+05731|Benson|VT|US|43.69|-73.29|
+05732|Bomoseen|VT|US|43.64|-73.21|
+05733|Brandon|VT|US|43.81|-73.09|
+05735|Castleton|VT|US|43.62|-73.17|
+05736|Center Rutland|VT|US|43.60|-73.02|
+05737|Chittenden|VT|US|43.71|-72.93|
+05738|Cuttingsville|VT|US|43.52|-72.87|
+05739|Danby|VT|US|43.36|-73.01|
+05741|East Poultney|VT|US|43.53|-73.20|
+05742|East Wallingford|VT|US|43.45|-72.88|
+05743|Fair Haven|VT|US|43.62|-73.27|
+05744|Florence|VT|US|43.71|-73.08|
+05745|Forest Dale|VT|US|43.83|-73.05|
+05750|Hydeville|VT|US|43.60|-73.25|
+05751|Killington|VT|US|43.66|-72.80|
+05757|Middletown Springs|VT|US|43.49|-73.12|
+05758|Mount Holly|VT|US|43.45|-72.80|
+05759|North Clarendon|VT|US|43.55|-72.96|
+05761|Pawlet|VT|US|43.36|-73.14|
+05762|Pittsfield|VT|US|43.77|-72.81|
+05763|Pittsford|VT|US|43.72|-73.01|
+05764|Poultney|VT|US|43.53|-73.23|
+05765|Proctor|VT|US|43.66|-73.03|
+05773|Wallingford|VT|US|43.46|-72.99|
+05774|Wells|VT|US|43.43|-73.20|
+05775|West Pawlet|VT|US|43.37|-73.23|
+05777|West Rutland|VT|US|43.58|-73.04|
+05601|Montpelier|VT|US|44.20|-72.56|
+05602|Montpelier|VT|US|44.26|-72.58|
+05603|Montpelier|VT|US|44.26|-72.58|
+05604|Montpelier|VT|US|44.26|-72.58|
+05609|Montpelier|VT|US|44.26|-72.58|
+05620|Montpelier|VT|US|44.26|-72.58|
+05633|Montpelier|VT|US|44.26|-72.58|
+05640|Adamant|VT|US|44.36|-72.50|
+05641|Barre|VT|US|44.19|-72.49|
+05647|Cabot|VT|US|44.40|-72.31|
+05648|Calais|VT|US|44.39|-72.47|
+05649|East Barre|VT|US|44.16|-72.45|
+05650|East Calais|VT|US|44.38|-72.44|
+05651|East Montpelier|VT|US|44.28|-72.49|
+05654|Graniteville|VT|US|44.15|-72.49|
+05658|Marshfield|VT|US|44.35|-72.35|
+05660|Moretown|VT|US|44.26|-72.75|
+05663|Northfield|VT|US|44.15|-72.66|
+05664|Northfield Falls|VT|US|44.17|-72.65|
+05666|North Montpelier|VT|US|44.26|-72.58|
+05667|Plainfield|VT|US|44.26|-72.42|
+05670|South Barre|VT|US|44.18|-72.50|
+05671|Waterbury|VT|US|44.34|-72.76|
+05673|Waitsfield|VT|US|44.19|-72.83|
+05674|Warren|VT|US|44.11|-72.86|
+05676|Waterbury|VT|US|44.35|-72.78|
+05677|Waterbury Center|VT|US|44.38|-72.71|
+05678|Websterville|VT|US|44.16|-72.47|
+05681|Woodbury|VT|US|44.45|-72.40|
+05682|Worcester|VT|US|44.39|-72.56|
+05101|Bellows Falls|VT|US|43.15|-72.47|
+05141|Cambridgeport|VT|US|43.15|-72.56|
+05146|Grafton|VT|US|43.16|-72.60|
+05148|Londonderry|VT|US|43.23|-72.79|
+05154|Saxtons River|VT|US|43.14|-72.51|
+05155|South Londonderry|VT|US|43.17|-72.85|
+05158|Westminster|VT|US|43.08|-72.47|
+05159|Westminster Station|VT|US|43.09|-72.46|
+05301|Brattleboro|VT|US|42.86|-72.59|
+05302|Brattleboro|VT|US|42.85|-72.56|
+05303|Brattleboro|VT|US|42.85|-72.56|
+05304|Brattleboro|VT|US|42.85|-72.56|
+05341|East Dover|VT|US|42.95|-72.78|
+05342|Jacksonville|VT|US|42.78|-72.81|
+05343|Jamaica|VT|US|43.10|-72.79|
+05344|Marlboro|VT|US|42.99|-72.72|
+05345|Newfane|VT|US|42.97|-72.68|
+05346|Putney|VT|US|43.04|-72.51|
+05351|South Newfane|VT|US|42.94|-72.73|
+05353|Townshend|VT|US|43.06|-72.67|
+05354|Vernon|VT|US|42.76|-72.51|
+05355|Wardsboro|VT|US|43.03|-72.81|
+05356|West Dover|VT|US|42.95|-72.87|
+05357|West Dummerston|VT|US|42.93|-72.62|
+05358|West Halifax|VT|US|42.78|-72.75|
+05359|West Townshend|VT|US|43.13|-72.72|
+05360|West Wardsboro|VT|US|43.05|-72.88|
+05361|Whitingham|VT|US|42.79|-72.89|
+05362|Williamsville|VT|US|42.94|-72.66|
+05363|Wilmington|VT|US|42.88|-72.86|
+05001|White River Junction|VT|US|43.67|-72.38|
+05009|White River Junction|VT|US|43.65|-72.32|
+05030|Ascutney|VT|US|43.41|-72.43|
+05031|Barnard|VT|US|43.73|-72.62|
+05032|Bethel|VT|US|43.82|-72.65|
+05034|Bridgewater|VT|US|43.58|-72.65|
+05035|Bridgewater Corners|VT|US|43.60|-72.68|
+05037|Brownsville|VT|US|43.46|-72.49|
+05047|Hartford|VT|US|43.67|-72.36|
+05048|Hartland|VT|US|43.57|-72.41|
+05049|Hartland Four Corners|VT|US|43.55|-72.42|
+05052|North Hartland|VT|US|43.60|-72.35|
+05053|North Pomfret|VT|US|43.72|-72.49|
+05055|Norwich|VT|US|43.74|-72.30|
+05056|Plymouth|VT|US|43.50|-72.71|
+05059|Quechee|VT|US|43.65|-72.42|
+05062|Reading|VT|US|43.48|-72.57|
+05065|Sharon|VT|US|43.77|-72.42|
+05067|South Pomfret|VT|US|43.68|-72.53|
+05068|South Royalton|VT|US|43.81|-72.52|
+05071|South Woodstock|VT|US|43.56|-72.54|
+05073|Taftsville|VT|US|43.63|-72.49|
+05084|West Hartford|VT|US|43.71|-72.42|
+05088|Wilder|VT|US|43.67|-72.31|
+05089|Windsor|VT|US|43.48|-72.41|
+05091|Woodstock|VT|US|43.62|-72.54|
+05142|Cavendish|VT|US|43.38|-72.61|
+05143|Chester|VT|US|43.28|-72.60|
+05149|Ludlow|VT|US|43.39|-72.70|
+05150|North Springfield|VT|US|43.34|-72.53|
+05151|Perkinsville|VT|US|43.39|-72.50|
+05153|Proctorsville|VT|US|43.38|-72.64|
+05156|Springfield|VT|US|43.30|-72.48|
+05161|Weston|VT|US|43.29|-72.79|
+05746|Gaysville|VT|US|43.78|-72.70|
+05767|Rochester|VT|US|43.88|-72.82|
+05772|Stockbridge|VT|US|43.77|-72.78|

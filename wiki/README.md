@@ -87,6 +87,10 @@ site is: a change here never makes an installed app reload.
   needs its name in each `languages/<language>/ui.json` too.
 - On a phone and on the full screen the list takes the map's place with the club's own switch
   (`view-switch.tsx`). The map stays behind it, unseen, since the list is what is in its view.
+- A town, a county, a national park or an American zip code in the search takes the map there, with
+  everything around it (`where.ts`), not only who is in that town. They are looked up in
+  `public/towns/`, one small file for each first letter, which `towns/make.mjs` writes from GeoNames
+  (CC BY 4.0, credited beside the map). What is typed goes to no other site.
 - An organization's page lists what is next on the calendar of its own website, as `data/events.json`
   has it. `node wiki/events/read.mjs` writes that file: it asks each calendar of `events/feeds.json`
   (Google, Squarespace, WordPress, .ics, or what a page tells search engines) once. `only` there marks

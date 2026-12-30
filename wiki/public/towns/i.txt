@@ -1,0 +1,1945 @@
+i amsterdami|Amsterdam||NL|52.37|4.89|741636
+i billin|I‘billīn||IL|32.82|35.19|13634
+i cchang|Yichang||CN|30.71|111.28|1350150
+i cchun|Yichun||CN|27.83|114.40|1045952
+i chang|Yichang||CN|30.71|111.28|1350150
+i chang hsien|Yichang||CN|30.71|111.28|1350150
+i chang shih|Yichang||CN|30.71|111.28|1350150
+i cheng chen|Yixing||CN|31.36|119.82|1285785
+i chou|Linyi||CN|35.06|118.34|2743843
+i chun|Yichun||CN|27.83|114.40|1045952
+i chun chen|Yichun||CN|27.83|114.40|1045952
+i chun hsien|Yichun||CN|27.83|114.40|1045952
+i fang shi|Weifang||CN|36.71|119.10|9386705
+i hng chhi|Weifang||CN|36.71|119.10|9386705
+i hsien|Zaozhuang||CN|34.86|117.55|3855601
+i hsing|Yixing||CN|31.36|119.82|1285785
+i hsing cheng|Yixing||CN|31.36|119.82|1285785
+i hsing hsien|Yixing||CN|31.36|119.82|1285785
+i n gall|I-n-Gall||NE|16.79|6.93|10609
+i n tillit|I-n-Tillit||ML|15.55|-0.46|22100
+i pin|Yibin||CN|28.76|104.64|836340
+i pin hsien|Yibin||CN|28.76|104.64|836340
+i pin shih|Yibin||CN|28.76|104.64|836340
+i shui|Yishui||CN|35.78|118.63|1007100
+i shui hsien|Yishui||CN|35.78|118.63|1007100
+i wu|Yiwu||CN|29.32|120.08|1481384
+i wu hsien|Yiwu||CN|29.32|120.08|1481384
+i yang|Heshan||CN|28.57|112.35|1249807
+i yang cheng|Heshan||CN|28.57|112.35|1249807
+i yang hsien|Heshan||CN|28.57|112.35|1249807
+i yang shih|Heshan||CN|28.57|112.35|1249807
+i yeng|Heshan||CN|28.57|112.35|1249807
+i zaz|I‘zāz||SY|36.59|37.05|66138
+ia lo sak leng|Jerusalem||IL|31.77|35.22|971800
+ia lo sat leng|Jerusalem||IL|31.77|35.22|971800
+iacanga|Iacanga||BR|-21.89|-49.02|10437
+iacarta|Jakarta||ID|-6.21|106.85|8540121
+iaciara|Iaciara||BR|-14.10|-46.63|14082
+iacri|Iacri||BR|-21.86|-50.69|6131
+iacsoniapolis|Jacksonville|FL|US|30.33|-81.66|1009833
+iacsonvilla|Jacksonville|FL|US|30.33|-81.66|1009833
+iacu|Iaçu||BR|-12.77|-40.21|24607
+iaeger|Iaeger|WV|US|37.46|-81.81|275
+iago|Iago|TX|US|29.28|-95.96|161
+iaipura|Jaipur||IN|26.92|75.79|3046163
+ialibu|Ialibu||PG|-6.28|143.99|6915
+ialoveni|Ialoveni||MD|46.94|28.78|14915
+ialysos|Ialysós||GR|36.41|28.16|12717
+iam siaⁿ chhi|Yancheng||CN|33.36|120.16|1615717
+ian tai chhi|Yantai||CN|37.48|121.44|7102100
+ianca|Ianca||RO|45.13|27.45|11209
+iangoni|Yangon||MM|16.81|96.16|4477638
+iapala|Iapala||MZ|-15.03|38.04|20146
+iapu|Iapu||BR|-19.44|-42.22|12030
+iaras|Iaras||BR|-22.87|-49.16|8010
+iargara|Iargara||MD|46.43|28.43|5600
+iaroslavia|Yaroslavl||RU|57.63|39.87|608722
+iaroslavl|Yaroslavl||RU|57.63|39.87|608722
+iaroslavli|Yaroslavl||RU|57.63|39.87|608722
+iarusaileim|Jerusalem||IL|31.77|35.22|971800
+iasi|Iaşi||RO|47.17|27.60|378954
+iatan|Iatan|MO|US|39.48|-94.98|47
+iati|Iati||BR|-9.05|-36.85|17605
+iaunde|Yaoundé||CM|3.87|11.52|1299369
+iawar|Iāwar||IN|23.01|76.50|8206
+iba|Iba||PH|15.33|119.98|26935
+ibaan|Ibaan||PH|13.82|121.13|9430
+ibabang tayuman|Ibabang Tayuman||PH|13.40|122.52|5276
+ibadan|Ibadan||NG|7.38|3.91|3649000
+ibadan shaary|Ibadan||NG|7.38|3.91|3649000
+ibadana|Ibadan||NG|7.38|3.91|3649000
+ibadanas|Ibadan||NG|7.38|3.91|3649000
+ibadano|Ibadan||NG|7.38|3.91|3649000
+ibage|Ibagué||CO|4.44|-75.20|529635
+ibageh|Ibagué||CO|4.44|-75.20|529635
+ibagu|Ibagué||CO|4.44|-75.20|529635
+ibague|Ibagué||CO|4.44|-75.20|529635
+ibagve|Ibagué||CO|4.44|-75.20|529635
+ibaiti|Ibaiti||BR|-23.85|-50.19|31644
+ibanda|Ibanda||UG|-0.13|30.50|117700
+ibapah|Ibapah|UT|US|40.04|-113.99|
+ibara|Ibara||JP|34.60|133.47|41460
+ibaraki|Ibaraki||JP|34.82|135.57|287730
+ibaretama|Ibaretama||BR|-4.82|-38.82|13369
+ibarra|Ibarra||EC|0.35|-78.12|221149
+ibarreta|Ibarreta||AR|-25.21|-59.86|8687
+ibas|Ibb||YE|13.97|44.18|771514
+ibate|Ibaté||BR|-21.95|-48.00|32178
+ibateguara|Ibateguara||BR|-8.97|-35.94|13731
+ibatiba|Ibatiba||BR|-20.23|-41.51|25380
+ibb|Ibb||YE|13.97|44.18|771514
+ibba|Ibb||YE|13.97|44.18|771514
+ibbenbueren|Ibbenbueren||DE|52.28|7.71|50577
+ibbu|Ibb||YE|13.97|44.18|771514
+ibema|Ibema||BR|-25.12|-53.01|6218
+ibenga|Ibenga||ZM|-13.37|28.43|14056
+iberia|Iberia|MO|US|38.09|-92.29|743
+iberia|Iberia|OH|US|40.67|-82.84|452
+iberia parish|Iberia Parish|LA|US|29.51|-91.84|73240
+ibertioga|Ibertioga||BR|-21.43|-43.96|5198
+iberville parish|Iberville Parish|LA|US|30.26|-91.35|33387
+ibeto|Ibeto||NG|10.49|5.15|15565
+ibeu|Ibb||YE|13.97|44.18|771514
+ibhayi|Gqeberha||ZA|-33.96|25.61|1050078
+ibi|Ibi||ES|38.63|-0.57|24113
+ibi|Ibi||JP|35.48|136.57|19529
+ibi|Ibi||NG|8.18|9.74|22757
+ibia|Ibiá||BR|-19.48|-46.54|22229
+ibiai|Ibiaí||BR|-16.86|-44.91|6286
+ibiapina|Ibiapina||BR|-3.92|-40.89|23965
+ibiara|Ibiara||BR|-7.50|-38.40|5631
+ibiassuce|Ibiassucê||BR|-14.26|-42.26|9031
+ibicarai|Ibicaraí||BR|-14.87|-39.59|21378
+ibicoara|Ibicoara||BR|-13.41|-41.29|19786
+ibicui|Ibicuí||BR|-14.84|-39.99|16230
+ibicuitinga|Ibicuitinga||BR|-4.97|-38.64|12629
+ibillin|I‘billīn||IL|32.82|35.19|13634
+ibimirim|Ibimirim||BR|-8.54|-37.69|28825
+ibin|Yibin||CN|28.76|104.64|836340
+ibin si|Yibin||CN|28.76|104.64|836340
+ibipeba|Ibipeba||BR|-11.64|-42.01|18319
+ibipitanga|Ibipitanga||BR|-12.88|-42.49|14947
+ibipora|Ibiporã||BR|-23.27|-51.05|51603
+ibira|Ibirá||BR|-21.08|-49.24|11690
+ibiracatu|Ibiracatu||BR|-15.66|-44.16|5081
+ibiraci|Ibiraci||BR|-20.46|-47.12|10948
+ibiracu|Ibiraçu||BR|-19.83|-40.37|11723
+ibiraiaras|Ibiraiaras||BR|-28.37|-51.64|6776
+ibirajuba|Ibirajuba||BR|-8.58|-36.18|7344
+ibirama|Ibirama||BR|-27.06|-49.52|19862
+ibirapitanga|Ibirapitanga||BR|-14.16|-39.37|23404
+ibirapua|Ibirapuã||BR|-17.69|-40.11|8896
+ibirarema|Ibirarema||BR|-22.82|-50.07|6385
+ibirataia|Ibirataia||BR|-14.07|-39.64|14882
+ibirite|Ibirité||BR|-20.02|-44.06|179582
+ibiruba|Ibirubá||BR|-28.63|-53.09|21583
+ibitiara|Ibitiara||BR|-12.65|-42.22|16403
+ibitinga|Ibitinga||BR|-21.76|-48.83|60600
+ibitirama|Ibitirama||BR|-20.54|-41.67|9520
+ibitita|Ibititá||BR|-11.55|-41.98|17080
+ibiuna|Ibiúna||BR|-23.66|-47.22|75605
+ibiza|Ibiza||ES|38.91|1.43|49727
+ibloemfontein|Bloemfontein||ZA|-29.12|26.21|556637
+ibnat|Ibnat||ET|12.13|38.05|27000
+ibo|Ibo||MZ|-12.34|40.59|5701
+iboguhe|Iboguhé||CI|6.55|-6.84|7280
+ibotirama|Ibotirama||BR|-12.19|-43.22|27003
+ibra|Ibrā’||OM|22.69|58.53|25265
+ibradi|İbradı||TR|37.10|31.60|8883
+ibrahimpatan|Ibrāhīmpatan||IN|17.20|78.65|12349
+ibrahimpatnam|Ibrāhīmpatnam||IN|16.58|80.51|29432
+ibrahimpur|Ibrāhīmpur||IN|28.78|77.18|10614
+ibrany|Ibrány||HU|48.12|21.71|6880
+ibresi|Ibresi||RU|55.30|47.04|9113
+ibri|‘Ibrī||OM|23.23|56.52|163473
+ibshaway|Ibshawāy||EG|29.36|30.68|86186
+ibstock|Ibstock||GB|52.69|-1.40|5650
+ibusuki|Ibusuki||JP|31.23|130.65|39011
+ica|Ica||PE|-14.08|-75.73|282407
+ican|Yichang||CN|30.71|111.28|1350150
+icapui|Icapuí||BR|-4.71|-37.36|21433
+icara|Içara||BR|-28.71|-49.30|57247
+icarai de minas|Icaraí de Minas||BR|-16.22|-44.90|10677
+icaraima|Icaraíma||BR|-23.40|-53.61|8991
+icard|Icard|NC|US|35.73|-81.47|2664
+icatu|Icatu||BR|-2.78|-44.07|27269
+icchannur|Icchannūr||IN|11.36|75.78|40697
+icel|Mersin||TR|36.81|34.64|537842
+icem|Icém||BR|-20.34|-49.20|7819
+ich hau|Ich Hau||VN|18.45|105.85|7538
+ichalkaranji|Ichalkaranji||IN|16.69|74.46|287353
+ichan|Yichang||CN|30.71|111.28|1350150
+ichang|Yichang||CN|30.71|111.28|1350150
+ichang si|Yichang||CN|30.71|111.28|1350150
+ichchapuram|Ichchāpuram||IN|19.11|84.69|36493
+ichchhapor|Ichchhapor||IN|21.19|72.74|12097
+ichenhausen|Ichenhausen||DE|48.37|10.31|8499
+icheon si|Icheon-si||KR|37.28|127.44|196230
+icheu|Icheu||NG|7.71|6.77|14704
+ichhawar|Ichhāwar||IN|23.03|77.02|15221
+ichiba|Ichiba||JP|35.55|137.90|6426
+ichihara|Ichihara||JP|35.52|140.08|283531
+ichikai|Ichikai||JP|36.54|140.10|11262
+ichikawa|Ichikawa||JP|35.73|139.91|496676
+ichikawadaimon|Ichikawadaimon||JP|35.57|138.50|14700
+ichikikushikino|Ichikikushikino||JP|31.73|130.29|30551
+ichinohe|Ichinohe||JP|40.22|141.29|12053
+ichinomiya|Ichinomiya||JP|35.30|136.80|380073
+ichinomiya|Ichinomiya||JP|35.37|140.38|12494
+ichinoseki|Ichinoseki||JP|38.92|141.13|114476
+ichki|Ichki||UA|45.34|34.92|10410
+ichnia|Ichnia||UA|50.86|32.39|10390
+ichora|Ichora||IN|19.43|78.45|12358
+ichow|Linyi||CN|35.06|118.34|2743843
+ichowfu|Linyi||CN|35.06|118.34|2743843
+ichtegem|Ichtegem||BE|51.10|3.02|13582
+ichu|Ichu||BR|-11.75|-39.19|6190
+ichun|Yichun||CN|27.83|114.40|1045952
+ichun si|Yichun||CN|27.83|114.40|1045952
+ickenham|Ickenham||GB|51.56|-0.44|13600
+ickesburg|Ickesburg|PA|US|40.46|-77.35|
+icmeler|İçmeler||TR|36.80|28.23|9604
+ico|Icó||BR|-6.40|-38.86|68303
+icod de los vinos|Icod de los Vinos||ES|28.37|-16.71|24024
+iconha|Iconha||BR|-20.79|-40.81|12326
+iconio|Konya||TR|37.87|32.48|1433861
+iconium|Konya||TR|37.87|32.48|1433861
+icononzo|Icononzo||CO|4.18|-74.53|10801
+icosium|Algiers||DZ|36.73|3.09|2364230
+icupakan|Isfahan||IR|32.65|51.67|1547164
+icututkart|Stuttgart||DE|48.78|9.18|612663
+ida|Ida|AR|US|35.59|-91.93|
+ida|Ida|LA|US|33.00|-93.89|215
+ida|Ida|MI|US|41.91|-83.57|
+ida county|Ida County|IA|US|42.39|-95.51|7005
+ida grove|Ida Grove|IA|US|42.34|-95.47|2122
+idabel|Idabel|OK|US|33.90|-94.83|7007
+idaga hamus|Idaga Hamus||ET|14.19|39.56|25400
+idah|Idah||NG|7.11|6.74|68703
+idaho city|Idaho City|ID|US|43.83|-115.83|474
+idaho county|Idaho County|ID|US|45.84|-115.47|16541
+idaho falls|Idaho Falls|ID|US|43.47|-112.03|59184
+idaho springs|Idaho Springs|CO|US|39.74|-105.51|1728
+idaiyarpalaiyam|Idaiyarpālaiyam||IN|11.04|76.92|83908
+idalia|Idalia|CO|US|39.70|-102.29|88
+idalou|Idalou|TX|US|33.67|-101.68|2337
+idamay|Idamay|WV|US|39.50|-80.26|611
+idangansalai|Idangansālai||IN|11.63|77.99|33245
+idanha|Idanha|OR|US|44.70|-122.08|134
+idanre|Idanre||NG|7.11|5.12|86468
+idappadi|Idappadi||IN|11.59|77.84|54823
+idar|Idar||IN|23.84|73.00|42306
+idar oberstein|Idar-Oberstein||DE|49.71|7.31|29158
+idaura|Indore||IN|22.72|75.83|1994397
+idaville|Idaville|IN|US|40.76|-86.65|461
+idaville|Idaville|PA|US|40.01|-77.20|177
+idaville|Idaville|OR|US|45.51|-123.87|337
+ide|Ide||JP|34.80|135.81|7661
+ideal|Ideal|GA|US|32.37|-84.19|459
+ideal|Ideal|SD|US|43.54|-99.92|
+ider|Ider|AL|US|34.71|-85.68|716
+idhna|Idhnā||PS|31.56|34.97|18727
+idianapolisa|Indianapolis|IN|US|39.77|-86.16|887642
+idigarai|Idigarai||IN|11.12|76.97|8686
+idil|İdil||TR|37.33|41.89|22960
+idinburg|Edinburgh||GB|55.95|-3.20|514990
+idiofa|Idiofa||CD|-4.97|19.59|87882
+idiroko|Idiroko||NG|6.63|2.75|7487
+idku|Idkū||EG|31.31|30.30|177152
+idledale|Idledale|CO|US|39.67|-105.24|252
+idlewild|Idlewild|TN|US|36.03|-88.81|
+idlewild|Idlewild|MI|US|43.89|-85.80|
+idlewild|Idlewild|CA|US|35.81|-118.67|43
+idlewood|Idlewood|MD|US|39.37|-76.59|2495
+idleyld park|Idleyld Park|OR|US|43.32|-123.02|
+idlib|Idlib||SY|35.93|36.63|128840
+idodoma|Dodoma||TZ|-6.17|35.74|765179
+idri|Idrī||LY|27.45|13.05|4696
+idrija|Idrija||SI|46.00|14.03|5955
+idrinskoye|Idrinskoye||RU|54.37|92.14|5498
+idritsa|Idritsa||RU|56.33|28.89|5623
+idstein|Idstein||DE|50.22|8.27|25736
+idukki|Idukki||IN|9.85|76.97|11248
+iduvay|Iduvāy||IN|11.08|77.29|8006
+idyllwild|Idyllwild|CA|US|33.74|-116.72|3583
+idyllwild pine cove|Idyllwild-Pine Cove|CA|US|33.74|-116.73|3874
+idylwood|Idylwood|VA|US|38.90|-77.21|17288
+iebous|Jerusalem||IL|31.77|35.22|971800
+iebus|Jerusalem||IL|31.77|35.22|971800
+iedda|Jeddah||SA|21.49|39.19|4697000
+ielmo marinho|Ielmo Marinho||BR|-5.82|-35.55|11615
+ieng dai|Yantai||CN|37.48|121.44|7102100
+iepe|Iepê||BR|-22.66|-51.08|7619
+ieper|Ieper||BE|50.85|2.89|35089
+ierapetra|Ierápetra||GR|35.01|25.74|12355
+ierevan|Yerevan||AM|40.18|44.51|1144700
+iernut|Iernut||RO|46.45|24.25|9343
+ierosolyma|Jerusalem||IL|31.77|35.22|971800
+ierousalem|Jerusalem||IL|31.77|35.22|971800
+ierousalimu|Jerusalem||IL|31.77|35.22|971800
+ierusalem|Jerusalem||IL|31.77|35.22|971800
+ierusalema|Jerusalem||IL|31.77|35.22|971800
+ierusalim|Jerusalem||IL|31.77|35.22|971800
+ierusalimi|Jerusalem||IL|31.77|35.22|971800
+iesolo|Iesolo||IT|45.53|12.64|7875
+ifakara|Ifakara||TZ|-8.13|36.68|205843
+ifaki|Ifaki||NG|7.79|5.25|9185
+ifanadiana|Ifanadiana||MG|-21.30|47.63|16607
+ifatsy|Ifatsy||MG|-22.40|47.75|15000
+ifo|Ifo||NG|6.81|3.20|88272
+ifon|Ifon||NG|6.93|5.77|7623
+ifrane|Ifrane||MA|31.70|-6.35|13000
+ifrane|Ifrane||MA|33.53|-5.11|73782
+ifs|Ifs||FR|49.14|-0.35|9617
+ig|Ig||SI|45.96|14.53|2262
+iga|Iga||JP|34.76|136.13|88895
+igabi|Igabi||NG|10.81|7.71|8840
+igaci|Igaci||BR|-9.54|-36.63|25613
+iganga|Iganga||UG|0.61|33.47|65500
+igangan|Igangan||NG|7.68|3.18|36447
+igapora|Igaporã||BR|-13.77|-42.71|15650
+igaracu do tiete|Igaraçu do Tietê||BR|-22.51|-48.56|23106
+igaracy|Igaracy||BR|-7.18|-38.15|5648
+igarapava|Igarapava||BR|-20.04|-47.75|26212
+igarape|Igarapé||BR|-20.07|-44.30|45847
+igarape acu|Igarapé-Açu||BR|-1.13|-47.62|35797
+igarape do meio|Igarapé do Meio||BR|-3.64|-45.19|13974
+igarape grande|Igarapé Grande||BR|-4.66|-44.86|10231
+igarape miri|Igarapé Miri||BR|-1.98|-48.96|64831
+igarassu|Igarassu||BR|-7.83|-34.91|123017
+igarata|Igaratá||BR|-23.20|-46.16|10605
+igaratinga|Igaratinga||BR|-19.96|-44.71|10830
+igarka|Igarka||RU|67.47|86.60|7470
+igarra|Igarra||NG|7.29|6.10|14647
+igatpuri|Igatpuri||IN|19.70|73.56|35461
+igbara odo|Igbara-Odo||NG|7.50|5.06|74121
+igbessa|Igbessa||NG|6.53|3.13|5619
+igbeti|Igbeti||NG|8.75|4.13|24690
+igbo ora|Igbo-Ora||NG|7.43|3.29|92719
+igbo ukwu|Igbo-Ukwu||NG|6.02|7.02|75224
+igboho|Igboho||NG|8.84|3.76|136764
+igbor|Igbor||NG|7.45|8.61|17666
+igdir|Iğdır||TR|39.92|44.05|101700
+igede ekiti|Igede-Ekiti||NG|7.67|5.13|87282
+igersheim|Igersheim||DE|49.49|9.82|5700
+ighiu|Ighiu||RO|46.15|23.52|6294
+ighram|Ighram||DZ|36.46|4.51|15030
+ighram laalam|Ighram Laalam||MA|32.52|-6.15|9467
+igis|Igis||CH|46.95|9.57|6828
+igiugig|Igiugig|AK|US|59.33|-155.89|50
+iglas|Iglās||IN|27.71|77.94|13746
+iglesias|Iglesias||IT|39.31|8.54|22659
+iglino|Iglino||RU|54.83|56.41|13958
+ignacio|Ignacio|CO|US|37.12|-107.63|720
+ignacio zaragoza|Ignacio Zaragoza||MX|19.29|-97.92|6916
+ignalina|Ignalina||LT|55.34|26.16|5106
+igny|Igny||FR|48.74|2.22|9968
+igo|Igo|CA|US|40.51|-122.54|
+igoli|Johannesburg||ZA|-26.20|28.04|9418183
+igoumenitsa|Igoumenítsa||GR|39.50|20.27|9496
+igpit|Igpit||PH|8.51|124.59|5753
+igra|Igra||RU|57.55|53.05|22033
+igrapiuna|Igrapiúna||BR|-13.83|-39.14|13091
+igreja|Igreja||CV|15.03|-24.33|4084
+igreja nova|Igreja Nova||BR|-10.13|-36.66|21372
+igrejinha|Igrejinha||BR|-29.57|-50.79|32808
+igrim|Igrim||RU|63.19|64.42|9545
+iguaba grande|Iguaba Grande||BR|-22.84|-42.23|29577
+iguai|Iguaí||BR|-14.76|-40.09|26963
+iguala de la independencia|Iguala de la Independencia||MX|18.34|-99.54|118468
+igualada|Igualada||ES|41.58|1.62|38918
+iguape|Iguape||BR|-24.71|-47.56|30989
+iguaraci|Iguaraci||BR|-7.84|-37.52|11081
+iguaracu|Iguaraçu||BR|-23.20|-51.83|5338
+iguatama|Iguatama||BR|-20.17|-45.71|6826
+iguatemi|Iguatemi||BR|-23.68|-54.56|13808
+iguatemi|Iguatemi||BR|-23.61|-46.43|149700
+iguatu|Iguatu||BR|-6.36|-39.30|98064
+igugunu|Igugunu||TZ|-4.57|34.63|22810
+igunga|Igunga||TZ|-4.28|33.88|45000
+igurubi|Igurubi||TZ|-4.00|33.70|10083
+igurusi|Igurusi||TZ|-8.85|33.85|25000
+igusa|Igusa||JP|35.97|139.47|19378
+ihanoveri|Hannover||DE|52.37|9.73|515140
+iharana|Iharan̈a||MG|-13.35|50.00|23349
+ihiala|Ihiala||NG|5.85|6.86|83265
+ihing|Yixing||CN|31.36|119.82|1285785
+ihlen|Ihlen|MN|US|43.91|-96.37|61
+ihnasiyah|Ihnāsīyah||EG|29.09|31.02|64058
+ihnasya al madinah|Ihnāsyā al Madīnah||EG|29.09|30.94|68976
+iho|Iho||NG|5.58|7.10|7776
+ihosy|Ihosy||MG|-22.40|46.13|41892
+ihringen|Ihringen||DE|48.04|7.65|5833
+ihringshausen|Ihringshausen||DE|51.35|9.53|6264
+ihsaniye|İhsaniye||TR|39.03|30.42|5767
+ihsaniye|İhsaniye||TR|40.69|29.83|9186
+ihtiman|Ihtiman||BG|42.44|23.82|14154
+ii|Ii||FI|65.32|25.37|9800
+iida|Iida||JP|35.52|137.82|101536
+iijima|Iijima||JP|35.67|137.93|9446
+iijima|Iijima||JP|36.09|136.36|18965
+iisalmi|Iisalmi||FI|63.56|27.19|20330
+iitomi|Iitomi||JP|35.43|138.43|10663
+iitti|Iitti||FI|60.89|26.34|6410
+iiyama|Iiyama||JP|36.85|138.37|20118
+iizakamachi|Iizakamachi||JP|37.83|140.45|5977
+iizuka|Iizuka||JP|33.64|130.69|126364
+ij|Īj||IR|29.02|54.25|6246
+ijaci|Ijaci||BR|-21.17|-44.93|7003
+ijaji|Ījajī||ET|9.00|37.32|12533
+ijamira|İzmir||TR|38.41|27.14|2938292
+ijamsville|Ijamsville|MD|US|39.36|-77.32|
+ijan|Heshan||CN|28.57|112.35|1249807
+ijara|Ijara||KE|-1.60|40.51|11792
+ijebseukeu|Izhevsk||RU|56.85|53.20|648213
+ijebu ife|Ijebu-Ife||NG|6.78|4.03|5733
+ijebu igbo|Ijebu-Igbo||NG|6.97|4.00|109261
+ijebu jesa|Ijebu-Jesa||NG|7.68|4.82|51730
+ijebu ode|Ijebu Ode||NG|6.82|3.92|360000
+ijefusuku|Izhevsk||RU|56.85|53.20|648213
+ijero ekiti|Ijero-Ekiti||NG|7.82|5.07|167632
+ijerusalem|Jerusalem||IL|31.77|35.22|971800
+ijevan|Ijevan||AM|40.88|45.15|19500
+ijevsk|Izhevsk||RU|56.85|53.20|648213
+ijhebhaska|Izhevsk||RU|56.85|53.20|648213
+ijhevasaka|Izhevsk||RU|56.85|53.20|648213
+ijhevaska|Izhevsk||RU|56.85|53.20|648213
+ijiegwu maa clan|Ijiegwu maa clan||NG|6.82|8.87|7000
+ijmuiden|IJmuiden||NL|52.46|4.61|31925
+ijohannesburg|Johannesburg||ZA|-26.20|28.04|9418183
+ijok|Ijok||MY|3.32|101.40|100899
+ijoko|Ijoko||NG|6.74|3.26|16529
+ijsselmuiden|IJsselmuiden||NL|52.56|5.93|12670
+ijsselstein|IJsselstein||NL|52.02|5.04|33886
+ijui|Ijuí||BR|-28.39|-53.91|84780
+ijuin|Ijūin||JP|31.62|130.40|25217
+ijuw|Ijuw||NR|-0.52|166.96|180
+ikaalinen|Ikaalinen||FI|61.77|23.07|6713
+ikalamavony|Ikalamavony||MG|-21.15|46.58|15601
+ikampala|Kampala||UG|0.32|32.58|1680600
+ikang|Ikang||NG|4.79|8.53|13305
+ikapa|Cape Town||ZA|-33.93|18.42|4772846
+ikare|Ikare||NG|7.53|5.75|465000
+ikaruga|Ikaruga||JP|34.83|134.58|33477
+ikast|Ikast||DK|56.14|9.16|14692
+ikatagoshi|Ikatagoshi||JP|33.50|132.34|8397
+ikauna|Ikauna||IN|27.53|81.97|14217
+ikeda|Ikeda||JP|36.42|137.88|9793
+ikeda|Ikeda||JP|34.82|135.43|104993
+ikeda|Ikeda||JP|42.92|143.45|6933
+ikedacho|Ikedachō||JP|34.03|133.81|23605
+ikeja|Ikeja||NG|6.60|3.34|313196
+ikem|Ikem||NG|6.78|7.71|7282
+ikeno|Ikeno||JP|35.43|136.58|23360
+ikere ekiti|Ikere-Ekiti||NG|7.50|5.23|103054
+ikes fork|Ikes Fork|WV|US|37.52|-81.80|
+iki|Iki||JP|33.78|129.72|30352
+ikire|Ikire||NG|7.37|4.19|222160
+ikirun|Ikirun||NG|7.91|4.67|134240
+ikizce|İkizce||TR|41.06|37.08|10743
+iklehra|Iklehra||IN|23.15|76.39|8969
+ikom|Ikom||NG|5.97|8.71|79103
+ikoma|Ikoma||JP|34.68|135.70|120741
+ikongo|Ikongo||MG|-21.88|47.43|38851
+ikoni|Ikoni||KM|-11.74|43.24|5474
+ikonio|Konya||TR|37.87|32.48|1433861
+ikonion|Konya||TR|37.87|32.48|1433861
+ikoniow|Konya||TR|37.87|32.48|1433861
+ikorodu|Ebute Ikorodu||NG|6.60|3.49|535619
+ikot ekpene|Ikot Ekpene||NG|5.18|7.71|254806
+ikovka|Ikovka||RU|55.61|64.94|5243
+ikryanoye|Ikryanoye||RU|46.09|47.73|9880
+iksal|Iksāl||IL|32.68|35.32|14784
+iksan|Iksan||KR|35.94|126.95|307000
+ikskile|Ikšķile||LV|56.83|24.50|7448
+ikungi|Ikungi||TZ|-5.13|34.77|19692
+ikwiriri|Ikwiriri||TZ|-7.96|38.97|45000
+il|Il||KE|-2.10|36.79|7812
+il cairo|Cairo||EG|30.06|31.25|9606916
+ila|Ila|GA|US|34.17|-83.29|341
+ila orangun|Ila Orangun||NG|8.02|4.90|179192
+ilabaya|Ilabaya||PE|-17.42|-70.51|9492
+ilagan|Ilagan||PH|17.15|121.89|164020
+ilahabad|Prayagraj||IN|25.44|81.84|1073438
+ilahabada|Prayagraj||IN|25.44|81.84|1073438
+ilaiyankudi|Ilaiyankudi||IN|9.63|78.62|24767
+ilakno|Lucknow||IN|26.84|80.92|2472011
+ilam|Īlām||IR|33.64|46.42|140940
+ilam|Ilām||NP|26.91|87.93|17491
+ilampillai|Ilampillai||IN|11.61|78.01|11797
+ilanji|Ilanji||IN|8.96|77.28|10282
+ilanskiy|Ilanskiy||RU|56.24|96.07|16668
+ilantan|London||GB|51.51|-0.13|8961989
+ilare|Ilare||NG|7.35|5.11|7685
+ilaro|Ilaro||NG|6.89|3.01|46999
+ilava|Ilava||SK|49.00|18.24|5411
+ilave|Ilave||PE|-16.08|-69.67|22200
+ilawa|Iława||PL|53.60|19.57|32557
+ilbav|Lviv||UA|49.84|24.02|986000
+ilchester|Ilchester|MD|US|39.23|-76.79|23476
+ile de lameque|Île-de-Lamèque|NB|CA|47.85|-64.60|5627
+ile ife|Ile-Ife||NG|7.48|4.56|560000
+ilebo|Ilebo||CD|-4.33|20.59|117245
+ilek|Ilek||RU|51.53|53.38|9898
+ilembula|Ilembula||TZ|-8.90|34.58|18870
+ilesa|Ilesa||NG|7.63|4.74|325000
+ileubideu|Irbid||JO|32.56|35.85|569068
+ileukucheukeu|Irkutsk||RU|52.30|104.29|623869
+ilfeld|Ilfeld|NM|US|35.42|-105.56|
+ilford|Ilford||GB|51.56|0.07|168168
+ilfracombe|Ilfracombe||GB|51.21|-4.11|11042
+ilgaz|Ilgaz||TR|40.93|33.63|12963
+ilgin|Ilgın||TR|38.28|31.91|27423
+ilha comprida|Ilha Comprida||BR|-24.74|-47.54|13419
+ilha das flores|Ilha das Flores||BR|-10.44|-36.54|8321
+ilha de itamaraca|Ilha de Itamaracá||BR|-7.75|-34.83|24540
+ilha grande|Ilha Grande||BR|-2.85|-41.82|9274
+ilha solteira|Ilha Solteira||BR|-20.43|-51.34|26788
+ilhabela|Ilhabela||BR|-23.78|-45.36|35591
+ilhavo|Ílhavo||PT|40.60|-8.67|17236
+ilheus|Ilhéus||BR|-14.80|-39.03|189149
+ilhota|Ilhota||BR|-26.90|-48.83|17046
+iliamna|Iliamna|AK|US|59.76|-154.91|109
+ilic|İliç||TR|39.46|38.56|5003
+ilica|Ilıca||TR|39.95|41.10|12922
+ilicinea|Ilicínea||BR|-20.94|-45.83|12741
+ilidza|Ilidža||BA|43.83|18.31|71277
+iliff|Iliff|CO|US|40.76|-103.07|259
+iligan|Iligan||PH|8.23|124.24|342618
+iligan city|Iligan City||PH|8.25|124.40|312323
+ilijas|Ilijaš||BA|43.95|18.27|5855
+ilinden|Ilinden||MK|41.99|21.58|16406
+ilinge|Ilinge||ZA|-31.98|27.04|12806
+ilinka|Il’inka||RU|46.24|47.90|6427
+ilinskiy|Il’inskiy||RU|55.62|38.12|8284
+ilion|Ilion|NY|US|43.02|-75.04|7926
+ilion|Ílion||GR|38.03|23.70|84793
+ilioupoli|Ilioúpoli||GR|37.93|23.77|78153
+ilirska bistrica|Ilirska Bistrica||SI|45.57|14.25|4553
+ilitha|Ilitha||ZA|-32.89|27.53|9757
+ilkal|Ilkal||IN|15.96|76.11|60242
+ilkeston|Ilkeston||GB|52.97|-1.31|40953
+ilkhchi|Īlkhchī||IR|37.94|45.98|16574
+ilkley|Ilkley||GB|53.92|-1.82|14809
+illa de arousa|Illa de Arousa||ES|42.56|-8.87|5020
+illapel|Illapel||CL|-31.63|-71.17|22816
+illar|‘Illār||PS|32.37|35.11|6681
+ille sur tet|Ille-sur-Têt||FR|42.67|2.62|5470
+illela|Illéla||NE|14.46|5.24|30439
+illela|Illela||NG|13.73|5.30|17461
+illertissen|Illertissen||DE|48.22|10.10|16522
+illescas|Illescas||ES|40.12|-3.85|21264
+illingen|Illingen||DE|49.37|7.05|18488
+illingen|Illingen||DE|48.96|8.92|7205
+illinois city|Illinois City|IL|US|41.40|-90.90|
+illintsi|Illintsi||UA|49.11|29.21|11284
+illiopolis|Illiopolis|IL|US|39.85|-89.24|880
+illizi|Illizi||DZ|26.48|8.47|13029
+illkirch graffenstaden|Illkirch-Graffenstaden||FR|48.53|7.72|27261
+illolin|Ilorin||NG|8.50|4.54|1080000
+illora|Illora||ES|37.29|-3.88|10440
+illorin|Ilorin||NG|8.50|4.54|1080000
+illushi|Illushi||NG|6.67|6.63|7340
+illzach|Illzach||FR|47.77|7.35|15457
+ilmajoki|Ilmajoki||FI|62.73|22.57|12473
+ilmenau|Ilmenau||DE|50.68|10.92|38834
+ilminster|Ilminster||GB|50.93|-2.91|5808
+ilnytsia|Ilnytsia||UA|48.36|23.08|9050
+ilo|Ilo||PE|-17.63|-71.34|53476
+ilobu|Ilobu||NG|7.84|4.49|118089
+ilog|Ilog||PH|10.03|122.77|6741
+iloilo|Iloilo||PH|10.70|122.56|473728
+ilondon|London||GB|51.51|-0.13|8961989
+ilongero|Ilongero||TZ|-4.67|34.87|17342
+ilopango|Ilopango||SV|13.70|-89.11|38890
+ilorin|Ilorin||NG|8.50|4.54|1080000
+ilorina|Ilorin||NG|8.50|4.54|1080000
+ilorinas|Ilorin||NG|8.50|4.54|1080000
+iloryn|Ilorin||NG|8.50|4.54|1080000
+ilovaysk|Ilovays’k||UA|47.92|38.20|15447
+ilovlya|Ilovlya||RU|49.30|43.98|11930
+ilsede|Ilsede||DE|52.26|10.20|12241
+ilsenburg|Ilsenburg||DE|51.87|10.68|6326
+ilsfeld|Ilsfeld||DE|49.06|9.25|8214
+ilshofen|Ilshofen||DE|49.17|9.92|6058
+ilskiy|Il’skiy||RU|44.84|38.57|22970
+ilu benin|Benin City||NG|6.34|5.63|1782000
+ilu djibouti|Djibouti||DJ|11.59|43.15|626512
+ilu zanzibar|Zanzibar||TZ|-6.16|39.20|709809
+iluka|Iluka||AU|-31.74|115.73|5168
+ilula|Ilula||TZ|-7.68|36.04|29193
+ilulissat|Ilulissat||GL|69.22|-51.10|4413
+iluppur|Iluppūr||IN|10.51|78.62|14127
+ilut|‘Ilūṭ||IL|32.72|35.26|9077
+ilvesheim|Ilvesheim||DE|49.47|8.57|7667
+ilvov|Lviv||UA|49.84|24.02|986000
+ilwaco|Ilwaco|WA|US|46.31|-124.04|917
+ilyinogorsk|Ilyinogorsk||RU|56.23|42.95|7267
+ilyvo|Lviv||UA|49.84|24.02|986000
+ilza|Iłża||PL|51.16|21.24|5121
+imabari|Imabari||JP|34.07|133.00|170986
+imaculada|Imaculada||BR|-7.39|-37.51|11848
+imagane|Imagane||JP|42.42|140.01|5072
+imaichi|Imaichi||JP|36.72|139.68|64323
+imam sahib|Imām Şāḩib||AF|37.19|68.94|9659
+imamoglu|İmamoğlu||TR|37.27|35.66|31916
+imandipur|Imandipur||BD|23.84|90.27|14740
+imanshahr|Imanshahr||IR|32.47|51.48|14633
+imara daima estate|Imara Daima Estate||KE|-1.32|36.88|52837
+imaricho ko|Imarichō-kō||JP|33.27|129.88|57940
+imarui|Imaruí||BR|-28.34|-48.82|11881
+imatra|Imatra||FI|61.17|28.75|24581
+imbau|Imbaú||BR|-24.45|-50.76|14249
+imbe|Imbé||BR|-29.98|-50.13|26824
+imbe de minas|Imbé de Minas||BR|-19.60|-41.97|6986
+imbert|Imbert||DO|19.75|-70.83|8024
+imbituba|Imbituba||BR|-28.24|-48.67|52579
+imbituva|Imbituva||BR|-25.23|-50.60|32940
+imbler|Imbler|OR|US|45.46|-117.96|306
+imboden|Imboden|AR|US|36.20|-91.17|640
+imbuia|Imbuia||BR|-27.49|-49.42|5982
+imdina|Imdina||MT|35.89|14.40|193
+imeko|Imeko||NG|7.45|2.84|8627
+imelda|Imelda||PH|7.65|122.95|5640
+imeni karla libknekhta|Imeni Karla Libknekhta||RU|51.62|35.48|7773
+imeni morozova|Imeni Morozova||RU|59.98|31.04|10623
+imeni sverdlova|Imeni Sverdlova||RU|59.80|30.67|9151
+imeni vorovskogo|Imeni Vorovskogo||RU|55.73|38.32|5303
+imeong hamlet|Imeong Hamlet||PW|7.53|134.53|132
+imerimandroso|Imerimandroso||MG|-17.43|48.58|15095
+imerintsiatosika|Imerintsiatosika||MG|-18.98|47.32|74085
+imgarr|Imġarr||MT|35.92|14.37|3802
+imi n tanout|Imi-n-Tanout||MA|31.17|-8.85|22753
+imielin|Imielin||PL|50.15|19.19|8057
+imishli|Imishli||AZ|39.87|48.06|34178
+imizu|Imizu||JP|36.77|137.13|90742
+imlay|Imlay|NV|US|40.66|-118.15|171
+imlay city|Imlay City|MI|US|43.02|-83.08|3573
+imlaystown|Imlaystown|NJ|US|40.17|-74.52|
+imler|Imler|PA|US|40.21|-78.52|
+immendingen|Immendingen||DE|47.93|8.73|5945
+immenhausen|Immenhausen||DE|51.43|9.48|7348
+immenstaad am bodensee|Immenstaad am Bodensee||DE|47.67|9.37|5946
+immenstadt im allgau|Immenstadt im Allgäu||DE|47.56|10.21|14431
+immingham|Immingham||GB|53.61|-0.22|10750
+immokalee|Immokalee|FL|US|26.42|-81.42|24154
+imnaha|Imnaha|OR|US|45.56|-116.83|
+imogene|Imogene|IA|US|40.88|-95.43|66
+imola|Imola||IT|44.36|11.71|69953
+imota|Imota||NG|6.66|3.67|5240
+imouzzer kandar|Imouzzer Kandar||MA|33.73|-5.01|20884
+impact|Impact|TX|US|32.50|-99.75|36
+impantan|Ibadan||NG|7.38|3.91|3649000
+impasugong|Impasugong||PH|8.31|125.00|55901
+imperatriz|Imperatriz||BR|-5.53|-47.49|273110
+imperia|Imperia||IT|43.89|8.04|42328
+imperial|Imperial|MO|US|38.37|-90.38|4709
+imperial|Imperial|PA|US|40.45|-80.24|2541
+imperial|Imperial|CA|US|32.85|-115.57|17095
+imperial|Imperial|TX|US|31.27|-102.69|278
+imperial|Imperial|NE|US|40.52|-101.64|2056
+imperial|Imperial||PE|-13.06|-76.35|32344
+imperial beach|Imperial Beach|CA|US|32.58|-117.11|27408
+imperial county|Imperial County|CA|US|33.04|-115.37|179702
+impfondo|Impfondo||CG|1.62|18.06|48939
+imphal|Imphal||IN|24.81|93.94|277196
+imrahor|İmrahor||TR|41.22|28.74|11706
+imranli|İmranlı||TR|39.88|38.11|7192
+imsida|Imsida||MT|35.89|14.48|13713
+imsil|Imsil||KR|35.61|127.28|25693
+imst|Imst||AT|47.25|10.74|11076
+imtarfa|Imtarfa||MT|35.89|14.40|2615
+imuris|Imuris||MX|30.79|-110.85|6841
+imus|Imus||PH|14.43|120.94|481949
+imzouren|Imzouren||MA|35.15|-3.85|40000
+in buri|In Buri||TH|15.01|100.33|8586
+in guezzam|In Guezzam||DZ|19.57|5.77|7045
+in salah|In Salah||DZ|27.20|2.48|32518
+ina|Ina|IL|US|38.15|-88.90|2360
+ina|Ina||JP|35.83|137.95|68177
+inabanga|Inabanga||PH|10.03|124.07|48534
+inabe|Inabe||JP|35.11|136.57|44973
+inacio martins|Inácio Martins||BR|-25.57|-51.08|9670
+inaciolandia|Inaciolândia||BR|-18.49|-49.99|5954
+inaciona|Incheon||KR|37.46|126.71|3015482
+inacom|Incheon||KR|37.46|126.71|3015482
+inacuyana|Yinchuan||CN|38.47|106.27|2859074
+inada|Inada||JP|36.43|140.52|53502
+inagi|Inagi||JP|35.63|139.50|93151
+inahiri|Inahiri||CI|5.14|-6.21|5500
+inaja|Inajá||BR|-8.90|-37.82|27488
+inak|‘Inak||SA|26.52|50.03|20038
+inakadate|Inakadate||JP|40.63|140.55|7766
+inam maniyachi|Inam Maniyachi||IN|9.17|77.85|18258
+inami|Inami||JP|33.81|135.22|7949
+inami|Inami||JP|34.75|134.91|30268
+inanda|Inanda||ZA|-29.61|30.93|10032
+inarajan village|Inarajan Village||GU|13.27|144.75|3052
+inari|Inari||FI|68.91|27.03|7049
+inaruwa|Inaruwa||NP|26.61|87.15|70093
+inashiki|Inashiki||JP|35.96|140.32|46994
+inatori|Inatori||JP|34.78|139.04|11488
+inavale|Inavale|NE|US|40.09|-98.65|117
+inawashiro|Inawashiro||JP|37.57|140.12|13810
+inawayan|Inawayan||PH|6.96|125.47|5345
+inayagan|Inayagan||PH|10.23|123.77|6610
+inayauan|Inayauan||PH|9.90|122.43|9963
+inazawa|Inazawa||JP|35.25|136.78|134751
+inba|Inba||JP|35.78|140.20|13731
+inbawhkon|Inbawhkon||MM|20.45|96.90|12481
+inca|Inca||ES|39.72|2.91|29308
+incchon|Incheon||KR|37.46|126.71|3015482
+ince in makerfield|Ince-in-Makerfield||GB|53.53|-2.62|11185
+incek|İncek||TR|39.81|32.70|5578
+incevona|Incheon||KR|37.46|126.71|3015482
+inchelium|Inchelium|WA|US|48.30|-118.20|409
+incheon|Incheon||KR|37.46|126.71|3015482
+incheon si|Incheon||KR|37.46|126.71|3015482
+incheongwang yeogsi|Incheon||KR|37.46|126.71|3015482
+incheonsi|Incheon||KR|37.46|126.71|3015482
+inchkhon|Incheon||KR|37.46|126.71|3015482
+inchkhun|Incheon||KR|37.46|126.71|3015482
+inchon|Incheon||KR|37.46|126.71|3015482
+inchona|Incheon||KR|37.46|126.71|3015482
+inchuan|Yinchuan||CN|38.47|106.27|2859074
+inchwan si|Yinchuan||CN|38.47|106.27|2859074
+inchzhou|Fuyang||CN|32.90|115.82|1768947
+incirliova|İncirliova||TR|37.85|27.72|18572
+inciu|Yangzhou||CN|32.40|119.44|4559797
+inciue|Yangzhou||CN|32.40|119.44|4559797
+inciyona|Incheon||KR|37.46|126.71|3015482
+incline village|Incline Village|NV|US|39.25|-119.97|8777
+incon|Incheon||KR|37.46|126.71|3015482
+inconas|Incheon||KR|37.46|126.71|3015482
+inconfidentes|Inconfidentes||BR|-22.32|-46.33|7301
+incono|Incheon||KR|37.46|126.71|3015482
+incshon|Incheon||KR|37.46|126.71|3015482
+incuanas|Yinchuan||CN|38.47|106.27|2859074
+incxon|Incheon||KR|37.46|126.71|3015482
+inda chhoi|Inda Chhoi||IN|29.64|75.79|7000
+inda silase|Inda Silasē||ET|14.10|38.28|100100
+indabaguna|Indabaguna||ET|13.95|38.18|21400
+indaiabira|Indaiabira||BR|-15.49|-42.20|6346
+indaial|Indaial||BR|-26.90|-49.23|70900
+indaiatuba|Indaiatuba||BR|-23.09|-47.21|256223
+indang|Indang||PH|14.20|120.88|70092
+indaparapeo|Indaparapeo||MX|19.79|-100.97|6791
+indapur|Indāpur||IN|18.30|73.25|26752
+indapur|Indāpur||IN|18.12|75.03|25515
+indargarh|Indargarh||IN|25.91|78.56|23045
+indargarh|Indargarh||IN|25.73|76.19|7444
+indaur|Indore||IN|22.72|75.83|1994397
+indaura|Indore||IN|22.72|75.83|1994397
+indaw|Indaw||MM|24.22|96.14|10706
+inden|Inden||DE|50.84|6.36|7683
+independence|Independence|KS|US|37.22|-95.71|8958
+independence|Independence|KY|US|38.94|-84.54|26819
+independence|Independence|LA|US|30.64|-90.50|1810
+independence|Independence|MO|US|39.09|-94.42|117255
+independence|Independence|MS|US|32.28|-89.66|
+independence|Independence|WV|US|39.12|-80.04|
+independence|Independence|VA|US|36.62|-81.15|927
+independence|Independence|IA|US|42.47|-91.89|6028
+independence|Independence|MN|US|45.03|-93.71|3741
+independence|Independence|OH|US|41.37|-81.64|7135
+independence|Independence|WI|US|44.36|-91.42|1341
+independence|Independence|CA|US|36.80|-118.20|669
+independence|Independence|OR|US|44.85|-123.19|9227
+independence|Independence|UT|US|40.30|-111.26|169
+independence county|Independence County|AR|US|35.74|-91.57|37825
+independencia|Independência||BR|-5.40|-40.31|24024
+independencia|Independência||BR|-27.83|-54.19|6427
+independencia|Independencia||MX|18.88|-99.12|7282
+independent hill|Independent Hill|VA|US|38.64|-77.44|7419
+inderbor|Inderbor||KZ|48.55|51.78|13254
+indergarh|Indergarh||IN|26.94|79.67|17366
+index|Index|WA|US|47.82|-121.56|194
+indhur|Indore||IN|22.72|75.83|1994397
+indi|Indi||IN|17.18|75.95|38217
+india hook|India Hook|SC|US|35.01|-81.02|3328
+indiaenapolliseu|Indianapolis|IN|US|39.77|-86.16|887642
+indiahoma|Indiahoma|OK|US|34.62|-98.75|341
+indialantic|Indialantic|FL|US|28.09|-80.57|2837
+indian|Indian|AK|US|60.99|-149.51|
+indian beach|Indian Beach|NC|US|34.69|-76.90|115
+indian creek|Indian Creek|IL|US|42.23|-87.98|543
+indian creek village|Indian Creek Village|FL|US|25.88|-80.14|33
+indian falls|Indian Falls|CA|US|40.06|-120.96|54
+indian harbour beach|Indian Harbour Beach|FL|US|28.15|-80.59|8471
+indian head|Indian Head|MD|US|38.60|-77.16|3857
+indian head|Indian Head|PA|US|41.90|-80.00|
+indian head park|Indian Head Park|IL|US|41.77|-87.90|3824
+indian heights|Indian Heights|IN|US|40.43|-86.13|3011
+indian hills|Indian Hills|KY|US|38.27|-85.66|2959
+indian hills|Indian Hills|TX|US|26.21|-97.92|2591
+indian hills|Indian Hills|CO|US|39.62|-105.24|1280
+indian hills|Indian Hills|NV|US|39.09|-119.78|5627
+indian hills|Indian Hills|NM|US|34.98|-106.14|892
+indian hills cherokee section|Indian Hills Cherokee Section|KY|US|38.28|-85.65|1011
+indian lake|Indian Lake|TX|US|26.09|-97.50|642
+indian lake|Indian Lake|NY|US|43.78|-74.27|
+indian lake|Indian Lake|PA|US|40.05|-78.85|389
+indian lake estates|Indian Lake Estates|FL|US|27.81|-81.38|
+indian mound|Indian Mound|TN|US|36.50|-87.69|
+indian mountain lake|Indian Mountain Lake|PA|US|41.00|-75.51|4372
+indian orchard|Indian Orchard|MA|US|42.16|-72.50|
+indian point|Indian Point|MO|US|36.63|-93.34|515
+indian river|Indian River|MI|US|45.41|-84.61|1959
+indian river county|Indian River County|FL|US|27.70|-80.57|138028
+indian river estates|Indian River Estates|FL|US|27.36|-80.31|6220
+indian river shores|Indian River Shores|FL|US|27.72|-80.38|4156
+indian rocks beach|Indian Rocks Beach|FL|US|27.88|-82.85|4113
+indian shores|Indian Shores|FL|US|27.86|-82.85|1470
+indian springs|Indian Springs|GA|US|33.24|-83.92|2413
+indian springs|Indian Springs|MD|US|39.65|-78.00|64
+indian springs|Indian Springs|NV|US|36.57|-115.67|991
+indian springs|Indian Springs|MT|US|48.96|-115.04|31
+indian springs|Indian Springs|TX|US|30.70|-94.75|785
+indian springs village|Indian Springs Village|AL|US|33.36|-86.75|2523
+indian trail|Indian Trail|NC|US|35.08|-80.67|37073
+indian valley|Indian Valley|VA|US|36.91|-80.55|
+indian valley|Indian Valley|ID|US|44.56|-116.43|
+indian village|Indian Village|IN|US|41.71|-86.24|133
+indian wells|Indian Wells|AZ|US|35.41|-110.08|255
+indian wells|Indian Wells|CA|US|33.72|-116.34|5289
+indiana|Indiana|PA|US|40.62|-79.15|14100
+indiana|Indiana||BR|-22.17|-51.25|5090
+indiana county|Indiana County|PA|US|40.65|-79.09|88880
+indianapoles|Indianapolis|IN|US|39.77|-86.16|887642
+indianapoli|Indianapolis|IN|US|39.77|-86.16|887642
+indianapolis|Indianapolis|IN|US|39.77|-86.16|887642
+indianapolisa|Indianapolis|IN|US|39.77|-86.16|887642
+indianaporisu|Indianapolis|IN|US|39.77|-86.16|887642
+indianola|Indianola|IL|US|39.93|-87.74|270
+indianola|Indianola|MS|US|33.45|-90.66|9943
+indianola|Indianola|OK|US|35.16|-95.77|155
+indianola|Indianola|IA|US|41.36|-93.56|15467
+indianola|Indianola|PA|US|40.57|-79.86|
+indianola|Indianola|CA|US|40.81|-124.08|823
+indianola|Indianola|NE|US|40.23|-100.42|564
+indianola|Indianola|WA|US|47.75|-122.53|3500
+indianopolis|Indianópolis||BR|-19.04|-47.92|6171
+indiantown|Indiantown|FL|US|27.03|-80.49|6083
+indiara|Indiara||BR|-17.14|-49.99|17061
+indiaroba|Indiaroba||BR|-11.52|-37.51|18149
+indija|Inđija||RS|45.05|20.08|24450
+indijanapolis|Indianapolis|IN|US|39.77|-86.16|887642
+indio|Indio|CA|US|33.72|-116.22|87533
+indio hills|Indio Hills|CA|US|33.83|-116.23|972
+indiyanapolis|Indianapolis|IN|US|39.77|-86.16|887642
+indiyanapolisa|Indianapolis|IN|US|39.77|-86.16|887642
+indoleu|Indore||IN|22.72|75.83|1994397
+indor|Indore||IN|22.72|75.83|1994397
+indora|Indore||IN|22.72|75.83|1994397
+indore|Indore|WV|US|38.35|-81.15|
+indore|Indore||IN|22.72|75.83|1994397
+indore madhya pradesh|Indore||IN|22.72|75.83|1994397
+indori|Indore||IN|22.72|75.83|1994397
+indoru|Indore||IN|22.72|75.83|1994397
+indralaya|Indralaya||ID|-3.25|104.68|42498
+indramayu|Indramayu||ID|-6.33|108.32|123263
+indre arna|Indre Arna||NO|60.42|5.47|6536
+indri|Indri||IN|29.88|77.06|17487
+indschamina|N'Djamena||TD|12.11|15.04|1359526
+induno olona|Induno Olona||IT|45.85|8.84|10258
+indura|Indore||IN|22.72|75.83|1994397
+induras|Indore||IN|22.72|75.83|1994397
+induro|Indore||IN|22.72|75.83|1994397
+industry|Industry|TX|US|29.97|-96.50|317
+industry|Industry|IL|US|40.33|-90.61|457
+industry|Industry|PA|US|40.26|-79.79|1846
+industry|Industry|CA|US|34.02|-117.96|206
+indwe|Indwe||ZA|-31.47|27.33|9505
+indyjanapalis|Indianapolis|IN|US|39.77|-86.16|887642
+inebolu|İnebolu||TR|41.98|33.76|9935
+inegol|İnegol||TR|40.08|29.51|133959
+inekar|Inékar||ML|15.96|3.14|8714
+ineu|Ineu||RO|46.43|21.84|10051
+inez|Inez|KY|US|37.87|-82.54|684
+inez|Inez|TX|US|28.90|-96.79|2098
+inezgane|Inezgane||MA|30.36|-9.54|142320
+infanta|Infanta||PH|14.74|121.65|5321
+infantes|Infantes||ES|38.74|-3.01|5835
+inga|Ingá||BR|-7.28|-35.60|17692
+inga|Ingå||FI|60.05|24.00|5416
+ingabu|Ingabu||MM|17.81|95.27|19876
+ingalls|Ingalls|IN|US|39.96|-85.81|2382
+ingalls|Ingalls|MI|US|45.38|-87.61|
+ingalls|Ingalls|KS|US|37.83|-100.45|308
+ingalls park|Ingalls Park|IL|US|41.52|-88.04|3314
+ingamina|N'Djamena||TD|12.11|15.04|1359526
+ingatestone|Ingatestone||GB|51.67|0.38|5620
+ingelfingen|Ingelfingen||DE|49.30|9.65|5914
+ingelheim am rhein|Ingelheim am Rhein||DE|49.97|8.06|24998
+ingelmunster|Ingelmunster||BE|50.92|3.26|10603
+ingenbohl|Ingenbohl||CH|47.00|8.62|7967
+ingeniero guillermo n juarez|Ingeniero Guillermo N. Juárez||AR|-23.90|-61.86|10357
+ingeniero jacobacci|Ingeniero Jacobacci||AR|-41.33|-69.55|8088
+ingeniero luis a huergo|Ingeniero Luis A. Huergo||AR|-39.07|-67.24|6483
+ingeniero pablo nogues|Ingeniero Pablo Nogués||AR|-34.48|-58.71|38470
+ingenio|Ingenio||ES|27.92|-15.43|29319
+ingenio|Ingenio||PR|18.44|-66.23|5664
+inger|Inger|MN|US|47.55|-93.99|212
+ingersoll|Ingersoll|ON|CA|43.03|-80.88|13693
+ingham county|Ingham County|MI|US|42.60|-84.37|284900
+ingija|Inđija||RS|45.05|20.08|24450
+ingkeou si|Yingkou||CN|40.66|122.23|591159
+ingleby greenhow|Ingleby Greenhow||GB|54.45|-1.11|14608
+inglefield|Inglefield|IN|US|38.11|-87.56|
+ingleside|Ingleside|MD|US|39.09|-75.88|
+ingleside|Ingleside|TX|US|27.88|-97.21|9695
+ingleside|Ingleside|IL|US|42.38|-88.14|
+ingleside on the bay|Ingleside On-the-Bay|TX|US|27.83|-97.22|615
+inglewood|Inglewood|NE|US|41.42|-96.50|322
+inglewood|Inglewood|CA|US|33.96|-118.35|111666
+inglewood finn hill|Inglewood-Finn Hill|WA|US|47.72|-122.23|22707
+inglis|Inglis|FL|US|29.03|-82.67|1311
+ingold|Ingold|NC|US|34.83|-78.35|471
+ingolstadt|Ingolstadt||DE|48.77|11.42|120658
+ingomar|Ingomar|PA|US|40.58|-80.06|
+ingomar|Ingomar|MT|US|46.58|-107.37|
+ingombota|Ingombota||AO|-8.82|13.23|144911
+ingore|Ingoré||GW|12.41|-15.80|9189
+ingraham|Ingraham|IL|US|38.84|-88.33|
+ingram|Ingram|KY|US|36.73|-83.80|
+ingram|Ingram|TX|US|30.08|-99.24|1822
+ingram|Ingram|PA|US|40.45|-80.07|3281
+ingram|Ingram|WI|US|45.50|-90.81|74
+ingre|Ingré||FR|47.92|1.83|8001
+inhambane|Inhambane||MZ|-23.86|35.38|95388
+inhambupe|Inhambupe||BR|-11.78|-38.35|40333
+inhaminga|Inhaminga||MZ|-18.42|35.02|11564
+inhangapi|Inhangapi||BR|-1.43|-47.92|11861
+inhapi|Inhapi||BR|-9.22|-37.75|18392
+inhapim|Inhapim||BR|-19.55|-42.12|22692
+inharrime|Inharrime||MZ|-24.48|35.03|9415
+inhassoro|Inhassoro||MZ|-21.53|35.20|13122
+inhatrang|Nha Trang||VN|12.25|109.19|579000
+inhauma|Inhaúma||BR|-19.49|-44.39|6239
+inhulets|Inhulets||UA|47.73|33.25|62173
+inhuma|Inhuma||BR|-6.67|-41.71|15319
+inhumas|Inhumas||BR|-16.36|-49.50|52204
+inimutaba|Inimutaba||BR|-18.73|-44.36|7371
+inirida|Inírida||CO|3.87|-67.92|7298
+inisa|Inisa||NG|7.85|4.33|164161
+initao|Initao||PH|8.50|124.30|9922
+injambakkam|Injambakkam||IN|12.92|80.25|23346
+injamina|N'Djamena||TD|12.11|15.04|1359526
+injibara|Injibara||ET|11.00|36.92|47500
+inkerman|Inkerman|PA|US|41.30|-75.81|1819
+inkerman|Inkerman||UA|44.61|33.61|10204
+inkhil|Inkhil||SY|33.02|36.13|29076
+inkisi|Inkisi||CD|-5.13|15.05|115317
+inkiyon|Incheon||KR|37.46|126.71|3015482
+inkom|Inkom|ID|US|42.80|-112.25|870
+inkou|Yingkou||CN|40.66|122.23|591159
+inkster|Inkster|MI|US|42.29|-83.31|24672
+inkster|Inkster|ND|US|48.15|-97.64|48
+inland|Inland|NE|US|40.60|-98.22|62
+inlet|Inlet|NY|US|43.75|-74.79|324
+inman|Inman|KS|US|38.23|-97.77|1361
+inman|Inman|SC|US|35.05|-82.09|2273
+inman|Inman|NE|US|42.38|-98.53|128
+inman mills|Inman Mills|SC|US|35.04|-82.10|1050
+inn taing|Inn Taing||MM|17.12|96.32|10675
+innis|Innis|LA|US|30.88|-91.68|
+innisfail|Innisfail|AB|CA|52.03|-113.95|7672
+innisfil|Innisfil|ON|CA|44.30|-79.65|43326
+inniswold|Inniswold|LA|US|30.40|-91.08|6180
+innoshima|Innoshima||JP|34.28|133.18|26141
+innsbrook|Innsbrook|MO|US|38.77|-91.05|582
+innsbruck|Innsbruck||AT|47.26|11.39|132493
+ino|Ino||JP|33.55|133.43|22155
+inocencia|Inocência||BR|-19.73|-51.93|8404
+inoenue|İnönü||TR|37.32|33.77|5552
+inokura|Inokura||JP|33.80|130.68|15080
+inola|Inola|OK|US|36.15|-95.51|1834
+inongo|Inongo||CD|-1.93|18.29|68852
+inonu|İnönü||TR|37.32|33.77|5552
+inopacan|Inopacan||PH|10.50|124.74|21389
+inowroclaw|Inowrocław||PL|52.80|18.26|77597
+inozemtsevo|Inozemtsevo||RU|44.09|43.09|28779
+insaca|Insaca||MZ|-15.20|35.87|6668
+insar|Insar||RU|53.87|44.37|8837
+insein|Insein||MM|16.89|96.10|247675
+inseno|Insēno||ET|8.07|38.47|30500
+inskoy|Inskoy||RU|54.43|86.44|13326
+institute|Institute|WV|US|38.38|-81.77|
+insuratei|Însurăţei||RO|44.92|27.60|7309
+inta|Inta||RU|66.03|60.17|32080
+intendente alvear|Intendente Alvear||AR|-35.23|-63.59|8295
+intercession city|Intercession City|FL|US|28.26|-81.51|
+intercourse|Intercourse|PA|US|40.04|-76.10|1274
+interior|Interior|SD|US|43.73|-101.98|103
+interlachen|Interlachen|FL|US|29.62|-81.89|1355
+interlaken|Interlaken|NJ|US|40.23|-74.02|808
+interlaken|Interlaken|NY|US|42.62|-76.72|623
+interlaken|Interlaken|CA|US|36.95|-121.73|7321
+interlaken|Interlaken||CH|46.68|7.87|5067
+interlochen|Interlochen|MI|US|44.64|-85.77|583
+international city|International City||AE|25.16|55.41|120000
+international falls|International Falls|MN|US|48.60|-93.41|6158
+intervale|Intervale|NH|US|44.07|-71.14|
+intibuca|Intibucá||HN|14.31|-88.18|13741
+inticho|Intich’o||ET|14.28|39.15|21800
+intiyanapolis|Indianapolis|IN|US|39.77|-86.16|887642
+intor|Indore||IN|22.72|75.83|1994397
+intorsura buzaului|Întorsura Buzăului||RO|45.68|26.03|9026
+intson|Incheon||KR|37.46|126.71|3015482
+inuyama|Inuyama||JP|35.38|136.94|73995
+inver grove heights|Inver Grove Heights|MN|US|44.85|-93.04|34857
+invercargill|Invercargill||NZ|-46.40|168.35|58000
+inverell|Inverell||AU|-29.77|151.11|12057
+inverigo|Inverigo||IT|45.74|9.22|8475
+inverkeithing|Inverkeithing||GB|56.03|-3.40|5220
+inverloch|Inverloch||AU|-38.63|145.72|5257
+inverness|Inverness|AL|US|32.01|-85.75|1621
+inverness|Inverness|FL|US|28.84|-82.33|7233
+inverness|Inverness|MS|US|33.35|-90.59|952
+inverness|Inverness|IL|US|42.12|-88.10|7583
+inverness|Inverness|CA|US|38.10|-122.86|1304
+inverness|Inverness|MT|US|48.56|-110.68|55
+inverness|Inverness|CO|US|39.58|-104.86|1532
+inverness|Inverness||GB|57.48|-4.22|47790
+inverness highlands north|Inverness Highlands North|FL|US|28.86|-82.38|2401
+inverness highlands south|Inverness Highlands South|FL|US|28.80|-82.34|6542
+inveruno|Inveruno||IT|45.51|8.85|7342
+inverurie|Inverurie||GB|57.28|-2.38|14660
+inwood|Inwood|FL|US|28.04|-81.77|6403
+inwood|Inwood|WV|US|39.36|-78.04|2954
+inwood|Inwood|IA|US|43.31|-96.43|811
+inwood|Inwood|NY|US|40.87|-73.93|10082
+inyati|Inyati||ZW|-19.68|28.85|8402
+inyo county|Inyo County|CA|US|36.51|-117.41|18158
+inyokern|Inyokern|CA|US|35.65|-117.81|1099
+inyonga|Inyonga||TZ|-6.72|32.07|11790
+inza|Inza||RU|53.85|46.35|19737
+inzago|Inzago||IT|45.54|9.48|7973
+inzai|Inzai||JP|35.83|140.16|105463
+inzari|Inzari||PK|34.67|71.39|10000
+inzhavino|Inzhavino||RU|52.32|42.49|10278
+ioannesburgum|Johannesburg||ZA|-26.20|28.04|9418183
+ioannina|Ioánnina||GR|39.66|20.85|65574
+iohanesburgi|Johannesburg||ZA|-26.20|28.04|9418183
+iokogama|Yokohama||JP|35.43|139.65|3777491
+iola|Iola|IL|US|38.83|-88.63|138
+iola|Iola|KS|US|37.92|-95.40|5470
+iola|Iola|TX|US|30.77|-96.07|413
+iola|Iola|PA|US|41.14|-76.53|144
+iola|Iola|WI|US|44.51|-89.13|1273
+iona|Iona|FL|US|26.52|-81.96|15369
+iona|Iona|MN|US|43.92|-95.78|131
+iona|Iona|ID|US|43.53|-111.93|2056
+ione|Ione|CA|US|38.35|-120.93|7000
+ione|Ione|OR|US|45.50|-119.82|330
+ione|Ione|WA|US|48.74|-117.42|451
+iong chiu chhi|Yangzhou||CN|32.40|119.44|4559797
+iong choan chhi|Yangquan||CN|37.86|113.56|731228
+iong ciong|Yangquan||CN|37.86|113.56|731228
+iong ciu|Yangzhou||CN|32.40|119.44|4559797
+iong gong|Yangjiang||CN|21.86|111.96|1292987
+iong kang chhi|Yangjiang||CN|21.86|111.96|1292987
+ionia|Ionia|MO|US|38.50|-93.32|87
+ionia|Ionia|IA|US|43.03|-92.46|286
+ionia|Ionia|MI|US|42.99|-85.07|11372
+ionia|Ionia|NY|US|43.10|-76.38|
+ionia county|Ionia County|MI|US|42.95|-85.07|63905
+iosco county|Iosco County|MI|US|44.30|-83.51|25237
+iosephopolis|San Jose|CA|US|37.34|-121.89|997368
+iota|Iota|LA|US|30.33|-92.50|1480
+iowa|Iowa|LA|US|30.24|-93.01|3219
+iowa city|Iowa City|IA|US|41.66|-91.53|74220
+iowa colony|Iowa Colony|TX|US|29.48|-95.42|1170
+iowa county|Iowa County|IA|US|41.69|-92.07|16662
+iowa county|Iowa County|WI|US|43.00|-90.14|23640
+iowa falls|Iowa Falls|IA|US|42.52|-93.25|5195
+iowa park|Iowa Park|TX|US|33.95|-98.67|6344
+ipaba|Ipaba||BR|-19.41|-42.42|17136
+ipala|Ipala||GT|14.62|-89.62|5283
+ipameri|Ipameri||BR|-17.72|-48.16|27174
+ipanema|Ipanema||BR|-22.98|-43.20|37392
+ipanema|Ipanema||BR|-19.80|-41.71|19522
+ipanguacu|Ipanguaçu||BR|-5.51|-36.86|14131
+ipaporanga|Ipaporanga||BR|-4.90|-40.76|11596
+ipatinga|Ipatinga||BR|-19.47|-42.54|235311
+ipatovo|Ipatovo||RU|45.72|42.91|29073
+ipaumirim|Ipaumirim||BR|-6.79|-38.72|12485
+ipaussu|Ipaussu||BR|-23.06|-49.63|13712
+ipava|Ipava|IL|US|40.35|-90.32|443
+ipe|Ipê||BR|-28.82|-51.28|5399
+ipecaeta|Ipecaetá||BR|-12.32|-39.31|13709
+ipero|Iperó||BR|-23.35|-47.69|36459
+iperu|Iperu||NG|6.91|3.67|15935
+ipeuna|Ipeúna||BR|-22.44|-47.72|6831
+iphone city|Zhengzhou||CN|34.76|113.65|6650532
+ipiales|Ipiales||CO|0.83|-77.64|77729
+ipiau|Ipiaú||BR|-14.13|-39.74|40706
+ipigua|Ipiguá||BR|-20.66|-49.39|6761
+ipil|Ipil||PH|7.78|122.59|19195
+ipilan|Ipilan||PH|8.84|117.90|5076
+ipinda|Ipinda||TZ|-9.48|33.90|17775
+ipira|Ipirá||BR|-12.16|-39.74|59435
+ipiranga|Ipiranga||BR|-23.60|-46.62|116271
+ipiranga|Ipiranga||BR|-25.02|-50.58|14142
+ipiranga do norte|Ipiranga do Norte||BR|-12.24|-56.15|8409
+ipiranga do piaui|Ipiranga do Piauí||BR|-6.83|-41.74|9420
+ipitoli|Pretoria||ZA|-25.74|28.19|2112693
+ipixuna|Ipixuna||BR|-7.05|-71.69|30436
+ipixuna do para|Ipixuna do Pará||BR|-2.56|-47.49|65625
+ipnari|Ipnari||GE|43.23|40.33|5166
+ipoh|Ipoh||MY|4.58|101.08|759952
+ipoha|Ipoh||MY|4.58|101.08|759952
+ipohas|Ipoh||MY|4.58|101.08|759952
+ipojuca|Ipojuca||BR|-8.40|-35.06|105638
+ipokh|Ipoh||MY|4.58|101.08|759952
+ipora|Iporã||BR|-24.00|-53.70|15746
+ipora|Iporá||BR|-16.44|-51.12|35684
+ipoti|Ipoti||NG|7.87|5.08|82113
+ipouagui|Ipouagui||CI|5.52|-6.84|10095
+ippo|Ipoh||MY|4.58|101.08|759952
+ippy|Ippy||CF|6.27|21.22|28319
+ipsala|İpsala||TR|40.92|26.38|8060
+ipswich|Ipswich|MA|US|42.68|-70.84|4222
+ipswich|Ipswich|SD|US|45.44|-99.03|959
+ipswich|Ipswich||GB|52.06|1.16|178835
+ipu|Ipu||BR|-4.32|-40.71|41081
+ipua|Ipuã||BR|-20.44|-48.01|14454
+ipuacu|Ipuaçu||BR|-26.63|-52.45|7730
+ipubi|Ipubi||BR|-7.65|-40.15|30720
+ipueiras|Ipueiras||BR|-7.03|-40.45|17111
+ipueiras|Ipueiras||BR|-4.54|-40.72|36798
+ipuiuna|Ipuiúna||BR|-22.10|-46.19|9135
+ipumirim|Ipumirim||BR|-27.08|-52.14|7816
+ipupiara|Ipupiara||BR|-11.82|-42.61|9935
+iqaluit|Iqaluit|NU|CA|63.75|-68.52|7429
+iquique|Iquique||CL|-20.21|-70.15|199587
+iquira|Íquira||CO|2.65|-75.63|9064
+iquitos|Iquitos||PE|-3.75|-73.25|377609
+ir david|Jerusalem||IL|31.77|35.22|971800
+ir ha qdoosha|Jerusalem||IL|31.77|35.22|971800
+ir ha qodesh|Jerusalem||IL|31.77|35.22|971800
+ira|Ira|IA|US|41.78|-93.21|
+ira|Ira|NY|US|43.22|-76.56|2145
+ira|Ira|TX|US|32.58|-101.00|
+ira|Ira||CI|5.35|-4.66|5558
+iraan|Iraan|TX|US|30.91|-101.90|1287
+iracema|Iracema||BR|-5.81|-38.31|14326
+iracema|Iracema||BR|2.18|-61.04|10023
+iracemapolis|Iracemápolis||BR|-22.58|-47.52|21967
+iradan|Iradan||KG|40.27|72.10|26200
+irahabado|Prayagraj||IN|25.44|81.84|1073438
+irai|Iraí||BR|-27.19|-53.25|7482
+irai de minas|Iraí de Minas||BR|-18.98|-47.46|7180
+irajuba|Irajuba||BR|-13.25|-40.08|6101
+irakleio|Irákleio||GR|38.05|23.77|49642
+irakleion|Irákleion||GR|35.33|25.14|137154
+irakutasaka|Irkutsk||RU|52.30|104.29|623869
+irakutaska|Irkutsk||RU|52.30|104.29|623869
+irakutska|Irkutsk||RU|52.30|104.29|623869
+iramaia|Iramaia||BR|-13.29|-40.95|8197
+iramallur|Iramallūr||IN|10.06|76.57|33829
+iramuco|Irámuco||MX|19.96|-100.92|5954
+iranduba|Iranduba||BR|-3.28|-60.19|49011
+irani|Irani||BR|-27.02|-51.90|10195
+iranshahr|Iranshahr||IR|27.20|60.68|131232
+irapua|Irapuã||BR|-21.28|-49.41|6867
+irapuato|Irapuato||MX|20.67|-101.36|380941
+irapuru|Irapuru||BR|-21.57|-51.34|7085
+iraq|Arāk||IR|34.09|49.70|503647
+iraquara|Iraquara||BR|-12.25|-41.62|23879
+irara|Irará||BR|-12.05|-38.77|28043
+irasburg|Irasburg|VT|US|44.80|-72.28|163
+irati|Irati||BR|-25.47|-50.65|59250
+iraucuba|Irauçuba||BR|-3.75|-39.78|24305
+iravalpinti|Rawalpindi||PK|33.60|73.05|3357612
+iravan|Yerevan||AM|40.18|44.51|1144700
+irba|Irbā||IN|23.46|85.44|5210
+irbid|Irbid||JO|32.56|35.85|569068
+irbidas|Irbid||JO|32.56|35.85|569068
+irbido|Irbid||JO|32.56|35.85|569068
+irbil|Erbil||IQ|36.19|44.01|1612700
+irbin|‘Irbīn||SY|33.54|36.37|42474
+irbit|Irbit||RU|57.67|63.07|41647
+ircutia|Irkutsk||RU|52.30|104.29|623869
+iread|Erode||IN|11.34|77.73|521891
+irece|Irecê||BR|-11.30|-41.86|74507
+iredell|Iredell|TX|US|31.99|-97.87|334
+iredell county|Iredell County|NC|US|35.81|-80.87|159437
+ireland|Ireland|IN|US|38.41|-87.00|
+ireland|Ireland|WV|US|38.82|-80.46|
+irena|Irena|MO|US|40.55|-94.39|17
+irene|Irene|TX|US|31.99|-96.87|
+irene|Irene|SD|US|43.08|-97.16|409
+iretama|Iretama||BR|-24.42|-52.11|10098
+ireton|Ireton|IA|US|42.97|-96.32|602
+irewe|Irewe||NG|6.42|3.14|139494
+irəvan|Yerevan||AM|40.18|44.51|1144700
+irhir|Agadir||MA|30.42|-9.60|698310
+iriba|Iriba||TD|15.12|22.25|47972
+iriga city|Iriga City||PH|13.43|123.41|115306
+irigny|Irigny||FR|45.67|4.82|8869
+irikkur|Irikkūr||IN|11.99|75.55|13820
+irimbiliyam|Irimbiliyam||IN|10.86|76.09|30635
+irineopolis|Irineópolis||BR|-26.24|-50.80|10285
+iringa|Iringa||TZ|-7.77|35.70|202490
+iringal|Iringal||IN|11.56|75.62|25894
+iringappuram|Iringappuram||IN|10.61|76.05|12343
+irinjalakuda|Irinjālakuda||IN|10.34|76.21|29208
+irino|Irino||JP|33.02|133.00|10262
+irion county|Irion County|TX|US|31.30|-100.98|1513
+iriona|Iriona||HN|15.97|-85.09|21207
+irituia|Irituia||BR|-1.77|-47.44|32595
+iriveri|Irivēri||IN|11.86|75.47|17231
+iriyo ti ceniro|Rio de Janeiro||BR|-22.91|-43.18|6747815
+irkoetsk|Irkutsk||RU|52.30|104.29|623869
+irkotsk|Irkutsk||RU|52.30|104.29|623869
+irkoutsk|Irkutsk||RU|52.30|104.29|623869
+irkuck|Irkutsk||RU|52.30|104.29|623869
+irkutk|Irkutsk||RU|52.30|104.29|623869
+irkutsc|Irkutsk||RU|52.30|104.29|623869
+irkutsk|Irkutsk||RU|52.30|104.29|623869
+irkutska|Irkutsk||RU|52.30|104.29|623869
+irkutskaj|Irkutsk||RU|52.30|104.29|623869
+irkutskas|Irkutsk||RU|52.30|104.29|623869
+irkutszk|Irkutsk||RU|52.30|104.29|623869
+irlam|Irlam||GB|53.44|-2.42|19442
+irma|Irma|WI|US|45.35|-89.67|
+irmino|Irmino||UA|48.60|38.59|9270
+irmo|Irmo|SC|US|34.09|-81.18|12056
+irobo|Irobo||CI|5.29|-4.80|6026
+iroda|Erode||IN|11.34|77.73|521891
+irodou|Erode||IN|11.34|77.73|521891
+irodu|Erode||IN|11.34|77.73|521891
+iron belt|Iron Belt|WI|US|46.40|-90.32|173
+iron city|Iron City|GA|US|31.01|-84.81|309
+iron city|Iron City|TN|US|35.02|-87.58|328
+iron county|Iron County|MO|US|37.50|-90.69|9537
+iron county|Iron County|MI|US|46.21|-88.53|11631
+iron county|Iron County|WI|US|46.32|-90.26|6137
+iron county|Iron County|UT|US|37.86|-113.29|57289
+iron gate|Iron Gate|VA|US|37.80|-79.79|379
+iron gates|Iron Gates|MO|US|37.07|-94.55|332
+iron horse|Iron Horse|CA|US|39.79|-120.50|297
+iron junction|Iron Junction|MN|US|47.42|-92.60|86
+iron mountain|Iron Mountain|MI|US|45.82|-88.07|7504
+iron mountain lake|Iron Mountain Lake|MO|US|37.69|-90.62|717
+iron post|Iron Post|OK|US|35.73|-96.41|120
+iron ridge|Iron Ridge|WI|US|43.40|-88.53|904
+iron river|Iron River|MI|US|46.09|-88.64|2904
+iron river|Iron River|WI|US|46.56|-91.41|761
+iron station|Iron Station|NC|US|35.44|-81.16|755
+irondale|Irondale|AL|US|33.54|-86.71|12423
+irondale|Irondale|GA|US|33.48|-84.36|7446
+irondale|Irondale|MO|US|37.83|-90.68|445
+irondale|Irondale|OH|US|40.57|-80.73|367
+irondequoit|Irondequoit|NY|US|43.21|-77.58|51692
+irongmara|Irongmara||IN|24.69|92.74|7685
+ironia|Ironia|NJ|US|40.82|-74.63|
+irons|Irons|MI|US|44.14|-85.92|
+ironside|Ironside|OR|US|44.32|-117.94|
+ironsides|Ironsides|MD|US|38.49|-77.16|
+ironton|Ironton|MO|US|37.60|-90.63|1392
+ironton|Ironton|OH|US|38.54|-82.68|10900
+ironton|Ironton|MI|US|45.26|-85.19|140
+ironton|Ironton|MN|US|46.48|-93.98|561
+ironton|Ironton|WI|US|43.55|-90.14|256
+ironville|Ironville|KY|US|38.46|-82.69|454
+ironwood|Ironwood|MI|US|46.45|-90.17|5002
+iroopara|Iroopara||IN|8.61|76.91|23113
+iroquois|Iroquois|IL|US|40.83|-87.58|149
+iroquois|Iroquois|SD|US|44.37|-97.85|263
+iroquois county|Iroquois County|IL|US|40.75|-87.82|27604
+iroquois point|Iroquois Point|HI|US|21.33|-157.98|4553
+irorin|Ilorin||NG|8.50|4.54|1080000
+irosin|Irosin||PH|12.70|124.03|20716
+irotu|Erode||IN|11.34|77.73|521891
+irpin|Irpin||UA|50.52|30.24|65167
+irrigon|Irrigon|OR|US|45.90|-119.49|1800
+irshansk|Irshansk||UA|50.75|28.72|6346
+irshava|Irshava||UA|48.31|23.04|9163
+irthlingborough|Irthlingborough||GB|52.33|-0.61|7502
+irtyshsk|Irtyshsk||KZ|53.33|75.46|9216
+irubido|Irbid||JO|32.56|35.85|569068
+irugur|Irugūr||IN|11.02|77.06|25691
+irukutsuku|Irkutsk||RU|52.30|104.29|623869
+iruma|Iruma||JP|35.82|139.37|147166
+irun|Irun||ES|43.34|-1.79|61983
+irupi|Irupi||BR|-20.35|-41.64|13710
+irvine|Irvine|KY|US|37.70|-83.97|2416
+irvine|Irvine|PA|US|41.84|-79.27|
+irvine|Irvine|CA|US|33.67|-117.82|256927
+irvine|Irvine||GB|55.62|-4.66|34130
+irvine health and science complex|Irvine Health and Science Complex|CA|US|33.66|-117.77|8644
+irving|Irving|IL|US|39.21|-89.40|481
+irving|Irving|TX|US|32.81|-96.95|236607
+irving|Irving|NY|US|42.57|-79.11|
+irving park|Irving Park|IL|US|41.95|-87.74|56520
+irvington|Irvington|AL|US|34.64|-86.93|
+irvington|Irvington|IL|US|38.44|-89.16|636
+irvington|Irvington|KY|US|37.88|-86.28|1184
+irvington|Irvington|VA|US|37.66|-76.42|415
+irvington|Irvington|IA|US|43.01|-94.20|38
+irvington|Irvington|NJ|US|40.73|-74.23|61323
+irvington|Irvington|NY|US|41.04|-73.87|6607
+irvona|Irvona|PA|US|40.77|-78.55|625
+irwin|Irwin|MO|US|37.59|-94.29|69
+irwin|Irwin|SC|US|34.69|-80.82|1405
+irwin|Irwin|IA|US|41.79|-95.21|333
+irwin|Irwin|IL|US|41.05|-87.98|72
+irwin|Irwin|OH|US|40.12|-83.49|
+irwin|Irwin|PA|US|40.32|-79.70|3859
+irwin|Irwin|ID|US|43.41|-111.30|224
+irwin county|Irwin County|GA|US|31.60|-83.28|9398
+irwindale|Irwindale|CA|US|34.11|-117.94|1437
+irwinton|Irwinton|GA|US|32.81|-83.17|562
+irwinville|Irwinville|GA|US|31.65|-83.38|
+iryango|Iryango||UG|-0.97|30.60|20000
+irymple|Irymple||AU|-34.24|142.17|7700
+isa|Isa||JP|32.07|130.61|24453
+isaban|Isaban|WV|US|37.53|-81.89|
+isabel|Isabel|KS|US|37.47|-98.55|90
+isabel|Isabel|SD|US|45.39|-101.43|145
+isabel|Isabel||PH|10.93|124.43|8597
+isabel segunda|Isabel Segunda||PR|18.15|-65.44|9301
+isabela|Isabela||PH|10.20|122.99|15897
+isabela|Isabela||PR|18.50|-67.02|12505
+isabella|Isabella|MO|US|36.58|-92.61|
+isabella|Isabella|OK|US|36.24|-98.34|136
+isabella|Isabella|PA|US|39.94|-79.94|
+isabella|Isabella|MN|US|47.62|-91.35|
+isabella county|Isabella County|MI|US|43.64|-84.85|64394
+isabilia|Sevilla||ES|37.38|-5.97|686741
+isaccea|Isaccea||RO|45.27|28.47|5375
+isafahana|Isfahan||IR|32.65|51.67|1547164
+isafjoerdur|Ísafjörður||IS|66.07|-23.13|2736
+isafjorður|Ísafjörður||IS|66.07|-23.13|2736
+isagarh|Isāgarh||IN|24.84|77.88|12583
+isahaya|Isahaya||JP|32.84|130.04|135546
+isaias coelho|Isaías Coelho||BR|-7.74|-41.68|7774
+isaka|Isaka||TZ|-3.90|32.93|21094
+isakogorka|Isakogorka||RU|64.45|40.65|28571
+isalamabada|Islamabad||PK|33.72|73.04|601600
+isale|Isale||BI|-3.35|29.48|7701
+isamba|Isamba||CD|-4.03|21.98|8723
+isangel|Isangel||VU|-19.54|169.28|1437
+isanlu itedoijowa|Isanlu-Itedoijowa||NG|8.27|5.84|15087
+isanti|Isanti|MN|US|45.49|-93.25|5464
+isanti county|Isanti County|MN|US|45.56|-93.30|41906
+isapur|Īsāpur||IN|19.88|79.33|9398
+isara|Isara||NG|6.99|3.68|8205
+isaratov|Saratov||RU|51.54|45.99|844858
+isaszeg|Isaszeg||HU|47.53|19.40|11482
+isatambula|Istanbul||TR|41.01|28.95|15701602
+isawa|Isawa||JP|35.65|138.63|29616
+isbahan|Isfahan||IR|32.65|51.67|1547164
+isbergues|Isbergues||FR|50.62|2.46|10067
+iscar|Iscar||ES|41.36|-4.53|6567
+iscehisar|İscehisar||TR|38.86|30.75|11809
+ischewsk|Izhevsk||RU|56.85|53.20|648213
+ischia|Ischia||IT|40.74|13.95|18564
+ischia porto|Ischia Porto||IT|40.74|13.95|18192
+ise|Ise||JP|34.48|136.70|123533
+ise ekiti|Ise-Ekiti||NG|7.46|5.42|190063
+isebania|Isebania||KE|-1.23|34.46|23891
+isehara|Isehara||JP|35.40|139.31|103401
+iselin|Iselin|NJ|US|40.58|-74.32|18695
+isen|Isen||DE|48.21|12.06|5222
+isen|Isen||JP|27.68|128.94|6594
+isenbuttel|Isenbüttel||DE|52.44|10.58|6277
+iseo|Iseo||IT|45.66|10.05|5311
+iserlohn|Iserlohn||DE|51.38|7.70|91811
+isernhagen farster bauerschaft|Isernhagen Farster Bauerschaft||DE|52.47|9.84|22601
+isernia|Isernia||IT|41.60|14.23|16945
+isesaki|Isesaki||JP|36.32|139.20|211850
+isetskoye|Isetskoye||RU|56.48|65.32|7170
+iseullamabadeu|Islamabad||PK|33.72|73.04|601600
+iseupahan|Isfahan||IR|32.65|51.67|1547164
+iseutanbul|Istanbul||TR|41.01|28.95|15701602
+iseyin|Iseyin||NG|7.97|3.60|365300
+isfachan|Isfahan||IR|32.65|51.67|1547164
+isfahan|Isfahan||IR|32.65|51.67|1547164
+isfahana|Isfahan||IR|32.65|51.67|1547164
+isfahanas|Isfahan||IR|32.65|51.67|1547164
+isfahanum|Isfahan||IR|32.65|51.67|1547164
+isfahon|Isfahan||IR|32.65|51.67|1547164
+isfakhan|Isfahan||IR|32.65|51.67|1547164
+isfara|Isfara||TJ|40.13|70.63|274000
+isfehan|Isfahan||IR|32.65|51.67|1547164
+isfiya|‘Isfiyā||IL|32.72|35.07|13403
+isgəndəriyyə|Alexandria||EG|31.20|29.92|5263542
+ishaka|Ishaka||UG|-0.54|30.14|41063
+ishem|Ishëm||AL|41.55|19.60|5001
+ishewsk|Izhevsk||RU|56.85|53.20|648213
+isheyevka|Isheyevka||RU|54.43|48.27|9944
+ishigaki|Ishigaki||JP|24.34|124.16|47637
+ishigami|Ishigami||JP|36.25|139.15|30343
+ishige|Ishige||JP|36.12|139.97|24948
+ishii|Ishii||JP|34.07|134.44|25062
+ishikari|Ishikari||JP|43.24|141.35|58755
+ishikawa|Ishikawa||JP|26.42|127.82|22412
+ishikawa|Ishikawa||JP|37.15|140.45|18817
+ishiki|Ishiki||JP|34.80|137.02|23966
+ishim|Ishim||RU|56.11|69.49|67762
+ishimbay|Ishimbay||RU|53.45|56.04|70421
+ishinari|Ishinari||JP|33.36|130.40|16323
+ishinomaki|Ishinomaki||JP|38.42|141.30|140151
+ishioka|Ishioka||JP|36.18|140.27|73061
+ishitsuka|Ishitsuka||JP|36.48|140.38|18097
+ishoj|Ishøj||DK|55.62|12.35|19453
+ishpeming|Ishpeming|MI|US|46.49|-87.67|6483
+ishqoshim|Ishqoshim||TJ|36.72|71.61|26000
+ishtixon shahri|Ishtixon Shahri||UZ|39.97|66.49|13024
+ishuj|Yishui||CN|35.78|118.63|1007100
+ishwardi|Ishwardi||BD|24.13|89.07|81995
+isidro casanova|Isidro Casanova||AR|-34.70|-58.59|131981
+isieke|Isieke||NG|6.38|8.04|89990
+isiklar|Işıklar||TR|38.67|30.74|7250
+isilkul|Isil’kul’||RU|54.91|71.27|20050
+isin|Yixing||CN|31.36|119.82|1285785
+isingiro|Isingiro||UG|-0.87|30.83|34300
+isinya|Isinya||KE|-1.68|36.85|14429
+isiolo|Isiolo||KE|0.35|37.58|78650
+isiro|Isiro||CD|2.77|27.62|255409
+iskandar|Iskandar||UZ|41.55|69.70|27636
+iskandar puteri|Iskandar Puteri||MY|1.39|103.62|575977
+iskandariah|Alexandria||EG|31.20|29.92|5263542
+iskandariya|Alexandria||EG|31.20|29.92|5263542
+iskandariyah|Alexandria||EG|31.20|29.92|5263542
+iskandri|Alexandria||EG|31.20|29.92|5263542
+iskantar puttiri|Iskandar Puteri||MY|1.39|103.62|575977
+iskateley|Iskateley||RU|67.68|53.15|6545
+iskenderiye|Alexandria||EG|31.20|29.92|5263542
+iskenderun|İskenderun||TR|36.59|36.17|251682
+iskilip|İskilip||TR|40.74|34.47|19829
+iskindiriya|Alexandria||EG|31.20|29.92|5263542
+iskishəһər|Eskişehir||TR|39.78|30.52|921630
+iskitim|Iskitim||RU|54.64|83.30|61827
+iskushuban|Iskushuban||SO|10.28|50.23|5759
+isla|Isla||MX|18.03|-95.53|26287
+isla aguada|Isla Aguada||MX|18.79|-91.49|6204
+isla cristina|Isla Cristina||ES|37.20|-7.32|21324
+isla de maipo|Isla de Maipo||CL|-33.75|-70.90|13207
+isla del bosque|Isla del Bosque||MX|22.73|-105.85|5820
+isla mujeres|Isla Mujeres||MX|21.23|-86.73|12642
+isla soyaltepec|Isla Soyaltepec||MX|18.20|-96.48|8116
+isla vista|Isla Vista|CA|US|34.41|-119.86|23096
+islamabad|Chattogram||BD|22.34|91.83|3920222
+islamabad|Islamabad||PK|33.72|73.04|601600
+islamabada|Islamabad||PK|33.72|73.04|601600
+islamabadas|Islamabad||PK|33.72|73.04|601600
+islamabade|Islamabad||PK|33.72|73.04|601600
+islamabadi|Islamabad||PK|33.72|73.04|601600
+islamabado|Islamabad||PK|33.72|73.04|601600
+islamahbad|Islamabad||PK|33.72|73.04|601600
+islamampant|Islamabad||PK|33.72|73.04|601600
+islamapat|Islamabad||PK|33.72|73.04|601600
+islamey|Islamey||RU|43.68|43.45|10899
+islamgarh|Islamgarh||PK|33.19|73.84|16651
+islamkot|Islamkot||PK|24.70|70.18|12426
+islamnagar|Islāmnagar||IN|28.33|78.73|29144
+islamorada|Islamorada|FL|US|24.92|-80.63|7131
+islampur|Islāmpur||IN|28.15|75.54|10247
+islampur|Islāmpur||IN|26.27|88.19|55691
+islampur|Islāmpur||IN|25.14|85.21|35641
+islampur|Islāmpur||IN|22.57|88.06|7813
+island|Island|KY|US|37.45|-87.14|458
+island city|Island City|OR|US|45.34|-118.04|1005
+island county|Island County|WA|US|48.21|-122.67|78506
+island falls|Island Falls|ME|US|46.01|-68.27|824
+island grove|Island Grove|FL|US|29.45|-82.11|
+island harbour|Island Harbour||AI|18.26|-63.01|
+island harbourview|Island Harbourview||HK|22.32|114.16|6236
+island heights|Island Heights|NJ|US|39.94|-74.15|1668
+island lake|Island Lake|IL|US|42.28|-88.19|8080
+island park|Island Park|NY|US|40.60|-73.66|4766
+island park|Island Park|ID|US|44.42|-111.37|272
+island pond|Island Pond|VT|US|44.81|-71.88|821
+island resort|Island Resort||HK|22.27|114.25|9025
+island view|Island View|MN|US|48.60|-93.17|150
+island walk|Island Walk|FL|US|26.25|-81.71|3035
+islandia|Islandia|FL|US|25.38|-80.25|18
+islandia|Islandia|NY|US|40.80|-73.17|3382
+islandton|Islandton|SC|US|32.91|-80.94|70
+islaz|Islaz||RO|43.72|24.76|6029
+isle|Isle|MN|US|46.14|-93.47|788
+isle|Isle||FR|45.80|1.23|8085
+isle au haut|Isle Au Haut|ME|US|44.08|-68.63|82
+isle la motte|Isle La Motte|VT|US|44.88|-73.34|464
+isle of arran|Isle of Arran||GB|55.58|-5.21|5058
+isle of bute|Isle of Bute||GB|55.84|-5.06|7228
+isle of hope|Isle of Hope|GA|US|31.98|-81.06|2402
+isle of lewis|Isle of Lewis||GB|58.22|-6.39|18500
+isle of normandy|Isle of Normandy|FL|US|25.85|-80.14|8841
+isle of palms|Isle of Palms|SC|US|32.79|-79.79|4133
+isle of wight|Isle of Wight|VA|US|36.91|-76.71|
+isle of wight county|Isle of Wight County|VA|US|36.91|-76.71|35270
+isle royale|Isle Royale National Park|MI|US|48.01|-88.83|50000
+isle royale national park|Isle Royale National Park|MI|US|48.01|-88.83|50000
+isle saint george|Isle Saint George|OH|US|41.72|-82.82|
+islesboro|Islesboro|ME|US|44.31|-68.90|627
+islesford|Islesford|ME|US|44.26|-68.23|
+isleta|Isleta|NM|US|34.91|-106.69|
+isleta village proper|Isleta Village Proper|NM|US|34.91|-106.69|491
+isleton|Isleton|CA|US|38.16|-121.61|834
+isleworth|Isleworth||GB|51.48|-0.34|25008
+islington|Islington||GB|51.54|-0.10|319143
+islip|Islip|NY|US|40.73|-73.21|18689
+islip terrace|Islip Terrace|NY|US|40.75|-73.19|5389
+islyam terek|Islyam-Terek||UA|45.23|35.20|7064
+ismailabad|Ismāilābād||IN|30.12|76.67|13726
+ismailia|Ismailia||EG|30.60|32.27|429465
+ismaning|Ismaning||DE|48.23|11.68|14596
+ismay|Ismay|MT|US|46.50|-104.79|21
+ismayilli|Ismayilli||AZ|40.78|48.15|27500
+ismir|İzmir||TR|38.41|27.14|2938292
+isnapuram|Isnapuram||IN|17.54|78.20|8276
+isniq|Isniq||XK|42.56|20.30|5500
+isnos|Isnos||CO|1.94|-76.24|24593
+isny|Isny||DE|47.69|10.04|14424
+isogo|Isogo||JP|35.41|139.62|16706
+isoka|Isoka||ZM|-10.16|32.63|31739
+isola|Isola|MS|US|33.26|-90.59|664
+isola del liri|Isola del Liri||IT|41.69|13.60|10805
+isola della scala|Isola della Scala||IT|45.27|11.01|8348
+isola delle femmine|Isola delle Femmine||IT|38.19|13.25|7100
+isola di capo rizzuto|Isola di Capo Rizzuto||IT|38.96|17.09|11045
+isom|Isom|KY|US|37.19|-82.90|
+isonville|Isonville|KY|US|38.07|-83.05|
+ispahan|Isfahan||IR|32.65|51.67|1547164
+isparta|Isparta||TR|37.76|30.55|172334
+ispas|Ispas||UA|48.30|25.27|5625
+isperih|Isperih||BG|43.72|26.83|9735
+isphahana|Isfahan||IR|32.65|51.67|1547164
+ispica|Ispica||IT|36.79|14.91|13725
+ispir|İspir||TR|40.48|40.99|12906
+ispringen|Ispringen||DE|48.92|8.67|6007
+isri|Isri||IN|23.99|86.03|9749
+issa|Issa||RU|53.87|44.86|5532
+issaquah|Issaquah|WA|US|47.53|-122.03|36081
+issaquena county|Issaquena County|MS|US|32.74|-90.99|1308
+isselburg|Isselburg||DE|51.83|6.46|11239
+issenye|Issenye||TZ|-2.00|34.33|7778
+issia|Issia||CI|6.49|-6.59|68263
+issoire|Issoire||FR|45.54|3.25|15984
+issoudun|Issoudun||FR|46.95|1.99|14385
+issum|Issum||DE|51.53|6.43|5590
+issy les moulineaux|Issy-les-Moulineaux||FR|48.82|2.28|61447
+istachatta|Istachatta|FL|US|28.66|-82.28|116
+istalif|Istālif||AF|34.83|69.08|41413
+istamboul|Istanbul||TR|41.01|28.95|15701602
+istambul|Istanbul||TR|41.01|28.95|15701602
+istambula|Istanbul||TR|41.01|28.95|15701602
+istampoul|Istanbul||TR|41.01|28.95|15701602
+istanbu|Istanbul||TR|41.01|28.95|15701602
+istanbul|Istanbul||TR|41.01|28.95|15701602
+istapalapa|Iztapalapa||MX|19.36|-99.06|1835486
+istaravshan|Istaravshan||TJ|39.91|69.00|273500
+istgah e rah ahan e garmsar|Īstgāh-e Rāh Āhan-e Garmsār||IR|35.23|52.31|49491
+istiqlol|Istiqlol||TJ|40.57|69.64|17600
+istmina|Istmina||CO|5.16|-76.69|13788
+istok|Istok||RU|56.79|60.78|5670
+istok|Istok||XK|42.78|20.49|40000
+istra|Istra||RU|55.92|36.87|33390
+istres|Istres||FR|43.51|4.99|44373
+isulan|Isulan||PH|6.63|124.61|101455
+isumi|Isumi||JP|35.23|140.40|35544
+isuramabado|Islamabad||PK|33.72|73.04|601600
+isutanburu|Istanbul||TR|41.01|28.95|15701602
+isyangulovo|Isyangulovo||RU|52.19|56.59|7455
+iszfahan|Isfahan||IR|32.65|51.67|1547164
+iszlamabad|Islamabad||PK|33.72|73.04|601600
+isztambul|Istanbul||TR|41.01|28.95|15701602
+it ong|Ít Ong||VN|21.52|104.03|16153
+ita|Itá||BR|-27.28|-52.33|7067
+ita|Itá||PY|-25.50|-57.37|18459
+itaara|Itaara||BR|-29.61|-53.76|5572
+itabaiana|Itabaiana||BR|-7.33|-35.33|24419
+itabaiana|Itabaiana||BR|-10.69|-37.43|103440
+itabaianinha|Itabaianinha||BR|-11.27|-37.79|40678
+itabashi|Itabashi||JP|35.75|139.71|584483
+itabashi ku|Itabashi||JP|35.75|139.71|584483
+itabashicho|Itabashi||JP|35.75|139.71|584483
+itabashiku|Itabashi||JP|35.75|139.71|584483
+itabashimachi|Itabashi||JP|35.75|139.71|584483
+itabela|Itabela||BR|-16.57|-39.55|28165
+itabera|Itaberá||BR|-23.86|-49.14|17983
+itaberaba|Itaberaba||BR|-12.53|-40.31|64646
+itaberai|Itaberaí||BR|-16.02|-49.81|43622
+itabira|Itabira||BR|-19.62|-43.23|118053
+itabirinha|Itabirinha||BR|-18.57|-41.23|10362
+itabirito|Itabirito||BR|-20.25|-43.80|53365
+itaborai|Itaboraí||BR|-22.74|-42.86|240040
+itabuna|Itabuna||BR|-14.79|-39.28|196344
+itacaja|Itacajá||BR|-8.39|-47.77|6969
+itacarambi|Itacarambi||BR|-15.10|-44.09|17208
+itacare|Itacaré||BR|-14.28|-39.00|28684
+itacoatiara|Itacoatiara||BR|-3.14|-58.44|113917
+itacorubi|Itacorubi||BR|-27.58|-48.50|12000
+itaete|Itaeté||BR|-12.99|-40.97|16110
+itagi|Itagi||BR|-14.16|-40.01|12242
+itagiba|Itagibá||BR|-14.28|-39.84|14452
+itagimirim|Itagimirim||BR|-16.09|-39.62|6347
+itaguacu|Itaguaçu||BR|-19.80|-40.86|13589
+itaguacu da bahia|Itaguaçu da Bahia||BR|-11.01|-42.40|12311
+itaguai|Itaguaí||BR|-22.85|-43.78|123980
+itaguara|Itaguara||BR|-20.39|-44.49|13846
+itaguatins|Itaguatins||BR|-5.77|-47.48|5206
+itaguei|Itagüí||CO|6.18|-75.60|281853
+itagui|Itagüí||CO|6.18|-75.60|281853
+itahari|Īṭahari̇̄||NP|26.66|87.27|47984
+itai|Itaí||BR|-23.42|-49.09|25180
+itaiba|Itaíba||BR|-8.95|-37.42|33995
+itaicaba|Itaiçaba||BR|-4.67|-37.82|7536
+itaim bibi|Itaim Bibi||BR|-23.59|-46.68|101452
+itaim paulista|Itaim Paulista||BR|-23.50|-46.39|205295
+itainopolis|Itainópolis||BR|-7.45|-41.48|11551
+itaiopolis|Itaiópolis||BR|-26.34|-49.91|22051
+itaipe|Itaipé||BR|-17.40|-41.67|10463
+itaipulandia|Itaipulândia||BR|-25.14|-54.30|11485
+itaitinga|Itaitinga||BR|-3.97|-38.53|38325
+itaituba|Itaituba||BR|-4.28|-55.98|135369
+itaja|Itajá||BR|-5.64|-36.87|7292
+itajai|Itajaí||BR|-26.91|-48.66|294850
+itajobi|Itajobi||BR|-21.32|-49.05|16989
+itaju do colonia|Itaju do Colônia||BR|-15.14|-39.72|6037
+itajuba|Itajubá||BR|-22.43|-45.45|93073
+itajuipe|Itajuípe||BR|-14.68|-39.38|20398
+itako|Itako||JP|35.93|140.55|27604
+itakura|Itakura||JP|36.22|139.61|14083
+italva|Italva||BR|-21.42|-41.69|14517
+italy|Italy|TX|US|32.18|-96.88|1897
+itamaraju|Itamaraju||BR|-17.04|-39.53|64455
+itamarandiba|Itamarandiba||BR|-17.86|-42.86|32948
+itamarati|Itamarati||BR|-6.42|-68.25|7814
+itamari|Itamari||BR|-13.78|-39.68|7051
+itamati|Itāmāti||IN|20.14|85.15|10317
+itambacuri|Itambacuri||BR|-18.03|-41.69|21042
+itambaraca|Itambaracá||BR|-23.02|-50.41|5908
+itambe|Itambé||BR|-7.41|-35.11|36652
+itambe|Itambé||BR|-23.66|-51.99|6111
+itambe|Itambé||BR|-15.24|-40.62|22754
+itami|Itami||JP|34.78|135.40|198138
+itamogi|Itamogi||BR|-21.08|-47.05|10770
+itamonte|Itamonte||BR|-22.28|-44.87|14786
+itampolo|Itampolo||MG|-24.68|43.95|32000
+itanagar|Itanagar||IN|27.09|93.61|59490
+itanagra|Itanagra||BR|-12.26|-38.04|5914
+itanhaem|Itanhaém||BR|-24.18|-46.79|112476
+itanhandu|Itanhandu||BR|-22.30|-44.93|15236
+itanhem|Itanhém||BR|-17.17|-40.33|17813
+itanhomi|Itanhomi||BR|-19.17|-41.87|11128
+itaobim|Itaobim||BR|-16.56|-41.50|19151
+itaocara|Itaocara||BR|-21.67|-42.08|23643
+itapaci|Itapaci||BR|-14.95|-49.55|23421
+itapage|Itapagé||BR|-3.69|-39.59|53067
+itapagipe|Itapagipe||BR|-19.91|-49.38|13690
+itaparica|Itaparica||BR|-12.89|-38.68|19789
+itape|Itapé||BR|-14.90|-39.42|8526
+itapebi|Itapebi||BR|-15.97|-39.53|9174
+itapecerica|Itapecerica||BR|-20.47|-45.13|21046
+itapecerica da serra|Itapecerica da Serra||BR|-23.72|-46.85|163003
+itapecuru mirim|Itapecuru Mirim||BR|-3.39|-44.36|68723
+itapejara doeste|Itapejara d’Oeste||BR|-25.97|-52.82|12344
+itapema|Itapema||BR|-27.09|-48.61|75940
+itapemirim|Itapemirim||BR|-21.01|-40.83|34656
+itaperucu|Itaperuçu||BR|-25.22|-49.35|29070
+itaperuna|Itaperuna||BR|-21.20|-41.89|107246
+itapetim|Itapetim||BR|-7.38|-37.19|13791
+itapetinga|Itapetinga||BR|-15.25|-40.25|76795
+itapetininga|Itapetininga||BR|-23.59|-48.05|164256
+itapeva|Itapeva||BR|-23.98|-48.88|89728
+itapeva|Itapeva||BR|-22.77|-46.22|12692
+itapevi|Itapevi||BR|-23.55|-46.93|240961
+itapicuru|Itapicuru||BR|-11.32|-38.23|32261
+itapipoca|Itapipoca||BR|-3.49|-39.58|138978
+itapira|Itapira||BR|-22.44|-46.82|72022
+itapiranga|Itapiranga||BR|-2.75|-58.02|9230
+itapiranga|Itapiranga||BR|-27.17|-53.71|16638
+itapirapua|Itapirapuã||BR|-15.82|-50.61|8007
+itapissuma|Itapissuma||BR|-7.78|-34.89|29669
+itapitanga|Itapitanga||BR|-14.42|-39.56|10279
+itapiuna|Itapiúna||BR|-4.56|-38.92|20520
+itapoa|Itapoá||BR|-26.12|-48.62|21177
+itapoa|Itapoã||BR|-15.75|-47.77|65408
+itapolis|Itápolis||BR|-21.60|-48.81|39493
+itapora|Itaporã||BR|-22.08|-54.79|24137
+itaporanga|Itaporanga||BR|-7.30|-38.15|24828
+itaporanga|Itaporanga||BR|-23.71|-49.49|14085
+itaporanga dajuda|Itaporanga d'Ajuda||BR|-11.00|-37.31|34411
+itapororoca|Itapororoca||BR|-6.83|-35.25|18823
+itapua do oeste|Itapuã do Oeste||BR|-9.19|-63.19|8548
+itapui|Itapuí||BR|-22.23|-48.72|13659
+itapuranga|Itapuranga||BR|-15.56|-49.95|26113
+itaquaquecetuba|Itaquaquecetuba||BR|-23.49|-46.35|369275
+itaquara|Itaquara||BR|-13.45|-39.94|8153
+itaquera|Itaquera||BR|-23.53|-46.44|210960
+itaqui|Itaqui||BR|-29.13|-56.55|35768
+itaquirai|Itaquiraí||BR|-23.47|-54.19|19423
+itaquitinga|Itaquitinga||BR|-7.67|-35.10|17142
+itarana|Itarana||BR|-19.87|-40.88|10597
+itarantim|Itarantim||BR|-15.66|-40.07|19843
+itarare|Itararé||BR|-24.11|-49.33|44438
+itarema|Itarema||BR|-2.92|-39.91|42215
+itariri|Itariri||BR|-24.29|-47.17|15528
+itarsi|Itārsi||IN|22.61|77.76|100574
+itaruma|Itarumã||BR|-18.77|-51.35|6101
+itasca|Itasca|TX|US|32.16|-97.15|1625
+itasca|Itasca|IL|US|41.98|-88.01|8798
+itasca county|Itasca County|MN|US|47.51|-93.63|45070
+itati|Itatí||AR|-27.27|-58.24|7902
+itatiaia|Itatiaia||BR|-22.50|-44.56|32694
+itatiaiucu|Itatiaiuçu||BR|-20.20|-44.42|12966
+itatiba|Itatiba||BR|-23.01|-46.84|122581
+itatim|Itatim||BR|-12.71|-39.70|14539
+itatinga|Itatinga||BR|-23.10|-48.62|19070
+itatira|Itatira||BR|-4.53|-39.62|20424
+itatuba|Itatuba||BR|-7.38|-35.63|10499
+itau|Itaú||BR|-5.84|-37.99|5320
+itau de minas|Itaú de Minas||BR|-20.74|-46.75|14406
+itauba|Itaúba||BR|-11.01|-55.24|5161
+itaubal|Itaubal||BR|0.71|-50.80|5599
+itaucu|Itauçu||BR|-16.20|-49.61|7736
+itaueira|Itaueira||BR|-7.60|-43.03|11028
+itaugua|Itauguá||PY|-25.39|-57.35|64997
+itauna|Itaúna||BR|-20.08|-44.58|97669
+itaunja|Itaunja||IN|27.08|80.90|6726
+itaverava|Itaverava||BR|-20.68|-43.61|5642
+itawamba county|Itawamba County|MS|US|34.28|-88.36|23517
+itay al barud|Ītāy al Bārūd||EG|30.89|30.67|77606
+itayanagi|Itayanagi||JP|40.70|140.46|13332
+itea|Itéa||GR|38.43|22.42|6050
+itegem|Itegem||BE|51.10|4.73|5911
+itekeng|Itekeng||ZA|-26.36|25.91|6740
+iten|Iten||KE|0.67|35.51|42000
+iteya|Īteya||ET|8.13|39.23|31100
+itezhi tezhi|Itezhi-Tezhi||ZM|-15.74|26.04|22449
+ithaca|Ithaca|OH|US|39.94|-84.55|134
+ithaca|Ithaca|MI|US|43.29|-84.61|2834
+ithaca|Ithaca|NE|US|41.16|-96.54|151
+ithaca|Ithaca|NY|US|42.44|-76.50|30788
+itheku|Durban||ZA|-29.86|31.03|3338026
+itigi|Itigi||TZ|-5.70|34.48|24000
+itinga|Itinga||BR|-16.61|-41.77|13745
+itinga do maranhao|Itinga do Maranhão||BR|-4.45|-47.53|22513
+itiquira|Itiquira||BR|-17.21|-54.15|12519
+itirapina|Itirapina||BR|-22.25|-47.82|16148
+itirapua|Itirapuã||BR|-20.64|-47.22|5779
+itirucu|Itiruçu||BR|-13.53|-40.15|12528
+itiuba|Itiúba||BR|-10.69|-39.85|33872
+itmann|Itmann|WV|US|37.57|-81.42|293
+ito|Itō||JP|34.97|139.08|68773
+itobi|Itobi||BR|-21.74|-46.98|8046
+itogawa|Itogawa||JP|34.03|135.25|25258
+itogon|Itogon||PH|16.36|120.68|59736
+itoigawa|Itoigawa||JP|37.03|137.85|40765
+itoman|Itoman||JP|26.13|127.67|61007
+itororo|Itororó||BR|-15.12|-40.07|20388
+itoshima|Itoshima||JP|33.54|130.18|98877
+itri|Itri||IT|41.29|13.53|8360
+itsa|Iţsā||EG|29.24|30.79|74357
+itsoseng|Itsoseng||ZA|-26.08|25.88|23913
+itsukaichi|Itsukaichi||JP|35.73|139.22|24954
+itta bena|Itta Bena|MS|US|33.50|-90.32|1955
+itteville|Itteville||FR|48.52|2.34|5650
+ittigen|Ittigen||CH|46.97|7.48|11546
+ittiri|Ittiri||IT|40.59|8.57|8781
+ittre|Ittre||BE|50.64|4.26|6014
+itu|Itu||BR|-23.26|-47.30|175047
+itu|Itu||NG|5.20|7.98|36358
+ituacu|Ituaçu||BR|-13.81|-41.30|17914
+ituango|Ituango||CO|7.17|-75.76|23784
+itubera|Ituberá||BR|-13.74|-39.15|28740
+itueta|Itueta||BR|-19.40|-41.23|6055
+ituiutaba|Ituiutaba||BR|-18.97|-49.46|106775
+itumba|Itumba||TZ|-9.40|33.18|13438
+itumbiara|Itumbiara||BR|-18.42|-49.22|113322
+itumirim|Itumirim||BR|-21.32|-44.87|6638
+itupeva|Itupeva||BR|-23.15|-47.06|20605
+itupiranga|Itupiranga||BR|-5.13|-49.33|53355
+ituporanga|Ituporanga||BR|-27.41|-49.60|25355
+iturama|Iturama||BR|-19.73|-50.20|38295
+ituverava|Ituverava||BR|-20.34|-47.78|37571
+ituzaingo|Ituzaingó||AR|-27.59|-56.69|168419
+itzehoe|Itzehoe||DE|53.92|9.52|33047
+itzer|Itzer||MA|32.88|-5.05|6438
+iuiu|Iuiu||BR|-14.41|-43.55|11016
+iuka|Iuka|IL|US|38.62|-88.79|472
+iuka|Iuka|KS|US|37.73|-98.74|165
+iuka|Iuka|MS|US|34.81|-88.19|3001
+iuna|Iúna||BR|-20.35|-41.54|29290
+iuziv|Donetsk||UA|48.02|37.80|901645
+iuzivka|Donetsk||UA|48.02|37.80|901645
+iuzov|Donetsk||UA|48.02|37.80|901645
+iuzove|Donetsk||UA|48.02|37.80|901645
+iuzovka|Donetsk||UA|48.02|37.80|901645
+iva|Iva|SC|US|34.31|-82.66|1278
+ivai|Ivaí||BR|-25.01|-50.86|13965
+ivaipora|Ivaiporã||BR|-24.25|-51.68|31935
+ivalee|Ivalee|AL|US|34.03|-86.15|879
+ivan|Ivan|AR|US|33.91|-92.42|
+ivancice|Ivančice||CZ|49.10|16.38|9898
+ivancna gorica|Ivančna Gorica||SI|45.94|14.81|2205
+ivangorod|Ivangorod||RU|59.37|28.22|11074
+ivanhoe|Ivanhoe|NC|US|34.61|-78.24|264
+ivanhoe|Ivanhoe|TX|US|33.71|-96.14|
+ivanhoe|Ivanhoe|VA|US|36.84|-80.97|551
+ivanhoe|Ivanhoe|MN|US|44.46|-96.25|550
+ivanhoe|Ivanhoe|CA|US|36.39|-119.22|4495
+ivanic grad|Ivanić-Grad||HR|45.71|16.40|8452
+ivanivka|Ivanivka||UA|48.24|38.95|7333
+ivanka pri dunaji|Ivanka pri Dunaji||SK|48.19|17.26|7175
+ivankiv|Ivankiv||UA|50.94|29.90|9993
+ivankovo|Ivankovo||HR|45.29|18.68|5076
+ivano frankivsk|Ivano-Frankivsk||UA|48.92|24.71|238196
+ivano frankove|Ivano-Frankove||UA|49.92|23.72|6223
+ivanof bay|Ivanof Bay|AK|US|55.90|-159.48|7
+ivanovka|Ivanovka||KG|42.89|75.08|17513
+ivanovo|Ivanovo||BY|52.15|25.53|15833
+ivanovo|Ivanovo||RU|57.00|40.97|406113
+ivanovskaya|Ivanovskaya||RU|45.28|38.46|9729
+ivanovskoye|Ivanovskoye||RU|55.77|37.83|128000
+ivanovskoye|Ivanovskoye||RU|44.58|41.88|7003
+ivanteyevka|Ivanteyevka||RU|55.97|37.92|51085
+ivanteyevka|Ivanteyevka||RU|52.27|49.11|6127
+ivate|Ivaté||BR|-23.41|-53.37|6831
+ivato|Ivato||MG|-22.42|47.27|8000
+ivato|Ivato||MG|-18.80|47.48|52376
+ivatsevichi|Ivatsevichi||BY|52.71|25.34|22189
+ivdel|Ivdel’||RU|60.69|60.42|19379
+ivel|Ivel|KY|US|37.59|-82.67|
+iver|Iver||GB|51.50|-0.50|7492
+iver heath|Iver Heath||GB|51.54|-0.52|8065
+ives estates|Ives Estates|FL|US|25.96|-80.18|19525
+ivesdale|Ivesdale|IL|US|39.94|-88.46|269
+ivesti|Iveşti||RO|45.68|27.52|9671
+ivey|Ivey|GA|US|32.91|-83.29|926
+ivilnyusi|Vilnius||LT|54.69|25.28|542366
+ivins|Ivins|UT|US|37.17|-113.68|7876
+ivisan|Ivisan||PH|11.52|122.69|5036
+ivnya|Ivnya||RU|51.06|36.15|7824
+ivohibe|Ivohibe||MG|-22.48|46.88|22290
+ivolginsk|Ivolginsk||RU|51.75|107.28|7109
+ivor|Ivor|VA|US|36.90|-76.90|328
+ivory park|Ivory Park||ZA|-26.00|28.19|184383
+ivoryton|Ivoryton|CT|US|41.35|-72.44|
+ivot|Ivot||RU|53.67|34.19|6294
+ivoti|Ivoti||BR|-29.59|-51.16|24690
+ivoz ramet|Ivoz-Ramet||BE|50.59|5.47|5672
+ivrea|Ivrea||IT|45.47|7.88|23599
+ivrindi|İvrindi||TR|39.58|27.49|6119
+ivry sur seine|Ivry-sur-Seine||FR|48.82|2.38|57897
+ivy|Ivy|VA|US|38.06|-78.60|905
+ivy city|Ivy City|DC|US|38.91|-76.99|5264
+ivybridge|Ivybridge||GB|50.39|-3.92|11851
+ivydale|Ivydale|WV|US|38.54|-81.03|
+ivyland|Ivyland|PA|US|40.21|-75.07|1053
+iwade|Iwade||JP|34.25|135.32|53967
+iwai|Iwai||JP|36.05|139.90|42497
+iwai|Iwai||JP|35.75|139.23|16958
+iwai|Iwai||JP|35.56|134.36|10799
+iwaizumi|Iwaizumi||JP|39.85|141.80|8987
+iwaki|Iwaki||JP|37.05|140.88|357309
+iwakuni|Iwakuni||JP|34.16|132.22|129125
+iwakura|Iwakura||JP|35.28|136.87|48007
+iwamizawa|Iwamizawa||JP|43.20|141.76|85107
+iwanai|Iwanai||JP|42.97|140.51|13210
+iwanuma|Iwanuma||JP|38.10|140.86|44068
+iwase|Iwase||JP|36.35|140.10|39122
+iwashita|Iwashita||JP|32.65|130.81|10132
+iwata|Iwata||JP|34.70|137.85|166672
+iwatsuki|Iwatsuki||JP|35.96|139.70|108833
+iwo|Iwo||NG|7.64|4.18|250443
+iwon up|Iwŏn-ŭp||KP|40.32|128.66|26364
+iwye|Iwye||BY|53.93|25.78|6906
+ixelles|Ixelles||BE|50.83|4.37|86671
+ixhuatlan del cafe|Ixhuatlán del Café||MX|19.05|-96.98|6649
+ixhuatlan del sureste|Ixhuatlán del Sureste||MX|18.02|-94.39|10149
+ixiamas|Ixiamas||BO|-13.77|-68.13|5625
+ixl|IXL|OK|US|35.52|-96.39|51
+ixmiquilpan|Ixmiquilpan||MX|20.48|-99.22|34814
+ixonia|Ixonia|WI|US|43.14|-88.60|1624
+ixopo|Ixopo||ZA|-30.15|30.08|14929
+ixtaczoquitlan|Ixtaczoquitlán||MX|18.85|-97.06|26187
+ixtapa|Ixtapa||MX|16.80|-92.91|6086
+ixtapa|Ixtapa||MX|20.72|-105.21|29036
+ixtapa|Ixtapa||MX|17.67|-101.64|8992
+ixtapa zihuatanejo|Ixtapa-Zihuatanejo||MX|17.64|-101.55|67408
+ixtapalapa|Iztapalapa||MX|19.36|-99.06|1835486
+ixtapaluca|Ixtapaluca||MX|19.31|-98.88|322271
+ixtapan de la sal|Ixtapan de la Sal||MX|18.84|-99.68|17640
+ixtenco|Ixtenco||MX|19.25|-97.89|6741
+ixtepec|Ixtepec||MX|16.56|-95.10|25381
+ixtlahuaca de rayon|Ixtlahuaca de Rayón||MX|19.57|-99.77|7114
+ixtlahuacan de los membrillos|Ixtlahuacán de los Membrillos||MX|20.35|-103.19|6137
+ixtlahuacan del rio|Ixtlahuacán del Río||MX|20.86|-103.24|6198
+ixtlan del rio|Ixtlán del Río||MX|21.04|-104.37|23303
+iyanguna|Yangon||MM|16.81|96.16|4477638
+iyekaterinabarga|Yekaterinburg||RU|56.86|60.62|1495066
+iyerebhana|Yerevan||AM|40.18|44.51|1144700
+iyerusalim|Jerusalem||IL|31.77|35.22|971800
+iyesi|Iyesi||NG|6.66|3.18|17220
+iyidere|İyidere||TR|41.01|40.36|5273
+iyo|Iyo||JP|33.75|132.70|35133
+iza|Iza||UA|48.22|23.33|5237
+izad khvast|Īzad Khvāst||IR|31.52|52.13|5910
+izad shahr|Īzad Shahr||IR|36.60|52.13|7439
+izalco|Izalco||SV|13.74|-89.67|19197
+izamal|Izamal||MX|20.93|-89.02|16195
+izamira|İzmir||TR|38.41|27.14|2938292
+izard county|Izard County|AR|US|36.09|-91.91|13629
+izazi|Izazi||TZ|-7.20|35.73|18010
+izbat al burj|‘Izbat al Burj||EG|31.51|31.84|37953
+izbat ali as sayyid|‘Izbat ‘Alī as Sayyid||EG|31.16|30.15|53079
+izberbash|Izberbash||RU|42.57|47.88|42121
+izbiceni|Izbiceni||RO|43.82|24.66|5089
+izboskan|Izboskan||UZ|41.04|72.34|6800
+izcalli|Cuautitlán Izcalli||MX|19.64|-99.22|555163
+izegem|Izegem||BE|50.91|3.21|26382
+izeh|Īẕeh||IR|31.83|49.87|119399
+izevsk|Izhevsk||RU|56.85|53.20|648213
+izevska|Izhevsk||RU|56.85|53.20|648213
+izevskas|Izhevsk||RU|56.85|53.20|648213
+izewsk|Izhevsk||RU|56.85|53.20|648213
+izhau|Izhevsk||RU|56.85|53.20|648213
+izhehusk|Izhevsk||RU|56.85|53.20|648213
+izhevsk|Izhevsk||RU|56.85|53.20|648213
+izhkar|Izhevsk||RU|56.85|53.20|648213
+izhmorskiy|Izhmorskiy||RU|56.19|86.64|5950
+iziaslav|Iziaslav||UA|50.12|26.82|16162
+izjefsk|Izhevsk||RU|56.85|53.20|648213
+izjevsk|Izhevsk||RU|56.85|53.20|648213
+izki|Izkī||OM|22.93|57.77|36203
+izluchinsk|Izluchinsk||RU|60.98|76.92|18000
+izmayil|Izmayil||UA|45.35|28.84|69932
+izmaylovo|Izmaylovo||RU|55.80|37.78|104000
+izmir|İzmir||TR|38.41|27.14|2938292
+izmira|İzmir||TR|38.41|27.14|2938292
+izmiras|İzmir||TR|38.41|27.14|2938292
+izmiri|İzmir||TR|38.41|27.14|2938292
+izmiro|İzmir||TR|38.41|27.14|2938292
+izmit|İzmit||TR|40.76|29.93|196571
+iznalloz|Iznalloz||ES|37.39|-3.53|7005
+iznik|İznik||TR|40.43|29.72|22230
+izobilnyy|Izobil’nyy||RU|45.37|41.71|39022
+izola|Izola||SI|45.54|13.66|11223
+izra|‘Izrā||JO|31.16|35.69|22756
+izra|Izra‘||SY|32.87|36.25|13882
+izsak|Izsák||HU|46.80|19.35|6117
+izsevszk|Izhevsk||RU|56.85|53.20|648213
+iztacalco|Iztacalco||MX|19.40|-99.10|384326
+iztaoalaoa|Iztapalapa||MX|19.36|-99.06|1835486
+iztapalapa|Iztapalapa||MX|19.36|-99.06|1835486
+iztapalapan|Iztapalapa||MX|19.36|-99.06|1835486
+izu|Izu||JP|34.97|138.95|30678
+izucar de matamoros|Izúcar de Matamoros||MX|18.60|-98.46|42936
+izumi|Izumi||JP|34.48|135.43|184615
+izumi|Izumi||JP|32.08|130.37|51994
+izumiotsu|Izumiōtsu||JP|34.50|135.40|74412
+izumiru|İzmir||TR|38.41|27.14|2938292
+izumisano|Izumisano||JP|34.42|135.32|100131
+izumizaki|Izumizaki||JP|37.16|140.30|6265
+izumo|Izumo||JP|35.37|132.77|172775
+izunokuni|Izunokuni||JP|35.04|138.95|48579
+izvoarele|Izvoarele||RO|45.03|25.27|6836
+izyum|Izyum||UA|49.21|37.28|45884

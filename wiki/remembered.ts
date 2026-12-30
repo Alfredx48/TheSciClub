@@ -2,6 +2,7 @@ import type { Filters } from './filters';
 import type { Camera } from './map';
 import type { Spot } from './near';
 import type { Kind } from './organization';
+import type { Where } from './where';
 
 /** The part of the world the map shows, where nothing is searched for. */
 export type Region = 'near' | 'usa' | 'world';
@@ -14,6 +15,8 @@ export interface Remembered {
   region: Region;
   /** About where the visitor is, once that was known. */
   near?: Spot | null | undefined;
+  /** The town that was searched for. */
+  where?: Where | undefined;
   /** The organization shown alone. */
   only: string | null;
   shown: number;

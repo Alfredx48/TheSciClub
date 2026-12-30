@@ -10,7 +10,7 @@ import { SeveralSports } from './icons';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
 import { MapCredit } from './map-credit';
-import { apart, aroundSpot, enoughAround, useNear } from './near';
+import { apart, aroundSpot, aroundTown, enoughAround, isNearby, useNear } from './near';
 import {
   byOrganization,
   isPlaced,
@@ -33,6 +33,7 @@ import { sportIn } from './sport-words';
 import { HANDCYCLING_ONLY, isSport, SPORTS, type SportId, sportName } from './sports';
 import { ViewSwitch } from './view-switch';
 import { useVisit } from './visit';
+import { useWhere } from './where';
 
 const FEW = 6;
 const MORE = 20;
@@ -309,7 +310,11 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
     };
   }, [full]);
 
-  const all = useMemo(() => matching(kind, words, activity), [kind, words, activity]);
+  const where = useWhere(words, kind, near, before?.where);
+  const { asking } = where;
+  /** Named in the search. Everything stays on the map then, which goes there. */
+  const town = only ? null : where.town;
+  const all = useMemo(() => matching(kind, asking, activity), [kind, asking, activity]);
   const found = useMemo(() => {
     const matches =
       filtering > 0 && known
@@ -327,11 +332,11 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
   const onMap = useMemo(() => found.filter(isPlaced), [found]);
   // What was searched for is shown wherever it is.
   const meant = useMemo(
-    () => (kind === 'makers' || kind === 'grants' ? null : sportIn(words)),
-    [kind, words],
+    () => (kind === 'makers' || kind === 'grants' ? null : sportIn(asking)),
+    [kind, asking],
   );
   // A sport by itself is all over: the map stays where it is.
-  const everywhere = meant !== null && meant.rest === '' && !only;
+  const everywhere = meant !== null && meant.rest === '' && !only && !town;
   const searched = only !== null || (words.trim() !== '' && !everywhere);
   const guides = useMemo(() => (kind === 'makers' ? [] : guidesFor(words)), [kind, words]);
   const spot = shownRegion === 'near' ? near : null;
@@ -339,9 +344,10 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
   const spots = searched || shownRegion === 'world' || spot ? onMap : null;
   const { usa } = region;
   const focus = useMemo(() => {
+    if (town) return aroundTown(town, onMap);
     if (!spots) return usa;
     return spot && !searched ? aroundSpot(spot, spots) : [...spots];
-  }, [searched, usa, spot, spots]);
+  }, [searched, usa, spot, spots, town, onMap]);
   const inWords = useMemo(
     () =>
       filtering > 0 && known
@@ -376,13 +382,14 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
       words,
       region: shownRegion,
       near,
+      where: where.town ? where : undefined,
       only: only?.id ?? null,
       shown,
       camera,
       full,
       asList,
     });
-  }, [kind, filters, words, shownRegion, near, only, shown, camera, full, asList]);
+  }, [kind, filters, words, shownRegion, near, where, only, shown, camera, full, asList]);
   const onFail = useCallback(() => {
     setFailed(true);
   }, []);
@@ -402,13 +409,13 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
   const everything = !wanted || onMap.every(({ id }) => wanted.has(id));
   const listed = everything ? found : onMap.filter(({ id }) => wanted.has(id));
   // Those nearest to the visitor come first, and those with no address last.
-  const inOrder =
-    near && !searched
-      ? [
-          ...listed.filter(isPlaced).toSorted((a, b) => apart(near, a) - apart(near, b)),
-          ...listed.filter((place) => !isPlaced(place)),
-        ]
-      : listed;
+  const start = town ?? (searched ? null : near);
+  const inOrder = start
+    ? [
+        ...listed.filter(isPlaced).toSorted((a, b) => apart(start, a) - apart(start, b)),
+        ...listed.filter((place) => !isPlaced(place)),
+      ]
+    : listed;
 
   const grouped = byOrganization(inOrder);
   const onIt = listed.filter(isPlaced);
@@ -425,7 +432,7 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
     makers > 0 && making,
     givers > 0 && giving,
   ].filter((words) => words !== false);
-  const allFound = byOrganization(found);
+  const allFound = byOrganization(town ? onMap.filter((place) => isNearby(town, place)) : found);
   const makersFound = allFound.filter(([{ makes }]) => makes).length;
   const grantsFound = allFound.filter(([one]) => one.gives ?? kind === 'grants').length;
   const othersFound = allFound.length - makersFound - grantsFound;
@@ -547,7 +554,11 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
       sportName(meant.sport).toLowerCase());
   const foundLine =
     (words.trim() !== '' || filtering > 0) &&
-    (found.length === 0 ? nothing : `Found: ${foundWords}${lookedFor ? ` for ${lookedFor}` : ''}`);
+    (found.length === 0
+      ? nothing
+      : town && allFound.length === 0
+        ? `Nothing near ${townOf(town)} yet. The nearest are on the map.`
+        : `Found: ${foundWords}${lookedFor ? ` for ${lookedFor}` : ''}${town ? ` near ${townOf(town)}` : ''}`);
 
   const mapSearch = (
     <SearchField
@@ -815,7 +826,7 @@ export function Find({ kind: always, first = always, activity }: FindProps) {
           fixed={always !== null}
           kind={kind}
           activity={activity}
-          words={words}
+          words={asking}
           filters={filters}
           onKind={(sport) => {
             chosen.current = true;

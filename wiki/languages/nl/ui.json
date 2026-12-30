@@ -113,7 +113,6 @@
   "They are in the list, not on the map or in the count.": "Ze staan in de lijst, maar niet op de kaart of in het aantal.",
   "{n} more has no address yet.": "Nog {n} heeft geen adres.",
   "It is in the list, not on the map or in the count.": "Die staat in de lijst, maar niet op de kaart of in het aantal.",
-  "Map: © <0>, <1>, <2>, <3>": "Kaart: © <0>, <1>, <2>, <3>",
   "Map: © <0>, <1>, <2>,": "Kaart: © <0>, <1>, <2>,",
   "Map: ©": "Kaart: ©",
   "Map credits": "Bronnen van de kaart",
@@ -154,6 +153,8 @@
   "what they offer": "het aanbod",
   "Show it too": "Ook tonen",
   "Show them too": "Ook tonen",
+  "Found: {x} for {x} near {x}": "Gevonden: {x}, voor: {x} bij {x}",
+  "Found: {x} near {x}": "Gevonden: {x} bij {x}",
   "Found: {x} for {x}": "Gevonden: {x}, voor: {x}",
   "Found: {x}": "Gevonden: {x}",
   "Guides and equipment for this search": "Gidsen en materiaal bij deze zoekopdracht",
@@ -1257,5 +1258,7 @@
   "{n} equipment page": {
     "one": "{n} pagina over materiaal",
     "other": "{n} pagina’s over materiaal"
-  }
+  },
+  "Nothing near {x} yet. The nearest are on the map.": "Nog niets in de buurt van {x}. De dichtstbijzijnde staan op de kaart.",
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Kaart: © <0>, <1>, <2>, <3>, <4>"
 }

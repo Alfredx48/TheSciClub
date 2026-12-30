@@ -1,0 +1,4457 @@
+d mshq|Damascus||SY|33.51|36.29|1569394
+d ni por pet rxfskh|Dnipro||UA|48.47|35.04|975000
+d town|Detroit|MI|US|42.33|-83.05|645705
+d xr thmund|Dortmund||DE|51.51|7.47|588462
+da ban|Osaka||JP|34.69|135.50|2753862
+da ban shi|Osaka||JP|34.69|135.50|2753862
+da bu li shi|Tabriz||IR|38.08|46.29|1424641
+da hueryee|Ulan Bator||MN|47.91|106.88|844818
+da huryee|Ulan Bator||MN|47.91|106.88|844818
+da il|Dā‘il||SY|32.75|36.13|29408
+da ka|Dhaka||BD|23.71|90.41|10356500
+da ka er|Dakar||SN|14.69|-17.44|2646503
+da khure|Ulan Bator||MN|47.91|106.88|844818
+da kure|Ulan Bator||MN|47.91|106.88|844818
+da la si|Dallas|TX|US|32.78|-96.81|1326087
+da lat|Ðà Lạt||VN|11.95|108.44|258014
+da lei si sa la mu|Dar es Salaam||TZ|-6.82|39.27|5383728
+da lian|Dalian||CN|38.91|121.60|7450785
+da lian shi|Dalian||CN|38.91|121.60|7450785
+da ma shi ge|Damascus||SY|33.51|36.29|1569394
+da man|Dammam||SA|26.43|50.10|1252523
+da nam|Da Nang||VN|16.07|108.22|1276000
+da nang|Da Nang||VN|16.07|108.22|1276000
+da nanga|Da Nang||VN|16.07|108.22|1276000
+da nanj|Da Nang||VN|16.07|108.22|1276000
+da qing|Daqing||CN|46.58|125.00|1604027
+da qing shi|Daqing||CN|46.58|125.00|1604027
+da qiu guang yu shi|Daegu||KR|35.87|128.60|2365523
+da tian guang yu shi|Daejeon||KR|36.35|127.38|1441203
+da tian qu|Ōta||JP|35.56|139.72|748081
+da tong shi|Datong||CN|40.09|113.29|3105591
+da wo shi|Davao||PH|7.07|125.61|1848947
+da xing an ling|Daxing’anling||CN|52.33|124.71|520000
+da zhou|Dazhou||CN|31.21|107.46|1589435
+da zhou shi|Dazhou||CN|31.21|107.46|1589435
+daaif|Ta’if||SA|21.27|40.42|688693
+daaka|Dhaka||BD|23.71|90.41|10356500
+daan|Da’an||CN|29.38|106.01|48371
+daanbantayan|Daanbantayan||PH|11.25|124.01|95080
+dabai|Dabai||NG|11.48|5.21|6012
+dabajuro|Dabajuro||VE|11.02|-70.68|28117
+dabakala|Dabakala||CI|8.36|-4.43|18322
+dabalina|Dublin||IE|53.33|-6.25|1024027
+daban|Durban||ZA|-29.86|31.03|3338026
+dabao|Dabao||CN|33.47|105.58|9601
+dabao|Davao||PH|7.07|125.61|1848947
+dabas|Dabas||HU|47.19|19.31|17826
+dabat|Dabat||ET|12.98|37.77|28300
+dabburiya|Dabbūrīya||IL|32.69|35.37|8305
+dabei|Dubai||AE|25.08|55.31|3790000
+dabeiba|Dabeiba||CO|7.00|-76.27|22717
+dabhao|Davao||PH|7.07|125.61|1848947
+dabhel|Dabhel||IN|20.41|72.88|52578
+dabhoi|Dabhoi||IN|22.18|73.43|56253
+dabhol|Dābhol||IN|17.59|73.18|9142
+dabiran|Dabīrān||IR|28.41|54.19|13809
+dabizhuang|Dabizhuang||CN|39.19|117.26|5818
+dablin|Dublin||IE|53.33|-6.25|1024027
+dablina|Dublin||IE|53.33|-6.25|1024027
+dabo|Dabo||ID|-0.49|104.56|10388
+dabo|Dabo||SN|12.88|-14.48|6069
+daboh|Daboh||IN|26.00|78.88|18298
+dabola|Dabola||GN|10.74|-11.11|29449
+dabolim|Dabolim||IN|15.40|73.86|6700
+dabou|Dabou||CI|5.33|-4.38|138083
+dabra|Dabra||IN|25.89|78.33|61277
+dabra|Dabra||IN|21.78|83.08|7854
+dabrowa bialostocka|Dąbrowa Białostocka||PL|53.65|23.35|6044
+dabrowa gornicza|Dąbrowa Górnicza||PL|50.33|19.20|116971
+dabrowa tarnowska|Dąbrowa Tarnowska||PL|50.17|20.99|11291
+dabuleni|Dăbuleni||RO|43.80|24.08|13641
+daburin|Dublin||IE|53.33|-6.25|1024027
+dabwali|Dabwāli||IN|29.95|74.74|62113
+daca|Dhaka||BD|23.71|90.41|10356500
+dacar|Dakar||SN|14.69|-17.44|2646503
+dacca|Dhaka||BD|23.71|90.41|10356500
+dachang|Dachang||CN|31.31|121.42|371856
+dachang|Dachang||CN|31.27|109.80|36217
+dachang shandao|Dachang Shandao||CN|39.28|122.60|29717
+dachau|Dachau||DE|48.26|11.43|39740
+dacheng|Dacheng||CN|19.51|109.39|84620
+dachin|Daqing||CN|46.58|125.00|1604027
+daching si|Daqing||CN|46.58|125.00|1604027
+dachne|Dachne||UA|46.58|30.55|8549
+dachnoye|Dachnoye||RU|59.84|30.26|72822
+dachuan|Dachuan||CN|33.72|104.44|5723
+dachyng|Daqing||CN|46.58|125.00|1604027
+dachzhou|Dazhou||CN|31.21|107.46|1589435
+dacice|Dačice||CZ|49.08|15.44|7157
+dacin|Daqing||CN|46.58|125.00|1604027
+dacing|Daqing||CN|46.58|125.00|1604027
+dacoma|Dacoma|OK|US|36.66|-98.56|114
+dacono|Dacono|CO|US|40.08|-104.94|4792
+dacula|Dacula|GA|US|33.99|-83.90|5330
+dacyn|Daqing||CN|46.58|125.00|1604027
+dadaab|Dadaab||KE|0.05|40.31|11525
+dadamtu|Dadamtu||CN|43.98|81.31|36572
+daday|Daday||TR|41.48|33.47|5199
+dade|Dade||CN|31.21|108.34|31548
+dade city|Dade City|FL|US|28.36|-82.20|6955
+dade city north|Dade City North|FL|US|28.38|-82.19|3113
+dade county|Dade County|GA|US|34.85|-85.50|16251
+dade county|Dade County|MO|US|37.43|-93.85|7569
+dadeville|Dadeville|AL|US|32.83|-85.76|3150
+dadeville|Dadeville|MO|US|37.48|-93.67|227
+dadhapatna|Dadhapatna||IN|20.41|85.83|5005
+dadhar|Dadhar||PK|29.47|67.65|17276
+dadiangas|General Santos||PH|6.11|125.17|722059
+dadiya|Dadiya||NG|9.62|11.44|7152
+dado|Dado||PH|7.05|124.46|5184
+dadoma|Dodoma||TZ|-6.17|35.74|765179
+dadra|Dadra||IN|20.33|72.97|13039
+dadri|Dādri||IN|28.55|77.55|70609
+dadu|Dadu||PK|26.73|67.78|201017
+dae llas|Dallas|TX|US|32.78|-96.81|1326087
+daegu|Daegu||KR|35.87|128.60|2365523
+daegu kong hek chhi|Daegu||KR|35.87|128.60|2365523
+daegu si|Daegu||KR|35.87|128.60|2365523
+daegugwang yeogsi|Daegu||KR|35.87|128.60|2365523
+daegusi|Daegu||KR|35.87|128.60|2365523
+daehli|Delhi||IN|28.65|77.23|11034555
+daejeon|Daejeon||KR|36.35|127.38|1441203
+daejeon si|Daejeon||KR|36.35|127.38|1441203
+daejeongwang yeogsi|Daejeon||KR|36.35|127.38|1441203
+daejeonsi|Daejeon||KR|36.35|127.38|1441203
+daejon|Daejeon||KR|36.35|127.38|1441203
+daejona|Daejeon||KR|36.35|127.38|1441203
+daelleoseu|Dallas|TX|US|32.78|-96.81|1326087
+daelyeon|Dalian||CN|38.91|121.60|7450785
+daemmam|Dammam||SA|26.43|50.10|1252523
+daenew|Dänew||TM|39.26|63.18|15409
+daerah khusus ibukota jakarta|Jakarta||ID|-6.21|106.85|8540121
+daet|Daet||PH|14.11|122.96|78142
+dafaw|Davao||PH|7.07|125.61|1848947
+dafengdong|Dafengdong||CN|26.71|107.81|26460
+dafrahinou darinsala|Dafrahinou Darinsala||CI|6.43|-7.09|13157
+dafter|Dafter|MI|US|46.36|-84.43|
+daga|Daga||BT|27.08|89.88|2243
+dagadji|Dagadji||CI|5.13|-6.81|21333
+dagana|Dagana||SN|16.48|-15.60|21750
+daganzo de arriba|Daganzo de Arriba||ES|40.54|-3.45|7242
+dagbao i|Dagbao I||CI|5.56|-6.02|22056
+dagenham|Dagenham||GB|51.55|0.17|108368
+dagestanskiye ogni|Dagestanskiye Ogni||RU|42.12|48.19|27835
+daggakraal|Daggakraal||ZA|-27.13|29.98|15793
+daggett|Daggett|MI|US|45.46|-87.61|254
+daggett|Daggett|CA|US|34.86|-116.89|
+daggett county|Daggett County|UT|US|40.89|-109.51|935
+daghagheleh|Daghāgheleh||IR|31.39|48.69|5116
+dagmar|Dagmar|MT|US|48.58|-104.20|
+dagomys|Dagomys||RU|43.67|39.67|20000
+dagon|Yangon||MM|16.81|96.16|4477638
+dagotiere|Dagotière||MU|-20.24|57.56|7468
+dagsboro|Dagsboro|DE|US|38.55|-75.25|859
+dagu|Datong||CN|40.09|113.29|3105591
+dagua|Dagua||CO|3.66|-76.69|12320
+daguan|Daguan||CN|29.25|106.98|20538
+daguan|Daguan||CN|30.55|107.81|10767
+dagumba an|Dagumba-an||PH|8.15|124.59|6635
+dagupan|Dagupan||PH|16.04|120.33|171271
+dagus mines|Dagus Mines|PA|US|41.35|-78.61|
+dagze|Dagzê||CN|29.67|91.35|32318
+dahab|Dahab||EG|28.48|34.50|8000
+dahali|Dahali||IN|26.10|91.50|8397
+dahanu|Dāhānu||IN|19.97|72.71|50287
+daharki|Daharki||PK|28.05|69.70|90177
+dahay|Dahay||PH|6.39|124.71|7567
+dahbed|Dahbed||UZ|39.76|66.92|8044
+dahe|Dahe||CN|31.50|109.62|8341
+dahedian|Dahedian||CN|33.65|106.05|8403
+dahegam|Dahegām||IN|23.17|72.82|42632
+daheli|Daheli||IN|20.27|72.88|10475
+dahi|Dahi||IN|22.11|74.59|8509
+dahili|Dahili||CI|5.50|-6.78|6580
+dahinda|Dahinda|IL|US|40.92|-90.11|
+dahira|Dahira||CI|6.54|-6.32|9699
+dahiri|Dahiri||CI|5.26|-5.53|10885
+dahlen|Dahlen|ND|US|48.16|-97.93|18
+dahlen|Dahlen||DE|51.36|13.00|5211
+dahlgren|Dahlgren|IL|US|38.20|-88.68|506
+dahlgren|Dahlgren|VA|US|38.33|-77.05|2653
+dahli|Delhi||IN|28.65|77.23|11034555
+dahlonega|Dahlonega|GA|US|34.53|-83.98|6394
+dahmani|Dahmani||TN|35.94|8.83|30720
+dahme|Dahme||DE|51.87|13.43|5924
+dahuangshan|Dahuangshan||CN|34.29|117.34|44771
+dai bac|Taipei||TW|25.05|121.53|7871900
+dai cuong|Đại Cường||VN|15.85|108.08|8436
+dai dong|Datong||CN|40.09|113.29|3105591
+dai dong|Đại Đồng||VN|15.87|108.02|10659
+dai dou|Beijing||CN|39.91|116.40|18960744
+dai keng|Daqing||CN|46.58|125.00|1604027
+dai khanh|Daqing||CN|46.58|125.00|1604027
+dai khau|Daegu||KR|35.87|128.60|2365523
+dai loc|Đại Lộc||VN|15.88|108.12|16215
+dai mo|Dại Mỗ||VN|20.99|105.77|59980
+dai nam|Tainan||TW|22.99|120.21|1856642
+dai nang|Tainan||TW|22.99|120.21|1856642
+dai nghia|Đại Nghĩa||VN|15.88|108.09|10808
+dai quang|Đại Quang||VN|15.87|108.05|10666
+dai tan|Đại Tân||VN|15.83|108.05|5881
+dai trung|Taichung||TW|24.15|120.68|2850285
+daiden|Daejeon||KR|36.35|127.38|1441203
+daido|Datong||CN|40.09|113.29|3105591
+daigo|Daigo||JP|36.77|140.35|15736
+daigono|Daejeon||KR|36.35|127.38|1441203
+daigu|Daegu||KR|35.87|128.60|2365523
+daigyoji|Daigyōji||JP|33.60|130.85|5008
+daik ciu|Dezhou||CN|37.45|116.37|679535
+daik iong|Deyang||CN|31.13|104.38|735070
+daik u|Daik-u||MM|17.80|96.67|38477
+daikyu|Daegu||KR|35.87|128.60|2365523
+dail|Dā‘il||SY|32.75|36.13|29408
+dailasa|Dallas|TX|US|32.78|-96.81|1326087
+dailekh|Dailekh||NP|28.84|81.71|20908
+dailey|Dailey|WV|US|38.80|-79.90|114
+daimiel|Daimiel||ES|39.07|-3.61|18527
+dainava kaunas|Dainava (Kaunas)||LT|54.92|23.97|70000
+dainavara|Denver|CO|US|39.74|-104.98|729019
+daine ii|Dainé II||CI|7.43|-7.61|5307
+daingerfield|Daingerfield|TX|US|33.03|-94.72|2452
+dainville|Dainville||FR|50.28|2.73|5587
+daira din panah|Daira Din Panah||PK|30.57|70.94|14878
+dairago|Dairago||IT|45.57|8.86|5519
+daireaux|Daireaux||AR|-36.60|-61.75|13914
+dairen|Dalian||CN|38.91|121.60|7450785
+dairo|Dairo||CI|5.66|-5.47|7005
+dairy|Dairy|OR|US|42.24|-121.52|
+dairy farm|Dairy Farm||SG|1.37|103.77|7860
+dairy flat|Dairy Flat||NZ|-36.67|174.65|5090
+daisen|Daisen||JP|39.44|140.49|91143
+daisetta|Daisetta|TX|US|30.11|-94.64|991
+daisy|Daisy|AR|US|34.24|-93.74|110
+daisy|Daisy|GA|US|32.15|-81.83|143
+daisy|Daisy|MO|US|37.52|-89.79|
+daisy|Daisy|OK|US|34.54|-95.74|
+daisytown|Daisytown|PA|US|40.32|-78.90|315
+daito|Daitō||JP|34.71|135.62|119367
+daiyienz|Taiyuan||CN|37.87|112.56|5305061
+daizhuang|Daizhuang||CN|34.51|117.85|42410
+dajabon|Dajabón||DO|19.55|-71.71|16398
+dajal|Dajal||PK|29.56|70.38|200000
+dajeou si|Dazhou||CN|31.21|107.46|1589435
+dajia|Dajia||CN|26.37|108.85|9791
+dajin|Dajin||CN|31.51|108.45|32213
+dak ciu|Dazhou||CN|31.21|107.46|1589435
+daka|Dhaka||BD|23.71|90.41|10356500
+dakaa|Dakar||SN|14.69|-17.44|2646503
+dakah|Dhaka||BD|23.71|90.41|10356500
+dakaleu|Dakar||SN|14.69|-17.44|2646503
+dakar|Dakar||SN|14.69|-17.44|2646503
+dakara|Dakar||SN|14.69|-17.44|2646503
+dakaras|Dakar||SN|14.69|-17.44|2646503
+dakaro|Dakar||SN|14.69|-17.44|2646503
+dakarta|Jakarta||ID|-6.21|106.85|8540121
+dakaru|Dakar||SN|14.69|-17.44|2646503
+dakbayan sa bombay|Mumbai||IN|19.07|72.88|12691836
+dakbayan sa cagayan de oro|Cagayan de Oro||PH|8.48|124.65|741617
+dakbayan sa chihuahua|Chihuahua||MX|28.64|-106.09|925762
+dakbayan sa davao|Davao||PH|7.07|125.61|1848947
+dakbayan sa esfahan|Isfahan||IR|32.65|51.67|1547164
+dakbayan sa general santos|General Santos||PH|6.11|125.17|722059
+dakbayan sa kerman|Kerman||IR|30.28|57.08|577514
+dakbayan sa manila|Manila||PH|14.60|120.98|1600000
+dakbayan sa qom|Qom||IR|34.64|50.88|900000
+dakbayan sa sugbo|Cebu City||PH|10.32|123.89|965332
+dakbayan sa zamboanga|Zamboanga||PH|6.91|122.07|1018849
+dake onsen|Dake-onsen||JP|37.61|140.36|8781
+dakhla|Dakhla||EH|23.68|-15.96|106277
+dakhla|Dakhla||MA|30.41|-9.55|55618
+dakingari|Dakingari||NG|11.65|4.06|12558
+dakk|Dhaka||BD|23.71|90.41|10356500
+dakka|Dhaka||BD|23.71|90.41|10356500
+dakkae|Dhaka||BD|23.71|90.41|10356500
+dakke|Dhaka||BD|23.71|90.41|10356500
+dako|Dhaka||BD|23.71|90.41|10356500
+dakor|Dākor||IN|22.75|73.15|25658
+dakoro|Dakoro||NE|14.51|6.76|39645
+dakota|Dakota|IL|US|42.39|-89.53|478
+dakota|Dakota|MN|US|43.91|-91.36|317
+dakota|Dakota|WI|US|43.99|-89.36|1207
+dakota city|Dakota City|IA|US|42.72|-94.20|813
+dakota city|Dakota City|NE|US|42.42|-96.42|1906
+dakota county|Dakota County|MN|US|44.67|-93.07|442038
+dakota county|Dakota County|NE|US|42.39|-96.56|21006
+dakota dunes|Dakota Dunes|SD|US|42.49|-96.49|2540
+dakota ridge|Dakota Ridge|CO|US|39.62|-105.14|33892
+dakoutun|Dakoutun||CN|39.58|117.23|5814
+dakovo|Đakovo||HR|45.31|18.41|16875
+dakpadou|Dakpadou||CI|5.26|-6.07|14825
+dakyng|Daqing||CN|46.58|125.00|1604027
+dala|Dala||AO|-11.03|20.20|7514
+dala|Dala||AO|-13.78|16.72|7514
+dalaba|Dalaba||GN|10.69|-12.25|9925
+dalaguete|Dalaguete||PH|9.76|123.53|8135
+dalai|Dalai||CN|45.50|124.30|93297
+dalain hob|Dalain Hob||CN|41.97|101.06|16927
+dalaki|Dālakī||IR|29.43|51.29|6436
+dalakovo|Dalakovo||RU|43.24|44.59|9994
+dalaman|Dalaman||TR|36.77|28.80|19292
+dalandzadgad|Dalandzadgad||MN|43.57|104.42|24863
+dalap uliga dorrit|Dalap-Uliga-Dorrit||MH|7.09|171.38|20301
+dalas|Dallas|TX|US|32.78|-96.81|1326087
+dalasa|Dallas|TX|US|32.78|-96.81|1326087
+dalasas|Dallas|TX|US|32.78|-96.81|1326087
+dalasi|Dallas|TX|US|32.78|-96.81|1326087
+dalaso|Dallas|TX|US|32.78|-96.81|1326087
+dalat|Dalat||MY|2.67|112.08|21147
+dalavaipatti|Dalavaipatti||IN|11.66|78.08|7732
+dalavaypuram|Dalavaypuram||IN|9.39|77.50|5474
+dalbandin|Dalbandin||PK|28.89|64.41|14621
+dalbo|Dalbo|MN|US|45.66|-93.40|
+dalby|Dalby||AU|-27.18|151.26|12758
+dalby|Dalby||SE|55.67|13.35|6302
+dalcahue|Dalcahue||CL|-42.38|-73.65|13076
+dale|Dale|OK|US|35.39|-97.05|181
+dale|Dale|IL|US|38.00|-88.49|
+dale|Dale|IN|US|40.02|-86.40|1544
+dale|Dale|SC|US|32.56|-80.69|
+dale|Dale|TX|US|29.93|-97.56|
+dale|Dale|NY|US|42.82|-78.17|
+dale|Dale|PA|US|40.31|-78.90|1174
+dale|Dale|WI|US|44.27|-88.68|528
+dale city|Dale City|VA|US|38.64|-77.31|65969
+dale county|Dale County|AL|US|31.43|-85.61|49342
+daleueseusallam|Dar es Salaam||TZ|-6.82|39.27|5383728
+daleville|Daleville|AL|US|31.31|-85.71|5141
+daleville|Daleville|MS|US|32.57|-88.68|
+daleville|Daleville|VA|US|37.41|-79.91|2557
+daleville|Daleville|IN|US|40.12|-85.56|1608
+dalfsen|Dalfsen||NL|52.51|6.26|26575
+dalgety bay|Dalgety Bay||GB|56.03|-3.35|9810
+dalgopol|Dalgopol||BG|43.05|27.35|5272
+dalhart|Dalhart|TX|US|36.06|-102.51|8370
+dalhem|Dalhem||BE|50.71|5.73|6391
+dalhousie|Dalhousie||IN|32.55|75.95|7601
+dali|Dali||CN|25.58|100.21|235305
+dali|Dáli||CY|35.02|33.42|12350
+dali old town|Dali Old Town||CN|25.69|100.16|82566
+dalian|Dalian||CN|38.91|121.60|7450785
+dalian city|Dalian||CN|38.91|121.60|7450785
+dalian shi|Dalian||CN|38.91|121.60|7450785
+daliang|Daliang||CN|22.84|113.25|210411
+dalianwan|Dalianwan||CN|39.03|121.69|55841
+dalican|Dalican||PH|6.97|124.40|13918
+dalimammadli|Dalimammadli||AZ|40.69|46.57|5300
+dalingxia|Dalingxia||CN|22.54|114.00|8320
+dalipuga|Dalipuga||PH|8.32|124.25|14242
+daliyat al karmel|Daliyat al Karmel||IL|32.69|35.05|25000
+daljan|Dalian||CN|38.91|121.60|7450785
+dalkeith|Dalkeith||GB|55.89|-3.07|12720
+dalkey|Dalkey||IE|53.28|-6.10|6622
+dalkola|Dalkola||IN|25.88|87.84|15285
+dallam county|Dallam County|TX|US|36.28|-102.60|7115
+dallar|Dallar||AZ|40.86|46.03|5400
+dallardsville|Dallardsville|TX|US|30.63|-94.63|
+dallas|Dallas|GA|US|33.92|-84.84|12870
+dallas|Dallas|NC|US|35.32|-81.18|4622
+dallas|Dallas|TX|US|32.78|-96.81|1326087
+dallas|Dallas|ME|US|45.00|-70.56|260
+dallas|Dallas|PA|US|41.34|-75.96|2783
+dallas|Dallas|SD|US|43.24|-99.52|122
+dallas|Dallas|WI|US|45.26|-91.81|390
+dallas|Dallas|WV|US|40.02|-80.53|
+dallas|Dallas|OR|US|44.92|-123.32|15277
+dallas center|Dallas Center|IA|US|41.68|-93.96|1792
+dallas city|Dallas City|IL|US|40.64|-91.17|910
+dallas county|Dallas County|AL|US|32.33|-87.11|37619
+dallas county|Dallas County|AR|US|33.97|-92.65|7009
+dallas county|Dallas County|MO|US|37.68|-93.02|16762
+dallas county|Dallas County|TX|US|32.77|-96.78|2368139
+dallas county|Dallas County|IA|US|41.68|-94.04|99678
+dallas shaary|Dallas|TX|US|32.78|-96.81|1326087
+dallasa|Dallas|TX|US|32.78|-96.81|1326087
+dallaseu|Dallas|TX|US|32.78|-96.81|1326087
+dallasium|Dallas|TX|US|32.78|-96.81|1326087
+dallastown|Dallastown|PA|US|39.90|-76.64|4017
+dallesport|Dallesport|WA|US|45.62|-121.18|1202
+dallgow doberitz|Dallgow-Döberitz||DE|52.54|13.06|7439
+dallgow doeberitz|Dallgow-Döberitz||DE|52.54|13.06|7439
+dalli rajhara|Dalli Rājhara||IN|20.59|81.08|44363
+dalmatia|Dalmatia|PA|US|40.65|-76.90|488
+dalmatovo|Dalmatovo||RU|56.26|62.93|14526
+dalmau|Dalmau||IN|26.06|81.03|11432
+dalmine|Dalmine||IT|45.65|9.61|22881
+dalmuir|Dalmuir||GB|55.91|-4.43|8933
+dalnegorsk|Dalnegorsk||RU|44.56|135.62|38424
+dalnerechensk|Dalnerechensk||RU|45.93|133.74|28300
+dalniy|Dalian||CN|38.91|121.60|7450785
+dalny|Dalian||CN|38.91|121.60|7450785
+daloa|Daloa||CI|6.88|-6.45|421871
+dalry|Dalry||GB|55.71|-4.72|5560
+dalserf|Dalserf||GB|55.73|-3.92|17985
+dalsingh sarai|Dalsingh Sarai||IN|25.67|85.84|23862
+dalton|Dalton|GA|US|34.77|-84.97|33853
+dalton|Dalton|MO|US|39.40|-92.99|17
+dalton|Dalton|NH|US|44.42|-71.69|987
+dalton|Dalton|MA|US|42.47|-73.17|7012
+dalton|Dalton|MN|US|46.17|-95.92|253
+dalton|Dalton|NY|US|42.54|-77.95|362
+dalton|Dalton|OH|US|40.80|-81.70|1850
+dalton|Dalton|PA|US|41.53|-75.74|1209
+dalton|Dalton|WI|US|43.66|-89.21|206
+dalton|Dalton|NE|US|41.41|-102.97|314
+dalton city|Dalton City|IL|US|39.71|-88.80|527
+dalton gardens|Dalton Gardens|ID|US|47.73|-116.77|2386
+dalton in furness|Dalton in Furness||GB|54.16|-3.18|7827
+dalu|Dalu||CN|29.73|106.22|48145
+dalumangcob|Dalumangcob||PH|7.22|124.30|9424
+dalung|Dalung||ID|-8.63|115.17|30228
+dalupura|Dalūpura||IN|28.61|77.32|154791
+dalworthington gardens|Dalworthington Gardens|TX|US|32.70|-97.16|2373
+daly city|Daly City|CA|US|37.71|-122.46|106562
+dalyan|Dalian||CN|38.91|121.60|7450785
+dalyen si|Dalian||CN|38.91|121.60|7450785
+dalyoni bolo|Dalyoni Bolo||TJ|39.75|69.00|23670
+dalzell|Dalzell|SC|US|34.02|-80.43|3059
+dalzell|Dalzell|IL|US|41.36|-89.18|681
+dam dam|Dam Dam||IN|22.63|88.42|122719
+damac hills|DAMAC Hills||AE|25.03|55.25|8000
+damad|Ḑamad||SA|17.10|42.78|26079
+damaia|Damaia||PT|38.75|-9.21|37607
+damalerimuttur|Dāmalerimuttūr||IN|12.54|78.57|5250
+damam|Dammam||SA|26.43|50.10|1252523
+damama|Dammam||SA|26.43|50.10|1252523
+damamas|Dammam||SA|26.43|50.10|1252523
+damami|Dammam||SA|26.43|50.10|1252523
+daman|Daman||IN|20.41|72.83|44282
+damanhur|Damanhur||EG|31.03|30.47|318207
+damansara damai|Damansara Damai||MY|3.20|101.59|85000
+damar|Damar|KS|US|39.32|-99.58|132
+damara|Damara||CF|4.96|18.70|9117
+damariscotta|Damariscotta|ME|US|44.03|-69.52|1142
+damas|Damascus||SY|33.51|36.29|1569394
+damasak|Damasak||NG|13.11|12.51|13874
+damasaka|Damascus||SY|33.51|36.29|1569394
+damasakasa|Damascus||SY|33.51|36.29|1569394
+damasc|Damascus||SY|33.51|36.29|1569394
+damasch|Damascus||SY|33.51|36.29|1569394
+damasco|Damascus||SY|33.51|36.29|1569394
+damascu|Damascus||SY|33.51|36.29|1569394
+damascus|Damascus|AR|US|35.37|-92.41|383
+damascus|Damascus|GA|US|31.30|-84.72|238
+damascus|Damascus|MD|US|39.29|-77.20|15257
+damascus|Damascus|VA|US|36.63|-81.78|800
+damascus|Damascus|OH|US|40.90|-80.96|443
+damascus|Damascus|PA|US|41.70|-75.07|
+damascus|Damascus|OR|US|45.42|-122.46|10952
+damascus|Damascus||SY|33.51|36.29|1569394
+damasek|Damascus||SY|33.51|36.29|1569394
+damaseukuseu|Damascus||SY|33.51|36.29|1569394
+damashq|Damascus||SY|33.51|36.29|1569394
+damasiko|Damascus||SY|33.51|36.29|1569394
+damask|Damascus||SY|33.51|36.29|1569394
+damaska|Damascus||SY|33.51|36.29|1569394
+damaskas|Damascus||SY|33.51|36.29|1569394
+damaskasa|Damascus||SY|33.51|36.29|1569394
+damasko|Damascus||SY|33.51|36.29|1569394
+damaskos|Damascus||SY|33.51|36.29|1569394
+damaskosy|Damascus||SY|33.51|36.29|1569394
+damasku|Damascus||SY|33.51|36.29|1569394
+damaskus|Damascus||SY|33.51|36.29|1569394
+damasukasu|Damascus||SY|33.51|36.29|1569394
+damaszek|Damascus||SY|33.51|36.29|1569394
+damaszkusz|Damascus||SY|33.51|36.29|1569394
+damaturu|Damaturu||NG|11.75|11.96|46000
+damavand|Damāvand||IR|35.72|52.07|29144
+damba|Damba||AO|-6.68|15.13|12000
+dambai|Dambai||GH|8.07|0.18|22445
+dambatta|Dambatta||NG|12.44|8.52|8940
+damboa|Damboa||NG|11.16|12.76|21571
+damboya|Damboya||ET|7.35|37.95|21800
+dambulla|Dambulla||LK|7.86|80.65|66716
+dame|Damé||CI|7.07|-3.15|12543
+dame marie|Dame-Marie||HT|18.56|-74.42|6036
+damerdjog|Damêrdjôg||DJ|11.49|43.19|5115
+dameron|Dameron|MD|US|38.15|-76.37|
+dames quarter|Dames Quarter|MD|US|38.19|-75.90|167
+dameska|Damascus||SY|33.51|36.29|1569394
+dameski|Damascus||SY|33.51|36.29|1569394
+damghan|Dāmghān||IR|36.17|54.34|67694
+damiansville|Damiansville|IL|US|38.51|-89.62|495
+damiao|Damiao||CN|34.26|117.36|77179
+damiao|Damiao||CN|29.64|106.07|16277
+damietta|Damietta||EG|31.42|31.81|305920
+damilag|Damilag||PH|8.35|124.81|11000
+damiska|Damascus||SY|33.51|36.29|1569394
+dammam|Dammam||SA|26.43|50.10|1252523
+dammama|Dammam||SA|26.43|50.10|1252523
+damman|Dammam||SA|26.43|50.10|1252523
+dammarie les lys|Dammarie-les-Lys||FR|48.52|2.65|21066
+dammartin en goele|Dammartin-en-Goële||FR|49.05|2.68|8552
+damme|Damme||BE|51.25|3.28|10924
+damme|Damme||DE|52.52|8.20|16024
+dammeron valley|Dammeron Valley|UT|US|37.31|-113.67|803
+dammeseq|Damascus||SY|33.51|36.29|1569394
+damnagar|Dāmnagar||IN|21.69|71.52|17766
+damnak khchas|Damnak Khchas||KH|13.50|103.41|6381
+damnoen saduak|Damnoen Saduak||TH|13.52|99.95|23296
+damodarpur|Damodarpur||IN|26.14|85.35|13884
+damoh|Damoh||IN|23.83|79.44|139561
+damon|Damon|TX|US|29.29|-95.73|552
+damongo|Damongo||GH|9.08|-1.82|23544
+damonojodi|Damonojodi||IN|18.76|82.92|8862
+damoujia|Damoujia||CN|36.54|119.81|47569
+dampit|Dampit||ID|-8.21|112.75|23094
+dampremy|Dampremy||BE|50.42|4.43|6716
+damrei choan khla|Damrei Choan Khla||KH|12.69|104.90|6976
+damrei phong|Damrei Phong||KH|12.17|106.08|9130
+damsko|Amsterdam||NL|52.37|4.89|741636
+damsyik|Damascus||SY|33.51|36.29|1569394
+damua|Damua||IN|22.19|78.47|24663
+damulog|Damulog||PH|7.48|124.94|8789
+damusi|Damusi||CN|37.76|76.61|9678
+damwald|Damwâld||NL|53.29|6.00|5670
+damxung|Damxung||CN|30.48|91.11|47900
+damyang|Damyang||KR|35.32|126.98|44800
+dan abad|Dhanbad||IN|23.80|86.43|1196214
+dan dong|Dandong||CN|40.13|124.39|815858
+dan dong shi|Dandong||CN|40.13|124.39|815858
+dan fu|Denver|CO|US|39.74|-104.98|729019
+dan gora|Dan Gora||NG|11.53|8.15|7907
+dan khun thot|Dan Khun Thot||TH|15.21|101.77|15580
+dan pa sha|Denpasar||ID|-8.65|115.22|670210
+dan phuong|Đan Phượng||VN|21.09|105.66|39917
+dan sadau|Dan Sadau||NG|11.30|6.50|7568
+dana|Dana|IN|US|39.81|-87.50|581
+dana|Dana|KY|US|37.55|-82.69|
+dana|Dana|NC|US|35.33|-82.38|3329
+dana|Dana|IA|US|42.11|-94.24|69
+dana|Dana|IL|US|40.96|-88.95|155
+dana point|Dana Point|CA|US|33.47|-117.70|34181
+danai|Danai||MM|26.36|96.72|31998
+danan|Da Nang||VN|16.07|108.22|1276000
+danane|Danané||CI|7.26|-8.15|78614
+danang|Da Nang||VN|16.07|108.22|1276000
+dananon|Dananon||CI|7.61|-6.36|5069
+dananyu|Dananyu||CN|33.43|105.76|9520
+danao|Danao||PH|10.52|124.03|70270
+danao|Danao||PH|9.55|123.76|20245
+danbad|Dhanbad||IN|23.80|86.43|1196214
+danbado|Dhanbad||IN|23.80|86.43|1196214
+danbao|Danbao||CN|32.86|104.77|7252
+danboro|Danboro|PA|US|40.35|-75.13|
+danbury|Danbury|NC|US|36.41|-80.21|187
+danbury|Danbury|TX|US|29.23|-95.34|1776
+danbury|Danbury|CT|US|41.39|-73.45|84657
+danbury|Danbury|IA|US|42.23|-95.72|342
+danbury|Danbury|NH|US|43.53|-71.86|1141
+danbury|Danbury|WI|US|46.01|-92.37|172
+danbury|Danbury|NE|US|40.04|-100.40|99
+danbury|Danbury||GB|51.72|0.58|6673
+danby|Danby|VT|US|43.35|-73.00|1286
+dancalan|Dancalan||PH|9.98|122.74|9863
+dancheng|Dancheng||CN|33.64|115.18|65411
+danciger|Danciger|TX|US|29.17|-95.82|
+dancu|Dancu||MD|46.76|28.21|10000
+dancu|Dancu||RO|47.15|27.67|6903
+dandedih|Dāndedih||IN|24.16|86.33|7769
+dandeli|Dandeli||IN|15.27|74.62|52295
+danderyd|Danderyd||SE|59.40|18.02|32425
+dandi|Dandi||IN|19.80|72.77|8942
+dandong|Dandong||CN|40.13|124.39|815858
+dandong dan dong|Dandong||CN|40.13|124.39|815858
+dandong shi|Dandong||CN|40.13|124.39|815858
+dandridge|Dandridge|TN|US|36.02|-83.41|2924
+dandu|Dandu||CN|29.84|107.15|14497
+dandun|Dandong||CN|40.13|124.39|815858
+dandung|Dandong||CN|40.13|124.39|815858
+dandung si|Dandong||CN|40.13|124.39|815858
+dandwng|Dandong||CN|40.13|124.39|815858
+dandwngh|Dandong||CN|40.13|124.39|815858
+dandwnj|Dandong||CN|40.13|124.39|815858
+dane|Dane|WI|US|43.25|-89.50|1120
+dane county|Dane County|WI|US|43.07|-89.42|561504
+daneck|Donetsk||UA|48.02|37.80|901645
+daneparo|Dnipro||UA|48.47|35.04|975000
+daneparopaattarotbit|Dnipro||UA|48.47|35.04|975000
+danese|Danese|WV|US|37.93|-80.90|
+danesfahan|Dānesfahān||IR|35.81|49.74|9434
+daneti|Dăneţi||RO|43.98|24.05|7110
+danevang|Danevang|TX|US|29.06|-96.21|
+danew|Dänew||TM|39.26|63.18|15409
+danforth|Danforth|IL|US|40.82|-87.98|578
+danforth|Danforth|ME|US|45.66|-67.87|654
+dang ciu|Zhengzhou||CN|34.76|113.65|6650532
+dang dung|Dandong||CN|40.13|124.39|815858
+dang ge lang|Tangerang||ID|-6.18|106.63|1927815
+dange|Dange||NG|12.85|5.35|12369
+danghara|Danghara||TJ|38.10|69.34|22824
+dangila|Dangila||ET|11.27|36.83|56000
+dangjiang|Dangjiang||CN|21.65|109.12|45408
+dangkao|Dangkao||KH|11.51|104.89|76421
+dangmen|Jiangmen||CN|22.58|113.08|1795459
+dangriga|Dangriga||BZ|16.97|-88.23|9927
+danguira|Danguira||CI|5.67|-3.77|11481
+dangyang|Dangyang||CN|31.41|109.98|5160
+dania|Dania||CI|7.15|-6.84|7908
+dania beach|Dania Beach|FL|US|26.05|-80.14|31446
+daniel|Daniel|UT|US|40.47|-111.41|1058
+daniel|Daniel|WY|US|42.86|-110.07|150
+daniels|Daniels|WV|US|37.74|-81.12|1881
+daniels county|Daniels County|MT|US|48.78|-105.55|1661
+danielskuil|Daniëlskuil||ZA|-28.19|23.54|10123
+danielson|Danielson|CT|US|41.80|-71.89|3987
+danielsville|Danielsville|GA|US|34.12|-83.22|577
+danielsville|Danielsville|PA|US|40.79|-75.53|
+danilov|Danilov||RU|58.19|40.17|16808
+danilovgrad|Danilovgrad||ME|42.55|19.15|5208
+danilovka|Danilovka||RU|50.36|44.11|5956
+danja|Danja||NG|11.38|7.56|9736
+danjiangkou|Danjiangkou||CN|32.54|111.51|92008
+dankalwa|Dankalwa||NG|11.74|12.19|5730
+dankama|Dankama||NG|13.30|7.79|6531
+dankaur|Dankaur||IN|28.35|77.56|13020
+dankov|Dankov||RU|53.25|39.14|22913
+danli|Danlí||HN|14.03|-86.58|233789
+danmamu|Dammam||SA|26.43|50.10|1252523
+danmaxi|Singapore||SG|1.29|103.85|5638700
+dannebrog|Dannebrog|NE|US|41.12|-98.55|302
+dannemora|Dannemora|NY|US|44.72|-73.72|3629
+dannenberg|Dannenberg||DE|53.10|11.09|8413
+dannevirke|Dannevirke||NZ|-40.21|176.10|5640
+dannhauser|Dannhauser||ZA|-28.02|30.06|10378
+dannstadt schauernheim|Dannstadt-Schauernheim||DE|49.44|8.31|7228
+dano|Dano||BF|11.15|-3.06|25922
+danshui|Danshui||CN|22.80|114.47|126701
+danshui|Danshui||TW|25.17|121.44|189271
+dansville|Dansville|MI|US|42.56|-84.30|556
+dansville|Dansville|NY|US|42.56|-77.70|4550
+danta|Danta||IN|27.30|75.19|15594
+dante|Dante|VA|US|36.98|-82.30|649
+dante|Dante|SD|US|43.04|-98.18|86
+dantewara|Dantewāra||IN|18.89|81.35|13633
+danube|Danube|MN|US|44.79|-95.10|470
+danvers|Danvers|IL|US|40.53|-89.18|1137
+danvers|Danvers|MA|US|42.58|-70.93|26493
+danvers|Danvers|MN|US|45.28|-95.75|93
+danville|Danville|AL|US|34.41|-87.09|6242
+danville|Danville|AR|US|35.05|-93.39|2350
+danville|Danville|GA|US|32.61|-83.25|218
+danville|Danville|IN|US|39.76|-86.53|9614
+danville|Danville|KS|US|37.29|-97.89|36
+danville|Danville|KY|US|37.65|-84.77|16690
+danville|Danville|MD|US|39.51|-78.93|271
+danville|Danville|MO|US|38.91|-91.53|34
+danville|Danville|OH|US|40.45|-82.26|1018
+danville|Danville|VA|US|36.59|-79.40|42082
+danville|Danville|WV|US|38.08|-81.83|655
+danville|Danville|IA|US|40.86|-91.31|936
+danville|Danville|IL|US|40.12|-87.63|32108
+danville|Danville|ME|US|44.02|-70.27|
+danville|Danville|NH|US|42.91|-71.12|4537
+danville|Danville|PA|US|40.96|-76.61|4689
+danville|Danville|VT|US|44.41|-72.14|383
+danville|Danville|CA|US|37.82|-122.00|44400
+danville|Danville|WA|US|48.99|-118.51|34
+danyi apeyeme|Danyi-Apéyémé||TG|7.20|0.70|5850
+danzi|Danzi||CN|30.86|108.01|18318
+dao|Dao||PH|11.39|122.69|10743
+daocheng|Daocheng||CN|29.04|100.30|31113
+daokou|Daokou||CN|35.57|114.52|56637
+daotian|Daotian||CN|36.83|118.90|93728
+daoukro|Daoukro||CI|7.06|-3.96|101136
+daouo|Daouo||CI|7.40|-6.62|5292
+dapa|Dapa||PH|9.76|126.05|8823
+dapaong|Dapaong||TG|10.86|0.21|58071
+dapchi|Dapchi||NG|12.50|11.50|14077
+dapeng|Dapeng||CN|34.28|117.08|52219
+dapeoua|Dapéoua||CI|6.14|-6.88|13945
+daphne|Daphne|AL|US|30.60|-87.90|24896
+daphnedale park|Daphnedale Park|CA|US|41.51|-120.54|184
+dapitan|Dapitan||PH|8.66|123.42|87699
+dapoli|Dāpoli||IN|17.76|73.19|15713
+daporijo|Daporijo||IN|27.99|94.23|13405
+dappar|Dappar||IN|30.52|76.82|5936
+daqiao|Daqiao||CN|33.75|105.28|9593
+daqing|Daqing||CN|46.58|125.00|1604027
+daqing city|Daqing||CN|46.58|125.00|1604027
+dar|Dar||KH|11.79|106.09|22898
+dar a|Dar‘ā||SY|32.62|36.10|97969
+dar ali ben hassene|Dar Ali Ben Hassene||TN|35.50|10.70|5068
+dar alslam|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar as salam|Dār as Salām||EG|26.28|32.06|38008
+dar as salom|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar bouazza|Dar Bouazza||MA|33.52|-7.82|165295
+dar chabanne|Dar Chabanne||TN|36.47|10.75|42140
+dar chioukh|Dar Chioukh||DZ|34.90|3.49|26605
+dar ehs salam|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar ehs salam shaary|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar el barka|Dar el Barka||MR|16.68|-14.70|12353
+dar el beida|Dar el Beïda||DZ|36.71|3.21|37311
+dar el beida|Casablanca||MA|33.59|-7.61|3665954
+dar el haj taieb|Dar el Haj Taïeb||TN|34.78|10.74|26304
+dar es salaam|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar es salam|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar es salamas|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar es salami|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar es salams|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar əs salam|Dar es Salaam||TZ|-6.82|39.27|5383728
+dar kulayb|Dār Kulayb||BH|26.07|50.50|65466
+dar naim|Dar Naim||MR|18.11|-15.93|61089
+dar ould zidouh|Dar Ould Zidouh||MA|32.31|-6.90|12547
+dar ouled khalifa|Dar Ouled Khalifa||TN|35.35|8.62|7703
+dar uel beyda|Casablanca||MA|33.59|-7.61|3665954
+dar ul beyda|Casablanca||MA|33.59|-7.61|3665954
+dar xes salam|Dar es Salaam||TZ|-6.82|39.27|5383728
+dara|Dara||SN|15.35|-15.48|45530
+dara|Dar‘ā||SY|32.62|36.10|97969
+dara asa salama|Dar es Salaam||TZ|-6.82|39.27|5383728
+dara esa salama|Dar es Salaam||TZ|-6.82|39.27|5383728
+darab|Dārāb||IR|28.75|54.54|70232
+darab kola|Dārāb Kolā||IR|36.56|53.25|5262
+darabana|Durban||ZA|-29.86|31.03|3338026
+darabani|Darabani||RO|48.18|26.58|11890
+daraga|Daraga||PH|13.15|123.71|6664
+daraj|Daraj||LY|30.17|10.46|6051
+darakokaha|Darakokaha||CI|8.29|-5.16|7733
+daralbyda|Casablanca||MA|33.59|-7.61|3665954
+daralslam|Dar es Salaam||TZ|-6.82|39.27|5383728
+daran|Dārān||IR|32.99|50.41|20078
+darapur|Dārapur||IN|34.51|74.41|8464
+darasalam|Dar es Salaam||TZ|-6.82|39.27|5383728
+darasu|Dallas|TX|US|32.78|-96.81|1326087
+darasun|Darasun||RU|51.66|113.97|7755
+darasuram|Dārāsuram||IN|10.95|79.36|15326
+daraw|Darāw||EG|24.41|32.92|61790
+darayya|Dārayyā||SY|33.46|36.23|71596
+darazo|Darazo||NG|11.00|10.41|18415
+darb e behesht|Darb-e Behesht||IR|29.24|57.33|10670
+darban|Durban||ZA|-29.86|31.03|3338026
+darbana|Durban||ZA|-29.86|31.03|3338026
+darbhanga|Darbhanga||IN|26.15|85.90|296039
+darby|Darby|PA|US|39.92|-75.26|10687
+darby|Darby|MT|US|46.02|-114.18|747
+darbydale|Darbydale|OH|US|39.85|-83.18|793
+darbyville|Darbyville|OH|US|39.70|-83.11|229
+darchula|Dārchulā||NP|29.83|80.55|18317
+darcinopolis|Darcinópolis||BR|-6.71|-47.75|6054
+dardanelle|Dardanelle|AR|US|35.22|-93.16|4659
+darden|Darden|TN|US|35.64|-88.22|399
+dardenne prairie|Dardenne Prairie|MO|US|38.77|-90.73|12890
+dardilly|Dardilly||FR|45.81|4.75|8612
+dardoq|Dardoq||UZ|40.82|72.83|26055
+dare county|Dare County|NC|US|35.79|-75.78|33920
+dareda|Dareda||TZ|-4.22|35.55|19876
+darende|Darende||TR|38.55|37.51|20388
+daresalama|Dar es Salaam||TZ|-6.82|39.27|5383728
+daresalamo|Dar es Salaam||TZ|-6.82|39.27|5383728
+daressalaam|Dar es Salaam||TZ|-6.82|39.27|5383728
+daressalam|Dar es Salaam||TZ|-6.82|39.27|5383728
+darfield|Darfield||GB|53.53|-1.38|8246
+darfo boario terme|Darfo Boario Terme||IT|45.89|10.19|14932
+darfur|Darfur|MN|US|44.05|-94.84|106
+dargahan|Dargahān||IR|26.96|56.06|14525
+dargan|Dargan|MD|US|39.38|-77.73|165
+darganata|Darganata||TM|40.48|62.16|13777
+dargaville|Dargaville||NZ|-35.93|173.88|5170
+dargaz|Dargaz||IR|37.44|59.11|36762
+dargecit|Dargeçit||TR|37.55|41.72|20793
+darhan|Darhan||MN|49.49|105.92|83883
+dari|Dari||IN|23.72|85.38|6405
+dariawad|Dariāwad||IN|24.10|74.44|11368
+darien|Darien|GA|US|31.37|-81.43|1858
+darien|Darien|CT|US|41.08|-73.47|20732
+darien|Darien|IL|US|41.75|-87.97|22256
+darien|Darien|WI|US|42.60|-88.71|1610
+darien|Darien||CO|3.93|-76.48|15763
+darien center|Darien Center|NY|US|42.90|-78.39|
+daringbarhi|Dāringbārhi||IN|19.91|84.12|6995
+dario meira|Dário Meira||BR|-14.44|-39.91|10820
+dariun|Dārīūn||IR|29.56|52.93|10037
+dariya|Dariya||IN|30.70|76.82|14470
+darjiling|Dārjiling||IN|27.03|88.27|123797
+darke county|Darke County|OH|US|40.13|-84.62|51881
+darkhovin|Dārkhovīn||IR|30.74|48.42|5655
+darley|Darley||AU|-37.66|144.44|8281
+darling|Darling|MS|US|34.36|-90.27|226
+darling|Darling||ZA|-33.38|18.38|12484
+darlington|Darlington|MD|US|39.64|-76.20|409
+darlington|Darlington|SC|US|34.30|-79.88|6155
+darlington|Darlington|IN|US|40.11|-86.77|843
+darlington|Darlington|MO|US|40.20|-94.40|121
+darlington|Darlington|PA|US|40.26|-79.29|280
+darlington|Darlington|WI|US|42.68|-90.12|2405
+darlington|Darlington||GB|54.52|-1.55|92363
+darlington county|Darlington County|SC|US|34.33|-79.96|68681
+darlowo|Darłowo||PL|54.42|16.41|13324
+darmanesti|Dărmăneşti||RO|47.73|26.15|5817
+darmanesti|Dărmăneşti||RO|46.37|26.48|14290
+darmanesti|Dărmăneşti||RO|44.92|25.78|7919
+darmstadt|Darmstadt|IL|US|38.32|-89.73|68
+darmstadt|Darmstadt|IN|US|38.10|-87.58|1462
+darmstadt|Darmstadt||DE|49.87|8.65|167029
+darnah|Darnah||LY|32.77|22.64|102581
+darnall|Darnall||ZA|-29.27|31.36|10106
+darnestown|Darnestown|MD|US|39.10|-77.29|6802
+darnetal|Darnétal||FR|49.45|1.15|9064
+darnytskyi masyv|Darnytskyi Masyv||UA|50.44|30.63|68900
+darnytsya|Darnytsya||UA|50.42|30.70|343384
+daro|Daro||MY|2.52|111.43|19477
+daromehar|Daromehar||PK|24.79|68.18|10869
+daroot korgon|Daroot-Korgon||KG|39.55|72.21|6421
+darovskoy|Darovskoy||RU|58.77|47.96|7261
+darque|Darque||PT|41.68|-8.80|8092
+darragh|Darragh|PA|US|40.27|-79.68|
+darregueira|Darregueira||AR|-37.69|-63.16|6221
+darreh shahr|Darreh Shahr||IR|33.14|47.38|24961
+darrington|Darrington|WA|US|48.26|-121.60|1376
+darrouzett|Darrouzett|TX|US|36.45|-100.32|384
+darrow|Darrow|LA|US|30.12|-90.99|
+darrtown|Darrtown|OH|US|39.50|-84.66|516
+darsi|Darsi||IN|15.77|79.68|33418
+dartford|Dartford||GB|51.45|0.21|51240
+dartmouth|Dartmouth|NS|CA|44.67|-63.58|101343
+dartmouth|Dartmouth||GB|50.35|-3.58|5610
+darton|Darton||GB|53.59|-1.53|21345
+daru|Daru||PG|-9.08|143.21|15214
+daru|Daru||SL|7.99|-10.84|5958
+daruba|Daruba||ID|2.05|128.29|23566
+daruesselam|Dar es Salaam||TZ|-6.82|39.27|5383728
+daruesusaramu|Dar es Salaam||TZ|-6.82|39.27|5383728
+darul baidha|Casablanca||MA|33.59|-7.61|3665954
+darusselam|Dar es Salaam||TZ|-6.82|39.27|5383728
+daruvar|Daruvar||HR|45.59|17.23|7440
+darwen|Darwen||GB|53.70|-2.46|32566
+darwha|Dārwha||IN|20.31|77.77|25791
+darwin|Darwin|MN|US|45.10|-94.41|352
+darwin|Darwin|CA|US|36.27|-117.59|43
+darwin|Darwin||AU|-12.46|130.84|139902
+darya khan|Darya Khan||PK|31.78|71.10|68622
+darya khan marri|Darya Khan Marri||PK|26.68|68.29|8973
+daryanah|Daryānah||LY|32.35|20.31|7558
+daryapur|Daryāpur||IN|20.92|77.33|36463
+daryapur kalan|Daryāpur Kalān||IN|28.81|77.01|6310
+darzab|Darzāb||AF|35.98|65.38|9642
+dasaladorapha|Düsseldorf||DE|51.22|6.78|618685
+daseladorfa|Düsseldorf||DE|51.22|6.78|618685
+dash point|Dash Point|WA|US|47.32|-122.43|931
+dasha|Dasha||CN|23.11|113.44|116307
+dashahe|Dashahe||CN|34.54|116.62|51916
+dashan|Dashan||CN|23.00|100.11|15980
+dasheng|Dasheng||CN|29.89|106.90|21850
+dasheng|Dasheng||CN|36.32|118.86|31797
+dasher|Dasher|GA|US|30.75|-83.22|963
+dashi|Dashi||CN|34.90|105.19|27474
+dashi|Dashi||CN|30.20|107.54|9434
+dashi|Dashi||CN|30.09|106.22|61426
+dashiqiao|Dashiqiao||CN|40.64|122.50|80223
+dashitou|Dashitou||CN|43.31|128.51|65683
+dashkasan|Dashkasan||AZ|40.52|46.08|10600
+dasht e archi|Dasht-e Archī||AF|37.13|69.17|8263
+dasht e qal ah|Dasht-e Qal‘ah||AF|37.15|69.44|41659
+dasht e qalah|Dasht-e Qal‘ah||AF|37.15|69.44|41659
+dashtika|Dashtika||BD|24.90|89.34|5394
+dashtobod|Dashtobod||UZ|40.13|68.49|36500
+dashu|Dashu||CN|31.21|109.32|21793
+dashun|Dashun||CN|29.57|107.05|18844
+dasinanlin|Daxing’anling||CN|52.33|124.71|520000
+dasinayakkanpatti|Dāsināyakkanpatti||IN|11.61|78.14|5857
+dasing|Dasing||DE|48.38|11.05|5321
+dasiripuram|Dāsiripuram||IN|13.12|80.03|9251
+daska|Daska||PK|32.32|74.35|126924
+daskent|Tashkent||UZ|41.26|69.22|1978028
+daskənd|Tashkent||UZ|41.26|69.22|1978028
+dasmarinas|Dasmariñas||PH|14.33|120.94|441876
+dasna|Dāsna||IN|28.68|77.52|27926
+dasnapur|Dasnapur||IN|19.65|78.51|22216
+dasoguz|Daşoguz||TM|41.84|59.97|201142
+daspalla|Daspalla||IN|20.34|84.85|6906
+dass|Dass||NG|10.00|9.52|7417
+dassa zoume|Dassa-Zoumè||BJ|7.75|2.18|29461
+dassel|Dassel|MN|US|45.08|-94.31|1437
+dassel|Dassel||DE|51.80|9.69|11287
+dassun|Dassun||PH|17.75|121.71|6030
+dastgerd|Dastgerd||IR|32.80|51.66|17775
+dastna|Dastnā’||IR|32.06|50.77|5143
+dasuya|Dasūya||IN|31.82|75.65|25192
+dasyan|Dazhou||CN|31.21|107.46|1589435
+dat chau|Dazhou||CN|31.21|107.46|1589435
+dataganj|Dātāganj||IN|28.03|79.41|24562
+datas|Datas||BR|-18.45|-43.66|5465
+datca|Datça||TR|36.74|27.68|10121
+date|Date||JP|37.82|140.50|59625
+date|Date||JP|42.47|140.87|34898
+dateland|Dateland|AZ|US|32.80|-113.54|416
+datia|Datia||IN|25.67|78.46|100284
+datil|Datil|NM|US|34.15|-107.84|54
+datong|Datong||CN|32.62|117.06|61085
+datong|Datong||CN|40.09|113.29|3105591
+datong|Datong||CN|28.60|106.67|51025
+datong city|Datong||CN|40.09|113.29|3105591
+datongas|Datong||CN|40.09|113.29|3105591
+datongo|Datong||CN|40.09|113.29|3105591
+datta|Datta||CI|5.94|-5.32|10095
+dattapur|Dattāpur||IN|20.78|78.14|21763
+datteln|Datteln||DE|51.66|7.35|36338
+datto|Datto|AR|US|36.39|-90.73|94
+datu piang|Datu Piang||PH|7.03|124.50|8178
+datun|Datun||CN|34.81|116.90|110258
+datun|Datong||CN|40.09|113.29|3105591
+datung|Datong||CN|40.09|113.29|3105591
+datung si|Datong||CN|40.09|113.29|3105591
+datwng|Datong||CN|40.09|113.29|3105591
+dauala|Douala||CM|4.05|9.70|1338082
+dauberville|Dauberville|PA|US|40.46|-75.98|848
+daud khel|Daud Khel||PK|32.88|71.57|26395
+daudnagar|Daudnagar||IN|25.03|84.40|52364
+daufuskie island|Daufuskie Island|SC|US|32.12|-80.85|
+daugavpils|Daugavpils||LV|55.88|26.53|78126
+daulatabad|Daulatābād||IN|19.94|75.22|10000
+daulatpur|Daulatpur||IN|25.33|88.33|7620
+daulatpur|Daulatpur||IN|32.27|75.63|12988
+daulatpur|Daulatpur||PK|26.50|67.97|14574
+daule|Daule||EC|-1.86|-79.98|173684
+daultala|Daultala||PK|33.19|73.14|11814
+daun|Daun||DE|50.20|6.83|8523
+daund|Daund||IN|18.47|74.58|49450
+daundi lohara|Daundi Lohara||IN|20.79|81.06|6045
+dauphin|Dauphin|PA|US|40.37|-76.93|791
+dauphin|Dauphin|MB|CA|51.15|-100.05|8457
+dauphin county|Dauphin County|PA|US|40.42|-76.78|268100
+dauphin island|Dauphin Island|AL|US|30.26|-88.11|1251
+daur|Daur||PK|26.46|68.32|128958
+daura|Daura||NG|13.03|8.32|25289
+daura|Daura||NG|11.55|11.41|78277
+daurala|Daurāla||IN|29.11|77.70|10915
+dausa|Dausa||IN|26.89|76.34|85960
+davaa|Davao||PH|7.07|125.61|1848947
+davangere|Davangere||IN|14.47|75.93|435128
+davao|Davao||PH|7.07|125.61|1848947
+davao city|Davao||PH|7.07|125.61|1848947
+davao lakanbalen|Davao||PH|7.07|125.61|1848947
+davao stad|Davao||PH|7.07|125.61|1848947
+davawo|Davao||PH|7.07|125.61|1848947
+davenport|Davenport|FL|US|28.16|-81.60|3534
+davenport|Davenport|OK|US|35.70|-96.77|821
+davenport|Davenport|VA|US|37.10|-82.14|
+davenport|Davenport|IA|US|41.52|-90.58|102582
+davenport|Davenport|ND|US|46.71|-97.07|253
+davenport|Davenport|NE|US|40.31|-97.81|291
+davenport|Davenport|NY|US|42.47|-74.84|
+davenport|Davenport|CA|US|37.01|-122.19|408
+davenport|Davenport|WA|US|47.65|-118.15|1672
+davenport center|Davenport Center|NY|US|42.45|-74.92|349
+daventry|Daventry||GB|52.26|-1.16|28123
+davey|Davey|NE|US|40.99|-96.67|154
+david|David|KY|US|37.60|-82.89|
+david|David||PA|8.43|-82.43|82907
+david city|David City|NE|US|41.25|-97.13|2836
+davidson|Davidson|NC|US|35.50|-80.84|12207
+davidson|Davidson|OK|US|34.24|-99.08|298
+davidson county|Davidson County|NC|US|35.79|-80.21|162878
+davidson county|Davidson County|TN|US|36.17|-86.78|715884
+davidsonville|Davidsonville|MD|US|38.92|-76.63|8000
+davidsville|Davidsville|PA|US|40.23|-78.94|1130
+davie|Davie|FL|US|26.06|-80.23|100882
+davie county|Davie County|NC|US|35.93|-80.54|41240
+daviess county|Daviess County|IN|US|38.70|-87.07|33381
+daviess county|Daviess County|KY|US|37.73|-87.09|103312
+daviess county|Daviess County|MO|US|39.96|-93.99|8430
+davilla|Davilla|TX|US|30.79|-97.28|
+davin|Davin|WV|US|37.73|-81.83|
+davinopolis|Davinópolis||BR|-5.53|-47.39|14404
+davis|Davis|NC|US|34.80|-76.46|422
+davis|Davis|OK|US|34.50|-97.12|2794
+davis|Davis|WV|US|39.13|-79.46|658
+davis|Davis|IL|US|42.42|-89.41|642
+davis|Davis|SD|US|43.26|-97.00|82
+davis|Davis|CA|US|38.54|-121.74|67666
+davis city|Davis City|IA|US|40.64|-93.81|195
+davis county|Davis County|IA|US|40.75|-92.41|9110
+davis county|Davis County|UT|US|40.99|-112.11|362679
+davis creek|Davis Creek|CA|US|41.73|-120.37|
+davis folly|San Diego|CA|US|32.72|-117.16|1404452
+davis junction|Davis Junction|IL|US|42.10|-89.09|2270
+davis park|Davis Park|NY|US|40.68|-73.00|717
+davis station|Davis Station|SC|US|33.60|-80.26|
+davis wharf|Davis Wharf|VA|US|37.55|-75.88|
+davisboro|Davisboro|GA|US|32.98|-82.61|1986
+davisburg|Davisburg|MI|US|42.75|-83.54|
+davison|Davison|MI|US|43.03|-83.52|4965
+davison county|Davison County|SD|US|43.67|-98.15|19504
+daviston|Daviston|AL|US|33.05|-85.64|210
+davisville|Davisville|MO|US|37.81|-91.19|
+davisville|Davisville|WV|US|39.10|-79.68|
+davlekanovo|Davlekanovo||RU|54.22|55.03|23952
+davorlim|Davorlim||IN|15.27|73.99|15350
+davos|Davos||CH|46.80|9.84|10898
+davrapada|Dāvrapāda||IN|18.80|73.08|5389
+davrez|Tabriz||IR|38.08|46.29|1424641
+davtashen|Davtashen||AM|40.22|44.48|52100
+davudabad|Dāvūdābād||IR|35.40|51.56|6399
+davudabad|Dāvūdābād||IR|34.29|49.86|5491
+davutlar|Davutlar||TR|37.73|27.29|18443
+davy|Davy|WV|US|37.48|-81.65|385
+davyd haradok|Davyd-Haradok||BY|52.06|27.22|5658
+davydiv|Davydiv||UA|49.75|24.14|5193
+davydovka|Davydovka||RU|51.16|39.43|5841
+davydovo|Davydovo||RU|55.61|38.86|10606
+dawan|Dawan||CN|30.02|106.82|22484
+dawangtai|Dawangtai||CN|39.28|117.49|5195
+dawaw|Davao||PH|7.07|125.61|1848947
+dawayw syty|Davao||PH|7.07|125.61|1848947
+dawbon|Dawbon||MM|16.52|95.60|75325
+dawei|Dawei||MM|14.08|98.19|136783
+dawes|Dawes|WV|US|38.14|-81.45|
+dawes county|Dawes County|NE|US|42.72|-103.14|8716
+dawlish|Dawlish||GB|50.58|-3.47|11312
+dawn|Dawn|MO|US|39.67|-93.64|128
+dawn|Dawn|TX|US|34.91|-102.20|
+dawrez|Tabriz||IR|38.08|46.29|1424641
+dawson|Dawson|AL|US|34.30|-85.93|
+dawson|Dawson|GA|US|31.77|-84.45|4353
+dawson|Dawson|IL|US|39.85|-89.46|496
+dawson|Dawson|MD|US|39.48|-78.94|103
+dawson|Dawson|TX|US|31.89|-96.71|801
+dawson|Dawson|IA|US|41.84|-94.22|138
+dawson|Dawson|MN|US|44.93|-96.05|1444
+dawson|Dawson|ND|US|46.87|-99.75|61
+dawson|Dawson|NE|US|40.13|-95.83|142
+dawson|Dawson|PA|US|40.05|-79.65|367
+dawson county|Dawson County|GA|US|34.44|-84.17|26108
+dawson county|Dawson County|NE|US|40.87|-99.82|24111
+dawson county|Dawson County|TX|US|32.74|-101.95|12456
+dawson county|Dawson County|MT|US|47.27|-104.90|8940
+dawson creek|Dawson Creek|BC|CA|55.76|-120.24|12323
+dawson springs|Dawson Springs|KY|US|37.17|-87.69|2737
+dawsonville|Dawsonville|GA|US|34.42|-84.12|2525
+dawukou|Dawukou||CN|39.04|106.40|131880
+dax|Dax||FR|43.71|-1.05|22305
+daxi|Daxi||CN|31.00|109.64|7321
+daxi|Daxi||CN|29.09|109.15|13323
+daxi|Daxi||CN|28.80|109.17|5956
+daxi|Daxi||TW|24.88|121.29|94222
+daxian|Dazhou||CN|31.21|107.46|1589435
+daxie|Daxie||CN|30.07|108.11|15466
+daxing|Daxing||CN|39.74|116.33|104904
+daxing|Daxing||CN|27.26|100.86|52568
+daxing|Daxing||CN|29.56|106.16|40068
+daxinganling|Daxing’anling||CN|52.33|124.71|520000
+daxu|Daxu||CN|34.28|117.55|66563
+day|Day|FL|US|30.19|-83.29|116
+day county|Day County|SD|US|45.37|-97.61|5710
+day heights|Day Heights|OH|US|39.17|-84.23|2620
+day valley|Day Valley|CA|US|37.04|-121.86|3409
+dayal|Dayal||PK|33.31|73.70|19290
+dayal pur|Dayal Pur||IN|28.72|77.27|20589
+dayang|Dayang||CN|34.99|106.07|21846
+dayapar|Dayapar||IN|23.63|68.90|12000
+daye|Daye||CN|30.08|114.95|871214
+daye|Dayē||ET|9.88|38.27|31000
+dayigu|Daegu||KR|35.87|128.60|2365523
+dayijoni|Daejeon||KR|36.35|127.38|1441203
+dayjw|Daegu||KR|35.87|128.60|2365523
+dayjywn|Daejeon||KR|36.35|127.38|1441203
+daykin|Daykin|NE|US|40.32|-97.30|162
+dayou|Dayou||CN|28.99|107.33|10040
+dayr abu da if|Dayr Abū Ḑa‘īf||PS|32.46|35.36|5506
+dayr abu daif|Dayr Abū Ḑa‘īf||PS|32.46|35.36|5506
+dayr al asafir|Dayr al ‘Aşāfīr||SY|33.47|36.42|6209
+dayr al balah|Dayr al Balaḩ||PS|31.42|34.35|59504
+dayr al ghusun|Dayr al Ghuşūn||PS|32.35|35.08|9187
+dayr dibwan|Dayr Dibwān||PS|31.91|35.27|6692
+dayr hafir|Dayr Ḩāfir||SY|36.16|37.71|28905
+dayr mawas|Dayr Mawās||EG|27.64|30.85|60835
+dayr samit|Dayr Sāmit||PS|31.52|34.97|6144
+dayr yusuf|Dayr Yūsuf||JO|32.49|35.80|6223
+dayrah|Dayrah||AE|25.27|55.30|400000
+dayrut|Dayrūţ||EG|27.56|30.81|102570
+days creek|Days Creek|OR|US|42.97|-123.17|272
+dayton|Dayton|AL|US|32.35|-87.64|50
+dayton|Dayton|KY|US|39.11|-84.47|5433
+dayton|Dayton|MD|US|39.24|-76.99|
+dayton|Dayton|OH|US|39.76|-84.19|135512
+dayton|Dayton|TN|US|35.49|-85.01|7384
+dayton|Dayton|TX|US|30.05|-94.89|7575
+dayton|Dayton|VA|US|38.41|-78.94|1588
+dayton|Dayton|IA|US|42.26|-94.07|798
+dayton|Dayton|IL|US|41.38|-88.79|537
+dayton|Dayton|IN|US|40.37|-86.77|1578
+dayton|Dayton|MN|US|45.24|-93.51|5096
+dayton|Dayton|NJ|US|40.37|-74.51|7063
+dayton|Dayton|NY|US|42.42|-78.98|
+dayton|Dayton|PA|US|40.88|-79.24|530
+dayton|Dayton|NV|US|39.24|-119.59|8964
+dayton|Dayton|ID|US|42.11|-111.99|465
+dayton|Dayton|MT|US|47.87|-114.28|84
+dayton|Dayton|OR|US|45.22|-123.08|2575
+dayton|Dayton|WA|US|46.32|-117.97|2526
+dayton|Dayton|WY|US|44.88|-107.26|804
+dayton|Dayton|ME|US|43.55|-70.58|1805
+dayton lakes|Dayton Lakes|TX|US|30.14|-94.82|97
+daytona beach|Daytona Beach|FL|US|29.21|-81.02|72647
+daytona beach shores|Daytona Beach Shores|FL|US|29.18|-80.98|4389
+dayu|Dayu||CN|33.83|104.04|5114
+dayville|Dayville|CT|US|41.85|-71.89|
+dayville|Dayville|OR|US|44.47|-119.54|146
+dazaifu|Dazaifu||JP|33.51|130.52|73164
+dazeshan|Dazeshan||CN|36.99|119.92|60034
+dazey|Dazey|ND|US|47.19|-98.20|102
+dazhong|Dazhong||CN|33.20|120.46|84323
+dazhou|Dazhou||CN|30.88|108.50|12184
+dazhou|Dazhou||CN|31.21|107.46|1589435
+dazhuang|Dazhuang||CN|34.96|105.34|16156
+dazhw|Dazhou||CN|31.21|107.46|1589435
+dazhww sychwan|Dazhou||CN|31.21|107.46|1589435
+dazkiri|Dazkırı||TR|37.92|29.86|6450
+dazuocun|Dazuocun||CN|24.89|118.97|9580
+dbln|Dublin||IE|53.33|-6.25|1024027
+dblyn|Dublin||IE|53.33|-6.25|1024027
+dbyy|Dubai||AE|25.08|55.31|3790000
+dc|Washington|DC|US|38.90|-77.04|689545
+dchira el jihadia|Dchira El Jihadia||MA|30.37|-9.55|109564
+de aar|De Aar||ZA|-30.65|24.01|32318
+de armanville|De Armanville|AL|US|33.63|-85.75|
+de baca county|De Baca County|NM|US|34.34|-104.41|2022
+de ban|Durban||ZA|-29.86|31.03|3338026
+de beque|De Beque|CO|US|39.33|-108.22|496
+de berry|De Berry|TX|US|32.30|-94.17|
+de bilt|De Bilt||NL|52.11|5.18|8945
+de bo|Depok||ID|-6.40|106.82|2163635
+de bo shi|Depok||ID|-6.40|106.82|2163635
+de borgia|De Borgia|MT|US|47.38|-115.35|78
+de doorns|De Doorns||ZA|-33.48|19.67|12679
+de graff|De Graff|MN|US|45.26|-95.47|127
+de graff|De Graff|OH|US|40.31|-83.92|1263
+de gu si jia ba|Tegucigalpa||HN|14.08|-87.21|850848
+de haan|De Haan||BE|51.27|3.03|11766
+de hei lan|Tehran||IR|35.69|51.42|7153309
+de kalb|De Kalb|MO|US|39.59|-94.93|219
+de kalb|De Kalb|MS|US|32.77|-88.65|1057
+de kalb|De Kalb|TX|US|33.51|-94.62|1657
+de kalb junction|De Kalb Junction|NY|US|44.51|-75.27|519
+de la dui|Dehradun||IN|30.32|78.03|522081
+de lamere|De Lamere|ND|US|46.27|-97.34|30
+de land|De Land|IL|US|40.12|-88.65|424
+de land southwest|De Land Southwest|FL|US|29.01|-81.31|1052
+de lei si dun|Dresden||DE|51.05|13.74|564904
+de leon|De Leon|TX|US|32.11|-98.54|2150
+de leon springs|De Leon Springs|FL|US|29.12|-81.35|2614
+de li|Delhi||IN|28.65|77.23|11034555
+de li bo li|Tripoli||LY|32.89|13.19|1302947
+de lier|De Lier||NL|51.98|4.25|11823
+de lisle|De Lisle|MS|US|30.38|-89.26|1147
+de meern|De Meern||NL|52.08|5.04|22116
+de panne|De Panne||BE|51.10|2.59|9799
+de pere|De Pere|WI|US|44.45|-88.06|24724
+de peyster|De Peyster|NY|US|44.55|-75.44|
+de pinte|De Pinte||BE|50.99|3.65|10020
+de queen|De Queen|AR|US|34.04|-94.34|6707
+de rs dein|Dresden||DE|51.05|13.74|564904
+de smet|De Smet|SD|US|44.39|-97.55|1072
+de smet|De Smet|ID|US|47.15|-116.92|175
+de soto|De Soto|IL|US|37.82|-89.23|1575
+de soto|De Soto|KS|US|38.98|-94.97|6074
+de soto|De Soto|MO|US|38.14|-90.56|6495
+de soto|De Soto|IA|US|41.53|-94.01|1089
+de soto|De Soto|WI|US|43.42|-91.20|288
+de soto parish|De Soto Parish|LA|US|32.06|-93.74|26656
+de tour village|De Tour Village|MI|US|45.99|-83.90|321
+de valls bluff|De Valls Bluff|AR|US|34.78|-91.46|587
+de westereen|De Westereen||NL|53.26|6.04|5220
+de witt|De Witt|AR|US|34.29|-91.34|3292
+de witt|De Witt|MO|US|39.38|-93.22|121
+de witt|De Witt|IA|US|41.82|-90.54|5242
+de witt|De Witt|NE|US|40.39|-96.92|504
+de xr ban|Durban||ZA|-29.86|31.03|3338026
+de yang|Deyang||CN|31.13|104.38|735070
+de yang shi|Deyang||CN|31.13|104.38|735070
+de zhou|Dezhou||CN|37.45|116.37|679535
+de zhou shi|Dezhou||CN|37.45|116.37|679535
+deadwood|Deadwood|OR|US|44.10|-123.76|
+deadwood|Deadwood|SD|US|44.38|-103.73|1258
+deaf smith county|Deaf Smith County|TX|US|34.97|-102.60|19372
+deal|Deal|NJ|US|40.24|-74.00|738
+deal|Deal||GB|51.22|1.40|30917
+deal island|Deal Island|MD|US|38.16|-75.95|471
+deale|Deale|MD|US|38.78|-76.56|4945
+dealesville|Dealesville||ZA|-28.67|25.77|6524
+dean|Dean|TX|US|33.95|-98.35|475
+dean funes|Deán Funes||AR|-30.42|-64.35|20164
+deane|Deane|KY|US|37.24|-82.77|
+deanerrsk|Donetsk||UA|48.02|37.80|901645
+deansboro|Deansboro|NY|US|43.00|-75.43|1500
+deanville|Deanville|TX|US|30.43|-96.76|
+deanwood|Deanwood|DC|US|38.90|-76.93|9895
+dearborn|Dearborn|MO|US|39.52|-94.77|506
+dearborn|Dearborn|MI|US|42.32|-83.18|95171
+dearborn county|Dearborn County|IN|US|39.15|-84.97|49568
+dearborn heights|Dearborn Heights|MI|US|42.34|-83.27|56145
+dearing|Dearing|GA|US|33.41|-82.39|547
+dearing|Dearing|KS|US|37.06|-95.71|398
+deary|Deary|ID|US|46.80|-116.56|508
+death valley|Death Valley National Park|CA|US|36.49|-117.09|50000
+death valley national park|Death Valley National Park|CA|US|36.49|-117.09|50000
+deatsville|Deatsville|AL|US|32.61|-86.40|1157
+deaver|Deaver|WY|US|44.89|-108.60|186
+deba|Deba||ES|43.30|-2.35|5253
+deba|Deba||NG|10.21|11.39|17671
+debak|Debak||MY|1.57|111.42|7907
+debaltseve|Debaltseve||UA|48.34|38.40|24209
+debar|Debar||MK|41.52|20.52|18074
+debark|Debark’||ET|13.16|37.90|46800
+debary|DeBary|FL|US|28.88|-81.31|19998
+debdou|Debdou||MA|33.98|-3.04|5416
+debeljaca|Debeljača||RS|45.07|20.60|6413
+debesy|Debësy||RU|57.65|53.81|5800
+debica|Dębica||PL|50.05|21.41|47366
+debila|Debila||DZ|33.52|6.95|36834
+debipur|Debīpur||IN|24.25|88.62|9613
+deblin|Dęblin||PL|51.56|21.85|17775
+deblois|Deblois|ME|US|44.74|-68.01|51
+debno|Dębno||PL|52.74|14.70|13804
+debord|Debord|KY|US|37.83|-82.55|
+debre birhan|Debre Birhan||ET|9.68|39.53|146900
+debre markos|Debre Mark’os||ET|10.35|37.73|140700
+debre sina|Debre Sīna||ET|9.85|39.76|9409
+debre tabor|Debre Tabor||ET|11.85|38.02|125300
+debre werk|Debre Werk’||ET|10.67|38.17|10579
+debrecen|Debrecen||HU|47.53|21.62|202402
+debrzno|Debrzno||PL|53.54|17.24|5251
+debschwitz|Debschwitz||DE|50.86|12.07|10540
+decan|Deçan||XK|42.54|20.29|50500
+decatur|Decatur|AL|US|34.61|-86.98|55437
+decatur|Decatur|AR|US|36.34|-94.46|1773
+decatur|Decatur|GA|US|33.77|-84.30|21957
+decatur|Decatur|IL|US|39.84|-88.95|73254
+decatur|Decatur|MS|US|32.44|-89.11|1797
+decatur|Decatur|OH|US|38.82|-83.70|
+decatur|Decatur|TN|US|35.51|-84.79|1575
+decatur|Decatur|TX|US|33.23|-97.59|6521
+decatur|Decatur|IA|US|40.74|-93.83|188
+decatur|Decatur|IN|US|40.83|-84.93|9465
+decatur|Decatur|MI|US|42.11|-85.97|1767
+decatur|Decatur|NE|US|42.01|-96.25|468
+decatur|Decatur|WI|US|42.63|-89.41|1803
+decatur county|Decatur County|GA|US|30.88|-84.58|26404
+decatur county|Decatur County|IN|US|39.31|-85.50|26794
+decatur county|Decatur County|TN|US|35.60|-88.11|11435
+decatur county|Decatur County|IA|US|40.74|-93.79|7645
+decatur county|Decatur County|KS|US|39.78|-100.46|2764
+decaturville|Decaturville|TN|US|35.58|-88.12|869
+decazeville|Decazeville||FR|44.56|2.25|7268
+decherd|Decherd|TN|US|35.21|-86.08|2424
+dechy|Dechy||FR|50.35|3.12|5439
+decima|Decima||IT|44.71|11.23|5181
+decimomannu|Decimomannu||IT|39.31|8.97|7168
+decin|Děčín||CZ|50.78|14.21|46376
+decines charpieu|Décines-Charpieu||FR|45.77|4.96|24674
+decize|Decize||FR|46.83|3.46|6605
+decker|Decker|IN|US|38.52|-87.52|246
+decker|Decker|MI|US|43.46|-83.05|
+decker|Decker|MT|US|45.01|-106.86|
+deckerville|Deckerville|MI|US|43.53|-82.74|801
+declo|Declo|ID|US|42.52|-113.63|353
+decorah|Decorah|IA|US|43.30|-91.79|7907
+decordova|DeCordova|TX|US|32.43|-97.70|2855
+dedebit|Dedebit||ET|14.07|37.76|6376
+dededo village|Dededo Village||GU|13.52|144.84|44943
+dedemsvaart|Dedemsvaart||NL|52.60|6.46|13090
+dedenevo|Dedenëvo||RU|56.24|37.52|6455
+deder|Deder||ET|9.31|41.44|26900
+dedham|Dedham|IA|US|41.91|-94.82|263
+dedham|Dedham|MA|US|42.24|-71.17|24729
+dedham|Dedham|ME|US|44.69|-68.66|1478
+dediapada|Dediāpāda||IN|21.63|73.59|9026
+dedifla|Dédifla||CI|7.29|-6.59|7881
+dedoplistsqaro|Dedoplistsqaro||GE|41.47|46.10|5460
+dedougou|Dédougou||BF|12.46|-3.46|63617
+dedovichi|Dedovichi||RU|57.55|29.95|9606
+dedovsk|Dedovsk||RU|55.87|37.12|27001
+dedza|Dedza||MW|-14.38|34.33|34882
+dedzou|Dezhou||CN|37.45|116.37|679535
+deedsville|Deedsville|IN|US|40.91|-86.10|
+deemer|Deemer|MS|US|32.75|-89.12|763
+deemston|Deemston|PA|US|40.03|-80.03|716
+deenwood|Deenwood|GA|US|31.23|-82.38|2146
+deep creek|Deep Creek|VA|US|37.77|-75.75|115
+deep gap|Deep Gap|NC|US|36.24|-81.51|
+deep river|Deep River|CT|US|41.39|-72.44|
+deep river|Deep River|IA|US|41.58|-92.37|270
+deep river|Deep River|WA|US|46.35|-123.69|204
+deep river center|Deep River Center|CT|US|41.38|-72.44|2484
+deep run|Deep Run|NC|US|35.15|-77.70|
+deep water|Deep Water|WV|US|38.13|-81.26|280
+deephaven|Deephaven|MN|US|44.93|-93.52|3843
+deepstep|Deepstep|GA|US|33.02|-82.97|128
+deepwater|Deepwater|MO|US|38.26|-93.77|355
+deepwater|Deepwater|NJ|US|39.68|-75.49|
+deer|Deer|AR|US|35.83|-93.21|
+deer creek|Deer Creek|OK|US|36.81|-97.52|132
+deer creek|Deer Creek|IL|US|40.63|-89.33|682
+deer creek|Deer Creek|MN|US|46.39|-95.32|323
+deer grove|Deer Grove|IL|US|41.61|-89.69|47
+deer harbor|Deer Harbor|WA|US|48.62|-123.00|
+deer island|Deer Island|OR|US|45.93|-122.84|294
+deer isle|Deer Isle|ME|US|44.22|-68.68|1950
+deer lake|Deer Lake|PA|US|40.63|-76.06|673
+deer lake|Deer Lake|NL|CA|49.17|-57.43|5319
+deer lick|Deer Lick|OK|US|36.46|-94.75|46
+deer lodge|Deer Lodge|TN|US|36.20|-84.76|
+deer lodge|Deer Lodge|MT|US|46.40|-112.73|2965
+deer lodge county|Deer Lodge County|MT|US|46.06|-113.07|9298
+deer park|Deer Park|AL|US|31.22|-88.32|188
+deer park|Deer Park|MD|US|39.42|-79.33|381
+deer park|Deer Park|OH|US|39.21|-84.39|5682
+deer park|Deer Park|TX|US|29.71|-95.12|33806
+deer park|Deer Park|IL|US|42.16|-88.08|3759
+deer park|Deer Park|NY|US|40.76|-73.33|27745
+deer park|Deer Park|WI|US|45.19|-92.39|218
+deer park|Deer Park|CA|US|38.53|-122.47|1267
+deer park|Deer Park|WA|US|47.95|-117.48|3941
+deer river|Deer River|MN|US|47.33|-93.79|933
+deer river|Deer River|NY|US|43.93|-75.59|
+deer trail|Deer Trail|CO|US|39.61|-104.04|612
+deer valley|Deer Valley|AZ|US|33.68|-112.13|165656
+deerbrook|Deerbrook|WI|US|45.23|-89.16|
+deerfield|Deerfield|MO|US|37.84|-94.51|80
+deerfield|Deerfield|VA|US|38.20|-79.41|132
+deerfield|Deerfield|IL|US|42.17|-87.84|19019
+deerfield|Deerfield|MA|US|42.54|-72.61|643
+deerfield|Deerfield|MI|US|41.89|-83.78|873
+deerfield|Deerfield|NH|US|44.23|-71.62|4315
+deerfield|Deerfield|OH|US|41.02|-81.05|
+deerfield|Deerfield|WI|US|43.05|-89.08|2499
+deerfield|Deerfield|KS|US|37.98|-101.13|693
+deerfield beach|Deerfield Beach|FL|US|26.32|-80.10|79768
+deering|Deering|MO|US|36.19|-89.88|
+deering|Deering|NH|US|43.07|-71.84|1997
+deering|Deering|ND|US|48.40|-101.05|116
+deering|Deering|AK|US|66.08|-162.72|127
+deerlijk|Deerlijk||BE|50.85|3.35|11292
+deersville|Deersville|OH|US|40.31|-81.19|78
+deerton|Deerton|MI|US|46.47|-87.04|
+deerwood|Deerwood|MN|US|46.47|-93.90|520
+deesa|Deesa||IN|24.26|72.18|111160
+deeside|Deeside||GB|53.20|-3.04|32000
+deeth|Deeth|NV|US|41.07|-115.27|
+deferiet|Deferiet|NY|US|44.04|-75.68|292
+defiance|Defiance|MO|US|38.63|-90.78|155
+defiance|Defiance|IA|US|41.82|-95.34|279
+defiance|Defiance|OH|US|41.28|-84.36|16776
+defiance|Defiance|PA|US|40.16|-78.23|239
+defiance county|Defiance County|OH|US|41.32|-84.49|38286
+deford|Deford|MI|US|43.51|-83.19|
+deforest|DeForest|WI|US|43.25|-89.34|8936
+defuniak springs|DeFuniak Springs|FL|US|30.72|-86.12|5795
+degache|Degache||TN|33.98|8.21|8134
+degan|Degan||CN|29.28|106.23|83950
+deganwy|Deganwy||GB|53.30|-3.83|9429
+degeh bur|Degeh Bur||ET|8.22|43.56|47200
+degema hulk|Degema Hulk||NG|4.76|6.75|19223
+degerfors|Degerfors||SE|59.24|14.43|7190
+deggendorf|Deggendorf||DE|48.84|12.96|31081
+deggingen|Deggingen||DE|48.60|9.72|5623
+deglur|Deglur||IN|18.55|77.58|54493
+degollado|Degollado||MX|20.47|-102.15|10753
+degou|Dezhou||CN|37.45|116.37|679535
+degradun|Dehradun||IN|30.32|78.03|522081
+degtyarsk|Degtyarsk||RU|56.70|60.09|15294
+degu|Daegu||KR|35.87|128.60|2365523
+deh e mohsen|Deh-e Moḩsen||IR|33.43|48.33|5216
+deh pahn|Deh Pahn||IR|34.35|47.14|6548
+deh qaed|Deh Qā’ed||IR|29.30|51.19|7509
+dehali|Delhi||IN|28.65|77.23|11034555
+dehaq|Dehaq||IR|33.10|50.96|8272
+dehaqan|Dehāqān||IR|31.94|51.65|17945
+deharaduna|Dehradun||IN|30.32|78.03|522081
+dehari|Dehari||IN|20.15|72.74|7892
+dehchzhou|Dezhou||CN|37.45|116.37|679535
+dehdasht|Dehdasht||IR|30.79|50.57|57036
+dehdez|Dehdez||IR|31.71|50.29|5490
+deheradoun|Dehradun||IN|30.32|78.03|522081
+dehiwala mount lavinia|Dehiwala-Mount Lavinia||LK|6.84|79.87|219827
+dehjan|Deyang||CN|31.13|104.38|735070
+dehli|Delhi||IN|28.65|77.23|11034555
+dehloran|Dehlorān||IR|32.69|47.27|46002
+dehnpasar|Denpasar||ID|-8.65|115.22|670210
+dehnver|Denver|CO|US|39.74|-104.98|729019
+dehpak|Depok||ID|-6.40|106.82|2163635
+dehra|Dehradun||IN|30.32|78.03|522081
+dehra dun|Dehradun||IN|30.32|78.03|522081
+dehradun|Dehradun||IN|30.32|78.03|522081
+dehradunas|Dehradun||IN|30.32|78.03|522081
+dehri|Dehri||IN|22.67|75.52|8606
+dehrud|Dehrūd||IR|36.35|59.66|11869
+dehtrojt|Detroit|MI|US|42.33|-83.05|645705
+dehu|Dehu||IN|18.72|73.77|6133
+dehu road|Dehu Road||IN|18.68|73.73|48961
+dehua|Dehua||CN|26.47|108.74|6834
+dehui|Dehui||CN|44.54|125.69|108818
+deinze|Deinze||BE|50.98|3.53|29815
+deir el ahmar|Deïr el Ahmar||LB|34.13|36.13|5947
+deir el asad|Deir el Asad||IL|32.94|35.26|12619
+deir ez zor|Deir ez-Zor||SY|35.34|40.14|271800
+deir hanna|Deir Ḥannā||IL|32.86|35.36|10762
+deisslingen|Deißlingen||DE|48.11|8.61|6129
+deizisau|Deizisau||DE|48.71|9.39|6608
+dej|Dej||RO|47.15|23.87|38033
+dejen|Dejen||ET|10.17|38.13|11739
+dejiona|Daejeon||KR|36.35|127.38|1441203
+dejvice|Dejvice||CZ|50.10|14.39|23401
+deka|Dhaka||BD|23.71|90.41|10356500
+dekalb|DeKalb|IL|US|41.93|-88.75|43211
+dekalb county|DeKalb County|AL|US|34.46|-85.80|71813
+dekalb county|DeKalb County|GA|US|33.77|-84.23|764382
+dekalb county|DeKalb County|MO|US|39.89|-94.40|12892
+dekalb county|DeKalb County|TN|US|35.98|-85.83|20080
+dekalb county|DeKalb County|IL|US|41.89|-88.77|105160
+dekalb county|DeKalb County|IN|US|41.40|-85.00|43226
+dekan|Dekan||IN|24.71|75.10|7951
+dekemhare|Dek’emhāre||ER|15.07|39.05|10959
+dekhradun|Dehradun||IN|30.32|78.03|522081
+dekhradune|Dehradun||IN|30.32|78.03|522081
+dekina|Dekina||NG|7.69|7.04|11067
+dekoa|Dekoa||CF|6.32|19.08|19639
+del aire|Del Aire|CA|US|33.92|-118.37|10001
+del city|Del City|OK|US|35.44|-97.44|22022
+del mar|Del Mar|CA|US|32.96|-117.27|4351
+del mar heights|Del Mar Heights|TX|US|26.06|-97.42|113
+del monte|Del Monte||PH|14.64|121.02|11035
+del monte forest|Del Monte Forest|CA|US|36.59|-121.95|4514
+del muerto|Del Muerto|AZ|US|36.18|-109.44|329
+del norte|Del Norte|CO|US|37.68|-106.35|1604
+del norte county|Del Norte County|CA|US|41.74|-123.96|28610
+del pilar|Del Pilar||PH|15.04|120.70|37329
+del remedio|Del Remedio||PH|14.09|121.31|17871
+del rey|Del Rey|CA|US|36.66|-119.59|1639
+del rey oaks|Del Rey Oaks|CA|US|36.59|-121.83|1688
+del rio|Del Rio|TN|US|35.92|-83.03|
+del rio|Del Rio|CA|US|37.74|-121.01|1270
+del rio|Del Rio|TX|US|29.36|-100.90|36153
+del sol colonia|Del Sol Colonia|TX|US|28.01|-97.52|239
+deladun|Dehradun||IN|30.32|78.03|522081
+delafield|Delafield|WI|US|43.06|-88.40|7180
+delanco|Delanco|NJ|US|40.05|-74.95|3211
+deland|DeLand|FL|US|29.03|-81.30|30195
+delanggu|Delanggu||ID|-7.62|110.68|24440
+delano|Delano|TN|US|35.27|-84.55|
+delano|Delano|MN|US|45.04|-93.79|5875
+delano|Delano|PA|US|40.84|-76.07|342
+delano|Delano|CA|US|35.77|-119.25|52733
+delanson|Delanson|NY|US|42.75|-74.19|379
+delaplaine|Delaplaine|AR|US|36.23|-90.73|117
+delaplane|Delaplane|VA|US|38.92|-77.92|
+delareyville|Delareyville||ZA|-26.69|25.46|12736
+delasa|Dallas|TX|US|32.78|-96.81|1326087
+delavan|Delavan|IL|US|40.37|-89.55|1633
+delavan|Delavan|MN|US|43.77|-94.02|174
+delavan|Delavan|WI|US|42.63|-88.64|8389
+delavan lake|Delavan Lake|WI|US|42.58|-88.63|2649
+delaware|Delaware|AR|US|35.28|-93.30|
+delaware|Delaware|OK|US|36.78|-95.64|417
+delaware|Delaware|IA|US|42.48|-91.35|156
+delaware|Delaware|NJ|US|40.89|-75.06|150
+delaware|Delaware|OH|US|40.30|-83.07|37995
+delaware city|Delaware City|DE|US|39.58|-75.59|1741
+delaware county|Delaware County|OK|US|36.41|-94.80|43009
+delaware county|Delaware County|IA|US|42.47|-91.37|17488
+delaware county|Delaware County|IN|US|40.23|-85.40|111903
+delaware county|Delaware County|NY|US|42.20|-74.97|47980
+delaware county|Delaware County|OH|US|40.28|-83.00|214124
+delaware county|Delaware County|PA|US|39.92|-75.40|558979
+delaware water gap|Delaware Water Gap|PA|US|40.98|-75.14|713
+delbaran|Delbarān||IR|35.25|47.99|6713
+delbarton|Delbarton|WV|US|37.71|-82.18|540
+delbruck|Delbrück||DE|51.77|8.56|29884
+delbrueck|Delbrück||DE|51.77|8.56|29884
+delcambre|Delcambre|LA|US|29.95|-91.99|1866
+delcevo|Delcevo||MK|41.97|22.77|17415
+delchi|Delhi||IN|28.65|77.23|11034555
+delco|Delco|NC|US|34.32|-78.22|348
+delden|Delden||NL|52.26|6.71|6920
+delegacion cuajimalpa de morelos|Delegación Cuajimalpa de Morelos||MX|19.37|-99.29|160491
+delegacion gustavo a madero|Gustavo Adolfo Madero||MX|19.49|-99.11|1185772
+delegacion iztapalapa|Iztapalapa||MX|19.36|-99.06|1835486
+delegacion tlalpan|Tlalpan||MX|19.30|-99.16|574577
+delegazione iztapalapa|Iztapalapa||MX|19.36|-99.06|1835486
+delegyhaza|Délegyháza||HU|47.24|19.09|6137
+delemont|Delémont||CH|47.36|7.34|12682
+deleni|Deleni||RO|47.47|26.88|10484
+delesti|Deleşti||RO|46.70|27.55|5122
+delevan|Delevan|NY|US|42.49|-78.48|1058
+delfim moreira|Delfim Moreira||BR|-22.51|-45.28|7952
+delfinopolis|Delfinópolis||BR|-20.34|-46.85|8393
+delft|Delft||NL|52.01|4.36|95060
+delft colony|Delft Colony|CA|US|36.51|-119.45|454
+delfzijl|Delfzijl||NL|53.33|6.92|28649
+delgado|Delgado||SV|13.72|-89.17|71594
+delhi|Delhi|LA|US|32.46|-91.49|2900
+delhi|Delhi|IA|US|42.43|-91.33|471
+delhi|Delhi|MN|US|44.60|-95.21|46
+delhi|Delhi|NY|US|42.28|-74.92|3157
+delhi|Delhi|CA|US|37.43|-120.78|10755
+delhi|Delhi|ON|CA|42.85|-80.50|5344
+delhi|Delhi||IN|28.65|77.23|11034555
+delhi cantonment|Delhi Cantonment||IN|28.60|77.13|110351
+delhi hills|Delhi Hills|OH|US|39.09|-84.61|5259
+delhio|Delhi||IN|28.65|77.23|11034555
+deli|Delhi||IN|28.65|77.23|11034555
+deli tua|Deli Tua||ID|3.51|98.68|27940
+delia|Delia|KS|US|39.24|-95.97|167
+delice|Delice||TR|39.95|34.03|12286
+delicias|Delicias||ES|41.65|-0.91|110520
+delight|Delight|AR|US|34.03|-93.50|268
+delijan|Delījān||IR|33.99|50.68|33508
+delis|Delhi||IN|28.65|77.23|11034555
+delitzsch|Delitzsch||DE|51.53|12.34|25895
+delkhi|Delhi||IN|28.65|77.23|11034555
+dell|Dell|AR|US|35.86|-90.04|209
+dell|Dell|MT|US|44.72|-112.70|
+dell city|Dell City|TX|US|31.94|-105.20|353
+dell rapids|Dell Rapids|SD|US|43.83|-96.71|3706
+delle|Delle||FR|47.51|7.00|6186
+delleker|Delleker|CA|US|39.81|-120.50|705
+delli|Delhi||IN|28.65|77.23|11034555
+delligsen|Delligsen||DE|51.94|9.80|8986
+dellium|Delhi||IN|28.65|77.23|11034555
+dellrose|Dellrose|TN|US|35.11|-86.80|
+dellroy|Dellroy|OH|US|40.55|-81.20|346
+dellslow|Dellslow|WV|US|39.61|-79.89|
+dellview|Dellview|NC|US|35.39|-81.41|13
+dellwood|Dellwood|MO|US|38.75|-90.29|5011
+dellwood|Dellwood|MN|US|45.09|-92.97|1094
+dellwood|Dellwood|WI|US|43.98|-89.94|563
+dellys|Dellys||DZ|36.92|3.91|26384
+delmar|Delmar|AL|US|34.17|-87.61|
+delmar|Delmar|DE|US|38.46|-75.58|1730
+delmar|Delmar|IA|US|42.00|-90.61|502
+delmar|Delmar|NY|US|42.62|-73.83|8195
+delmas|Delmas||HT|18.54|-72.30|395260
+delmas|Delmas||ZA|-26.15|28.68|92046
+delmenhorst|Delmenhorst||DE|53.05|8.63|75893
+delmiro gouveia|Delmiro Gouveia||BR|-9.39|-38.00|52809
+delmita|Delmita|TX|US|26.68|-98.41|216
+delmont|Delmont|NJ|US|39.21|-74.95|
+delmont|Delmont|PA|US|40.41|-79.57|2640
+delmont|Delmont|SD|US|43.27|-98.16|232
+delogozda|Delogožda||MK|41.26|20.72|8413
+deloit|Deloit|IA|US|42.10|-95.32|264
+delong|Delong|IN|US|41.14|-86.42|
+delong|Delong||CN|28.91|107.26|5279
+delphi|Delphi|IN|US|40.59|-86.68|2858
+delphi falls|Delphi Falls|NY|US|42.88|-75.91|
+delphia|Delphia|KY|US|37.03|-83.09|
+delphos|Delphos|KS|US|39.27|-97.77|345
+delphos|Delphos|IA|US|40.66|-94.34|25
+delphos|Delphos|OH|US|40.84|-84.34|7023
+delray|Delray|WV|US|39.19|-78.60|
+delray beach|Delray Beach|FL|US|26.46|-80.07|66255
+delson|Delson|QC|CA|45.37|-73.55|7322
+delta|Delta|AL|US|33.44|-85.69|197
+delta|Delta|LA|US|32.33|-90.93|259
+delta|Delta|MO|US|37.20|-89.74|440
+delta|Delta|PA|US|39.73|-76.33|724
+delta|Delta|IA|US|41.32|-92.33|317
+delta|Delta|OH|US|41.57|-84.01|3121
+delta|Delta|CO|US|38.74|-108.07|8791
+delta|Delta|UT|US|39.35|-112.58|3482
+delta|Delta||BR|-19.98|-47.77|10494
+delta|Delta|BC|CA|49.09|-123.05|101668
+delta|Delta||MX|32.35|-115.20|5180
+delta city|Delta City|MS|US|33.07|-90.80|
+delta county|Delta County|TX|US|33.39|-95.67|5230
+delta county|Delta County|MI|US|45.79|-86.87|36903
+delta county|Delta County|CO|US|38.86|-107.86|31196
+delta del tigre|Delta del Tigre||UY|-34.76|-56.36|17973
+delta junction|Delta Junction|AK|US|64.04|-145.73|929
+deltana|Deltana|AK|US|63.87|-145.22|2251
+deltaville|Deltaville|VA|US|37.55|-76.34|1119
+deltebre|Deltebre||ES|40.72|0.71|11751
+delton|Delton|MI|US|42.50|-85.41|872
+deltona|Deltona|FL|US|28.90|-81.26|88474
+delvada|Delvāda||IN|20.78|71.05|11912
+delvine|Delvinë||AL|39.95|20.10|6166
+delway|Delway|NC|US|34.80|-78.21|203
+delyatyn|Delyatyn||UA|48.52|24.63|8276
+dema|Dema|KY|US|37.42|-82.81|
+dema|Déma||CI|7.31|-6.48|7920
+demak|Demak||ID|-6.89|110.64|27251
+demarest|Demarest|NJ|US|40.96|-73.96|5050
+demba|Demba||CD|-5.50|22.27|22263
+dembankane|Dembankané||SN|15.09|-12.70|5293
+dembecha|Dembech’a||ET|10.55|37.48|29800
+dembeni|Dembeni||YT|-12.84|45.18|10141
+dembi dolo|Dembī Dolo||ET|8.53|34.80|61100
+demerval lobao|Demerval Lobão||BR|-5.36|-42.68|16352
+demidov|Demidov||RU|55.27|31.52|8516
+demikhovo|Demikhovo||RU|55.80|38.88|5474
+deming|Deming|NM|US|32.27|-107.76|14522
+deming|Deming|WA|US|48.83|-122.22|353
+demir hisar|Demir Hisar||MK|41.22|21.20|2283
+demir kapija|Demir Kapija||MK|41.41|22.24|4451
+demirci|Demirci||TR|39.80|29.02|14824
+demirci|Demirci||TR|39.05|28.66|21378
+demirtas|Demirtaş||TR|40.27|29.10|6702
+demmin|Demmin||DE|53.91|13.03|12495
+demnate|Demnate||MA|31.73|-7.01|32217
+demopolis|Demopolis|AL|US|32.52|-87.84|7148
+demorest|Demorest|GA|US|34.57|-83.55|2050
+demotte|DeMotte|IN|US|41.20|-87.20|3814
+dempasar|Denpasar||ID|-8.65|115.22|670210
+dempassar|Denpasar||ID|-8.65|115.22|670210
+demra|Demra||BD|23.71|90.48|278000
+demre|Demre||TR|36.24|29.98|14420
+demyanovo|Dem’yanovo||RU|60.35|47.08|6148
+demyansk|Demyansk||RU|57.64|32.47|5693
+den burg|Den Burg||NL|53.05|4.80|6485
+den chai|Den Chai||TH|17.98|100.05|17019
+den helder|Den Helder||NL|52.96|4.76|59569
+denabhara|Denver|CO|US|39.74|-104.98|729019
+denabhara kaunti|Denver|CO|US|39.74|-104.98|729019
+denai alam|Denai Alam||MY|3.16|101.52|35000
+denain|Denain||FR|50.33|3.39|21412
+denair|Denair|CA|US|37.53|-120.80|4404
+denali|Denali National Park|AK|US|63.34|-150.73|50000
+denali borough|Denali Borough|AK|US|63.79|-150.19|1619
+denali national park|Denali National Park|AK|US|63.34|-150.73|50000
+denali park|Denali Park|AK|US|63.73|-148.91|185
+denapasara|Denpasar||ID|-8.65|115.22|670210
+denavara|Denver|CO|US|39.74|-104.98|729019
+denba|Denver|CO|US|39.74|-104.98|729019
+denbeo|Denver|CO|US|39.74|-104.98|729019
+denber|Denver|CO|US|39.74|-104.98|729019
+denbhara|Denver|CO|US|39.74|-104.98|729019
+denbigh|Denbigh||GB|53.18|-3.42|8514
+denbo|Denbo|PA|US|40.01|-79.93|
+denderhoutem|Denderhoutem||BE|50.87|4.02|6000
+denderleeuw|Denderleeuw||BE|50.89|4.08|16969
+dendermonde|Dendermonde||BE|51.03|4.10|45673
+dendron|Dendron|VA|US|37.05|-76.94|256
+denekamp|Denekamp||NL|52.38|7.01|9125
+denenchofu|Den’enchōfu||JP|35.60|139.67|18952
+deneysville|Deneysville||ZA|-26.89|28.10|23337
+deng ta lu|Anyang||CN|36.10|114.38|1146839
+deng uang|Dongguan||CN|23.02|113.75|9644871
+dengbu|Dengbu||CN|28.21|116.82|63814
+dengi|Dengi||NG|9.37|9.96|6276
+dengkil|Dengkil||MY|2.86|101.68|7672
+dengtalu|Anyang||CN|36.10|114.38|1146839
+dengzhou|Dengzhou||CN|37.81|120.76|85279
+dengzhou|Dengzhou||CN|32.68|112.09|285032
+denham|Denham|MN|US|46.36|-92.94|34
+denham springs|Denham Springs|LA|US|30.49|-90.96|10125
+denhoff|Denhoff|ND|US|47.48|-100.26|20
+denia|Denia||ES|38.84|0.11|41733
+deniliquin|Deniliquin||AU|-35.53|144.95|7793
+denio|Denio|NV|US|41.99|-118.63|47
+denise|Denise||BR|-14.74|-57.05|6815
+denison|Denison|KS|US|39.39|-95.63|185
+denison|Denison|TX|US|33.76|-96.54|23150
+denison|Denison|IA|US|42.02|-95.36|8334
+denizciler|Denizciler||TR|36.64|36.21|17495
+denizli|Denizli||TR|37.77|29.09|313238
+denkanikota|Denkanikota||IN|12.53|77.79|24252
+denkendorf|Denkendorf||DE|48.70|9.32|10357
+denmark|Denmark|SC|US|33.32|-81.14|3315
+denmark|Denmark|TN|US|36.34|-87.73|
+denmark|Denmark|IA|US|40.74|-91.34|423
+denmark|Denmark|ME|US|43.97|-70.80|1044
+denmark|Denmark|NY|US|43.90|-75.58|
+denmark|Denmark|WI|US|44.35|-87.83|2193
+denmead|Denmead||GB|50.90|-1.07|6107
+dennard|Dennard|AR|US|35.76|-92.52|530
+dennehotso|Dennehotso|AZ|US|36.85|-109.85|746
+dennery|Dennery||LC|13.91|-60.89|12589
+denning|Denning|AR|US|35.43|-93.76|307
+dennis|Dennis|KS|US|37.35|-95.41|
+dennis|Dennis|MS|US|34.56|-88.23|
+dennis|Dennis|OK|US|36.54|-94.88|195
+dennis|Dennis|TX|US|32.62|-97.93|
+dennis acres|Dennis Acres|MO|US|37.05|-94.51|77
+dennis port|Dennis Port|MA|US|41.66|-70.13|3162
+dennison|Dennison|IL|US|39.46|-87.60|
+dennison|Dennison|MN|US|44.41|-93.04|213
+dennison|Dennison|OH|US|40.39|-81.33|2640
+denniston|Denniston|KY|US|37.92|-83.54|
+dennistown|Dennistown|ME|US|45.68|-70.28|31
+dennisville|Dennisville|NJ|US|39.19|-74.83|
+denny|Denny||GB|56.02|-3.91|7860
+dennysville|Dennysville|ME|US|44.90|-67.23|332
+denov|Denov||UZ|38.27|67.90|78300
+denpasaleu|Denpasar||ID|-8.65|115.22|670210
+denpasar|Denpasar||ID|-8.65|115.22|670210
+denpasar bali|Denpasar||ID|-8.65|115.22|670210
+denpasaras|Denpasar||ID|-8.65|115.22|670210
+denpasaru|Denpasar||ID|-8.65|115.22|670210
+dent|Dent|OH|US|39.19|-84.65|10497
+dent|Dent|MN|US|46.55|-95.72|192
+dent county|Dent County|MO|US|37.61|-91.51|14421
+denton|Denton|GA|US|31.72|-82.69|251
+denton|Denton|KS|US|39.73|-95.27|148
+denton|Denton|MD|US|38.88|-75.83|4349
+denton|Denton|NC|US|35.63|-80.12|1657
+denton|Denton|TX|US|33.21|-97.13|131044
+denton|Denton|KY|US|38.26|-82.86|
+denton|Denton|NE|US|40.74|-96.84|201
+denton|Denton|MT|US|47.32|-109.95|248
+denton|Denton||GB|53.46|-2.12|27464
+denton county|Denton County|TX|US|33.21|-97.12|662614
+dentsville|Dentsville|SC|US|34.06|-80.96|14062
+denvar|Denver|CO|US|39.74|-104.98|729019
+denver|Denver|NC|US|35.53|-81.03|2309
+denver|Denver|IA|US|42.67|-92.34|1835
+denver|Denver|IN|US|40.87|-86.08|469
+denver|Denver|MO|US|40.40|-94.32|37
+denver|Denver|NY|US|42.21|-74.57|
+denver|Denver|PA|US|40.23|-76.14|3875
+denver|Denver|CO|US|39.74|-104.98|729019
+denver city|Denver City|TX|US|32.96|-102.83|4864
+denver county|Denver|CO|US|39.74|-104.98|729019
+denvera|Denver|CO|US|39.74|-104.98|729019
+denveres|Denver|CO|US|39.74|-104.98|729019
+denveri|Denver|CO|US|39.74|-104.98|729019
+denveris|Denver|CO|US|39.74|-104.98|729019
+denverium|Denver|CO|US|39.74|-104.98|729019
+denvero|Denver|CO|US|39.74|-104.98|729019
+denvhara|Denver|CO|US|39.74|-104.98|729019
+denville|Denville|NJ|US|40.89|-74.48|16669
+denvr|Denver|CO|US|39.74|-104.98|729019
+denwer|Denver|CO|US|39.74|-104.98|729019
+denwexr|Denver|CO|US|39.74|-104.98|729019
+denzlingen|Denzlingen||DE|48.07|7.88|13511
+deoban|Durban||ZA|-29.86|31.03|3338026
+deoband|Deoband||IN|29.70|77.68|88171
+deobeullin|Dublin||IE|53.33|-6.25|1024027
+deodapolis|Deodápolis||BR|-22.28|-54.16|13663
+deodora|Deodora||IN|22.61|80.36|10008
+deogarh|Deogarh||IN|21.54|84.73|22390
+deoghar|Deoghar||IN|24.49|86.70|203123
+deogiri|Deogiri||IN|20.32|77.80|8303
+deohra|Deohra||IN|23.14|81.60|9686
+deojeou si|Dezhou||CN|37.45|116.37|679535
+deokar|Deokar||IN|21.57|81.32|6358
+deolali|Deolāli||IN|19.94|73.83|54027
+deolali|Deolali||IN|19.47|74.62|30997
+deoli|Deoli||IN|25.76|75.38|22065
+deoli|Deoli||IN|20.65|78.48|19288
+deoli|Deoli||IN|28.50|77.23|169122
+deolimet|Deolimet||IN|21.16|78.97|14545
+deols|Déols||FR|46.83|1.70|8635
+deomali|Deomali||IN|27.19|95.47|6648
+deoranian|Deoraniān||IN|28.63|79.48|19788
+deori|Deori||IN|21.45|82.62|12286
+deori|Deorī||IN|21.07|80.37|14579
+deori|Deori||IN|22.10|82.27|17265
+deori khas|Deori Khās||IN|23.39|79.02|25632
+deoria|Deoria||IN|26.50|83.78|129570
+deoyang si|Deyang||CN|31.13|104.38|735070
+depalpur|Depālpur||IN|22.85|75.54|17474
+depauville|Depauville|NY|US|44.14|-76.07|577
+depauw|Depauw|IN|US|38.34|-86.22|
+depew|Depew|OK|US|35.80|-96.51|482
+depew|Depew|NY|US|42.90|-78.69|15146
+depoe bay|Depoe Bay|OR|US|44.81|-124.06|1422
+depok|Depok||ID|-7.76|110.43|104527
+depok|Depok||ID|-6.40|106.82|2163635
+depok kutha|Depok||ID|-6.40|106.82|2163635
+depokas|Depok||ID|-6.40|106.82|2163635
+depokku|Depok||ID|-6.40|106.82|2163635
+deport|Deport|TX|US|33.53|-95.32|566
+deposit|Deposit|NY|US|42.06|-75.42|1598
+depue|Depue|IL|US|41.32|-89.31|1838
+deputado irapuan pinheiro|Deputado Irapuan Pinheiro||BR|-5.92|-39.27|8932
+deputy|Deputy|IN|US|38.79|-85.65|86
+deqen|Dêqên||CN|29.96|90.72|62400
+deqing|Deqing||CN|30.54|119.96|87576
+dequincy|DeQuincy|LA|US|30.45|-93.43|3161
+dera|Dēra||ET|8.40|38.85|30700
+dera bugti|Dera Bugti||PK|29.04|69.16|18120
+dera colliery township|Dera Colliery Township||IN|20.95|85.17|15787
+dera ghazi khan|Dera Ghazi Khan||PK|30.05|70.64|494464
+dera ismail khan|Dera Ismail Khan||PK|31.83|70.90|763195
+dera mandi|Dera Māndi||IN|28.44|77.18|16725
+dera murad jamali|Dera Murad Jamali||PK|28.55|68.22|106952
+dera nanak|Derā Nānak||IN|32.04|75.03|7491
+deradun|Dehradun||IN|30.32|78.03|522081
+deraduna|Dehradun||IN|30.32|78.03|522081
+derazhnya|Derazhnya||UA|49.27|27.43|9772
+derbendixan|Derbendîxan||IQ|35.11|45.69|54896
+derbent|Derbent||RU|42.07|48.29|105965
+derbent|Derbent||TR|38.01|32.02|7919
+derby|Derby|IN|US|38.03|-86.53|
+derby|Derby|KS|US|37.55|-97.27|23509
+derby|Derby|OH|US|39.77|-83.21|408
+derby|Derby|CT|US|41.32|-73.09|12700
+derby|Derby|IA|US|40.93|-93.46|113
+derby|Derby|NY|US|42.68|-78.98|
+derby|Derby|CO|US|39.84|-104.92|7685
+derby|Derby||GB|52.92|-1.48|270468
+derby acres|Derby Acres|CA|US|35.25|-119.60|322
+derby center|Derby Center|VT|US|44.95|-72.13|576
+derby line|Derby Line|VT|US|45.01|-72.10|651
+derebucak|Derebucak||TR|37.39|31.51|5035
+derecske|Derecske||HU|47.35|21.57|9207
+dereli|Dereli||TR|40.74|38.44|8473
+dereluk devera niheliya|Dêrelûk Devera Nihêliya||IQ|37.06|43.65|44448
+derendingen|Derendingen||CH|47.20|7.59|6093
+deressia|Déressia||TD|9.76|16.27|50113
+dergachi|Dergachi||RU|51.23|48.77|9570
+dergaon|Dergaon||IN|26.70|93.97|20059
+derhachi|Derhachi||UA|50.11|36.12|17139
+deri|Delhi||IN|28.65|77.23|11034555
+deridder|DeRidder|LA|US|30.85|-93.29|10890
+derince|Derince||TR|40.76|29.81|125485
+dering harbor|Dering Harbor|NY|US|41.09|-72.35|11
+derinkuyu|Derinkuyu||TR|38.38|34.73|12408
+derma|Derma|MS|US|33.86|-89.28|1006
+dermott|Dermott|AR|US|33.53|-91.44|2720
+derne|Derne||DE|51.57|7.52|6950
+dernekpazari|Dernekpazarı||TR|40.80|40.24|6880
+derrick city|Derrick City|PA|US|41.97|-78.57|
+derry|Derry|NH|US|42.88|-71.33|22015
+derry|Derry|PA|US|40.33|-79.30|2594
+derry|Derry|NM|US|32.79|-107.28|
+derry|Derry||GB|55.00|-7.31|83652
+derry village|Derry Village|NH|US|42.89|-71.31|34539
+dersca|Dersca||RO|47.98|26.20|5105
+deruyter|DeRuyter|NY|US|42.76|-75.88|535
+derventa|Derventa||BA|44.98|17.91|9773
+derwent|Derwent|OH|US|39.92|-81.54|
+derwood|Derwood|MD|US|39.12|-77.16|2381
+deryneia|Derýneia||CY|35.06|33.96|6229
+derzhavinsk|Derzhavinsk||KZ|51.10|66.32|13856
+des allemands|Des Allemands|LA|US|29.82|-90.48|2505
+des arc|Des Arc|AR|US|34.98|-91.50|1639
+des arc|Des Arc|MO|US|37.28|-90.64|166
+des lacs|Des Lacs|ND|US|48.26|-101.56|204
+des moines|Des Moines|IA|US|41.60|-93.61|214133
+des moines|Des Moines|NM|US|36.76|-103.83|129
+des moines|Des Moines|WA|US|47.40|-122.32|31221
+des moines county|Des Moines County|IA|US|40.92|-91.18|40325
+des peres|Des Peres|MO|US|38.60|-90.43|8572
+des plaines|Des Plaines|IL|US|42.03|-87.88|58677
+desa parkcity|Desa Parkcity||MY|3.19|101.63|16500
+desa petaling|Desa Petaling||MY|3.08|101.71|20000
+desaguadero|Desaguadero||BO|-16.57|-69.03|8635
+desaguadero|Desaguadero||PE|-16.57|-69.04|5329
+desaiganj|Desāīganj||IN|20.62|79.96|28781
+desamangalam|Dēsamangalam||IN|10.75|76.23|8355
+desamparados|Desamparados||CR|9.95|-84.51|14448
+desarmes|Désarmes||HT|18.99|-72.39|15594
+desborough|Desborough||GB|52.44|-0.82|10697
+descalvado|Descalvado||BR|-21.90|-47.62|31756
+descanso|Descanso|CA|US|32.85|-116.62|1423
+descanso|Descanso||BR|-26.83|-53.50|8530
+deschutes county|Deschutes County|OR|US|43.91|-121.23|204801
+deschutes river woods|Deschutes River Woods|OR|US|43.99|-121.36|5077
+desdemona|Desdemona|TX|US|32.27|-98.55|
+desenzano del garda|Desenzano del Garda||IT|45.47|10.54|22665
+deseret|Deseret|UT|US|39.29|-112.65|353
+desert aire|Desert Aire|WA|US|46.68|-119.92|1626
+desert center|Desert Center|CA|US|33.71|-115.40|204
+desert edge|Desert Edge|CA|US|33.92|-116.44|3822
+desert hills|Desert Hills|AZ|US|34.55|-114.37|2245
+desert hot springs|Desert Hot Springs|CA|US|33.96|-116.50|28335
+desert shores|Desert Shores|CA|US|33.40|-116.04|1104
+desert view highlands|Desert View Highlands|CA|US|34.59|-118.15|2360
+desha|Desha|AR|US|35.74|-91.68|
+desha county|Desha County|AR|US|33.83|-91.25|11361
+deshler|Deshler|NE|US|40.14|-97.72|750
+deshler|Deshler|OH|US|41.21|-83.90|1781
+deshnoke|Deshnoke||IN|27.80|73.34|18470
+deshun|Deshun||CN|26.18|109.32|11166
+desio|Desio||IT|45.62|9.20|41960
+desloge|Desloge|MO|US|37.87|-90.53|4939
+desna|Desna||UA|50.93|30.77|6906
+desna|Desna||UA|50.52|30.68|368500
+desnogorsk|Desnogorsk||RU|54.15|33.28|32451
+desnyanskyi|Desnyanskyi||UA|51.51|31.32|179600
+desoto|DeSoto|GA|US|31.96|-84.06|195
+desoto|DeSoto|TX|US|32.59|-96.86|52486
+desoto county|DeSoto County|FL|US|27.19|-81.81|38001
+desoto county|DeSoto County|MS|US|34.88|-89.99|184945
+desoto lakes|Desoto Lakes|FL|US|27.37|-82.49|3646
+despard|Despard|WV|US|39.29|-80.31|1004
+despatch|Despatch||ZA|-33.80|25.46|39619
+despenaderos|Despeñaderos||AR|-31.81|-64.29|5645
+dessalines|Dessalines||HT|19.26|-72.52|181903
+dessau|Dessau||DE|51.84|12.25|67747
+desselgem|Desselgem||BE|50.89|3.36|5234
+dessie|Dessie||ET|11.13|39.63|270400
+destelbergen|Destelbergen||BE|51.06|3.80|16853
+destero|Florianópolis||BR|-27.60|-48.55|508826
+desterro|Desterro||BR|-7.29|-37.09|8067
+desterro|Florianópolis||BR|-27.60|-48.55|508826
+desterro de entre rios|Desterro de Entre Rios||BR|-20.66|-44.33|7653
+destin|Destin|FL|US|30.39|-86.50|13523
+destrehan|Destrehan|LA|US|29.94|-90.35|11535
+destrnik|Destrnik||SI|46.49|15.88|172
+desula|Desūla||IN|27.53|76.68|7306
+desur|Desūr||IN|12.44|79.48|5312
+desvres|Desvres||FR|50.67|1.83|5109
+det udom|Det Udom||TH|14.91|105.08|35669
+deta|Deta||RO|45.39|21.22|6252
+detmerode|Detmerode||DE|52.39|10.74|7640
+detmold|Detmold|MD|US|39.55|-78.99|71
+detmold|Detmold||DE|51.94|8.87|73680
+detoroito|Detroit|MI|US|42.33|-83.05|645705
+detraita|Detroit|MI|US|42.33|-83.05|645705
+detrayeta|Detroit|MI|US|42.33|-83.05|645705
+detrayit|Detroit|MI|US|42.33|-83.05|645705
+detroit|Detroit|AL|US|34.03|-88.17|227
+detroit|Detroit|IL|US|39.62|-90.68|81
+detroit|Detroit|KS|US|38.94|-97.12|114
+detroit|Detroit|TX|US|33.66|-95.27|705
+detroit|Detroit|ME|US|44.79|-69.30|848
+detroit|Detroit|MI|US|42.33|-83.05|645705
+detroit|Detroit|OR|US|44.73|-122.15|216
+detroit beach|Detroit Beach|MI|US|41.93|-83.33|2087
+detroit lakes|Detroit Lakes|MN|US|46.82|-95.85|9002
+detroit shoreway|Detroit-Shoreway|OH|US|41.48|-81.73|17382
+detroita|Detroit|MI|US|42.33|-83.05|645705
+detroitas|Detroit|MI|US|42.33|-83.05|645705
+detroitum|Detroit|MI|US|42.33|-83.05|645705
+detrojt|Detroit|MI|US|42.33|-83.05|645705
+detrojto|Detroit|MI|US|42.33|-83.05|645705
+detroyt|Detroit|MI|US|42.33|-83.05|645705
+detsjou|Dezhou||CN|37.45|116.37|679535
+dettelbach|Dettelbach||DE|49.80|10.17|6888
+dettenhausen|Dettenhausen||DE|48.61|9.10|5390
+dettingen an der erms|Dettingen an der Erms||DE|48.53|9.34|9271
+dettingen unter teck|Dettingen unter Teck||DE|48.62|9.45|5567
+detva|Detva||SK|48.56|19.42|13666
+deuchendorf|Deuchendorf||AT|47.47|15.32|5553
+deuel county|Deuel County|SD|US|44.76|-96.67|4364
+deuel county|Deuel County|NE|US|41.11|-102.33|1825
+deuil la barre|Deuil-la-Barre||FR|48.98|2.33|21560
+deukhuri|Deukhurī||NP|27.83|82.73|
+deuleseuden|Dresden||DE|51.05|13.74|564904
+deulgaon raja|Deūlgaon Rāja||IN|20.02|76.04|30827
+deunipeulopeteulousikeu|Dnipro||UA|48.47|35.04|975000
+deurne|Deurne||BE|51.22|4.47|78747
+deutsch wagram|Deutsch-Wagram||AT|48.30|16.57|9389
+deutschlandsberg|Deutschlandsberg||AT|46.82|15.21|8452
+deux montagnes|Deux-Montagnes|QC|CA|45.53|-73.90|17402
+deva|Deva||RO|45.88|22.90|67802
+devadanapatti|Devadanapatti||IN|10.15|77.64|19285
+devadurga|Devadurga||IN|16.42|76.94|28929
+devakottai|Devakottai||IN|9.95|78.82|51865
+devanahalli|Devanahalli||IN|13.25|77.71|28051
+devapur|Devāpur||IN|19.04|79.35|9683
+devarkonda|Devarkonda||IN|16.69|78.92|29731
+devarshola|Devarshola||IN|11.54|76.44|24954
+devault|Devault|PA|US|40.07|-75.54|
+devavanya|Dévaványa||HU|47.03|20.97|8796
+devecser|Devecser||HU|47.10|17.44|5140
+develi|Develi||TR|38.39|35.49|35868
+devendranagar|Devendranagar||IN|24.62|80.38|12785
+devens|Devens|MA|US|42.54|-71.61|1840
+deventer|Deventer||NL|52.26|6.16|97331
+dever inder bug|Dever Inder Bug||IN|34.46|74.45|10863
+devers|Devers|TX|US|30.03|-94.59|457
+devgadh bariya|Devgadh Bāriya||IN|22.71|73.91|21030
+devgarh|Devgarh||IN|25.53|73.91|17604
+devikapuram|Devikāpuram||IN|12.50|79.25|9800
+deville|Deville|LA|US|31.36|-92.17|1764
+deville les rouen|Déville-lès-Rouen||FR|49.47|1.05|10548
+devils elbow|Devils Elbow|MO|US|37.85|-92.06|
+devils lake|Devils Lake|ND|US|48.11|-98.87|7351
+devils tower|Devils Tower|WY|US|44.59|-104.70|
+devin|Devin||BG|41.74|24.40|7393
+devine|Devine|TX|US|29.14|-98.91|4705
+devinska nova ves|Devínska Nová Ves||SK|48.21|16.98|17153
+devinuwara|Devinuwara||LK|5.93|80.59|45000
+devipattinam|Devipattinam||IN|9.48|78.90|11599
+devizes|Devizes||GB|51.35|-1.99|16834
+devnya|Devnya||BG|43.22|27.57|8171
+devol|Devol|OK|US|34.20|-98.59|147
+devola|Devola|OH|US|39.47|-81.48|2652
+devon|Devon|PA|US|40.05|-75.43|1515
+devon|Devon|AB|CA|53.37|-113.74|6545
+devon|Devon||ZA|-26.36|28.78|11476
+devonport|Devonport||AU|-41.18|146.35|26150
+devonshire parish|Devonshire Parish||BM|32.31|-64.76|7330
+devoto|Devoto||AR|-31.40|-62.31|5597
+devrek|Devrek||TR|41.22|31.96|24559
+devrekani|Devrekani||TR|41.60|33.84|6640
+devrukh|Devrukh||IN|17.07|73.62|12689
+devsar|Devsar||IN|20.79|72.98|10346
+dewa|Dewā||IN|27.04|81.17|14375
+dewar|Dewar|OK|US|35.46|-95.94|872
+dewar|Dewar|IA|US|42.53|-92.22|
+dewart|Dewart|PA|US|41.11|-76.88|1471
+dewas|Dewas||IN|22.97|76.06|289550
+deweese|Deweese|NE|US|40.35|-98.14|65
+dewetsdorp|Dewetsdorp||ZA|-29.58|26.67|11379
+dewey|Dewey|OK|US|36.80|-95.94|3499
+dewey|Dewey|IL|US|40.32|-88.28|
+dewey|Dewey|AZ|US|34.53|-112.24|
+dewey beach|Dewey Beach|DE|US|38.69|-75.07|371
+dewey county|Dewey County|OK|US|35.99|-99.01|4891
+dewey county|Dewey County|SD|US|45.16|-100.87|5301
+dewey humboldt|Dewey-Humboldt|AZ|US|34.53|-112.24|3894
+deweyville|Deweyville|TX|US|30.30|-93.74|1023
+deweyville|Deweyville|UT|US|41.71|-112.09|333
+dewitt|Dewitt|KY|US|36.88|-83.74|
+dewitt|DeWitt|VA|US|37.04|-77.64|
+dewitt|DeWitt|IL|US|40.18|-88.79|181
+dewitt|DeWitt|MI|US|42.84|-84.57|4655
+dewitt county|DeWitt County|TX|US|29.08|-97.36|20097
+dewitt county|DeWitt County|IL|US|40.17|-88.90|16561
+dewittville|Dewittville|NY|US|42.24|-79.45|
+dewsbury|Dewsbury||GB|53.69|-1.63|61035
+dewy rose|Dewy Rose|GA|US|34.17|-82.95|154
+dexter|Dexter|GA|US|32.43|-83.06|570
+dexter|Dexter|KS|US|37.18|-96.71|275
+dexter|Dexter|KY|US|36.74|-88.30|277
+dexter|Dexter|MO|US|36.80|-89.96|7992
+dexter|Dexter|IA|US|41.52|-94.23|630
+dexter|Dexter|ME|US|45.02|-69.29|2158
+dexter|Dexter|MI|US|42.34|-83.89|4067
+dexter|Dexter|MN|US|43.72|-92.70|341
+dexter|Dexter|NY|US|44.01|-76.04|1086
+dexter|Dexter|NM|US|33.20|-104.37|1272
+dexter|Dexter|OR|US|43.92|-122.82|
+dexter city|Dexter City|OH|US|39.66|-81.47|126
+deyan|Deyang||CN|31.13|104.38|735070
+deyang|Deyang||CN|31.13|104.38|735070
+deyusserudorufu|Düsseldorf||DE|51.22|6.78|618685
+deyusuburuku|Duisburg||DE|51.43|6.77|504358
+dezful|Dezful||IR|32.38|48.41|264709
+dezhou|Dezhou||CN|37.45|116.37|679535
+dəkkə|Dhaka||BD|23.71|90.41|10356500
+dəməsq|Damascus||SY|33.51|36.29|1569394
+dgaka|Dhaka||BD|23.71|90.41|10356500
+dhabad|Dhabad||SO|6.43|46.46|36000
+dhafni|Dhafní||GR|37.95|23.73|22913
+dhahaban|Dhahabān||SA|18.10|41.62|9436
+dhahran|Dhahran||SA|26.29|50.11|99540
+dhaka|Dhaka||BD|23.71|90.41|10356500
+dhaka|Dhāka||IN|26.67|85.17|42063
+dhakka|Dhaka||BD|23.71|90.41|10356500
+dhakuakhana|Dhakuākhanā||IN|27.20|94.46|13502
+dhali|Dhali||IN|10.51|77.19|6494
+dhamanagar|Dhamanagar||IN|20.92|86.45|22920
+dhamar|Dhamār||YE|14.54|44.41|160114
+dhamas|Dhamas||SO|3.15|41.34|27000
+dhamda|Dhamda||IN|21.45|81.32|9961
+dhamnod|Dhāmnod||IN|22.21|75.47|32093
+dhampur|Dhāmpur||IN|29.31|78.51|49973
+dhamtari|Dhamtari||IN|20.71|81.55|101677
+dhana|Dhāna||IN|23.75|78.86|10641
+dhanabad|Dhanbad||IN|23.80|86.43|1196214
+dhanabada|Dhanbad||IN|23.80|86.43|1196214
+dhanaid|Dhanāid||BD|23.95|90.31|7173
+dhanal|Dhānal||IN|21.15|79.54|6339
+dhanaula|Dhanaula||IN|30.28|75.57|19920
+dhanaura|Dhanaura||IN|28.96|78.26|28285
+dhanbad|Dhanbad||IN|23.80|86.43|1196214
+dhanbaid|Dhanbad||IN|23.80|86.43|1196214
+dhandhuka|Dhandhuka||IN|22.38|71.99|32475
+dhanegaon|Dhanegaon||IN|19.13|77.34|9809
+dhanera|Dhanera||IN|24.51|72.02|29578
+dhangadhi|Dhangaḍhi̇̄||NP|28.70|80.59|204788
+dhanis|D'Hanis|TX|US|29.33|-99.28|847
+dhankuta|Dhankutā||NP|26.98|87.33|22084
+dhanmondi|Dhanmondi||BD|23.74|90.37|54210
+dhannabah|Dhannābah||PS|32.31|35.04|8193
+dhanot|Dhanot||PK|29.58|71.75|15672
+dhanpuri|Dhanpuri||IN|23.19|81.56|45156
+dhanwar|Dhanwār||IN|24.41|85.98|8777
+dhar|Dhār||IN|22.59|75.30|93917
+dhar souk|Dhar Souk||MA|34.65|-4.28|5658
+dharamjaigarh|Dharamjaigarh||IN|22.46|83.21|14354
+dharampur|Dharampur||IN|20.54|73.17|24178
+dharampur|Dharampur||IN|25.88|85.77|5291
+dharampuri|Dharampuri||IN|22.15|75.34|16363
+dharamsala|Dharamsala||IN|32.22|76.32|30764
+dharan|Dharān||NP|26.81|87.28|173096
+dharangaon|Dharangaon||IN|21.01|75.27|35375
+dharapur|Dharapur||IN|26.15|91.64|8095
+dharapuram|Dharapuram||IN|10.74|77.53|72291
+dharashiv|Dharashiv||IN|18.18|76.04|112085
+dharavi|Dhārāvi||IN|19.05|72.87|700000
+dharchula|Dhārchula||IN|29.85|80.52|7331
+dhari|Dhāri||IN|21.33|71.03|29346
+dhariwal|Dhāriwāl||IN|31.96|75.32|20604
+dharmabad|Dharmābād||IN|18.89|77.85|33741
+dharmadam|Dharmadam||IN|11.78|75.46|30804
+dharmanagar|Dharmanagar||IN|24.37|92.17|40595
+dharmapuram|Dharmapuram||IN|8.12|77.39|17476
+dharmapuri|Dharmapuri||IN|12.13|78.16|68619
+dharmaragar|Dharmaragar||IN|24.35|92.13|8761
+dharmaram|Dharmaram||IN|18.30|79.49|11537
+dharmavaram|Dharmavaram||IN|14.41|77.72|121874
+dharmkot|Dharmkot||IN|30.95|75.23|19057
+dharni|Dhārni||IN|21.55|76.89|15761
+dharuhera|Dhāruhera||IN|28.21|76.80|30344
+dharur|Dhārūr||IN|18.82|76.11|20417
+dhasa|Dhasa||IN|21.80|71.52|14448
+dhatau|Dhatau||IN|18.43|73.15|5066
+dhaulpur|Dhaulpur||IN|26.69|77.88|133075
+dhaunkal|Dhaunkal||PK|32.41|74.14|19871
+dhaurahra|Dhaurahra||IN|28.00|81.09|20098
+dhekelia|Dhekelia||GB|34.98|33.73|10000
+dhekiajuli|Dhekiajuli||IN|26.70|92.48|21579
+dhemaji|Dhemāji||IN|27.48|94.58|13058
+dhenkanal|Dhenkānāl||IN|20.66|85.60|67414
+dhi as sufal|Dhī as Sufāl||YE|13.83|44.11|37997
+dhihdhoo|Dhihdhoo||MV|6.89|73.11|3039
+dhilli|Delhi||IN|28.65|77.23|11034555
+dhilwan|Dhilwan||IN|31.51|75.35|8447
+dhin|Dhin||IN|31.27|75.61|5961
+dhing|Dhing||IN|26.47|92.47|20826
+dhirkot|Dhirkot||PK|34.04|73.58|195000
+dhly|Delhi||IN|28.65|77.23|11034555
+dhly qdym|Delhi||IN|28.65|77.23|11034555
+dhodra mohar|Dhodra Mohār||IN|22.27|77.89|5956
+dhola|Dhola||IN|21.88|71.77|8206
+dholka|Dholka||IN|22.73|72.44|80945
+dhone|Dhone||IN|15.40|77.87|59272
+dhoraji|Dhoraji||IN|21.73|70.45|84545
+dhorimanna|Dhorīmanna||IN|25.20|71.44|6513
+dhoro naro|Dhoro Naro||PK|25.50|69.57|19907
+dhradwn|Dehradun||IN|30.32|78.03|522081
+dhrangadhra|Dhrāngadhra||IN|22.99|71.47|75578
+dhrol|Dhrol||IN|22.57|70.42|26496
+dhromolaxia|Dhromolaxia||CY|34.88|33.59|6866
+dhrosia|Dhrosiá||GR|38.48|23.55|5020
+dhubri|Dhubri||IN|26.02|89.99|63388
+dhulagari|Dhulagari||IN|22.58|88.17|21080
+dhule|Dhule||IN|20.90|74.78|375559
+dhulian|Dhuliān||IN|24.68|87.95|77070
+dhulikhel|Dhulikhel||NP|27.62|85.54|16263
+dhupgari|Dhupgāri||IN|26.59|89.01|41168
+dhuri|Dhūri||IN|30.37|75.87|55225
+dhuusamarreeb|Dhuusamarreeb||SO|5.54|46.39|9000
+dhuwaran|Dhuwaran||IN|22.24|72.76|11473
+di an|Dĩ An||VN|10.91|106.77|463023
+di bai|Dubai||AE|25.08|55.31|3790000
+di bi li si|Tbilisi||GE|41.69|44.83|1331485
+di hua|Ürümqi||CN|43.80|87.60|4054000
+di hua na|Tijuana||MX|32.50|-117.00|1922523
+di lu ji la pa li|Tiruchirappalli||IN|10.82|78.70|1022518
+di lu nei er wei li|Tirunelveli||IN|8.73|77.68|1435844
+di lu pu|Tiruppur||IN|11.12|77.35|963173
+di te lu|Detroit|MI|US|42.33|-83.05|645705
+di thrx yt|Detroit|MI|US|42.33|-83.05|645705
+di ya ba ke er|Diyarbakır||TR|37.91|40.22|1833684
+diablo|Diablo|CA|US|37.83|-121.96|1158
+diablo grande|Diablo Grande|CA|US|37.40|-121.26|826
+diablock|Diablock|KY|US|37.23|-83.17|453
+diabo|Diabo||CI|7.79|-5.17|11047
+diacohou sud|Diacohou-Sud||CI|6.79|-5.87|6900
+diadema|Diadema||BR|-23.69|-46.62|403579
+diadi|Diadi||PH|16.73|121.36|15567
+diafla|Diafla||CI|7.42|-6.87|9933
+diagonal|Diagonal|IA|US|40.81|-94.34|328
+diaguily|Diaguily||MR|14.85|-12.39|6278
+diakopto|Diakoptó||GR|38.20|22.20|5603
+dialakoro|Dialakoro||CI|8.19|-5.84|8979
+dialakorodji|Dialakorodji||ML|12.70|-7.96|70619
+diamante|Diamante||AR|-32.07|-60.64|19545
+diamante|Diamante||BR|-7.43|-38.26|6299
+diamante do norte|Diamante do Norte||BR|-22.66|-52.86|5142
+diamantina|Diamantina||BR|-18.25|-43.60|47702
+diamantino|Diamantino||BR|-14.41|-56.45|22479
+diamarakro|Diamarakro||CI|6.24|-3.32|7102
+diamniadio|Diamniadio||SN|14.72|-17.18|47759
+diamond|Diamond|MO|US|37.00|-94.32|925
+diamond|Diamond|IL|US|41.29|-88.25|2488
+diamond|Diamond|OH|US|41.10|-81.02|
+diamond|Diamond|OR|US|43.01|-118.67|
+diamond bar|Diamond Bar|CA|US|34.03|-117.81|56897
+diamond beach|Diamond Beach|NJ|US|38.96|-74.85|136
+diamond bluff|Diamond Bluff|WI|US|44.65|-92.63|194
+diamond city|Diamond City|AR|US|36.46|-92.92|781
+diamond harbour|Diamond Harbour||IN|22.19|88.19|41802
+diamond head kapahulu saint louis heights|Diamond Head / Kapahulu / Saint Louis Heights|HI|US|21.28|-157.81|19769
+diamond point|Diamond Point|NY|US|43.48|-73.69|
+diamond ridge|Diamond Ridge|AK|US|59.68|-151.56|1156
+diamond springs|Diamond Springs|CA|US|38.69|-120.81|11037
+diamondhead|Diamondhead|MS|US|30.39|-89.36|8132
+diamondhead lake|Diamondhead Lake|IA|US|41.55|-94.26|366
+diamondville|Diamondville|WY|US|41.78|-110.54|738
+diana|Diana|TX|US|32.71|-94.75|
+diana|Diana|WV|US|38.57|-80.46|
+dianambroufla|Dianambroufla||CI|6.66|-5.62|6077
+dianbu|Dianbu||CN|36.70|120.35|52613
+diancun|Diancun||CN|33.77|105.82|14852
+dianga|Dianga||CN|34.06|103.21|15993
+diangbanasso|Diangbanasso||CI|9.08|-4.64|7080
+diangobo|Diangobo||CI|6.57|-3.34|6599
+diangobo|Diangobo||CI|6.15|-3.64|13205
+diano marina|Diano Marina||IT|43.91|8.08|5130
+dianopolis|Dianópolis||BR|-11.63|-46.82|22424
+dianoufla|Dianoufla||CI|6.80|-6.01|6971
+dianra|Dianra||CI|8.94|-6.25|33548
+dianra village|Dianra-Village||CI|8.76|-6.24|14028
+dianshui|Dianshui||CN|29.28|108.09|18288
+dianzi|Dianzi||CN|36.90|119.87|51267
+diao su duo er fu|Düsseldorf||DE|51.22|6.78|618685
+diaoube|Diaoubé||SN|12.92|-14.17|26165
+diaoyucheng|Diaoyucheng||CN|30.00|106.27|47205
+diapaga|Diapaga||BF|12.07|1.79|15515
+diape|Diapé||CI|6.01|-3.93|8029
+diaperville|Diaperville|WI|US|46.61|-90.71|70
+diarabakira|Diyarbakır||TR|37.91|40.22|1833684
+diarabana|Diarabana||CI|8.19|-6.61|10815
+diarbakiri|Diyarbakır||TR|37.91|40.22|1833684
+diarbekir|Diyarbakır||TR|37.91|40.22|1833684
+diarbekr|Diyarbakır||TR|37.91|40.22|1833684
+diari bekir|Diyarbakır||TR|37.91|40.22|1833684
+dias davila|Dias d'Ávila||BR|-12.61|-38.30|71485
+diassa|Diassa||CI|6.42|-6.70|9486
+diasson|Diasson||CI|5.97|-3.73|6013
+diavata|Diavatá||GR|40.69|22.86|11876
+diawala|Diawala||CI|10.11|-5.47|26206
+diawara|Diawara||SN|15.02|-12.54|7541
+diaz|Diaz|AR|US|35.64|-91.27|1248
+dibai|Dubai||AE|25.08|55.31|3790000
+dibai|Dibai||IN|28.21|78.26|37873
+dibaj|Dībāj||IR|36.43|54.22|5647
+dibao|Dibao||CN|30.66|108.90|5502
+dibate|Dibate||ET|10.65|36.22|21300
+dibay|Dubai||AE|25.08|55.31|3790000
+dibaya lubwe|Dibaya-Lubwe||CD|-4.16|19.86|55672
+dibba al fujairah|Dibba Al-Fujairah||AE|25.59|56.26|30000
+dibba al hisn|Dibba Al-Hisn||AE|25.62|56.27|26395
+dibble|Dibble|OK|US|35.03|-97.63|827
+diberville|D'Iberville|MS|US|30.43|-88.89|11400
+diblin|Dublin||IE|53.33|-6.25|1024027
+dibobli|Dibobli||CI|6.74|-7.02|10274
+diboke|Diboké||CI|6.44|-8.11|5969
+diboll|Diboll|TX|US|31.19|-94.78|5400
+dibrugarh|Dibrugarh||IN|27.48|94.91|145488
+diby|Diby||CI|5.66|-2.98|8516
+dice|Dice|KY|US|37.36|-83.23|
+dich vong|Dịch Vọng||VN|21.03|105.80|27979
+dickens|Dickens|IA|US|43.13|-95.02|182
+dickens|Dickens|TX|US|33.62|-100.84|255
+dickens|Dickens|NE|US|40.83|-100.99|
+dickens county|Dickens County|TX|US|33.62|-100.78|1770
+dickenson county|Dickenson County|VA|US|37.13|-82.35|14124
+dickerson|Dickerson|MD|US|39.22|-77.42|
+dickerson city|Dickerson City|FL|US|30.48|-87.06|146
+dickerson run|Dickerson Run|PA|US|40.05|-79.67|
+dickey|Dickey|ND|US|46.54|-98.47|42
+dickey county|Dickey County|ND|US|46.11|-98.50|5289
+dickeyville|Dickeyville|MD|US|39.32|-76.70|729
+dickeyville|Dickeyville|WI|US|42.63|-90.59|1039
+dickinson|Dickinson|AL|US|31.76|-87.71|
+dickinson|Dickinson|TX|US|29.46|-95.05|19895
+dickinson|Dickinson|ND|US|46.88|-102.79|23765
+dickinson center|Dickinson Center|NY|US|44.72|-74.55|
+dickinson county|Dickinson County|KS|US|38.87|-97.15|18402
+dickinson county|Dickinson County|IA|US|43.38|-95.15|17703
+dickinson county|Dickinson County|MI|US|46.01|-87.87|25947
+dickson|Dickson|OK|US|34.19|-96.98|1253
+dickson|Dickson|TN|US|36.08|-87.39|15359
+dickson city|Dickson City|PA|US|41.47|-75.61|5877
+dickson county|Dickson County|TN|US|36.15|-87.36|54315
+dicksonville|Dicksonville|PA|US|40.72|-79.01|467
+dicle|Dicle||TR|38.37|40.06|13017
+didacopolis|San Diego|CA|US|32.72|-117.16|1404452
+didam|Didam||NL|51.94|6.13|17812
+didao|Didao||CN|45.35|130.84|109561
+didcot|Didcot||GB|51.61|-1.24|29341
+didievi|Didiévi||CI|7.13|-4.90|10262
+didim|Didim||TR|37.38|27.26|26000
+didizo|Didizo||CI|5.65|-5.46|5737
+didoko|Didoko||CI|6.02|-5.31|9166
+didouche mourad|Didouche Mourad||DZ|36.45|6.64|25764
+didsbury|Didsbury||GB|53.42|-2.23|14292
+didwana|Dīdwāna||IN|27.40|74.58|53749
+didy|Didy||MG|-18.12|48.53|33039
+didymoteicho|Didymóteicho||GR|41.35|26.49|8336
+die baai|Gqeberha||ZA|-33.96|25.61|1050078
+die bin|Durban||ZA|-29.86|31.03|3338026
+diebougou|Diébougou||BF|10.96|-3.25|25688
+dieburg|Dieburg||DE|49.90|8.85|15168
+diedorf|Diedorf||DE|48.35|10.78|10006
+diedrou|Diédrou||CI|6.99|-7.78|10509
+diegem|Diegem||BE|50.90|4.43|5001
+diego de almagro|Diego de Almagro||CL|-26.39|-70.05|13925
+diego martin|Diego Martin||TT|10.72|-61.57|25370
+diegonefla|Diégonéfla||CI|6.29|-5.57|43456
+diehiba|Diéhiba||CI|6.90|-7.41|15253
+diehlstadt|Diehlstadt|MO|US|36.96|-89.43|160
+diekholzen|Diekholzen||DE|52.10|9.92|6941
+diekirch|Diekirch||LU|49.87|6.15|7295
+dielheim|Dielheim||DE|49.28|8.74|8999
+diem thanh|Yancheng||CN|33.36|120.16|1615717
+diema|Diéma||ML|14.54|-9.19|30592
+diemen|Diemen||NL|52.34|4.96|24361
+dien ban|Điện Bàn||VN|15.89|108.25|226564
+dien bien phu|Dien Bien Phu||VN|21.39|103.02|84672
+dien thanh|Diễn Thành||VN|18.98|105.60|21605
+dieouzon|Diéouzon||CI|7.16|-7.32|6480
+diepenbeek|Diepenbeek||BE|50.91|5.42|17699
+diepholz|Diepholz||DE|52.61|8.37|16783
+diepoldsau|Diepoldsau||CH|47.39|9.66|5401
+dieppe|Dieppe|NB|CA|46.08|-64.69|27304
+dieppe|Dieppe||FR|49.92|1.08|35707
+dieppe bay town|Dieppe Bay Town||KN|17.41|-62.81|592
+diepsloot|Diepsloot||ZA|-25.93|28.01|350000
+dierdorf|Dierdorf||DE|50.55|7.65|6023
+dieren|Dieren||NL|52.05|6.10|14842
+dierks|Dierks|AR|US|34.12|-94.02|1092
+diessen am ammersee|Dießen am Ammersee||DE|47.95|11.10|10050
+diest|Diest||BE|50.99|5.05|22516
+dietenheim|Dietenheim||DE|48.21|10.07|6630
+dietenhofen|Dietenhofen||DE|49.40|10.69|5709
+dieterich|Dieterich|IL|US|39.06|-88.38|609
+dietfurt|Dietfurt||DE|49.04|11.59|6161
+dietikon|Dietikon||CH|47.40|8.40|20893
+dietlikon dietlikon dorf|Dietlikon / Dietlikon (Dorf)||CH|47.42|8.62|6149
+dietmannsried|Dietmannsried||DE|47.81|10.29|8044
+dietramszell|Dietramszell||DE|47.85|11.60|5252
+dietrich|Dietrich|ID|US|42.91|-114.27|335
+dietzenbach|Dietzenbach||DE|50.01|8.78|33256
+dieu ciu|Chaozhou||CN|23.65|116.62|1750945
+dieu keng|Zhaoqing||CN|23.05|112.46|1553109
+diez|Diez||DE|50.37|8.01|10822
+diez de octubre|Diez de Octubre||CU|23.09|-82.36|227293
+difelin|Dublin||IE|53.33|-6.25|1024027
+diffa|Diffa||NE|13.32|12.61|54082
+differdange|Differdange||LU|49.52|5.89|5296
+dig|Dīg||IN|27.47|77.33|44999
+digah|Digah||AZ|40.49|49.87|9800
+digal|Digal||PH|6.75|124.80|6810
+digapahandi|Digapahandi||IN|19.37|84.57|13190
+digaru gaon|Digaru Gaon||IN|26.16|91.99|5771
+digboi|Digboi||IN|27.39|95.62|21736
+digboi oil town|Digboi Oil Town||IN|27.39|95.62|12726
+diggins|Diggins|MO|US|37.17|-92.85|308
+diggs|Diggs|VA|US|37.44|-76.27|
+dighawani|Dighāwāni||IN|22.21|78.81|5953
+digheli|Digheli||IN|26.44|91.46|5285
+dighomi|Dighomi||GE|41.77|44.73|7497
+dighton|Dighton|MA|US|41.81|-71.12|6283
+dighton|Dighton|KS|US|38.48|-100.47|990
+dighwara|Dighwāra||IN|25.74|85.01|32741
+digih habar es|Digih Habar Es||ET|6.44|45.98|22000
+diglipur|Diglipur||IN|13.27|93.00|42877
+dignago|Dignago||CI|6.29|-6.28|15621
+digne les bains|Digne-les-Bains||FR|44.09|6.23|18986
+digoin|Digoin||FR|46.48|3.98|8941
+digora|Digora||RU|43.16|44.16|11999
+digos|Digos||PH|6.75|125.36|116122
+digras|Digras||IN|20.10|77.72|44767
+digri|Digri||PK|25.16|69.11|234578
+diguvametta|Diguvametta||IN|15.40|78.83|5166
+digvijaygram|Digvijaygram||IN|22.43|69.83|6161
+dih|Dih||IN|26.14|81.41|7267
+dihok|Dihok||IQ|36.87|42.99|340900
+dihua|Ürümqi||CN|43.80|87.60|4054000
+diinsoor|Diinsoor||SO|2.41|42.98|20000
+dijarbakir|Diyarbakır||TR|37.91|40.22|1833684
+dijarbakira|Diyarbakır||TR|37.91|40.22|1833684
+dijarbakiro|Diyarbakır||TR|37.91|40.22|1833684
+dijarbakyr|Diyarbakır||TR|37.91|40.22|1833684
+dijarbakyras|Diyarbakır||TR|37.91|40.22|1833684
+dijarbekir|Diyarbakır||TR|37.91|40.22|1833684
+dijkot|Dijkot||PK|31.22|73.00|96934
+dijon|Dijon||FR|47.31|5.01|159941
+dike|Dike|TX|US|33.24|-95.48|
+dike|Dike|IA|US|42.46|-92.63|1289
+dikhil|Dikhil||DJ|11.10|42.37|32801
+dikhua|Ürümqi||CN|43.80|87.60|4054000
+dikili|Dikili||TR|39.07|26.89|14125
+dikirnis|Dikirnis||EG|31.09|31.59|101082
+dikodougou|Dikodougou||CI|9.07|-5.77|18087
+dikranakerd|Diyarbakır||TR|37.91|40.22|1833684
+diksmuide|Diksmuide||BE|51.03|2.86|15515
+dikwa|Dikwa||NG|12.04|13.92|29026
+dila|Dīla||ET|6.42|38.32|158800
+dilbeek|Dilbeek||BE|50.85|4.26|39482
+dilek|Dilek||TR|38.44|38.25|7321
+dilhi|Delhi||IN|28.65|77.23|11034555
+dili|Delhi||IN|28.65|77.23|11034555
+dili|Dili||TL|-8.56|125.57|150000
+dilijan|Dilijan||AM|40.74|44.86|15914
+diliskelesi|Diliskelesi||TR|40.78|29.53|10910
+dilkon|Dilkon|AZ|US|35.39|-110.32|1184
+dill city|Dill City|OK|US|35.28|-99.14|566
+dillard|Dillard|GA|US|34.97|-83.39|334
+dillard|Dillard|OR|US|43.10|-123.43|478
+dille|Dille|WV|US|38.49|-80.83|
+dillenburg|Dillenburg||DE|50.74|8.29|22974
+diller|Diller|NE|US|40.11|-96.94|259
+dilley|Dilley|TX|US|28.67|-99.17|4223
+dilli|Delhi||IN|28.65|77.23|11034555
+dilliner|Dilliner|PA|US|39.75|-79.93|
+dilling|Dilling||SD|12.05|29.65|59089
+dillingen|Dillingen||DE|49.36|6.73|21526
+dillingen an der donau|Dillingen an der Donau||DE|48.58|10.50|18734
+dillingham|Dillingham|AK|US|59.04|-158.46|2404
+dillingham census area|Dillingham Census Area|AK|US|59.76|-158.32|4483
+dillon|Dillon|SC|US|34.42|-79.37|6677
+dillon|Dillon|CO|US|39.63|-106.04|961
+dillon|Dillon|MT|US|45.22|-112.64|4210
+dillon beach|Dillon Beach|CA|US|38.25|-122.97|283
+dillon county|Dillon County|SC|US|34.39|-79.38|32062
+dillonvale|Dillonvale|OH|US|39.22|-84.40|3474
+dillsboro|Dillsboro|IN|US|39.02|-85.06|1320
+dillsboro|Dillsboro|NC|US|35.37|-83.25|240
+dillsburg|Dillsburg|PA|US|40.11|-77.03|2569
+dilltown|Dilltown|PA|US|40.47|-79.00|
+dillwyn|Dillwyn|VA|US|37.54|-78.46|444
+dilok|Gaziantep||TR|37.06|37.38|2222415
+dilsen|Dilsen||BE|51.04|5.72|6099
+dilworth|Dilworth|MN|US|46.88|-96.70|4366
+dimaejk|Damascus||SY|33.51|36.29|1569394
+dimaesq|Damascus||SY|33.51|36.29|1569394
+dimajk|Damascus||SY|33.51|36.29|1569394
+dimako|Dimako||CM|4.38|13.57|8476
+dimapur|Dimāpur||IN|25.91|93.72|135860
+dimaruguri|Dimaruguri||IN|26.35|92.71|10235
+dimashk|Damascus||SY|33.51|36.29|1569394
+dimashk al sham|Damascus||SY|33.51|36.29|1569394
+dimashku|Damascus||SY|33.51|36.29|1569394
+dimashq|Damascus||SY|33.51|36.29|1569394
+dimasq|Damascus||SY|33.51|36.29|1569394
+dimawso|Dimawso||MM|19.55|97.16|5621
+dimbaza|Dimbaza||ZA|-32.83|27.22|26099
+dimbokro|Dimbokro||CI|6.65|-4.71|70198
+dime box|Dime Box|TX|US|30.36|-96.82|
+dimeshki esh sham|Damascus||SY|33.51|36.29|1569394
+dimishiq|Damascus||SY|33.51|36.29|1569394
+dimishku|Damascus||SY|33.51|36.29|1569394
+dimishq|Damascus||SY|33.51|36.29|1569394
+dimisqu|Damascus||SY|33.51|36.29|1569394
+dimitrovgrad|Dimitrovgrad||BG|42.05|25.60|38015
+dimitrovgrad|Dimitrovgrad||RU|54.21|49.62|132226
+dimmit county|Dimmit County|TX|US|28.42|-99.76|8615
+dimmitt|Dimmitt|TX|US|34.55|-102.31|4195
+dimock|Dimock|PA|US|41.75|-75.90|
+dimock|Dimock|SD|US|43.47|-97.99|123
+dimona|Dimona||IL|31.07|35.03|39590
+dimondale|Dimondale|MI|US|42.65|-84.65|1245
+dimtu|Dimtu||ET|6.93|38.13|25294
+din daeng|Din Daeng||TH|13.79|100.57|130220
+dina huapi|Dina Huapi||AR|-41.07|-71.16|5491
+dinahican|Dinahican||PH|14.72|121.72|7062
+dinaig|Dinaig||PH|7.17|124.21|116768
+dinajpur|Dinajpur||BD|25.63|88.64|206234
+dinalupihan|Dinalupihan||PH|14.88|120.45|66670
+dinan|Dinan||FR|48.46|-2.05|12237
+dinan bashnoian wala|Dinan Bashnoian Wala||PK|29.77|73.27|7500
+dinanagar|Dīnānagar||IN|32.14|75.47|23976
+dinant|Dinant||BE|50.26|4.91|12875
+dinapore|Dinapore||IN|25.64|85.05|152940
+dinapur cantonment|Dinapur Cantonment||IN|25.64|85.02|28723
+dinapur nizamat|Dinapur Nizamat||IN|25.64|85.05|182429
+dinar|Dinar||TR|38.06|30.17|35359
+dinard|Dinard||FR|48.63|-2.06|11993
+dinas jibwti|Djibouti||DJ|11.59|43.15|626512
+dinas oklahoma|Oklahoma City|OK|US|35.47|-97.52|681054
+dinas powys|Dinas Powys||GB|51.43|-3.21|7738
+dindigul|Dindigul||IN|10.37|77.98|292512
+dindima|Dindima||NG|10.23|10.15|13356
+dindori|Dindori||IN|22.94|81.08|21323
+dineck|Donetsk||UA|48.02|37.80|901645
+dinecke|Donetsk||UA|48.02|37.80|901645
+dinedin|Edinburgh||GB|55.95|-3.20|514990
+dinero|Dinero|TX|US|28.23|-97.96|
+dinetsk|Donetsk||UA|48.02|37.80|901645
+dinetske|Donetsk||UA|48.02|37.80|901645
+ding hai|Zhoushan||CN|29.99|122.20|882932
+ding hai qu|Zhoushan||CN|29.99|122.20|882932
+dinga|Dinga||PK|32.64|73.72|89922
+dingalan|Dingalan||PH|15.39|121.39|7315
+dingden|Dingden||DE|51.77|6.61|5220
+dingess|Dingess|WV|US|37.87|-82.17|
+dinghai qu|Zhoushan||CN|29.99|122.20|882932
+dinghaicun|Dinghaicun||CN|26.28|119.79|7620
+dingjia|Dingjia||CN|29.41|106.14|60585
+dingle|Dingle|ID|US|42.22|-111.27|
+dingle|Dingle||GB|53.38|-2.96|13246
+dingle|Dingle||PH|11.00|122.67|6172
+dingli|Dingli||MT|35.86|14.38|3711
+dingmans ferry|Dingmans Ferry|PA|US|41.22|-74.87|
+dingolfing|Dingolfing||DE|48.64|12.49|18805
+dingras|Dingras||PH|18.10|120.70|6866
+dingshan|Dingshan||CN|28.71|106.59|8396
+dingshi|Dingshi||CN|28.78|108.55|19543
+dingsiang|Pingxiang||CN|27.62|113.85|893550
+dingtao|Dingtao||CN|35.07|115.57|58206
+dinguiraye|Dinguiraye||GN|11.29|-10.71|20993
+dingwall|Dingwall||GB|57.60|-4.43|5360
+dingxi|Dingxi||CN|35.57|104.62|420614
+dingzhou|Dingzhou||CN|38.51|114.99|152934
+dinh cong|Định Công||VN|20.98|105.83|85502
+dinh van|Đinh Văn||VN|11.79|108.24|16036
+dinhata|Dīnhāta||IN|26.14|89.46|42381
+dining|Jining||CN|35.41|116.58|1241012
+dinkelsbuehl|Dinkelsbühl||DE|49.07|10.32|12260
+dinkelsbuhl|Dinkelsbühl||DE|49.07|10.32|12260
+dinkelscherben|Dinkelscherben||DE|48.35|10.59|6742
+dinklage|Dinklage||DE|52.66|8.13|12626
+dinnington|Dinnington||GB|53.37|-1.20|19860
+dinosaur|Dinosaur|CO|US|40.24|-109.01|311
+dinskaya|Dinskaya||RU|45.22|39.23|34573
+dinslaken|Dinslaken||DE|51.56|6.74|66993
+dinteloord|Dinteloord||NL|51.63|4.37|5105
+dinuba|Dinuba|CA|US|36.54|-119.39|23702
+dinwiddie|Dinwiddie|VA|US|37.08|-77.59|
+dinwiddie county|Dinwiddie County|VA|US|37.08|-77.63|28001
+dinxperlo|Dinxperlo||NL|51.86|6.49|8240
+diobahika|Diobahika||TZ|-3.34|31.52|45000
+diobuiti|Djibouti||DJ|11.59|43.15|626512
+diofior|Diofior||SN|14.19|-16.66|11312
+diogountourou|Diogountourou||MR|14.77|-12.25|6226
+dioila|Dioïla||ML|12.49|-6.80|23535
+dioknisi|Diok’nisi||GE|41.63|42.39|7725
+diomede|Diomede|AK|US|65.76|-168.95|118
+dion|Díon||GR|40.17|22.48|9067
+diong chung|Changchun||CN|43.88|125.32|5691024
+diong de|Changzhi||CN|36.18|113.11|1214940
+diong ga kau|Zhangjiakou||CN|40.78|114.87|692602
+diong ik|Zhangye||CN|38.93|100.45|507433
+diong sa|Changsha||CN|28.20|112.97|3093980
+dionisio|Dionísio||BR|-19.84|-42.78|6847
+dionisio cerqueira|Dionísio Cerqueira||BR|-26.25|-53.64|15008
+dionysos|Diónysos||GR|38.10|23.88|5651
+diosd|Diósd||HU|47.41|18.95|11780
+diosig|Diosig||RO|47.30|22.00|6529
+dioulabougou boleko|Dioulabougou-Boléko||CI|5.35|-5.17|5102
+diouloulou|Diouloulou||SN|13.05|-16.60|5920
+dioundiou|Dioundiou||NE|12.62|3.54|8193
+diourbel|Diourbel||SN|14.65|-16.24|157554
+diourou|Diourou||ML|13.69|-5.83|26559
+diourouzon|Diourouzon||CI|6.89|-7.52|16666
+dipalpur|Dipalpur||PK|30.67|73.65|99858
+dipayal|Dipayal||NP|29.26|80.94|33968
+diphu|Diphu||IN|25.84|93.43|61797
+diphupar a|Diphupar 'A'||IN|25.86|93.77|10246
+diping|Diping||CN|25.76|109.24|12692
+diplo|Diplo||PK|24.47|69.58|11575
+dipolog|Dipolog||PH|8.57|123.33|93549
+dippa kunda|Dippa Kunda||GM|13.44|-16.69|21190
+dippoldiswalde|Dippoldiswalde||DE|50.90|13.67|10959
+dirba|Dirba||IN|30.07|76.00|16952
+dirceu arcoverde|Dirceu Arcoverde||BR|-9.34|-42.43|7054
+dire|Diré||ML|16.26|-3.40|31348
+dire dawa|Dire Dawa||ET|9.59|41.87|343000
+diresideni|Dresden||DE|51.05|13.74|564904
+diriamba|Diriamba||NI|11.86|-86.24|35008
+diriomo|Diriomo||NI|11.88|-86.05|10113
+disautel|Disautel|WA|US|48.36|-119.24|78
+disburga|Duisburg||DE|51.43|6.77|504358
+discovery bay|Discovery Bay|CA|US|37.91|-121.60|13352
+discovery bay|Discovery Bay||HK|22.30|114.02|19336
+discovery bay|Discovery Bay||JM|18.46|-77.40|8257
+discovery harbor|Discovery Harbor|HI|US|19.04|-155.63|1171
+discovery park|Discovery Park||HK|22.38|114.11|17325
+diseldorf|Düsseldorf||DE|51.22|6.78|618685
+diseldorfa|Düsseldorf||DE|51.22|6.78|618685
+dish|DISH|TX|US|33.13|-97.30|387
+dishman|Dishman|WA|US|47.66|-117.28|9978
+dishmuk|Dīshmūk||IR|31.30|50.40|5791
+dishna|Dishnā||EG|26.12|32.47|64744
+disina|Disina||NG|11.48|9.92|5833
+disney|Disney|OK|US|36.48|-95.01|303
+dison|Dison||BE|50.61|5.85|13642
+dispur|Dispur||IN|26.14|91.80|10812
+disputanta|Disputanta|VA|US|37.12|-77.23|
+diss|Diss||GB|52.38|1.11|10734
+disseldorf|Düsseldorf||DE|51.22|6.78|618685
+dissen|Dissen||DE|52.12|8.20|9265
+distant|Distant|PA|US|40.97|-79.36|
+distraccion|Distracción||CO|10.90|-72.89|11934
+district heights|District Heights|MD|US|38.86|-76.89|6144
+district of columbia|Washington|DC|US|38.90|-77.04|689545
+district of taher|District of Taher||DZ|36.77|5.90|60426
+disuq|Disūq||EG|31.13|30.65|149291
+ditang|Ditang||CN|29.61|108.22|7902
+ditaraita|Detroit|MI|US|42.33|-83.05|645705
+diteuloiteu|Detroit|MI|US|42.33|-83.05|645705
+ditrau|Ditrău||RO|46.82|25.52|5858
+dittelbrunn|Dittelbrunn||DE|50.07|10.22|7620
+dittmer|Dittmer|MO|US|38.34|-90.69|
+ditzingen|Ditzingen||DE|48.83|9.07|24149
+diu|Diu||IN|20.71|70.98|23991
+diuseldorfas|Düsseldorf||DE|51.22|6.78|618685
+diuseldorpi|Düsseldorf||DE|51.22|6.78|618685
+divaca|Divača||SI|45.68|13.97|1357
+divandarreh|Dīvāndarreh||IR|35.91|47.02|34007
+divenie|Divenié||CG|-2.68|12.09|5739
+divernon|Divernon|IL|US|39.57|-89.66|1156
+dives sur mer|Dives-sur-Mer||FR|49.28|-0.10|5906
+diveyevo|Diveyevo||RU|55.04|43.25|6390
+divicani|Divičani||BA|44.37|17.33|7251
+divichibazar|Divichibazar||AZ|41.20|48.99|23248
+divide|Divide|CO|US|38.94|-105.16|127
+divide|Divide|MT|US|45.75|-112.75|
+divide county|Divide County|ND|US|48.81|-103.49|2071
+dividing creek|Dividing Creek|NJ|US|39.27|-75.10|
+divino|Divino||BR|-20.61|-42.15|20706
+divino de sao lourenco|Divino de São Lourenço||BR|-20.62|-41.68|5083
+divinolandia|Divinolândia||BR|-21.66|-46.74|11158
+divinolandia de minas|Divinolândia de Minas||BR|-18.80|-42.61|6516
+divinopolis|Divinópolis||BR|-20.14|-44.89|231091
+divinopolis do tocantins|Divinópolis do Tocantins||BR|-9.80|-49.21|7297
+divion|Divion||FR|50.47|2.51|7290
+divisa alegre|Divisa Alegre||BR|-15.72|-41.34|6321
+divisa nova|Divisa Nova||BR|-21.51|-46.20|5851
+divisopolis|Divisópolis||BR|-15.73|-41.00|10213
+divjake|Divjakë||AL|41.00|19.53|6713
+divlyn|Dublin||IE|53.33|-6.25|1024027
+divnogorsk|Divnogorsk||RU|55.96|92.38|30018
+divnomorskoye|Divnomorskoye||RU|44.50|38.13|5880
+divnoye|Divnoye||RU|45.91|43.35|15700
+divo|Divo||CI|5.84|-5.36|136627
+divonne les bains|Divonne-les-Bains||FR|46.36|6.13|6775
+divrigi|Divriği||TR|39.37|38.11|13139
+diwakari|Diwākari||IN|27.56|76.66|11188
+diwek|Diwek||ID|-7.58|112.23|41719
+dix|Dix|IL|US|38.44|-88.94|457
+dix|Dix|NE|US|41.24|-103.49|250
+dix hills|Dix Hills|NY|US|40.80|-73.34|26892
+dixcove|Dixcove||GH|4.80|-1.95|7000
+dixfield|Dixfield|ME|US|44.53|-70.46|1076
+dixiana|Dixiana|AL|US|33.74|-86.65|22940
+dixie|Dixie|GA|US|32.87|-83.76|
+dixie|Dixie|WV|US|38.25|-81.19|291
+dixie|Dixie|WA|US|46.14|-118.16|197
+dixie county|Dixie County|FL|US|29.58|-83.19|16826
+dixie inn|Dixie Inn|LA|US|32.60|-93.34|263
+dixinn|Dixinn||GN|9.55|-13.67|186553
+dixmont|Dixmont|ME|US|44.68|-69.16|1107
+dixmoor|Dixmoor|IL|US|41.63|-87.66|3597
+dixon|Dixon|KY|US|37.52|-87.69|898
+dixon|Dixon|MO|US|37.99|-92.09|1499
+dixon|Dixon|IA|US|41.74|-90.78|248
+dixon|Dixon|IL|US|41.84|-89.48|15319
+dixon|Dixon|NE|US|42.42|-97.00|84
+dixon|Dixon|CA|US|38.45|-121.82|19390
+dixon|Dixon|NM|US|36.20|-105.89|926
+dixon|Dixon|MT|US|47.32|-114.31|203
+dixon|Dixon|WY|US|41.03|-107.54|95
+dixon county|Dixon County|NE|US|42.49|-96.87|5709
+dixon lane meadow creek|Dixon Lane-Meadow Creek|CA|US|37.39|-118.42|2645
+dixon springs|Dixon Springs|TN|US|36.36|-86.05|
+dixons mills|Dixons Mills|AL|US|32.06|-87.79|
+dixonville|Dixonville|AL|US|31.00|-87.04|181
+dixonville|Dixonville|PA|US|40.72|-79.01|
+diyadin|Diyadin||TR|39.54|43.67|18936
+diyaleubakileu|Diyarbakır||TR|37.91|40.22|1833684
+diyarabakira|Diyarbakır||TR|37.91|40.22|1833684
+diyarb najm|Diyarb Najm||EG|30.75|31.44|80954
+diyarbakir|Diyarbakır||TR|37.91|40.22|1833684
+diyarbekir|Diyarbakır||TR|37.91|40.22|1833684
+diyarbekr|Diyarbakır||TR|37.91|40.22|1833684
+diyarbəkir|Diyarbakır||TR|37.91|40.22|1833684
+diyaribakir|Diyarbakır||TR|37.91|40.22|1833684
+diyaribakiri|Diyarbakır||TR|37.91|40.22|1833684
+diyaribekir|Diyarbakır||TR|37.91|40.22|1833684
+diyarubakuru|Diyarbakır||TR|37.91|40.22|1833684
+diyodar|Diyodar||IN|24.11|71.77|14912
+dizaj diz|Dīzaj Dīz||IR|38.46|45.02|8282
+dizangue|Dizangué||CM|3.77|9.98|19243
+dizicheh|Dīzīcheh||IR|32.39|51.51|18935
+djakarta|Jakarta||ID|-6.21|106.85|8540121
+djakotome|Djakotomé||BJ|6.90|1.72|19498
+djalabango|Djalabango||GM|13.28|-16.68|8139
+djamaa|Djamaa||DZ|33.53|5.99|34920
+djambala|Djambala||CG|-2.54|14.75|15372
+djambi|Jambi City||ID|-1.60|103.62|635101
+djanet|Djanet||DZ|24.56|9.48|
+djapadji|Djapadji||CI|5.29|-6.82|39673
+djapara|Jepara||ID|-6.59|110.67|1257912
+djebel abiod|Djebel Abiod||TN|36.98|9.08|7302
+djebeniana|Djebeniana||TN|35.03|10.91|7190
+djebibina|Djebibina||TN|36.12|10.10|7567
+djedda|Jeddah||SA|21.49|39.19|4697000
+djeddah|Jeddah||SA|21.49|39.19|4697000
+djekanou|Djékanou||CI|6.48|-5.12|5160
+djelfa|Djelfa||DZ|34.67|3.26|265833
+djelisso|Djélisso||CI|10.19|-5.39|8076
+djemmal|Djemmal||TN|35.62|10.76|55285
+djenne|Djenné||ML|13.91|-4.55|40489
+djepara|Jepara||ID|-6.59|110.67|1257912
+djerevan|Yerevan||AM|40.18|44.51|1144700
+djeruzalem|Jerusalem||IL|31.77|35.22|971800
+djibo|Djibo||BF|14.10|-1.63|61462
+djiboeti|Djibouti||DJ|11.59|43.15|626512
+djibouti|Djibouti||DJ|11.59|43.15|626512
+djibouti chhi|Djibouti||DJ|11.59|43.15|626512
+djibrosso|Djibrosso||CI|8.77|-7.00|5392
+djibuti|Djibouti||DJ|11.59|43.15|626512
+djidda|Jeddah||SA|21.49|39.19|4697000
+djidiouia|Djidiouia||DZ|35.93|0.83|31996
+djidja|Djidja||BJ|7.34|1.93|23781
+djidji|Djidji||CI|6.15|-5.69|5075
+djidjikro|Djidjikro||CI|5.31|-4.88|5694
+djidoubaye|Djidoubaye||CI|6.09|-7.49|6600
+djigbagui|Djigbagui||CI|5.61|-6.87|9413
+djiguenni|Djiguenni||MR|15.73|-8.67|8293
+djogkarta|Jakarta||ID|-6.21|106.85|8540121
+djougou|Djougou||BJ|9.71|1.67|94773
+djowol|Djowol||MR|16.06|-13.37|7582
+djugu|Djugu||CD|1.92|30.50|41409
+djumpandang|Makassar||ID|-5.15|119.43|1474393
+djursholm|Djursholm||SE|59.40|18.06|8856
+djuschambe|Dushanbe||TJ|38.54|68.78|679400
+djuseldorf|Düsseldorf||DE|51.22|6.78|618685
+djusseldorf|Düsseldorf||DE|51.22|6.78|618685
+dkhanbad|Dhanbad||IN|23.80|86.43|1196214
+dkharavi|Dhārāvi||IN|19.05|72.87|700000
+dki jakarta|Jakarta||ID|-6.21|106.85|8540121
+dlhy|Delhi||IN|28.65|77.23|11034555
+dlo|D'Lo|MS|US|31.99|-89.90|447
+dmam|Dammam||SA|26.43|50.10|1252523
+dmitriyev|Dmitriyev||RU|52.13|35.08|6171
+dmitriyevka|Dmitriyevka||RU|52.88|40.79|6695
+dmitrov|Dmitrov||RU|56.34|37.52|61607
+dmitrovsk|Dmitrovsk||RU|52.51|35.15|5177
+dmshq|Damascus||SY|33.51|36.29|1569394
+dmsq|Damascus||SY|33.51|36.29|1569394
+dnbad|Dhanbad||IN|23.80|86.43|1196214
+dnepr|Dnipro||UA|48.47|35.04|975000
+dnepropetrovsk|Dnipro||UA|48.47|35.04|975000
+dnepropetrovska|Dnipro||UA|48.47|35.04|975000
+dnestrovsc|Dnestrovsc||MD|46.62|29.91|10426
+dnfr|Denver|CO|US|39.74|-104.98|729019
+dniepr|Dnipro||UA|48.47|35.04|975000
+dniepropetrovskas|Dnipro||UA|48.47|35.04|975000
+dnipro|Dnipro||UA|48.47|35.04|975000
+dnipropetrovsk|Dnipro||UA|48.47|35.04|975000
+dnipropetrovsko|Dnipro||UA|48.47|35.04|975000
+dnipropetrowsk|Dnipro||UA|48.47|35.04|975000
+dniprorudne|Dniprorudne||UA|47.39|35.00|17736
+dniproslav|Dnipro||UA|48.47|35.04|975000
+dniprovske|Dniprovske||UA|48.59|34.41|5554
+dniprovskyi|Dniprovskyi||UA|50.45|30.60|357900
+dnjepropetrovsk|Dnipro||UA|48.47|35.04|975000
+dnjipro|Dnipro||UA|48.47|35.04|975000
+dnjipropetrovsk|Dnipro||UA|48.47|35.04|975000
+dno|Dno||RU|57.83|29.97|9607
+dnpasar|Denpasar||ID|-8.65|115.22|670210
+dnwr|Denver|CO|US|39.74|-104.98|729019
+dnwr klradw|Denver|CO|US|39.74|-104.98|729019
+dnwwr|Denver|CO|US|39.74|-104.98|729019
+dnybrw|Dnipro||UA|48.47|35.04|975000
+dnyipro|Dnipro||UA|48.47|35.04|975000
+dnyprwptrwbsq|Dnipro||UA|48.47|35.04|975000
+dnyprwptrwfsk|Dnipro||UA|48.47|35.04|975000
+dnyprwptrwwsk|Dnipro||UA|48.47|35.04|975000
+do do ma|Dodoma||TZ|-6.17|35.74|765179
+do net skh|Donetsk||UA|48.02|37.80|901645
+do son|Đố Sơn||VN|20.71|106.79|51417
+doaba|Doaba||PK|33.42|70.74|8893
+doba|Doba||TD|8.66|16.85|70942
+dobai|Dubai||AE|25.08|55.31|3790000
+dobanovci|Dobanovci||RS|44.83|20.22|7592
+dobbin|Dobbin|TX|US|30.37|-95.78|
+dobbins|Dobbins|CA|US|39.37|-121.21|624
+dobbins heights|Dobbins Heights|NC|US|34.90|-79.69|838
+dobbs ferry|Dobbs Ferry|NY|US|41.01|-73.87|11131
+dobczyce|Dobczyce||PL|49.88|20.09|6171
+dobele|Dobele||LV|56.62|23.28|8536
+dobeln|Döbeln||DE|51.12|13.11|23819
+doberlug kirchhain|Doberlug-Kirchhain||DE|51.63|13.56|10151
+dobje pri planini|Dobje pri Planini||SI|46.14|15.39|114
+dobling|Döbling||AT|48.25|16.33|75418
+dobo|Dobo||ID|-5.76|134.23|52104
+doboj|Doboj||BA|44.73|18.09|27235
+doboka|Doboka||IN|26.12|92.86|13118
+dobrada|Dobrada||BR|-21.52|-48.39|8759
+dobrany|Dobřany||CZ|49.65|13.29|5779
+dobre miasto|Dobre Miasto||PL|53.99|20.40|10514
+dobresti|Dobreşti||RO|46.85|22.30|5573
+dobrich|Dobrich||BG|43.56|27.83|69434
+dobrinka|Dobrinka||RU|52.17|40.47|10063
+dobris|Dobříš||CZ|49.78|14.17|8828
+dobrna|Dobrna||SI|46.34|15.23|548
+dobroesti|Dobroeşti||RO|44.45|26.18|6599
+dobropillya|Dobropillya||UA|48.47|37.09|28170
+dobroslav|Dobroslav||UA|46.82|30.95|6847
+dobrota|Dobrota||ME|42.45|18.77|5435
+dobrotesti|Dobroteşti||RO|44.28|24.88|5096
+dobrotvir|Dobrotvir||UA|50.21|24.38|6381
+dobrova|Dobrova||SI|46.05|14.39|921
+dobrovelychkivka|Dobrovelychkivka||UA|48.39|31.18|5575
+dobrovnik|Dobrovnik||SI|46.65|16.35|972
+dobrovo|Dobrovo||SI|46.00|13.53|334
+dobroye|Dobroye||RU|52.86|39.81|5550
+dobrush|Dobrush||BY|52.41|31.31|17901
+dobruska|Dobruška||CZ|50.29|16.16|7085
+dobryanka|Dobryanka||RU|58.46|56.41|33291
+dobsina|Dobšiná||SK|48.82|20.37|5143
+dobson|Dobson|NC|US|36.40|-80.72|1573
+docena|Docena|AL|US|33.56|-86.93|
+dock junction|Dock Junction|GA|US|31.20|-81.52|7721
+doctor alberto oviedo mota|Doctor Alberto Oviedo Mota||MX|32.23|-115.17|8064
+doctor arroyo|Doctor Arroyo||MX|23.67|-100.18|10272
+doctor juan eulogio estigarribia|Doctor Juan Eulogio Estigarribia||PY|-25.37|-55.70|38894
+doctor juan leon mallorquin|Doctor Juan León Mallorquín||PY|-25.43|-55.25|7481
+doctor mora|Doctor Mora||MX|21.14|-100.32|5140
+doctor phillips|Doctor Phillips|FL|US|28.45|-81.49|10981
+doctors inlet|Doctors Inlet|FL|US|30.10|-81.78|
+doda|Doda||IN|33.15|75.55|21605
+dodd city|Dodd City|TX|US|33.58|-96.07|365
+doddaballapura|Doddaballapura||IN|13.29|77.54|93105
+doddridge|Doddridge|AR|US|33.09|-93.91|
+doddridge county|Doddridge County|WV|US|39.27|-80.71|8202
+doddsville|Doddsville|MS|US|33.66|-90.52|91
+dodge|Dodge|OK|US|36.57|-94.66|115
+dodge|Dodge|TX|US|30.75|-95.40|
+dodge|Dodge|NE|US|41.72|-96.88|597
+dodge|Dodge|WI|US|44.13|-91.55|121
+dodge|Dodge|ND|US|47.31|-102.20|105
+dodge center|Dodge Center|MN|US|44.03|-92.85|2690
+dodge city|Dodge City|AL|US|34.04|-86.89|603
+dodge city|Dodge City|KS|US|37.75|-100.02|27912
+dodge county|Dodge County|GA|US|32.17|-83.17|20605
+dodge county|Dodge County|MN|US|44.02|-92.86|20935
+dodge county|Dodge County|NE|US|41.58|-96.65|37167
+dodge county|Dodge County|WI|US|43.42|-88.71|87336
+dodgeville|Dodgeville|MI|US|47.09|-88.58|
+dodgeville|Dodgeville|WI|US|42.96|-90.13|4652
+dodola|Dodola||ET|6.98|39.18|43200
+dodom|Dodoma||TZ|-6.17|35.74|765179
+dodoma|Dodoma||TZ|-6.17|35.74|765179
+dodomao|Dodoma||TZ|-6.17|35.74|765179
+dodong ri|Dodong-ri||KR|37.50|130.90|9169
+dodoni|Dodóni||GR|39.54|20.77|7199
+dodson|Dodson|LA|US|32.08|-92.66|319
+dodson|Dodson|TX|US|34.77|-100.02|109
+dodson|Dodson|MT|US|48.40|-108.24|124
+dodson branch|Dodson Branch|TN|US|36.31|-85.53|1074
+dodworth|Dodworth||GB|53.54|-1.53|5870
+doe hill|Doe Hill|VA|US|38.43|-79.44|
+doe run|Doe Run|MO|US|37.74|-90.50|915
+doe valley|Doe Valley|KY|US|37.96|-86.12|1931
+doebeln|Döbeln||DE|51.12|13.11|23819
+doebling|Döbling||AT|48.25|16.33|75418
+doembang nangbuat|Doembang Nangbuat||TH|14.83|100.10|14671
+doemsoed|Dömsöd||HU|47.09|19.01|5859
+doertyol|Dörtyol||TR|36.84|36.23|56513
+doerun|Doerun|GA|US|31.32|-83.92|773
+doesburg|Doesburg||NL|52.01|6.14|11480
+doesjanbe|Dushanbe||TJ|38.54|68.78|679400
+doetinchem|Doetinchem||NL|51.97|6.29|49906
+doffing|Doffing|TX|US|26.27|-98.39|5091
+doftana|Doftana||RO|45.15|25.80|6777
+dofteana|Dofteana||RO|46.32|26.52|10785
+dogana|Dogana||SM|43.98|12.49|7000
+doganhisar|Doğanhisar||TR|38.15|31.68|9857
+dogankent|Doğankent||TR|36.84|35.34|5130
+dogansehir|Doğanşehir||TR|38.09|37.87|14794
+doganyol|Doğanyol||TR|38.31|39.03|6332
+dogbo|Dogbo||BJ|6.80|1.78|41341
+dogomet|Dogomet||GN|10.59|-11.18|27748
+dogonbadan|Dogonbadan||IR|30.36|50.80|96728
+dogondoutchi|Dogondoutchi||NE|13.64|4.03|50037
+dogtown|Dogtown|CA|US|38.21|-121.09|2506
+dogubayazit|Doğubayazıt||TR|39.55|44.08|81136
+dogue|Dogue|VA|US|38.23|-77.22|
+doha|Doha||IN|27.68|76.94|7642
+doha|Doha||QA|25.29|51.53|344939
+dohad|Dohad||IN|22.83|74.26|118846
+dohar|Dohār||BD|23.59|90.14|45543
+dohazari|Dohazāri||BD|22.16|92.07|40147
+dohna|Dohna||DE|50.96|13.86|6140
+dohrighat|Dohrighāt||IN|26.27|83.51|11180
+doilungdeqen|Doilungdêqên||CN|29.66|90.99|137451
+dois corregos|Dois Córregos||BR|-22.37|-48.38|24510
+dois irmaos|Dois Irmãos||BR|-29.58|-51.09|30709
+dois irmaos do buriti|Dois Irmãos do Buriti||BR|-20.68|-55.30|11100
+dois irmaos do tocantins|Dois Irmãos do Tocantins||BR|-9.26|-49.06|6395
+dois riachos|Dois Riachos||BR|-9.39|-37.10|9906
+dois vizinhos|Dois Vizinhos||BR|-25.73|-53.06|44869
+doiwala|Doiwāla||IN|30.18|78.12|8247
+dojo|Dōjō||JP|35.86|139.61|5203
+dok kham tai|Dok Kham Tai||TH|19.16|99.99|23824
+doka|Doka||SD|13.52|35.77|19821
+doke|Doké||CI|6.59|-8.11|7102
+dokkum|Dokkum||NL|53.32|6.00|12669
+dokmoka|Dokmoka||IN|26.21|93.05|5478
+dokolo|Dokolo||UG|1.90|33.18|23700
+dokpodon|Dokpodon||CI|5.19|-5.45|14717
+dokri|Dokri||PK|27.37|68.10|125000
+dokshytsy|Dokshytsy||BY|54.89|27.77|6601
+doksy|Doksy||CZ|50.56|14.66|5025
+dokuchayevsk|Dokuchayevsk||UA|47.75|37.68|22835
+dokuchayevske|Dokuchayevske||UA|49.89|36.45|7251
+dokyo|Tokyo||JP|35.69|139.69|9733276
+dol de bretagne|Dol-de-Bretagne||FR|48.55|-1.75|5394
+dol pri ljubljani|Dol pri Ljubljani||SI|46.09|14.60|241
+dola|Dola|OH|US|40.78|-83.69|140
+dola|Dola||IN|23.22|82.13|9273
+dolan springs|Dolan Springs|AZ|US|35.59|-114.27|2033
+doland|Doland|SD|US|44.90|-98.10|185
+dolbeau mistassini|Dolbeau-Mistassini|QC|CA|48.88|-72.23|12916
+dole|Dole||FR|47.09|5.49|25878
+dolenjske toplice|Dolenjske Toplice||SI|45.76|15.06|882
+doleuteumunteu|Dortmund||DE|51.51|7.47|588462
+dolgeville|Dolgeville|NY|US|43.10|-74.77|2132
+dolgoderevenskoye|Dolgoderevenskoye||RU|55.35|61.34|6976
+dolgoprudnyy|Dolgoprudnyy||RU|55.95|37.50|68259
+dolgorukovo|Dolgorukovo||RU|52.32|38.35|5599
+dolhasca|Dolhasca||RO|47.43|26.60|11025
+dolianova|Dolianova||IT|39.38|9.18|8778
+dolinsk|Dolinsk||RU|47.33|142.80|11989
+dolisie|Dolisie||CG|-4.20|12.67|121000
+doljesti|Doljeşti||RO|47.03|26.98|7359
+dollar bay|Dollar Bay|MI|US|47.12|-88.51|1082
+dollar corner|Dollar Corner|WA|US|45.78|-122.60|1108
+dollar point|Dollar Point|CA|US|39.19|-120.10|1215
+dollard des ormeaux|Dollard-Des Ormeaux|QC|CA|45.49|-73.82|48930
+dolliver|Dolliver|IA|US|43.46|-94.63|66
+dollyar dzhagir|Dollyar-Dzhagir||AZ|40.88|46.04|5038
+dollymount|Dollymount||IE|53.36|-6.18|5070
+dolna banjica|Dolna Banjica||MK|41.79|20.91|10147
+dolneni|Dolneni||MK|41.42|21.45|11534
+dolni chiflik|Dolni Chiflik||BG|42.99|27.72|7169
+dolni dabnik|Dolni Dabnik||BG|43.40|24.43|5259
+dolni lutyne|Dolní Lutyně||CZ|49.90|18.43|5350
+dolny kubin|Dolný Kubín||SK|49.21|19.30|17660
+dolo|Dolo||ET|13.50|39.64|41400
+dolo|Dolo||IT|45.43|12.08|8410
+dologon|Dologon||PH|7.84|125.04|15128
+dolomite|Dolomite|AL|US|33.46|-86.96|
+dolores|Dolores|CO|US|37.47|-108.50|963
+dolores|Dolores||AR|-36.32|-57.68|30372
+dolores|Dolores||ES|38.14|-0.77|7132
+dolores|Dolores||GT|16.51|-89.42|10604
+dolores|Dolores||HN|14.87|-88.82|6652
+dolores|Dolores||NI|11.86|-86.22|7065
+dolores|Dolores||PH|14.02|121.41|7633
+dolores|Dolores||PH|12.04|125.48|9274
+dolores|Dolores||UY|-33.53|-58.22|17174
+dolores county|Dolores County|CO|US|37.75|-108.52|2326
+dolores hidalgo|Dolores Hidalgo||MX|21.16|-100.93|67101
+dolph|Dolph|AR|US|36.23|-92.11|
+dolphin|Dolphin|VA|US|36.83|-77.79|
+dolton|Dolton|IL|US|41.64|-87.61|23197
+dolton|Dolton|SD|US|43.49|-97.39|36
+dolyna|Dolyna||UA|48.97|23.97|20417
+dolynska|Dolynska||UA|48.12|32.78|25362
+dolzhanskaya|Dolzhanskaya||RU|46.63|37.80|7194
+dom aquino|Dom Aquino||BR|-15.81|-54.92|7915
+dom basilio|Dom Basílio||BR|-13.76|-41.77|11884
+dom eliseu|Dom Eliseu||BR|-4.29|-47.51|62322
+dom expedito lopes|Dom Expedito Lopes||BR|-6.96|-41.64|6320
+dom feliciano|Dom Feliciano||BR|-30.70|-52.11|15487
+dom inocencio|Dom Inocêncio||BR|-9.01|-41.97|9159
+dom pedrito|Dom Pedrito||BR|-30.98|-54.67|36981
+dom pedro|Dom Pedro||BR|-5.04|-44.44|23053
+dom silverio|Dom Silvério||BR|-20.16|-42.97|5228
+doma|Doma||NG|8.39|8.36|15097
+domaa ahenkro|Domaa-Ahenkro||GH|7.27|-2.87|37354
+domagnano|Domagnano||SM|43.95|12.47|3161
+domalanoan|Domalanoan||PH|16.00|120.21|15108
+domampot|Domampot||PH|16.00|120.65|5340
+domanic|Domaniç||TR|39.80|29.61|5015
+domanivka|Domanivka||UA|47.63|30.99|5972
+domas|Damascus||SY|33.51|36.29|1569394
+domat|Domat||CH|46.83|9.45|6817
+domazlice|Domažlice||CZ|49.44|12.93|10973
+dombarovskiy|Dombarovskiy||RU|50.76|59.54|9556
+dombasle sur meurthe|Dombasle-sur-Meurthe||FR|48.62|6.36|9256
+dombe grande|Dombe Grande||AO|-12.95|13.10|25000
+dombibali|Dombivali||IN|19.22|73.08|1247327
+dombivali|Dombivali||IN|19.22|73.08|1247327
+dombivli|Dombivali||IN|19.22|73.08|1247327
+dombovar|Dombóvár||HU|46.38|18.14|20748
+domchanch|Domchānch||IN|24.47|85.69|15809
+dome|Dome||GH|5.65|-0.24|48285
+domeikava|Domeikava||LT|54.97|23.92|5215
+domene|Domène||FR|45.20|5.83|6882
+domerat|Domérat||FR|46.36|2.53|9015
+domingo arenas|Domingo Arenas||MX|19.14|-98.46|5864
+domingos martins|Domingos Martins||BR|-20.36|-40.66|35416
+domino|Domino|TX|US|33.27|-94.12|93
+dommaranandyala|Dommaranandyāla||IN|14.86|78.36|8337
+dommasandra|Dommasandra||IN|12.88|77.75|12610
+domna|Domna||RU|51.89|113.15|6576
+domnesti|Domnești||RO|44.40|25.92|5423
+domobly|Domobly||CI|6.53|-7.57|6647
+domodedovo|Domodedovo||RU|55.44|37.75|53887
+domodossola|Domodossola||IT|46.12|8.29|17778
+domoni|Domoni||KM|-12.26|44.53|12262
+domont|Domont||FR|49.03|2.33|16684
+dompierre sur mer|Dompierre-sur-Mer||FR|46.19|-1.06|5295
+dompu|Dompu||ID|-8.54|118.46|54987
+domsod|Dömsöd||HU|47.09|19.01|5859
+domusnovas|Domusnovas||IT|39.32|8.65|6178
+domzale|Domžale||SI|46.14|14.59|13204
+don antonio|Don Antonio||MX|19.87|-98.93|17736
+don benito|Don Benito||ES|38.96|-5.86|37010
+don carlos|Don Carlos||PH|7.68|125.00|73592
+don sak|Don Sak||TH|9.32|99.69|12422
+don torcuato|Don Torcuato||AR|-34.49|-58.63|71356
+don umbalne rostov|Rostov-on-Don||RU|47.22|39.71|1130305
+don wun|Don Wun||MM|17.14|97.27|7775
+dona ana|Doña Ana|NM|US|32.39|-106.81|1211
+dona ana county|Doña Ana County|NM|US|32.35|-106.83|209233
+dona euzebia|Dona Euzébia||BR|-21.32|-42.81|6093
+dona ines|Dona Inês||BR|-6.60|-35.63|10413
+dona mencia|Doña Mencía||ES|37.55|-4.36|5019
+donaatit|Donetsk||UA|48.02|37.80|901645
+donabate|Donabate||IE|53.49|-6.15|7443
+donaghadee|Donaghadee||GB|54.64|-5.54|7369
+donahue|Donahue|IA|US|41.69|-90.68|369
+donald|Donald|OR|US|45.22|-122.84|1001
+donald|Donald|WA|US|46.48|-120.40|91
+donalds|Donalds|SC|US|34.38|-82.35|343
+donaldson|Donaldson|AR|US|34.24|-92.92|300
+donaldson|Donaldson|IN|US|41.36|-86.44|
+donaldson|Donaldson|MN|US|48.57|-96.90|41
+donaldson|Donaldson|PA|US|40.64|-76.41|328
+donaldsonville|Donaldsonville|LA|US|30.10|-90.99|7792
+donalsonville|Donalsonville|GA|US|31.04|-84.88|2675
+donaueschingen|Donaueschingen||DE|47.96|8.50|21604
+donaustadt|Donaustadt||AT|48.23|16.46|187007
+donauwoerth|Donauwörth||DE|48.72|10.78|18364
+donauworth|Donauwörth||DE|48.72|10.78|18364
+donbas city|Donetsk||UA|48.02|37.80|901645
+donbas siti|Donetsk||UA|48.02|37.80|901645
+doncaster|Doncaster||GB|53.52|-1.13|113566
+dondaguy rostov|Rostov-on-Don||RU|47.22|39.71|1130305
+dondagy rostov|Rostov-on-Don||RU|47.22|39.71|1130305
+dondaicha|Dondaicha||IN|21.32|74.57|46767
+dondi|Dondi||IN|20.49|81.09|8042
+dondo|Dondo||AO|-9.68|14.43|64643
+dondo|Dondo||AO|-9.05|15.32|64643
+dondo|Dondo||MZ|-19.61|34.74|82260
+dondokhi rostov|Rostov-on-Don||RU|47.22|39.71|1130305
+dondon|Dondon||HT|19.53|-72.24|5029
+dondukovskaya|Dondukovskaya||RU|44.88|40.36|6609
+donduseni|Donduşeni||MD|48.24|27.61|9435
+donecheukeu|Donetsk||UA|48.02|37.80|901645
+doneck|Donetsk||UA|48.02|37.80|901645
+doneck osh|Donetsk||UA|48.02|37.80|901645
+donecka|Donetsk||UA|48.02|37.80|901645
+doneckas|Donetsk||UA|48.02|37.80|901645
+donecke|Donetsk||UA|48.02|37.80|901645
+donecko|Donetsk||UA|48.02|37.80|901645
+donegal|Donegal|PA|US|40.11|-79.38|119
+donesk|Donetsk||UA|48.02|37.80|901645
+donetk|Donetsk||UA|48.02|37.80|901645
+donets|Donets||UA|49.51|36.57|8893
+donetsk|Donetsk||RU|48.34|39.95|50850
+donetsk|Donetsk||UA|48.02|37.80|901645
+donetsk i ukraina|Donetsk||UA|48.02|37.80|901645
+donetska|Donetsk||UA|48.02|37.80|901645
+donetske|Donetsk||UA|48.02|37.80|901645
+donetsuiku|Donetsk||UA|48.02|37.80|901645
+donezk|Donetsk||UA|48.02|37.80|901645
+dong bi fu li|Dombivali||IN|19.22|73.08|1247327
+dong da|Đống Đa||VN|21.01|105.83|371606
+dong dinh|Dongying||CN|37.46|118.49|998968
+dong guan|Dongguan||CN|23.02|113.75|9644871
+dong guan shi|Dongguan||CN|23.02|113.75|9644871
+dong gyeong|Tokyo||JP|35.69|139.69|9733276
+dong ha|Ðông Hà||VN|16.82|107.10|164228
+dong hoan|Dongguan||CN|23.02|113.75|9644871
+dong hoi|Đồng Hới||VN|17.47|106.62|133672
+dong jing|Tokyo||JP|35.69|139.69|9733276
+dong jing dou|Tokyo||JP|35.69|139.69|9733276
+dong khilek|Dong Khilek||TH|14.08|101.43|9640
+dong loc|Đồng Lộc||VN|18.38|105.72|6076
+dong ngac|Đông Ngạc||VN|21.08|105.77|83544
+dong phu|Đông Phú||VN|15.67|108.22|34122
+dong sheng|Dongsheng||CN|39.82|109.98|574242
+dong sheng qu|Dongsheng||CN|39.82|109.98|574242
+dong wan shi|Dongguan||CN|23.02|113.75|9644871
+dong xoai|Đồng Xoài||VN|11.53|106.88|168000
+dong ying|Dongying||CN|37.46|118.49|998968
+dong ying shi|Dongying||CN|37.46|118.49|998968
+dongan|Dong’an||CN|31.78|109.09|6834
+dongan hills|Dongan Hills|NY|US|40.59|-74.10|9529
+dongargaon|Dongargaon||IN|20.97|80.85|14693
+dongargarh|Dongargarh||IN|21.19|80.75|37372
+dongcheng|Dongcheng||CN|19.71|109.46|49252
+dongchuan|Dongchuan||CN|37.37|101.84|17982
+dongcun|Dongcun||CN|36.78|121.16|658000
+dongdai|Dongdai||CN|26.24|119.62|8240
+dongditou|Dongditou||CN|39.27|117.37|5925
+dongdu|Dongdu||CN|35.85|117.70|72957
+dongen|Dongen||NL|51.63|4.94|25464
+donges|Donges||FR|47.32|-2.08|6749
+dongfeng|Dongfeng||CN|42.67|125.53|67820
+donggang|Donggang||TW|22.47|120.45|47746
+donggongon|Donggongon||MY|5.91|116.10|78086
+dongguan|Dongguan||CN|23.02|113.75|9644871
+dongguan city|Dongguan||CN|23.02|113.75|9644871
+dongguana|Dongguan||CN|23.02|113.75|9644871
+donghae city|Donghae City||KR|37.54|129.11|101128
+donghai|Donghai||CN|22.95|115.64|264709
+donghe|Donghe||CN|32.23|106.30|81953
+donghe|Donghe||CN|40.57|110.02|484218
+donghe|Donghe||CN|22.92|100.07|14771
+donghol sigon|Donghol-Sigon||GN|11.80|-12.22|25222
+donghui|Donghui||CN|22.44|99.80|15380
+dongjia|Dongjia||CN|30.22|107.71|18727
+dongjiang|Dongjiang||CN|33.38|104.95|16816
+dongkan|Dongkan||CN|34.00|119.83|72789
+dongling|Dongling||CN|41.81|123.58|171454
+dongmazar|Dongmazar||CN|43.83|81.85|11932
+dongning|Dongning||CN|44.08|131.12|61440
+dongobesh|Dongobesh||TZ|-4.07|35.38|18864
+dongola|Dongola|IL|US|37.36|-89.17|712
+dongola|Dongola||SD|19.18|30.48|56167
+dongou|Dongou||CG|2.05|18.05|10188
+dongshan|Dongshan||CN|33.76|104.43|10639
+dongsheng|Dongsheng||CN|39.82|109.98|574242
+dongsheng qu|Dongsheng||CN|39.82|109.98|574242
+dongshi|Dongshi||TW|23.46|120.15|14968
+dongta|Dongta||CN|38.08|106.34|22040
+dongtai|Dongtai||CN|32.85|120.31|262873
+dongwen shehiri|Dongguan||CN|23.02|113.75|9644871
+dongwenquan|Dongwenquan||CN|29.46|106.86|29134
+dongxi|Dongxi||CN|28.76|106.66|58169
+dongxi zhen|Dōngxī Zhèn||CN|30.27|108.07|9339
+dongxia|Dongxia||CN|36.75|118.58|84083
+dongxing|Dongxing||CN|21.55|107.97|130000
+dongyang|Dongyang||CN|29.27|120.23|130387
+dongyang|Dongyang||CN|29.83|106.45|40143
+dongying|Dongying||CN|37.46|118.49|998968
+dongying city|Dongying||CN|37.46|118.49|998968
+dongyuan|Dongyuan||CN|24.92|118.75|6100
+dongzhen|Xinyi||CN|22.37|110.95|1014577
+doni rostov|Rostov-on-Don||RU|47.22|39.71|1130305
+donie|Donie|TX|US|31.48|-96.22|
+donieck|Donetsk||UA|48.02|37.80|901645
+donietsk|Donetsk||UA|48.02|37.80|901645
+donihue|Doñihue||CL|-34.23|-70.96|7525
+donimalai township|Donimalai Township||IN|15.06|76.59|6672
+donington le heath|Donington le Heath||GB|52.71|-1.38|5001
+doniphan|Doniphan|MO|US|36.62|-90.82|1991
+doniphan|Doniphan|NE|US|40.77|-98.37|847
+doniphan county|Doniphan County|KS|US|39.79|-95.15|7510
+donipuro|Dnipro||UA|48.47|35.04|975000
+donipuropetoroushiku|Dnipro||UA|48.47|35.04|975000
+donja mahala|Donja Mahala||BA|45.04|18.67|5565
+donjeck|Donetsk||UA|48.02|37.80|901645
+donji miholjac|Donji Miholjac||HR|45.76|18.17|5330
+donji vakuf|Donji Vakuf||BA|44.14|17.40|7955
+donkamokam|Donkamokam||IN|25.93|92.71|9116
+donley county|Donley County|TX|US|34.97|-100.81|3258
+donmatias|Donmatías||CO|6.49|-75.39|14208
+donna|Donna|TX|US|26.17|-98.05|16523
+donnacona|Donnacona|QC|CA|46.68|-71.72|7200
+donnan|Donnan|IA|US|42.90|-91.88|7
+donnellson|Donnellson|IL|US|39.03|-89.47|205
+donnellson|Donnellson|IA|US|40.64|-91.56|901
+donnelly|Donnelly|MN|US|45.69|-96.01|241
+donnelly|Donnelly|ID|US|44.73|-116.08|147
+donnelsville|Donnelsville|OH|US|39.92|-83.95|300
+donner|Donner|LA|US|29.70|-90.94|
+donnybrook|Donnybrook|ND|US|48.51|-101.89|55
+donnybrook|Donnybrook||IE|53.31|-6.22|10645
+donora|Donora|PA|US|40.17|-79.86|4663
+donoratico|Donoratico||IT|43.17|10.57|5046
+donostia san sebastian|Donostia / San Sebastián||ES|43.31|-1.97|185357
+donovan|Donovan|IL|US|40.88|-87.62|298
+donovan estates|Donovan Estates|AZ|US|32.71|-114.68|1508
+donske|Donske||UA|47.51|37.54|5362
+donskoy|Donskoy||RU|53.97|38.33|31968
+donskoy|Donskoy||RU|47.41|40.26|13627
+donskoye|Donskoye||RU|45.45|41.97|15469
+donsohouo|Donsohouo||CI|6.45|-5.70|5288
+donsol|Donsol||PH|12.91|123.59|6198
+donyn rostov|Rostov-on-Don||RU|47.22|39.71|1130305
+donzdorf|Donzdorf||DE|48.69|9.81|11051
+doole|Doole|TX|US|31.40|-99.60|
+dooling|Dooling|GA|US|32.23|-83.93|148
+doolittle|Doolittle|MO|US|37.94|-91.88|605
+doolittle|Doolittle|TX|US|26.35|-98.12|2769
+dooly county|Dooly County|GA|US|32.16|-83.80|13390
+dooms|Dooms|VA|US|38.11|-78.86|1327
+doon|Doon|IA|US|43.28|-96.23|591
+doon edin|Edinburgh||GB|55.95|-3.20|514990
+door county|Door County|WI|US|44.84|-87.36|30066
+doorn|Doorn||NL|52.03|5.35|10330
+doornkop|Doornkop||ZA|-25.61|29.43|6037
+doornsteeg|Doornsteeg||NL|52.23|5.45|5400
+dooru verinag|Dooru Verinag||IN|33.56|75.23|22968
+dor marunt|Dor Mărunt||RO|44.45|26.92|6806
+dora|Dora|AL|US|33.73|-87.09|1960
+dora|Dora|MO|US|36.78|-92.22|
+dora|Dora|NM|US|33.94|-103.34|125
+dorado|Dorado||PR|18.46|-66.27|13117
+doraha|Dorāha||IN|30.80|76.02|25424
+doral|Doral|FL|US|25.82|-80.36|75874
+doran|Doran|VA|US|37.09|-81.83|
+doran|Doran|MN|US|46.18|-96.48|53
+doraville|Doraville|GA|US|33.90|-84.28|10896
+dorbod|Dorbod||CN|46.86|124.44|55316
+dorcheh piaz|Dorcheh Pīāz||IR|32.62|51.56|37462
+dorchester|Dorchester|IL|US|39.09|-89.89|146
+dorchester|Dorchester|NJ|US|39.27|-74.98|
+dorchester|Dorchester|SC|US|32.85|-79.99|
+dorchester|Dorchester|TX|US|33.53|-96.69|89
+dorchester|Dorchester|IA|US|43.47|-91.51|
+dorchester|Dorchester|MA|US|42.30|-71.07|97826
+dorchester|Dorchester|NE|US|40.65|-97.11|576
+dorchester|Dorchester|NH|US|43.76|-71.95|376
+dorchester|Dorchester|WI|US|45.00|-90.34|862
+dorchester|Dorchester|ON|CA|42.98|-81.07|9329
+dorchester|Dorchester||GB|50.72|-2.43|16879
+dorchester county|Dorchester County|MD|US|38.42|-76.08|32618
+dorchester county|Dorchester County|SC|US|33.08|-80.41|136555
+dorchester heights|South Boston|MA|US|42.33|-71.05|571281
+dordrecht|Dordrecht||NL|51.81|4.67|119260
+dordrecht|Dordrecht||ZA|-31.37|27.05|12292
+dorena|Dorena|OR|US|43.72|-122.86|
+dorentrup|Dörentrup||DE|52.04|9.00|8713
+dores de campos|Dores de Campos||BR|-21.11|-44.02|10007
+dores de guanhaes|Dores de Guanhães||BR|-19.06|-42.93|5029
+dores do indaia|Dores do Indaiá||BR|-19.46|-45.60|12630
+dores do rio preto|Dores do Rio Preto||BR|-20.69|-41.85|6885
+doresuden|Dresden||DE|51.05|13.74|564904
+dorfen|Dorfen||DE|48.27|12.16|13487
+dorgali|Dorgali||IT|40.29|9.59|6498
+dorgeli|Dorgeli||RU|42.67|47.29|5185
+dori|Dori||BF|14.03|-0.03|46512
+dorking|Dorking||GB|51.23|-0.33|17747
+dormagen|Dormagen||DE|51.10|6.83|63582
+dormansville|Dormansville|NY|US|42.50|-73.99|
+dormentes|Dormentes||BR|-8.45|-40.77|17850
+dormont|Dormont|PA|US|40.40|-80.03|8465
+dornach|Dornach||CH|47.48|7.62|6449
+dornakal|Dornakal||IN|17.44|80.15|15350
+dornapal|Dornapal||IN|18.16|81.51|7238
+dornava|Dornava||SI|46.44|15.95|1267
+dornbirn|Dornbirn||AT|47.41|9.74|52252
+dorneyville|Dorneyville|PA|US|40.58|-75.52|4406
+dornhan|Dornhan||DE|48.35|8.51|6157
+dornheim|Dornheim||DE|49.88|8.48|5150
+dornsife|Dornsife|PA|US|40.75|-76.79|
+dornstadt|Dornstadt||DE|48.47|9.94|8502
+dornstetten|Dornstetten||DE|48.47|8.50|8215
+dorog|Dorog||HU|47.72|18.74|12658
+dorogobuzh|Dorogobuzh||RU|54.92|33.30|12293
+dorogomilovo|Dorogomilovo||RU|55.74|37.55|68000
+dorohoi|Dorohoi||RO|47.95|26.40|30776
+dorongan punta|Dorongan Punta||PH|15.81|120.32|5336
+doropo|Doropo||CI|9.81|-3.35|48225
+dorothy|Dorothy|NJ|US|39.40|-74.82|
+dorothy|Dorothy|WV|US|37.96|-81.45|
+dorr|Dorr|MI|US|42.73|-85.72|
+dorrance|Dorrance|KS|US|38.85|-98.59|188
+dorridge|Dorridge||GB|52.37|-1.75|7800
+dorrington|Dorrington|CA|US|38.30|-120.28|609
+dorris|Dorris|CA|US|41.97|-121.92|907
+dorset|Dorset|OH|US|41.68|-80.67|
+dorset|Dorset|VT|US|43.25|-73.10|249
+dorsey|Dorsey|IL|US|38.97|-90.00|
+dorsten|Dorsten||DE|51.66|6.97|79981
+dorstfeld|Dorstfeld||DE|51.50|7.41|27655
+dortamunda|Dortmund||DE|51.51|7.47|588462
+dortches|Dortches|NC|US|36.01|-77.86|930
+dortmund|Dortmund||DE|51.51|7.47|588462
+dortmundas|Dortmund||DE|51.51|7.47|588462
+dortmunde|Dortmund||DE|51.51|7.47|588462
+dortmundi|Dortmund||DE|51.51|7.47|588462
+dortmundo|Dortmund||DE|51.51|7.47|588462
+dorton|Dorton|KY|US|37.28|-82.58|
+dortyol|Dörtyol||TR|36.84|36.23|56513
+dorud|Dorūd||IR|33.49|49.06|121638
+dorutomunto|Dortmund||DE|51.51|7.47|588462
+dorval|Dorval|QC|CA|45.45|-73.75|18980
+dorverden|Dörverden||DE|52.85|9.24|9710
+dorylaeum|Eskişehir||TR|39.78|30.52|921630
+dos de mayo|Dos de Mayo||AR|-27.02|-54.68|14544
+dos hermanas|Dos Hermanas||ES|37.28|-5.92|122943
+dos hermanas|Dos Hermanas||PH|10.74|123.04|9270
+dos palos|Dos Palos|CA|US|36.99|-120.63|5125
+dos palos y|Dos Palos Y|CA|US|37.05|-120.64|323
+dos rios|Dos Rios|CA|US|39.72|-123.35|
+doschatoye|Doschatoye||RU|55.39|42.10|5125
+dosquebradas|Dosquebradas||CO|4.84|-75.67|206693
+dosrius|Dosrius||ES|41.58|2.42|5281
+doss|Doss|TX|US|30.44|-99.13|
+dossenheim|Dossenheim||DE|49.45|8.67|11612
+dosso|Dosso||NE|13.05|3.19|79406
+dossobuono|Dossobuono||IT|45.39|10.91|6087
+dosson|Dosson||IT|45.64|12.25|5783
+dossor|Dossor||KZ|47.53|52.97|9526
+dostlik shahri|Do’stlik Shahri||UZ|40.53|68.03|18300
+dostluk|Dostluk||TM|37.75|65.34|13655
+dostpur|Dostpur||IN|26.27|82.47|12688
+doswell|Doswell|VA|US|37.86|-77.46|
+dot lake|Dot Lake|AK|US|63.66|-144.06|13
+dot lake village|Dot Lake Village|AK|US|63.65|-144.04|62
+dothan|Dothan|AL|US|31.22|-85.39|68567
+dothan|Dothan|WV|US|37.97|-81.22|
+dotlingen|Dötlingen||DE|52.94|8.38|6122
+dotsero|Dotsero|CO|US|39.65|-107.06|705
+dottignies|Dottignies||BE|50.73|3.30|8299
+doty|Doty|WA|US|46.63|-123.28|
+dotyville|Dotyville|OK|US|36.86|-94.91|101
+dou bai lin|Dublin||IE|53.33|-6.25|1024027
+dou ling|Turin||IT|45.07|7.69|847287
+douague|Douagué||CI|7.48|-7.13|12022
+douai|Douai||FR|50.37|3.08|46531
+douako|Douako||GN|9.73|-10.18|23416
+douala|Douala||CM|4.05|9.70|1338082
+douane|Douane||TN|36.45|10.76|60192
+douar dahmani|Douar Dahmani||TN|37.10|9.81|25285
+douar el caid el gueddari|Douar el Caïd el Gueddari||MA|34.42|-6.09|7254
+douar hicher|Douar Hicher||TN|36.83|10.09|82532
+douar tindja|Douar Tindja||TN|37.17|9.75|18551
+douar toulal|Douar Toulal||MA|33.88|-5.60|20831
+douara|Douala||CM|4.05|9.70|1338082
+douarnenez|Douarnenez||FR|48.10|-4.33|16590
+douba|Douba||CN|33.26|105.47|5694
+doubayi|Dubai||AE|25.08|55.31|3790000
+double oak|Double Oak|TX|US|33.07|-97.11|3078
+double springs|Double Springs|AL|US|34.15|-87.40|1056
+doublino|Dublin||IE|53.33|-6.25|1024027
+doucette|Doucette|TX|US|30.82|-94.43|
+douchanbe|Dushanbe||TJ|38.54|68.78|679400
+douchy les mines|Douchy-les-Mines||FR|50.30|3.39|10296
+douds|Douds|IA|US|40.84|-92.09|152
+doue la fontaine|Doué-la-Fontaine||FR|47.19|-0.28|8089
+douekpe|Douékpé||CI|7.14|-7.33|5511
+douentza|Douentza||ML|15.01|-2.95|37002
+douera|Douéra||DZ|36.67|2.94|46266
+dougabougou|Dougabougou||ML|13.82|-6.12|26399
+dougherty|Dougherty|OK|US|34.40|-97.06|221
+dougherty|Dougherty|TX|US|32.96|-95.77|
+dougherty|Dougherty|IA|US|42.92|-93.04|56
+dougherty county|Dougherty County|GA|US|31.53|-84.22|85790
+douglas|Douglas|AL|US|34.17|-86.32|758
+douglas|Douglas|GA|US|31.51|-82.85|11718
+douglas|Douglas|OK|US|36.26|-97.67|34
+douglas|Douglas|IL|US|41.83|-87.62|20323
+douglas|Douglas|MA|US|42.05|-71.74|7168
+douglas|Douglas|MI|US|42.64|-86.20|1284
+douglas|Douglas|NE|US|40.60|-96.39|173
+douglas|Douglas|AZ|US|31.34|-109.55|16592
+douglas|Douglas|ND|US|47.86|-101.50|61
+douglas|Douglas|WY|US|42.76|-105.38|6531
+douglas|Douglas|AK|US|58.28|-134.39|
+douglas|Douglas|NB|CA|45.99|-66.77|5935
+douglas|Douglas||IE|51.87|-8.44|26883
+douglas|Douglas||IM|54.15|-4.48|26218
+douglas city|Douglas City|CA|US|40.65|-122.94|713
+douglas county|Douglas County|GA|US|33.70|-84.77|146343
+douglas county|Douglas County|IL|US|39.77|-88.22|19740
+douglas county|Douglas County|KS|US|38.88|-95.29|118785
+douglas county|Douglas County|MO|US|36.93|-92.50|11578
+douglas county|Douglas County|MN|US|45.93|-95.45|36009
+douglas county|Douglas County|NE|US|41.30|-96.15|584526
+douglas county|Douglas County|SD|US|43.39|-98.37|3002
+douglas county|Douglas County|WI|US|46.46|-91.90|44295
+douglas county|Douglas County|CO|US|39.33|-104.93|357978
+douglas county|Douglas County|NV|US|38.91|-119.62|48905
+douglas county|Douglas County|OR|US|43.29|-123.18|111978
+douglas county|Douglas County|WA|US|47.74|-119.69|43696
+douglas flat|Douglas Flat|CA|US|38.11|-120.45|
+douglass|Douglass|KS|US|37.52|-97.01|1695
+douglass|Douglass|TX|US|31.67|-94.88|
+douglass hills|Douglass Hills|KY|US|38.24|-85.55|5669
+douglassville|Douglassville|TX|US|33.19|-94.35|227
+douglassville|Douglassville|PA|US|40.26|-75.73|448
+douglaston|Douglaston|NY|US|40.77|-73.75|14762
+douglasville|Douglasville|GA|US|33.75|-84.75|32897
+dougnane|Dougnane||SN|14.96|-16.87|69556
+dougodou|Dougodou||CI|5.30|-5.35|8253
+doukouya|Doukouya||CI|6.43|-5.56|19290
+doula|Douala||CM|4.05|9.70|1338082
+douliu|Douliu||TW|23.71|120.54|107924
+doullens|Doullens||FR|50.16|2.34|6295
+doumbiadougou|Doumbiadougou||CI|6.60|-7.32|8595
+doume|Doumé||CM|4.23|13.45|5581
+doun yay|Doun Yay||KH|10.78|104.44|5773
+douping|Douping||CN|33.52|105.46|12772
+dour|Dour||BE|50.40|3.78|16861
+douradina|Douradina||BR|-23.38|-53.29|9161
+douradina|Douradina||BR|-22.04|-54.61|5578
+dourado|Dourado||BR|-22.10|-48.32|8096
+dourados|Dourados||BR|-22.22|-54.81|264017
+dourango|Victoria de Durango||MX|24.02|-104.66|518709
+dourbali|Dourbali||TD|11.81|15.87|18604
+dourdan|Dourdan||FR|48.53|2.01|10261
+dourges|Dourges||FR|50.44|2.99|5761
+dourugapuru|Durgapur||IN|23.52|87.31|518872
+doushanbe|Dushanbe||TJ|38.54|68.78|679400
+dousman|Dousman|WI|US|43.01|-88.47|2335
+doutor camargo|Doutor Camargo||BR|-23.56|-52.22|6327
+doutor severiano|Doutor Severiano||BR|-6.09|-38.37|7044
+doutor ulysses|Doutor Ulysses||BR|-24.57|-49.42|5697
+douvres la delivrande|Douvres-la-Délivrande||FR|49.29|-0.38|5182
+douvrin|Douvrin||FR|50.51|2.83|5199
+douz|Douz||TN|33.47|9.02|34221
+dove creek|Dove Creek|CO|US|37.77|-108.91|697
+dove valley|Dove Valley|CO|US|39.58|-104.84|5243
+dover|Dover|AR|US|35.40|-93.11|1398
+dover|Dover|DE|US|39.16|-75.52|39403
+dover|Dover|FL|US|27.99|-82.22|3702
+dover|Dover|GA|US|32.58|-81.72|
+dover|Dover|KS|US|38.96|-95.94|
+dover|Dover|KY|US|38.76|-83.88|245
+dover|Dover|MO|US|39.19|-93.69|101
+dover|Dover|NC|US|35.44|-79.72|430
+dover|Dover|OK|US|35.98|-97.91|473
+dover|Dover|TN|US|36.49|-87.84|1457
+dover|Dover|IL|US|41.44|-89.39|162
+dover|Dover|MA|US|42.25|-71.28|2265
+dover|Dover|MN|US|43.97|-92.14|745
+dover|Dover|NH|US|43.20|-70.87|30880
+dover|Dover|NJ|US|40.88|-74.56|18346
+dover|Dover|OH|US|40.52|-81.47|12899
+dover|Dover|PA|US|40.00|-76.85|1991
+dover|Dover|VT|US|42.94|-72.80|1437
+dover|Dover|ID|US|48.25|-116.61|660
+dover|Dover||GB|51.13|1.31|41709
+dover base housing|Dover Base Housing|DE|US|39.12|-75.48|3450
+dover beaches north|Dover Beaches North|NJ|US|39.99|-74.06|1239
+dover beaches south|Dover Beaches South|NJ|US|39.96|-74.07|1209
+dover foxcroft|Dover-Foxcroft|ME|US|45.18|-69.23|2528
+dover hill|Dover Hill|IN|US|38.73|-86.80|114
+dover plains|Dover Plains|NY|US|41.74|-73.58|1323
+doverlandia|Doverlândia||BR|-16.72|-52.32|6956
+dovhe|Dovhe||UA|48.37|23.28|6541
+dovolnoye|Dovol’noye||RU|54.49|79.67|6774
+dovray|Dovray|MN|US|44.05|-95.55|54
+dovzhansk|Dovzhansk||UA|48.08|39.65|62691
+dow|Dow|IL|US|39.01|-90.34|
+dow city|Dow City|IA|US|41.93|-95.49|499
+dowa|Dowa||MW|-13.65|33.94|8047
+dowagiac|Dowagiac|MI|US|41.98|-86.11|5851
+dowell|Dowell|IL|US|37.94|-89.24|392
+dowell|Dowell|MD|US|38.35|-76.46|
+dowelltown|Dowelltown|TN|US|36.02|-85.94|362
+dowlatabad|Dowlatābād||IR|32.80|51.70|33607
+dowleswaram|Dowleswaram||IN|16.95|81.78|44637
+dowling|Dowling|MI|US|42.52|-85.25|374
+downers grove|Downers Grove|IL|US|41.81|-88.01|49732
+downey|Downey|CA|US|33.94|-118.13|114219
+downey|Downey|ID|US|42.43|-112.12|616
+downham market|Downham Market||GB|52.61|0.38|10884
+downieville|Downieville|CA|US|39.56|-120.83|282
+downieville lawson dumont|Downieville-Lawson-Dumont|CO|US|39.76|-105.62|594
+downing|Downing|MO|US|40.49|-92.37|336
+downing|Downing|WI|US|45.05|-92.13|270
+downingtown|Downingtown|PA|US|40.01|-75.70|7946
+downpatrick|Downpatrick||GB|54.33|-5.72|10507
+downs|Downs|KS|US|39.50|-98.54|855
+downs|Downs|IL|US|40.40|-88.87|988
+downside|Downside||GB|51.31|-0.41|6564
+downsville|Downsville|LA|US|32.63|-92.41|139
+downsville|Downsville|MD|US|39.55|-77.80|355
+downsville|Downsville|NY|US|42.08|-75.00|617
+downsville|Downsville|WI|US|44.77|-91.93|146
+downtown|Downtown|MD|US|39.29|-76.62|7171
+downtown|Downtown|HI|US|21.30|-157.86|12381
+downtown brooklyn|Downtown Brooklyn|NY|US|40.69|-73.99|7053
+downtown dc|Downtown DC|DC|US|38.89|-77.02|52560
+downtown vancouver|Downtown Vancouver|BC|CA|49.28|-123.12|62030
+downtown winnipeg|Downtown Winnipeg|MB|CA|49.89|-97.15|68445
+dows|Dows|IA|US|42.66|-93.50|514
+dowsett highlands|Dowsett Highlands|HI|US|21.34|-157.83|5360
+dowzdab|Zahedan||IR|29.50|60.86|551980
+dowzeyn|Dowzeyn||IR|37.13|55.58|5737
+doxey|Doxey||MX|20.09|-99.24|7066
+doyle|Doyle|TN|US|35.85|-85.51|545
+doyle|Doyle|TX|US|31.57|-96.51|313
+doyle|Doyle|CA|US|40.03|-120.10|678
+doylesburg|Doylesburg|PA|US|40.21|-77.70|
+doylestown|Doylestown|OH|US|40.97|-81.70|3075
+doylestown|Doylestown|PA|US|40.31|-75.13|8301
+doylestown|Doylestown|WI|US|43.43|-89.15|295
+doyline|Doyline|LA|US|32.54|-93.41|795
+dozier|Dozier|AL|US|31.49|-86.36|332
+dpwq|Depok||ID|-6.40|106.82|2163635
+draa ben khedda|Draa Ben Khedda||DZ|36.73|3.96|29403
+draa el mizan|Draa el Mizan||DZ|36.54|3.83|41263
+draa esmar|Draâ Esmar||DZ|36.27|2.72|7465
+draai|Draai||NL|52.66|4.87|5005
+drabiv|Drabiv||UA|49.96|32.15|6358
+dracena|Dracena||BR|-21.48|-51.53|45847
+dracevo|Dračevo||MK|41.94|21.52|10605
+drachten|Drachten||NL|53.11|6.10|45186
+dracut|Dracut|MA|US|42.67|-71.30|28831
+dragalina|Dragalina||RO|44.43|27.32|8642
+draganesti|Drăgăneşti||RO|45.78|27.47|5874
+draganesti|Drăgăneşti||RO|44.82|26.30|5156
+draganesti olt|Drăgăneşti-Olt||RO|44.17|24.53|12056
+dragasani|Drăgăşani||RO|44.65|24.27|20630
+dragash|Dragash||XK|42.03|20.65|35000
+dragodana|Dragodana||RO|44.73|25.35|6918
+dragomer|Dragomer||SI|46.02|14.38|1446
+dragomiresti|Dragomireşti||RO|44.92|25.33|8194
+dragoon|Dragoon|AZ|US|32.03|-110.04|209
+dragor|Dragør||DK|55.59|12.67|12401
+draguignan|Draguignan||FR|43.54|6.46|38573
+draguseni|Drăguşeni||RO|45.97|27.75|5297
+dragutesti|Drăguţeşti||RO|44.97|23.23|5126
+drain|Drain|OR|US|43.66|-123.32|1157
+drajna de jos|Drajna de Jos||RO|45.22|26.05|5660
+drake|Drake|KY|US|36.84|-86.41|
+drake|Drake|CO|US|40.43|-105.34|
+drake|Drake|ND|US|47.92|-100.37|288
+drakes branch|Drakes Branch|VA|US|36.99|-78.60|515
+drakesboro|Drakesboro|KY|US|37.22|-87.05|509
+drakesville|Drakesville|IA|US|40.80|-92.48|186
+drama|Dráma||GR|41.15|24.15|44823
+drammen|Drammen||NO|59.74|10.20|106013
+drancy|Drancy||FR|48.93|2.45|62488
+dranesville|Dranesville|VA|US|39.00|-77.35|11921
+draper|Draper|VA|US|37.01|-80.75|320
+draper|Draper|SD|US|43.93|-100.54|73
+draper|Draper|UT|US|40.52|-111.86|46774
+drapetsona|Drapetsóna||GR|37.95|23.62|13815
+drasco|Drasco|AR|US|35.63|-91.95|
+draveil|Draveil||FR|48.68|2.41|29316
+dravograd|Dravograd||SI|46.59|15.02|3289
+dravosburg|Dravosburg|PA|US|40.35|-79.89|1763
+drawsko pomorskie|Drawsko Pomorskie||PL|53.53|15.81|11275
+drayden|Drayden|MD|US|38.18|-76.48|
+drayo|Drayo||CI|6.26|-6.04|6275
+drayton|Drayton|SC|US|34.97|-81.91|
+drayton|Drayton|ND|US|48.57|-97.18|785
+drayton plains|Drayton Plains|MI|US|42.68|-83.38|
+drayton valley|Drayton Valley|AB|CA|53.22|-114.99|6099
+drazdany|Dresden||DE|51.05|13.74|564904
+drazgany|Dresden||DE|51.05|13.74|564904
+drbn|Durban||ZA|-29.86|31.03|3338026
+drean|Drean||DZ|36.68|7.75|55147
+drebkau|Drebkau||DE|51.65|14.22|6336
+drehzdehn|Dresden||DE|51.05|13.74|564904
+dreieich|Dreieich||DE|50.02|8.70|41692
+drennen|Drennen|WV|US|38.27|-81.00|
+drensteinfurt|Drensteinfurt||DE|51.80|7.74|15260
+dresadana|Dresden||DE|51.05|13.74|564904
+dresadena|Dresden||DE|51.05|13.74|564904
+dresda|Dresden||DE|51.05|13.74|564904
+dresde|Dresden||DE|51.05|13.74|564904
+dresden|Dresden|TN|US|36.29|-88.71|2898
+dresden|Dresden|NY|US|42.68|-76.96|300
+dresden|Dresden|OH|US|40.12|-82.01|1706
+dresden|Dresden|KS|US|39.62|-100.42|41
+dresden|Dresden||DE|51.05|13.74|564904
+dresdena|Dresden||DE|51.05|13.74|564904
+dresdenas|Dresden||DE|51.05|13.74|564904
+dresdeno|Dresden||DE|51.05|13.74|564904
+dresdn|Dresden||DE|51.05|13.74|564904
+dresher|Dresher|PA|US|40.14|-75.17|5610
+dresser|Dresser|WI|US|45.36|-92.63|860
+dreux|Dreux||FR|48.74|1.37|31058
+drew|Drew|MS|US|33.81|-90.53|1775
+drew county|Drew County|AR|US|33.59|-91.72|18219
+drewryville|Drewryville|VA|US|36.72|-77.31|
+drewsey|Drewsey|OR|US|43.81|-118.38|
+drewsville|Drewsville|NH|US|43.13|-72.39|
+drexel|Drexel|MO|US|38.48|-94.61|956
+drexel|Drexel|NC|US|35.76|-81.60|1866
+drexel|Drexel|OH|US|39.75|-84.29|2076
+drexel heights|Drexel Heights|AZ|US|32.14|-111.03|27749
+drexel hill|Drexel Hill|PA|US|39.95|-75.29|28043
+drezda|Dresden||DE|51.05|13.74|564904
+drezden|Dresden||DE|51.05|13.74|564904
+drezdene|Dresden||DE|51.05|13.74|564904
+drezdeni|Dresden||DE|51.05|13.74|564904
+drezdenko|Drezdenko||PL|52.84|15.83|10541
+drezna|Drezna||RU|55.74|38.85|11386
+drezno|Dresden||DE|51.05|13.74|564904
+drgapwr|Durgapur||IN|23.52|87.31|518872
+dridu|Dridu||RO|44.70|26.45|5111
+driebergen rijsenburg|Driebergen-Rijsenburg||NL|52.05|5.28|18553
+driedorf|Driedorf||DE|50.63|8.18|5213
+driefontein|Driefontein||ZA|-26.97|30.44|28127
+driekoppies|Driekoppies||ZA|-25.70|31.56|18498
+driffield|Driffield||GB|54.01|-0.44|13080
+drift|Drift|KY|US|37.48|-82.75|
+drifting|Drifting|PA|US|41.02|-78.11|
+drifton|Drifton|PA|US|41.00|-75.91|
+driftwood|Driftwood|TX|US|30.12|-98.03|144
+driftwood|Driftwood|PA|US|41.34|-78.13|63
+driftwood village|Driftwood Village||KY|19.35|-81.25|9987
+driggs|Driggs|ID|US|43.72|-111.11|1689
+driouch|Driouch||MA|34.98|-3.38|16096
+dripping springs|Dripping Springs|OK|US|36.17|-94.67|50
+dripping springs|Dripping Springs|TX|US|30.19|-98.09|2483
+driscoll|Driscoll|TX|US|27.67|-97.75|752
+driscoll|Driscoll|ND|US|46.84|-100.14|82
+driver|Driver|AR|US|35.61|-90.01|
+driyorejo|Driyorejo||ID|-7.37|112.62|26827
+drjezdzany|Dresden||DE|51.05|13.74|564904
+drmswq|Damascus||SY|33.51|36.29|1569394
+drobak|Drøbak||NO|59.66|10.63|11363
+drobeta turnu severin|Drobeta-Turnu Severin||RO|44.63|22.65|79865
+drochia|Drochia||MD|48.04|27.81|16080
+drochtersen|Drochtersen||DE|53.71|9.38|12364
+drogheda|Drogheda||IE|53.72|-6.35|44135
+drogichin|Drogichin||BY|52.19|25.16|14659
+drohobych|Drohobych||UA|49.35|23.51|73682
+droichead nua|Droichead Nua||IE|53.18|-6.80|22742
+droitwich|Droitwich||GB|52.27|-2.15|23834
+drolshagen|Drolshagen||DE|51.02|7.77|12310
+dromore|Dromore||GB|54.51|-7.46|5641
+dromore|Dromore||GB|54.41|-6.15|6492
+dronero|Dronero||IT|44.46|7.36|5454
+dronfield|Dronfield||GB|53.30|-1.48|21124
+drongen|Drongen||BE|51.05|3.66|13016
+dronten|Dronten||NL|52.52|5.72|28073
+drosia|Drosiá||GR|38.12|23.86|7837
+drouin|Drouin||AU|-38.14|145.86|11887
+droylsden|Droylsden||GB|53.48|-2.15|23689
+drozhzhino|Drozhzhino||RU|55.52|37.59|32345
+drsdn|Dresden||DE|51.05|13.74|564904
+druento|Druento||IT|45.13|7.58|8232
+drug mulla|Drug Mulla||IN|34.49|74.29|12930
+druid hills|Druid Hills|GA|US|33.78|-84.34|14568
+druid hills|Druid Hills|KY|US|38.26|-85.66|318
+drum point|Drum Point|MD|US|38.33|-76.43|2731
+drumheller|Drumheller|AB|CA|51.46|-112.71|8430
+drummond|Drummond|OK|US|36.30|-98.04|473
+drummond|Drummond|WI|US|46.34|-91.26|154
+drummond|Drummond|ID|US|44.00|-111.35|15
+drummond|Drummond|MT|US|46.67|-113.15|336
+drummonds|Drummonds|TN|US|35.46|-89.91|
+drummondville|Drummondville|QC|CA|45.88|-72.48|59489
+drumore|Drumore|PA|US|39.79|-76.26|
+drumright|Drumright|OK|US|35.99|-96.60|2880
+drums|Drums|PA|US|41.02|-75.99|
+drunen|Drunen||NL|51.69|5.13|18320
+drury|Drury|MO|US|36.93|-92.32|
+drury|Drury|MA|US|42.65|-73.00|
+druskininkai|Druskininkai||LT|54.02|23.99|12055
+druten|Druten||NL|51.89|5.61|6270
+druzhba|Druzhba||UZ|41.22|61.31|16800
+druzhny|Druzhny||BY|53.62|27.90|8978
+dry branch|Dry Branch|GA|US|32.80|-83.50|
+dry creek|Dry Creek|LA|US|30.67|-93.05|
+dry creek|Dry Creek|OK|US|35.74|-94.87|227
+dry creek|Dry Creek|WV|US|37.86|-81.46|
+dry creek|Dry Creek|AK|US|63.65|-144.67|94
+dry fork|Dry Fork|VA|US|36.75|-79.40|
+dry prong|Dry Prong|LA|US|31.58|-92.53|438
+dry ridge|Dry Ridge|KY|US|38.68|-84.59|2205
+dry ridge|Dry Ridge|OH|US|39.26|-84.62|2782
+dry run|Dry Run|OH|US|39.10|-84.33|7281
+dry run|Dry Run|PA|US|40.17|-77.75|
+dry tavern|Dry Tavern|PA|US|39.94|-80.01|697
+dry tortugas|Dry Tortugas National Park|FL|US|24.65|-82.87|50000
+dry tortugas national park|Dry Tortugas National Park|FL|US|24.65|-82.87|50000
+dryanovo|Dryanovo||BG|42.98|25.48|8346
+dryden|Dryden|VA|US|36.78|-82.94|1208
+dryden|Dryden|ME|US|44.59|-70.21|
+dryden|Dryden|MI|US|42.95|-83.12|941
+dryden|Dryden|NY|US|42.49|-76.30|2094
+dryden|Dryden|TX|US|30.04|-102.11|
+dryden|Dryden|WA|US|47.54|-120.56|
+dryden|Dryden|ON|CA|49.78|-92.75|8195
+dryfork|Dryfork|WV|US|38.97|-79.50|
+drysdale|Drysdale|AZ|US|32.65|-114.71|272
+drysdn|Dresden||DE|51.05|13.74|564904
+drytown|Drytown|CA|US|38.44|-120.85|167
+dryville|Dryville|PA|US|40.46|-75.75|398
+drzdn|Dresden||DE|51.05|13.74|564904
+dschang|Dschang||CM|5.44|10.05|99582
+dschibuti|Djibouti||DJ|11.59|43.15|626512
+dschidda|Jeddah||SA|21.49|39.19|4697000
+dtrwyt|Detroit|MI|US|42.33|-83.05|645705
+du a la|Douala||CM|4.05|9.70|1338082
+du bai|Dubai||AE|25.08|55.31|3790000
+du bois|Du Bois|IL|US|38.22|-89.21|199
+du bois|Du Bois|NE|US|40.03|-96.05|141
+du ciu|Chuzhou||CN|32.32|118.30|782671
+du du ma|Dodoma||TZ|-6.17|35.74|765179
+du er jia bu er|Durgapur||IN|23.52|87.31|518872
+du lan ge|Victoria de Durango||MX|24.02|-104.66|518709
+du pont|Du Pont|GA|US|30.99|-82.87|124
+du quoin|Du Quoin|IL|US|38.01|-89.24|5949
+du sai er duo fu|Düsseldorf||DE|51.22|6.78|618685
+du sburk|Duisburg||DE|51.43|6.77|504358
+du shang bie|Dushanbe||TJ|38.54|68.78|679400
+du xa la|Douala||CM|4.05|9.70|1338082
+du yi si bao|Duisburg||DE|51.43|6.77|504358
+duaca|Duaca||VE|10.29|-69.16|39653
+dual|Douala||CM|4.05|9.70|1338082
+duala|Douala||CM|4.05|9.70|1338082
+dualao|Douala||CM|4.05|9.70|1338082
+dualla|Douala||CM|4.05|9.70|1338082
+duane lake|Duane Lake|NY|US|42.75|-74.11|323
+duanesburg|Duanesburg|NY|US|42.76|-74.13|391
+duarte|Duarte|CA|US|34.14|-117.98|21990
+duarte|Duarte||MX|21.09|-101.52|6261
+duartina|Duartina||BR|-22.41|-49.40|12328
+duas barras|Duas Barras||BR|-22.05|-42.52|11354
+duayaw nkwanta|Duayaw-Nkwanta||GH|7.17|-2.10|17000
+duba|Duba||SA|27.35|35.69|22000
+duba yurt|Duba-Yurt||RU|43.04|45.73|5751
+dubach|Dubach|LA|US|32.70|-92.66|979
+dubae|Dubai||AE|25.08|55.31|3790000
+dubai|Dubai||AE|25.08|55.31|3790000
+dubai city|Dubai||AE|25.08|55.31|3790000
+dubai emiraat|Dubai||AE|25.08|55.31|3790000
+dubai festival city|Dubai Festival City||AE|25.22|55.36|77000
+dubai investments park|Dubai Investments Park||AE|25.01|55.16|160000
+dubai marina|Dubai Marina||AE|25.09|55.15|120000
+dubai motor city|Dubai Motor City||AE|25.05|55.24|8561
+dubai silicon oasis|Dubai Silicon Oasis||AE|25.12|55.39|90000
+dubaija|Dubai||AE|25.08|55.31|3790000
+dubaj|Dubai||AE|25.08|55.31|3790000
+dubajo|Dubai||AE|25.08|55.31|3790000
+dubajus|Dubai||AE|25.08|55.31|3790000
+dubasari|Dubăsari||MD|47.27|29.17|23254
+dubay|Dubai||AE|25.08|55.31|3790000
+dubayy|Dubai||AE|25.08|55.31|3790000
+dubberly|Dubberly|LA|US|32.54|-93.24|263
+dubbo|Dubbo||AU|-32.24|148.60|43516
+dube|Dubai||AE|25.08|55.31|3790000
+dubendorf|Dübendorf||CH|47.40|8.62|19882
+dubi|Dubai||AE|25.08|55.31|3790000
+dubi|Dubí||CZ|50.69|13.79|8148
+dubinino|Dubinino||RU|55.62|89.09|11841
+dubki|Dubki||RU|43.02|46.84|5576
+dubliany|Dubliany||UA|49.90|24.09|9793
+dublin|Dublin|GA|US|32.54|-82.90|16197
+dublin|Dublin|IN|US|39.81|-85.21|769
+dublin|Dublin|MS|US|34.07|-90.49|
+dublin|Dublin|NC|US|34.66|-78.73|333
+dublin|Dublin|TX|US|32.09|-98.34|3664
+dublin|Dublin|VA|US|37.11|-80.69|2686
+dublin|Dublin|NH|US|42.91|-72.06|1572
+dublin|Dublin|OH|US|40.10|-83.11|45098
+dublin|Dublin|PA|US|40.37|-75.20|2169
+dublin|Dublin|CA|US|37.70|-121.94|57721
+dublin|Dublin||IE|53.33|-6.25|1024027
+dublin city|Dublin||IE|53.33|-6.25|1024027
+dublina|Dublin||IE|53.33|-6.25|1024027
+dublinas|Dublin||IE|53.33|-6.25|1024027
+dublini|Dublin||IE|53.33|-6.25|1024027
+dublino|Dublin||IE|53.33|-6.25|1024027
+dublinu|Dublin||IE|53.33|-6.25|1024027
+dubna|Dubna||RU|56.74|37.19|60604
+dubna|Dubna||RU|54.15|36.96|6019
+dubnany|Dubňany||CZ|48.92|17.09|6179
+dubnica nad vahom|Dubnica nad Váhom||SK|48.96|18.17|21914
+dubno|Dubno||UA|50.41|25.76|37257
+dubois|Dubois|IN|US|38.45|-86.80|488
+dubois|DuBois|PA|US|41.12|-78.76|7597
+dubois|Dubois|ID|US|44.18|-112.23|606
+dubois|Dubois|WY|US|43.53|-109.63|987
+dubois county|Dubois County|IN|US|38.36|-86.88|42565
+duboistown|Duboistown|PA|US|41.22|-77.04|1208
+dubove|Dubove||UA|48.17|23.89|9938
+dubovka|Dubovka||RU|49.06|44.83|15217
+dubovka|Dubovka||RU|53.95|38.06|8946
+dubovskoye|Dubovskoye||RU|47.41|42.77|8019
+dubrajpur|Dubrājpur||IN|23.79|87.38|35087
+dubravka|Dúbravka||SK|48.19|17.04|35518
+dubreka|Dubréka||GN|9.79|-13.52|182296
+dubrovka|Dubrovka||RU|59.84|30.93|7771
+dubrovka|Dubrovka||RU|53.69|33.51|8427
+dubrovnik|Dubrovnik||HR|42.64|18.11|26922
+dubrovytsya|Dubrovytsya||UA|51.57|26.56|9343
+dubrowna|Dubrowna||BY|54.57|30.69|6945
+dubti|Dubti||ET|11.73|41.08|36100
+dubuque|Dubuque|IA|US|42.50|-90.66|58799
+dubuque county|Dubuque County|IA|US|42.47|-90.88|99266
+duc chau|Dezhou||CN|37.45|116.37|679535
+duc duong|Deyang||CN|31.13|104.38|735070
+duc pho|Đức Phổ||VN|14.81|108.96|155743
+duc tho|Đức Thọ||VN|18.54|105.58|11728
+duc trong|Đưc Trọng||VN|11.74|108.37|161232
+duchcov|Duchcov||CZ|50.60|13.75|8718
+ducheng|Ducheng||CN|23.24|111.53|95525
+duchesne|Duchesne|UT|US|40.16|-110.40|1872
+duchesne county|Duchesne County|UT|US|40.30|-110.42|19596
+duchess landing|Duchess Landing|OK|US|35.39|-95.42|114
+duck|Duck|NC|US|36.17|-75.76|383
+duck|Duck|WV|US|38.58|-80.94|
+duck creek village|Duck Creek Village|UT|US|37.52|-112.66|
+duck hill|Duck Hill|MS|US|33.63|-89.71|1210
+duck key|Duck Key|FL|US|24.77|-80.91|621
+ducktown|Ducktown|TN|US|35.04|-84.38|453
+duckwater|Duckwater|NV|US|38.93|-115.71|
+ducor|Ducor|CA|US|35.89|-119.05|612
+ducos|Ducos||MQ|14.58|-60.97|17394
+duda|Duda||RO|46.75|28.04|5037
+dudelange|Dudelange||LU|49.48|6.09|18013
+dudenhofen|Dudenhofen||DE|49.32|8.39|5709
+duderstadt|Duderstadt||DE|51.51|10.26|22910
+dudestii vechi|Dudeştii Vechi||RO|46.05|20.48|5746
+dudhani|Dudhani||IN|17.36|76.37|12735
+dudhi|Dūdhi||IN|24.21|83.24|12742
+dudingen|Düdingen||CH|46.85|7.19|7155
+dudinka|Dudinka||RU|69.41|86.18|23619
+dudley|Dudley|GA|US|32.54|-83.07|570
+dudley|Dudley|MO|US|36.79|-90.09|232
+dudley|Dudley|NC|US|35.27|-78.04|
+dudley|Dudley|MA|US|42.05|-71.93|11165
+dudley|Dudley|PA|US|40.21|-78.18|186
+dudley|Dudley||GB|52.50|-2.08|199059
+dudleyville|Dudleyville|AZ|US|32.92|-110.73|959
+dudpatil i|Dudpatil I||IN|24.91|92.79|5083
+due west|Due West|SC|US|34.33|-82.39|1239
+dueblin|Dublin||IE|53.33|-6.25|1024027
+duegrek|Düğrek||TR|37.21|28.41|5973
+duekoue|Duekoué||CI|6.74|-7.35|117023
+duelmen|Dülmen||DE|51.83|7.28|47495
+duenweg|Duenweg|MO|US|37.08|-94.41|1306
+dueoerpm|Dortmund||DE|51.51|7.47|588462
+dueren|Düren||DE|50.80|6.49|93440
+duesseldoerp|Düsseldorf||DE|51.22|6.78|618685
+duesseldorf|Düsseldorf||DE|51.22|6.78|618685
+duessldorf|Düsseldorf||DE|51.22|6.78|618685
+dueville|Dueville||IT|45.64|11.55|12649
+duezce|Düzce||TR|40.84|31.16|194097
+duezkoey|Düzköy||TR|40.87|39.42|8090
+duferebo|Duférébo||CI|7.09|-3.45|8361
+duff|Duff|TN|US|36.45|-84.07|
+duffel|Duffel||BE|51.10|4.51|16011
+duffield|Duffield|VA|US|36.72|-82.80|86
+dufur|Dufur|OR|US|45.45|-121.13|623
+duga resa|Duga Resa||HR|45.45|15.50|5380
+dugda|Dugda||IN|23.75|86.17|22740
+dugger|Dugger|IN|US|39.07|-87.26|898
+dugny|Dugny||FR|48.95|2.42|10709
+dugo selo|Dugo Selo||HR|45.81|16.24|11097
+dugrek|Düğrek||TR|37.21|28.41|5973
+dugspur|Dugspur|VA|US|36.82|-80.61|
+dugulubgey|Dugulubgey||RU|43.66|43.54|20965
+dugway|Dugway|UT|US|40.22|-112.74|795
+duisaburga|Duisburg||DE|51.43|6.77|504358
+duisboerj|Duisburg||DE|51.43|6.77|504358
+duisborg|Duisburg||DE|51.43|6.77|504358
+duisborj|Duisburg||DE|51.43|6.77|504358
+duisbourg|Duisburg||DE|51.43|6.77|504358
+duisburch|Duisburg||DE|51.43|6.77|504358
+duisburg|Duisburg||DE|51.43|6.77|504358
+duisburg and hamborn|Duisburg||DE|51.43|6.77|504358
+duisburg hamborn|Duisburg||DE|51.43|6.77|504358
+duisburgas|Duisburg||DE|51.43|6.77|504358
+duisburgi|Duisburg||DE|51.43|6.77|504358
+duisburgo|Duisburg||DE|51.43|6.77|504358
+duitama|Duitama||CO|5.82|-73.03|92040
+duiven|Duiven||NL|51.95|6.01|25469
+duivendrecht|Duivendrecht||NL|52.33|4.94|5665
+duiwelskloof|Duiwelskloof||ZA|-23.69|30.14|24572
+duizburg|Duisburg||DE|51.43|6.77|504358
+dujsburg|Duisburg||DE|51.43|6.77|504358
+duke|Duke|MO|US|37.66|-92.01|
+duke|Duke|OK|US|34.66|-99.57|341
+duke center|Duke Center|PA|US|41.95|-78.48|
+duke city|Albuquerque|NM|US|35.08|-106.65|564559
+duke de kashijas|Duque de Caxias||BR|-22.79|-43.31|866347
+duke de kasijasas|Duque de Caxias||BR|-22.79|-43.31|866347
+dukedom|Dukedom|TN|US|36.50|-88.72|
+dukes county|Dukes County|MA|US|41.39|-70.70|16535
+dukhan|Dukhān||QA|25.42|50.78|7250
+dukhnah|Dukhnah||SA|25.36|43.62|6354
+dukhovnitskoye|Dukhovnitskoye||RU|52.48|48.21|5943
+duki|Duki||PK|30.15|68.57|6384
+duki ci ka cheiy s|Duque de Caxias||BR|-22.79|-43.31|866347
+duki di kashias|Duque de Caxias||BR|-22.79|-43.31|866347
+duki di kasias|Duque de Caxias||BR|-22.79|-43.31|866347
+dukijikasiaseu|Duque de Caxias||BR|-22.79|-43.31|866347
+dukinfield|Dukinfield||GB|53.47|-2.09|21155
+dukku|Dukku||NG|10.82|10.77|16961
+dukli|Dukli||IN|23.80|91.30|16941
+duku|Duku||NG|11.24|4.91|8014
+dukuhturi|Dukuhturi||ID|-6.90|109.08|98074
+dukuria|Dukuria||BD|23.71|90.37|37894
+dukuye de kaksaiyasa|Duque de Caxias||BR|-22.79|-43.31|866347
+dulac|Dulac|LA|US|29.39|-90.71|1463
+dulag|Dulag||PH|10.95|125.03|10151
+dulang go|Victoria de Durango||MX|24.02|-104.66|518709
+dulangan|Dulangan||PH|11.46|122.96|5339
+dulao|Dulao||PH|10.54|122.94|7403
+dulayti|Dulayti||CN|47.77|87.08|8133
+dulce|Dulce|NM|US|36.93|-107.00|2743
+dulce grande|Dulce Grande||MX|23.00|-102.17|5967
+dulce nombre de culmi|Dulce Nombre de Culmí||HN|15.10|-85.53|30543
+duldurga|Dul’durga||RU|50.67|113.59|6382
+dulenn|Dublin||IE|53.33|-6.25|1024027
+duleugapuleu|Durgapur||IN|23.52|87.31|518872
+duliajan|Duliajan||IN|27.36|95.32|28626
+duliajan oil town|Duliajan Oil Town||IN|27.36|95.31|28626
+dulles town center|Dulles Town Center|VA|US|39.03|-77.42|4601
+dullewala|Dullewala||PK|31.83|71.44|54277
+dullstroom|Dullstroom||ZA|-25.42|30.11|6256
+dulmen|Dülmen||DE|51.83|7.28|47495
+dulovo|Dulovo||BG|43.82|27.15|6788
+duluth|Duluth|GA|US|34.00|-84.14|29193
+duluth|Duluth|MN|US|46.78|-92.11|86110
+dulyn|Dublin||IE|53.33|-6.25|1024027
+dulzura|Dulzura|CA|US|32.64|-116.78|
+dum duma|Dum Duma||IN|27.57|95.56|21706
+duma|Dūmā||SY|33.57|36.40|111864
+dumaguete|Dumaguete||PH|9.31|123.31|113541
+dumai|Dumai||ID|1.67|101.44|349389
+dumangas|Dumangas||PH|10.82|122.71|8959
+dumar kachhar|Dumar Kachhar||IN|23.17|82.11|9480
+dumari urf damodarpur shahjahan|Dumari urf Damodarpur Shahjahan||IN|26.10|85.36|6301
+dumarkunda|Dumarkunda||IN|23.71|86.79|11434
+dumas|Dumas|AR|US|33.89|-91.49|4323
+dumas|Dumas|MS|US|34.64|-88.84|466
+dumas|Dumas|TX|US|35.87|-101.97|15001
+dumbarton|Dumbarton|VA|US|37.60|-77.49|7879
+dumbarton|Dumbarton||GB|55.94|-4.57|19950
+dumbea|Dumbéa||NC|-22.16|166.46|19346
+dumbrava rosie|Dumbrava Roşie||RO|46.88|26.43|7104
+dumbraveni|Dumbrăveni||RO|47.65|26.42|8110
+dumbraveni|Dumbrăveni||RO|46.23|24.57|8167
+dumfries|Dumfries|VA|US|38.57|-77.33|5217
+dumfries|Dumfries||GB|55.07|-3.61|46500
+dumila|Dumila||TZ|-6.38|37.34|40000
+dumingag|Dumingag||PH|8.17|123.35|6534
+duminichi|Duminichi||RU|53.93|35.11|7779
+dumjor|Dumjor||IN|22.62|88.25|17972
+dumka|Dumka||IN|24.27|87.25|47663
+dummer|Dummer|NH|US|44.61|-71.20|329
+dumont|Dumont|IA|US|42.75|-92.98|627
+dumont|Dumont|MN|US|45.72|-96.43|95
+dumont|Dumont|NJ|US|40.94|-74.00|18001
+dumont|Dumont|CO|US|39.76|-105.60|
+dumont|Dumont||BR|-21.24|-47.97|9471
+dumpay|Dumpay||PH|15.88|120.39|5414
+dumra|Dumra||IN|26.57|85.52|15778
+dumra|Dumra||IN|23.80|86.21|6772
+dumraon|Dumraon||IN|25.55|84.15|53618
+dumyat al jadidah|Dumyāţ al Jadīdah||EG|31.43|31.68|54508
+dun eideann|Edinburgh||GB|55.95|-3.20|514990
+dun he pan luo si tuo fu|Rostov-on-Don||RU|47.22|39.71|1130305
+dun laoghaire|Dún Laoghaire||IE|53.29|-6.14|31239
+dun nie ci ke|Donetsk||UA|48.02|37.80|901645
+dunafoldvar|Dunaföldvár||HU|46.81|18.93|9073
+dunaharaszti|Dunaharaszti||HU|47.35|19.10|23772
+dunaj|Vienna||AT|48.21|16.37|1691468
+dunajska luzna|Dunajská Lužná||SK|48.08|17.26|7955
+dunajska streda|Dunajská Streda||SK|47.99|17.61|22730
+dunakeszi|Dunakeszi||HU|47.64|19.14|42328
+dunaujvaros|Dunaújváros||HU|46.96|18.94|50084
+dunavarsany|Dunavarsány||HU|47.28|19.07|9061
+dunay|Dunay||RU|42.88|132.34|6967
+dunayivtsi|Dunayivtsi||UA|48.89|26.85|15707
+dunbage|Dunbage||CN|38.86|77.50|17579
+dunbar|Dunbar|KY|US|37.19|-86.76|
+dunbar|Dunbar|PA|US|39.98|-79.61|1018
+dunbar|Dunbar|WV|US|38.36|-81.74|7659
+dunbar|Dunbar|NE|US|40.67|-96.03|189
+dunbar|Dunbar|WI|US|45.65|-88.17|50
+dunbar|Dunbar||GB|56.00|-2.51|10270
+dunbarton|Dunbarton|NH|US|43.10|-71.62|
+dunblane|Dunblane||GB|56.19|-3.96|9310
+dunboyne|Dunboyne||IE|53.42|-6.47|7272
+dunbridge|Dunbridge|OH|US|41.46|-83.61|
+duncan|Duncan|MS|US|34.04|-90.74|408
+duncan|Duncan|OK|US|34.50|-97.96|23231
+duncan|Duncan|SC|US|34.94|-82.15|3317
+duncan|Duncan|IA|US|43.10|-93.71|131
+duncan|Duncan|NE|US|41.39|-97.49|368
+duncan|Duncan|AZ|US|32.72|-109.11|799
+duncan|Duncan|BC|CA|48.78|-123.70|22199
+duncan falls|Duncan Falls|OH|US|39.87|-81.91|880
+duncan town|Duncan Town||BS|22.19|-75.73|70
+duncannon|Duncannon|PA|US|40.40|-77.02|1487
+duncans|Duncans||JM|18.47|-77.54|5153
+duncans mills|Duncans Mills|CA|US|38.45|-123.06|
+duncansville|Duncansville|PA|US|40.42|-78.43|1204
+duncanville|Duncanville|AL|US|33.06|-87.44|
+duncanville|Duncanville|TX|US|32.65|-96.91|39826
+duncombe|Duncombe|IA|US|42.47|-93.99|394
+dunda|Dunda||TZ|-8.12|34.25|14080
+dundalk|Dundalk|MD|US|39.25|-76.52|63597
+dundalk|Dundalk||IE|54.00|-6.42|43112
+dundarrach|Dundarrach|NC|US|34.93|-79.16|41
+dundas|Dundas|IL|US|38.84|-88.09|
+dundas|Dundas|VA|US|36.91|-78.02|
+dundas|Dundas|MN|US|44.43|-93.20|1481
+dundee|Dundee|FL|US|28.02|-81.62|4090
+dundee|Dundee|KY|US|37.56|-86.77|
+dundee|Dundee|MS|US|34.52|-90.46|
+dundee|Dundee|IA|US|42.58|-91.55|170
+dundee|Dundee|MI|US|41.96|-83.66|3994
+dundee|Dundee|MN|US|43.85|-95.47|70
+dundee|Dundee|NY|US|42.52|-76.98|1665
+dundee|Dundee|OH|US|40.59|-81.61|297
+dundee|Dundee|OR|US|45.28|-123.01|3200
+dundee|Dundee||GB|56.47|-2.97|148210
+dundee|Dundee||ZA|-28.17|30.23|84413
+dundigal|Dundigal||IN|17.61|78.41|13465
+dundo|Dundo||AO|-7.37|20.82|177604
+dundonald|Dundonald||GB|54.59|-5.80|13985
+dundori|Dundori||KE|-0.25|36.24|5392
+dundrum|Dundrum||IE|53.29|-6.26|12152
+dundy county|Dundy County|NE|US|40.18|-101.69|1654
+dune acres|Dune Acres|IN|US|41.65|-87.09|186
+dunean|Dunean|SC|US|34.82|-82.42|3671
+dunedin|Dunedin|FL|US|28.02|-82.77|36164
+dunedin|Dunedin||NZ|-45.87|170.50|132800
+dunellen|Dunellen|NJ|US|40.59|-74.47|7431
+dunes city|Dunes City|OR|US|43.88|-124.12|1339
+dunes road|Dunes Road|FL|US|26.48|-80.12|432
+dunetha|Dunetha||IN|20.43|72.85|12470
+dunfermline|Dunfermline|IL|US|40.49|-90.03|288
+dunfermline|Dunfermline||GB|56.07|-3.46|54990
+dung gwan si|Dongguan||CN|23.02|113.75|9644871
+dung ing si|Dongying||CN|37.46|118.49|998968
+dung oi|Zhongwei||CN|37.51|105.19|1174600
+dunga bunga|Dunga Bunga||PK|29.75|73.24|25893
+dungamal|Dungamal||IN|19.68|85.18|6271
+dungannon|Dungannon|VA|US|36.83|-82.47|332
+dungannon|Dungannon||GB|54.50|-6.77|11935
+dungarpur|Dūngarpur||IN|23.84|73.71|47706
+dungarpur|Dungarpur||IN|21.29|71.76|6105
+dungarpur|Dungarpur||IN|21.45|70.49|5039
+dungarvan|Dungarvan||IE|52.09|-7.63|7551
+dungas|Dungas||NE|13.06|9.34|13351
+dungjing|Dongying||CN|37.46|118.49|998968
+dungu|Dungu||CD|-3.62|18.85|41076
+dunguan|Dongguan||CN|23.02|113.75|9644871
+dungun|Dungun||MY|4.78|103.42|34767
+dunhao|Dunhao||CN|31.33|108.36|36863
+dunholme|Dunholme||GB|53.30|-0.47|5625
+dunhou|Dunhou||CN|27.05|114.90|94445
+dunhua|Dunhua||CN|43.37|128.23|148844
+dunhuang|Dunhuang||CN|40.17|94.68|186027
+dunin|Dongying||CN|37.46|118.49|998968
+dunkerton|Dunkerton|IA|US|42.57|-92.16|842
+dunkirk|Dunkirk|MD|US|38.72|-76.66|2509
+dunkirk|Dunkirk|IN|US|40.76|-86.39|2630
+dunkirk|Dunkirk|NY|US|42.48|-79.33|12081
+dunkirk|Dunkirk|OH|US|40.79|-83.64|862
+dunkirk|Dunkirk||FR|51.03|2.38|86263
+dunkirk town center|Dunkirk Town Center|MD|US|38.72|-76.66|2520
+dunklin county|Dunklin County|MO|US|36.11|-90.17|28283
+dunkwa|Dunkwa||GH|5.96|-1.78|42737
+dunlap|Dunlap|KS|US|38.58|-96.37|29
+dunlap|Dunlap|OH|US|39.29|-84.62|1719
+dunlap|Dunlap|TN|US|35.37|-85.39|5108
+dunlap|Dunlap|IA|US|41.85|-95.60|977
+dunlap|Dunlap|IL|US|40.86|-89.68|1417
+dunlap|Dunlap|IN|US|41.64|-85.92|6235
+dunlap|Dunlap|CA|US|36.74|-119.12|
+dunlevy|Dunlevy|PA|US|40.11|-79.85|381
+dunlo|Dunlo|PA|US|40.29|-78.72|342
+dunlow|Dunlow|WV|US|38.02|-82.43|
+dunmor|Dunmor|KY|US|37.07|-87.00|317
+dunmore|Dunmore|WV|US|38.36|-79.88|
+dunmore|Dunmore|PA|US|41.42|-75.63|13379
+dunmore town|Dunmore Town||BS|25.50|-76.64|1726
+dunn|Dunn|NC|US|35.31|-78.61|9723
+dunn|Dunn|TX|US|32.57|-100.89|
+dunn center|Dunn Center|ND|US|47.35|-102.62|197
+dunn county|Dunn County|WI|US|44.95|-91.90|45452
+dunn county|Dunn County|ND|US|47.36|-102.62|3536
+dunn loring|Dunn Loring|VA|US|38.89|-77.22|8803
+dunnavant|Dunnavant|AL|US|33.49|-86.54|981
+dunnegan|Dunnegan|MO|US|37.71|-93.58|
+dunnell|Dunnell|MN|US|43.56|-94.77|161
+dunnellon|Dunnellon|FL|US|29.05|-82.46|1777
+dunnigan|Dunnigan|CA|US|38.89|-121.97|1416
+dunning|Dunning|NE|US|41.83|-100.10|106
+dunningen|Dunningen||DE|48.21|8.51|6032
+dunnstown|Dunnstown|PA|US|41.15|-77.42|1360
+dunnsville|Dunnsville|VA|US|37.86|-76.82|
+dunnville|Dunnville|KY|US|37.20|-85.01|
+dunnville|Dunnville|ON|CA|42.90|-79.62|5907
+dunoon|Dunoon||GB|55.95|-4.93|8160
+dunreith|Dunreith|IN|US|39.80|-85.44|174
+dunseith|Dunseith|ND|US|48.81|-100.06|797
+dunshehn|Dongsheng||CN|39.82|109.98|574242
+dunshen|Dongsheng||CN|39.82|109.98|574242
+dunsmuir|Dunsmuir|CA|US|41.21|-122.27|1582
+dunstable|Dunstable|MA|US|42.68|-71.48|2878
+dunstable|Dunstable||GB|51.89|-0.52|51973
+duntocher|Duntocher||GB|55.92|-4.42|7036
+dunuin|Dongying||CN|37.46|118.49|998968
+dunwoody|Dunwoody|GA|US|33.95|-84.33|48733
+dunyamalilar|Dünyamalılar||AZ|39.77|47.76|5968
+dunyapur|Dunyapur||PK|29.80|71.74|41575
+duo duo ma|Dodoma||TZ|-6.17|35.74|765179
+duo lun duo|Toronto|ON|CA|43.65|-79.38|2794356
+duo te meng de|Dortmund||DE|51.51|7.47|588462
+duoba|Duoba||CN|36.66|101.53|66767
+duobao|Duobao||CN|30.67|112.69|90257
+duonfla|Duonfla||CI|6.84|-5.50|5806
+duong chau|Yangzhou||CN|32.40|119.44|4559797
+duong dong|Dương Đông||VN|10.22|103.96|15000
+duong giang|Yangjiang||CN|21.86|111.96|1292987
+duong gjong|Dương Đông||VN|10.22|103.96|15000
+duong lam|Đường Lâm||VN|21.15|105.47|8329
+duong minh chau|Dương Minh Châu||VN|11.38|106.23|35878
+duong noi|Dương Nội||VN|20.98|105.75|56091
+duong son|Tangshan||CN|39.64|118.18|3372102
+duong tuyen|Yangquan||CN|37.86|113.56|731228
+duorpm|Dortmund||DE|51.51|7.47|588462
+dupage county|DuPage County|IL|US|41.85|-88.09|916924
+dupax del norte|Dupax Del Norte||PH|16.31|121.11|33295
+dupax del sur|Dupax del Sur||PH|16.28|121.09|21224
+duping|Duping||CN|30.93|110.10|14965
+duplessis|Duplessis|LA|US|30.27|-90.94|
+duplin county|Duplin County|NC|US|34.94|-77.93|58505
+dupnitsa|Dupnitsa||BG|42.26|23.12|34764
+dupo|Dupo|IL|US|38.52|-90.21|3921
+dupont|Dupont|IN|US|38.89|-85.51|338
+dupont|Dupont|LA|US|30.93|-91.95|
+dupont|Dupont|OH|US|41.06|-84.30|308
+dupont|Dupont|PA|US|41.33|-75.75|2714
+dupont|DuPont|WA|US|47.10|-122.63|9356
+dupont circle|Dupont Circle|DC|US|38.91|-77.04|23226
+dupree|Dupree|SD|US|45.05|-101.60|527
+dupuyer|Dupuyer|MT|US|48.19|-112.50|86
+duque bacelar|Duque Bacelar||BR|-4.16|-42.94|10223
+duque de caxias|Duque de Caxias||BR|-22.79|-43.31|866347
+duquesne|Duquesne|MO|US|37.08|-94.46|1736
+duquesne|Duquesne|PA|US|40.38|-79.86|5535
+dura|Dūrā||PS|31.51|35.03|20835
+durach|Durach||DE|47.69|10.34|6675
+duragan|Durağan||TR|41.42|35.05|11626
+durame|Duramē||ET|7.23|37.88|65900
+duran|Duran|NM|US|34.47|-105.40|35
+durand|Durand|IL|US|42.44|-89.33|1409
+durand|Durand|MI|US|42.91|-83.98|3338
+durand|Durand|WI|US|44.63|-91.97|1847
+durande|Durandé||BR|-20.20|-41.80|7817
+durangas|Victoria de Durango||MX|24.02|-104.66|518709
+durango|Durango|IA|US|42.56|-90.78|24
+durango|Durango|CO|US|37.28|-107.88|18006
+durango|Durango||ES|43.17|-2.63|28229
+durango|Victoria de Durango||MX|24.02|-104.66|518709
+durango city|Victoria de Durango||MX|24.02|-104.66|518709
+durant|Durant|FL|US|27.91|-82.19|
+durant|Durant|MS|US|33.08|-89.85|2486
+durant|Durant|OK|US|33.99|-96.37|17286
+durant|Durant|IA|US|41.60|-90.91|1816
+durazno|Durazno||UY|-33.38|-56.52|40279
+durban|Durban||ZA|-29.86|31.03|3338026
+durbana|Durban||ZA|-29.86|31.03|3338026
+durbanas|Durban||ZA|-29.86|31.03|3338026
+durbani|Durban||ZA|-29.86|31.03|3338026
+durbano|Durban||ZA|-29.86|31.03|3338026
+durbanum|Durban||ZA|-29.86|31.03|3338026
+durbanville|Durbanville||ZA|-33.83|18.65|54286
+durbin|Durbin|WV|US|38.55|-79.83|288
+durbuy|Durbuy||BE|50.35|5.46|10251
+durcal|Dúrcal||ES|36.99|-3.57|6913
+durdevac|Đurđevac||HR|46.04|17.07|5834
+dure|Dure||CN|46.51|88.53|15253
+dureji|Dureji||PK|25.88|67.30|15688
+duren|Düren||DE|50.80|6.49|93440
+durena|Durena||IN|22.38|82.59|5892
+durg|Durg||IN|21.19|81.28|268806
+durga nagar part v|Durga Nagar Part-V||IN|24.88|92.88|9051
+durgapur|Durgapur||IN|23.52|87.31|518872
+durgapur|Durgāpur||IN|20.01|79.30|18561
+durgapura|Durgapur||IN|23.52|87.31|518872
+durham|Durham|KS|US|38.49|-97.23|107
+durham|Durham|MO|US|39.98|-91.67|
+durham|Durham|NC|US|35.99|-78.90|257636
+durham|Durham|OK|US|35.84|-99.92|
+durham|Durham|CT|US|41.48|-72.68|2933
+durham|Durham|NH|US|43.13|-70.93|10345
+durham|Durham|NY|US|42.40|-74.17|2670
+durham|Durham|PA|US|40.58|-75.22|
+durham|Durham|CA|US|39.65|-121.80|5518
+durham|Durham|OR|US|45.40|-122.75|1938
+durham|Durham||GB|54.78|-1.58|47785
+durham county|Durham County|NC|US|36.04|-78.88|267587
+durhamville|Durhamville|NY|US|43.12|-75.67|584
+durian tunggal|Durian Tunggal||MY|2.31|102.28|42185
+durkee|Durkee|OR|US|44.58|-117.46|
+durlesti|Durleşti||MD|47.02|28.76|26308
+durmersheim|Durmersheim||DE|48.93|8.27|11675
+durres|Durrës||AL|41.32|19.45|195920
+dursh khela|Dursh Khela||PK|35.00|72.45|31732
+dursley|Dursley||GB|51.68|-2.35|14992
+dursunbey|Dursunbey||TR|39.59|28.63|17532
+dursunlu|Dursunlu||TR|36.17|36.16|5147
+duryea|Duryea|PA|US|41.34|-75.74|4933
+dus se ld xrf|Düsseldorf||DE|51.22|6.78|618685
+dusak|Duşak||TM|37.20|60.02|8405
+dusanbe|Dushanbe||TJ|38.54|68.78|679400
+dusanbeo|Dushanbe||TJ|38.54|68.78|679400
+duschanbe|Dushanbe||TJ|38.54|68.78|679400
+duseladarapha|Düsseldorf||DE|51.22|6.78|618685
+duseldorfo|Düsseldorf||DE|51.22|6.78|618685
+dusənbə|Dushanbe||TJ|38.54|68.78|679400
+dushambe|Dushanbe||TJ|38.54|68.78|679400
+dushan|Dushan||CN|25.83|107.53|80045
+dushanbe|Dushanbe||TJ|38.54|68.78|679400
+dusheti|Dusheti||GE|42.09|44.70|7389
+dushi|Dushi||CN|29.15|106.53|26879
+dushore|Dushore|PA|US|41.52|-76.40|592
+dusi|Dūsi||IN|12.78|79.68|5577
+dusit|Dusit||TH|13.78|100.52|107655
+dusjanbe|Dushanbe||TJ|38.54|68.78|679400
+duson|Duson|LA|US|30.24|-92.19|1775
+dusseldoerp|Düsseldorf||DE|51.22|6.78|618685
+dusseldorf|Düsseldorf||DE|51.22|6.78|618685
+dusseldorp|Düsseldorf||DE|51.22|6.78|618685
+dusseldorpium|Düsseldorf||DE|51.22|6.78|618685
+dussldorf|Düsseldorf||DE|51.22|6.78|618685
+dusslingen|Dusslingen||DE|48.45|9.06|5286
+dust mohammad khan|Dūst Moḩammad Khān||IR|31.14|61.79|6621
+dusti|Dŭstí||TJ|37.35|68.66|8700
+dustin|Dustin|OK|US|35.27|-96.03|379
+dustin acres|Dustin Acres|CA|US|35.22|-119.39|652
+dusyanbe|Dushanbe||TJ|38.54|68.78|679400
+duszanbe|Dushanbe||TJ|38.54|68.78|679400
+dutch flat|Dutch Flat|CA|US|39.21|-120.84|160
+dutch harbor|Dutch Harbor|AK|US|53.89|-166.54|4376
+dutch john|Dutch John|UT|US|40.93|-109.39|145
+dutchess county|Dutchess County|NY|US|41.77|-73.74|297488
+dutchtown|Dutchtown|MO|US|37.25|-89.66|96
+dutse|Dutse||NG|11.76|9.34|17129
+dutsen wai|Dutsen Wai||NG|10.85|8.20|22062
+dutsin ma|Dutsin-Ma||NG|12.45|7.50|12595
+dutton|Dutton|AL|US|34.61|-85.92|310
+dutton|Dutton|VA|US|37.50|-76.46|
+dutton|Dutton|MT|US|47.84|-111.71|316
+dutywa|Dutywa||ZA|-32.10|28.30|13270
+dutzow|Dutzow|MO|US|38.61|-90.99|
+duuban|Duuban||ET|6.68|46.07|15000
+duusboerg|Duisburg||DE|51.43|6.77|504358
+duusborg|Duisburg||DE|51.43|6.77|504358
+duval county|Duval County|FL|US|30.34|-81.65|995567
+duval county|Duval County|TX|US|27.68|-98.51|9831
+duvall|Duvall|WA|US|47.74|-121.99|7674
+duvenstedt|Duvenstedt||DE|53.71|10.10|6022
+duverge|Duvergé||DO|18.38|-71.52|13405
+duvernay est|Duvernay-Est|QC|CA|45.65|-73.61|14000
+duwala|Douala||CM|4.05|9.70|1338082
+duxbury|Duxbury|MA|US|42.04|-70.67|15059
+duy phuong|Weifang||CN|36.71|119.10|9386705
+duyala|Douala||CM|4.05|9.70|1338082
+duyen hai|Duyên Hải||VN|9.63|106.49|69961
+duysburg|Duisburg||DE|51.43|6.77|504358
+duyun|Duyun||CN|26.27|107.52|198516
+duzce|Düzce||TR|40.84|31.16|194097
+duzdab|Zahedan||IR|29.50|60.86|551980
+duzdap|Zahedan||IR|29.50|60.86|551980
+duzhou|Duzhou||CN|29.88|107.08|51888
+duzkoy|Düzköy||TR|40.87|39.42|8090
+dvory nad zitavou|Dvory nad Žitavou||SK|47.99|18.27|5015
+dvubratskiy|Dvubratskiy||RU|45.24|39.80|10272
+dvur kralove nad labem|Dvůr Králové nad Labem||CZ|50.43|15.81|15316
+dvurechensk|Dvurechensk||RU|56.60|61.10|5121
+dwala|Douala||CM|4.05|9.70|1338082
+dwale|Dwale|KY|US|37.62|-82.72|329
+dwaraka tirumala|Dwāraka Tirumala||IN|16.95|81.26|5543
+dwarf|Dwarf|KY|US|37.34|-83.13|
+dwarka|Dwārka||IN|22.24|68.97|38873
+dwarsloop|Dwarsloop||ZA|-24.79|31.10|35397
+dwblyn|Dublin||IE|53.33|-6.25|1024027
+dwbyy|Dubai||AE|25.08|55.31|3790000
+dwdwma|Dodoma||TZ|-6.17|35.74|765179
+dwdwmh|Dodoma||TZ|-6.17|35.74|765179
+dwight|Dwight|KS|US|38.84|-96.59|261
+dwight|Dwight|IL|US|41.09|-88.43|4063
+dwight|Dwight|ND|US|46.30|-96.74|80
+dwight|Dwight|NE|US|41.08|-97.02|197
+dwight mission|Dwight Mission|OK|US|35.55|-94.85|55
+dwiseldoleupeu|Düsseldorf||DE|51.22|6.78|618685
+dwiseubuleukeu|Duisburg||DE|51.43|6.77|504358
+dwky dy kashys ryw dw zhanyrw|Duque de Caxias||BR|-22.79|-43.31|866347
+dwmbywly|Dombivali||IN|19.22|73.08|1247327
+dwnghqwan|Dongguan||CN|23.02|113.75|9644871
+dwngwan|Dongguan||CN|23.02|113.75|9644871
+dwntsk|Donetsk||UA|48.02|37.80|901645
+dwnytsk|Donetsk||UA|48.02|37.80|901645
+dwnzq|Donetsk||UA|48.02|37.80|901645
+dworp|Dworp||BE|50.73|4.30|5470
+dwq dy kaksyas|Duque de Caxias||BR|-22.79|-43.31|866347
+dwrangw dwrangw|Victoria de Durango||MX|24.02|-104.66|518709
+dwrban|Durban||ZA|-29.86|31.03|3338026
+dwrgapwr|Durgapur||IN|23.52|87.31|518872
+dwrngw|Victoria de Durango||MX|24.02|-104.66|518709
+dwrtmwnd|Dortmund||DE|51.51|7.47|588462
+dwshnbh|Dushanbe||TJ|38.54|68.78|679400
+dwsldwrf|Düsseldorf||DE|51.22|6.78|618685
+dwsnbh|Dushanbe||TJ|38.54|68.78|679400
+dwysbwrg|Duisburg||DE|51.43|6.77|504358
+dwysbwrgh|Duisburg||DE|51.43|6.77|504358
+dyane|Dyāne||IN|20.57|74.53|49192
+dyar bkr|Diyarbakır||TR|37.91|40.22|1833684
+dyarbkr|Diyarbakır||TR|37.91|40.22|1833684
+dyatkovo|Dyat’kovo||RU|53.60|34.34|25000
+dyatlovo|Dyatlovo||BY|53.46|25.41|7596
+dyckesville|Dyckesville|WI|US|44.64|-87.76|538
+dycusburg|Dycusburg|KY|US|37.16|-88.18|26
+dyer|Dyer|AR|US|35.49|-94.14|860
+dyer|Dyer|TN|US|36.07|-88.99|2274
+dyer|Dyer|IN|US|41.49|-87.52|16051
+dyer|Dyer|NV|US|37.67|-118.07|259
+dyer brook|Dyer Brook|ME|US|46.08|-68.18|207
+dyer county|Dyer County|TN|US|36.06|-89.41|36801
+dyersburg|Dyersburg|TN|US|36.03|-89.39|16781
+dyersville|Dyersville|IA|US|42.48|-91.12|4204
+dyess|Dyess|AR|US|35.59|-90.21|384
+dyflinn|Dublin||IE|53.33|-6.25|1024027
+dyghw|Daegu||KR|35.87|128.60|2365523
+dyjarbakyr|Diyarbakır||TR|37.91|40.22|1833684
+dykanka|Dykanka||UA|49.83|34.52|7662
+dyke|Dyke|VA|US|38.25|-78.54|
+dyker heights|Dyker Heights|NY|US|40.62|-74.01|34399
+dylhy|Delhi||IN|28.65|77.23|11034555
+dylym|Dylym||RU|43.07|46.63|8069
+dymer|Dymer||UA|50.79|30.30|5624
+dynow|Dynów||PL|49.82|22.23|6065
+dyougouble|Dyougoublé||CI|9.53|-5.93|5965
+dyrban|Durban||ZA|-29.86|31.03|3338026
+dysart|Dysart|IA|US|42.17|-92.31|1354
+dysart|Dysart|PA|US|40.60|-78.52|
+dysbwrg|Duisburg||DE|51.43|6.77|504358
+dysldwrp|Düsseldorf||DE|51.22|6.78|618685
+dysselsdorp|Dysselsdorp||ZA|-33.58|22.44|15029
+dytrwyt|Detroit|MI|US|42.33|-83.05|645705
+dyurtyuli|Dyurtyuli||RU|55.49|54.86|31087
+dyuseladorpha|Düsseldorf||DE|51.22|6.78|618685
+dyuseldorf|Düsseldorf||DE|51.22|6.78|618685
+dyushambe|Dushanbe||TJ|38.54|68.78|679400
+dyyang|Deyang||CN|31.13|104.38|735070
+dyzeldorfi|Düsseldorf||DE|51.22|6.78|618685
+dyzhww|Dezhou||CN|37.45|116.37|679535
+dzabalpur|Jabalpur||IN|23.17|79.95|1081677
+dzabalpuras|Jabalpur||IN|23.17|79.95|1081677
+dzaipur|Jaipur||IN|26.92|75.79|3046163
+dzaipuras|Jaipur||IN|26.92|75.79|3046163
+dzajpur|Jaipur||IN|26.92|75.79|3046163
+dzajpura|Jaipur||IN|26.92|75.79|3046163
+dzakarta|Jakarta||ID|-6.21|106.85|8540121
+dzalalpur pirwala|Jalalpur Pirwala||PK|29.51|71.22|500000
+dzalandar|Jalandhar||IN|31.33|75.58|868929
+dzalandhar|Jalandhar||IN|31.33|75.58|868929
+dzalandhara|Jalandhar||IN|31.33|75.58|868929
+dzalandharas|Jalandhar||IN|31.33|75.58|868929
+dzammu|Jammu||IN|32.74|74.86|576198
+dzamnagar|Jamnagar||IN|22.47|70.07|600943
+dzamnagara|Jamnagar||IN|22.47|70.07|600943
+dzamnagaras|Jamnagar||IN|22.47|70.07|600943
+dzamsedpur|Jamshedpur||IN|22.80|86.19|1339438
+dzamsedpura|Jamshedpur||IN|22.80|86.19|1339438
+dzamsedpuras|Jamshedpur||IN|22.80|86.19|1339438
+dzamshedpur|Jamshedpur||IN|22.80|86.19|1339438
+dzamu|Jammu||IN|32.74|74.86|576198
+dzangdzou|Zhangzhou||CN|24.51|117.66|589831
+dzaocing|Zhaoqing||CN|23.05|112.46|1553109
+dzaoudzi|Dzaoudzi||YT|-12.78|45.26|15339
+dzchang sadaras|Jhang Sadr||PK|31.27|72.32|606533
+dzeda|Jeddah||SA|21.49|39.19|4697000
+dzedda|Jeddah||SA|21.49|39.19|4697000
+dzeksonvil|Jacksonville|FL|US|30.33|-81.66|1009833
+dzeksonvila|Jacksonville|FL|US|30.33|-81.66|1009833
+dzeksonvilis|Jacksonville|FL|US|30.33|-81.66|1009833
+dzendzou|Zhengzhou||CN|34.76|113.65|6650532
+dzengdzou|Zhengzhou||CN|34.76|113.65|6650532
+dzengdzov|Zhengzhou||CN|34.76|113.65|6650532
+dzenova|Genoa||IT|44.40|8.94|580097
+dzepciste|Džepčište||MK|42.03|21.00|8166
+dzerzhinsk|Dzerzhinsk||RU|56.24|43.46|233126
+dzerzhinskiy|Dzerzhinskiy||RU|55.63|37.84|41146
+dzerzhinskoye|Dzerzhinskoye||RU|56.83|95.23|7775
+dzerzhinsky|Dzerzhinsky||RU|55.63|37.86|47163
+dzhabalpur|Jabalpur||IN|23.17|79.95|1081677
+dzhajmau|Jājmau||IN|26.43|80.41|652831
+dzhajpur|Jaipur||IN|26.92|75.79|3046163
+dzhakarta|Jakarta||ID|-6.21|106.85|8540121
+dzhakartae|Jakarta||ID|-6.21|106.85|8540121
+dzhaksnvil|Jacksonville|FL|US|30.33|-81.66|1009833
+dzhalalpur piruala|Jalalpur Pirwala||PK|29.51|71.22|500000
+dzhalandkhar|Jalandhar||IN|31.33|75.58|868929
+dzhalil|Dzhalil’||RU|55.02|52.74|14797
+dzhalka|Dzhalka||RU|43.32|45.99|6306
+dzhambi|Jambi City||ID|-1.60|103.62|635101
+dzhammu|Jammu||IN|32.74|74.86|576198
+dzhamnagar|Jamnagar||IN|22.47|70.07|600943
+dzhamnagarom|Jamnagar||IN|22.47|70.07|600943
+dzhamshedpur|Jamshedpur||IN|22.80|86.19|1339438
+dzhamshehdpur|Jamshedpur||IN|22.80|86.19|1339438
+dzhamu|Jammu||IN|32.74|74.86|576198
+dzhandzhou|Zhangzhou||CN|24.51|117.66|589831
+dzhandzjakou|Zhangjiakou||CN|40.78|114.87|692602
+dzhang sadar|Jhang Sadr||PK|31.27|72.32|606533
+dzhang sadara|Jhang Sadr||PK|31.27|72.32|606533
+dzhanie|Zhangye||CN|38.93|100.45|507433
+dzhankoy|Dzhankoy||UA|45.71|34.39|41731
+dzhebel ali|Jebel Ali||AE|25.00|55.11|540732
+dzhehksanvil|Jacksonville|FL|US|30.33|-81.66|1009833
+dzhehksonvill|Jacksonville|FL|US|30.33|-81.66|1009833
+dzheksonvill|Jacksonville|FL|US|30.33|-81.66|1009833
+dzhepara|Jepara||ID|-6.59|110.67|1257912
+dzhibuti|Djibouti||DJ|11.59|43.15|626512
+dzhida|Jeddah||SA|21.49|39.19|4697000
+dzhidda|Jeddah||SA|21.49|39.19|4697000
+dzhiddae|Jeddah||SA|21.49|39.19|4697000
+dzhiddat|Jeddah||SA|21.49|39.19|4697000
+dzhidde|Jeddah||SA|21.49|39.19|4697000
+dzhkhang sadr|Jhang Sadr||PK|31.27|72.32|606533
+dzhodkhpur|Jodhpur||IN|26.27|73.01|1056191
+dzhokhor bakhru|Johor Bahru||MY|1.47|103.76|858118
+dzhokhor baru|Johor Bahru||MY|1.47|103.76|858118
+dzhos|Jos||NG|9.93|8.89|1040000
+dzhubga|Dzhubga||RU|44.32|38.71|5314
+dzhudzhou|Zhuzhou||CN|27.83|113.15|1129687
+dzhukhaj|Zhuhai||CN|22.28|113.57|2207090
+dzhundzhou|Zhengzhou||CN|34.76|113.65|6650532
+dzhw|Dezhou||CN|37.45|116.37|679535
+dzhybuci|Djibouti||DJ|11.59|43.15|626512
+dzhyda|Jeddah||SA|21.49|39.19|4697000
+dzialdowo|Działdowo||PL|53.24|20.17|21127
+dzialoszyn|Działoszyn||PL|51.12|18.87|6222
+dziamusi|Jiamusi||CN|46.80|130.31|549549
+dziangmenas|Jiangmen||CN|22.58|113.08|1795459
+dziasingas|Jiaxing||CN|30.75|120.75|1180000
+dzibuti|Djibouti||DJ|11.59|43.15|626512
+dzibutis|Djibouti||DJ|11.59|43.15|626512
+dzida|Jeddah||SA|21.49|39.19|4697000
+dzidd|Jeddah||SA|21.49|39.19|4697000
+dzidda|Jeddah||SA|21.49|39.19|4697000
+dzidzantun|Dzidzantun||MX|21.25|-89.04|7393
+dzierzgon|Dzierzgoń||PL|53.92|19.35|5518
+dzierzoniow|Dzierżoniów||PL|50.73|16.65|34168
+dzigongas|Zigong||CN|29.34|104.78|1262064
+dzilam gonzalez|Dzilam González||MX|21.28|-88.93|5875
+dzilin|Jilin||CN|43.85|126.56|1895865
+dzilinas|Jilin||CN|43.85|126.56|1895865
+dzinan|Jinan||CN|36.67|117.00|8352574
+dzinanas|Jinan||CN|36.67|117.00|8352574
+dzindzhou|Jingzhou||CN|30.35|112.19|1052282
+dzindzou|Jinzhou||CN|41.11|121.14|1524362
+dzining|Jining||CN|35.41|116.58|1241012
+dzinjou|Jinzhou||CN|41.11|121.14|1524362
+dzitbalche|Dzitbalché||MX|20.32|-90.06|11686
+dzjanmun|Jiangmen||CN|22.58|113.08|1795459
+dzjasin|Jiaxing||CN|30.75|120.75|1180000
+dzjibuty|Djibouti||DJ|11.59|43.15|626512
+dzjinana|Jinan||CN|36.67|117.00|8352574
+dzjudzjan|Jiujiang||CN|29.70|116.00|1164268
+dzjuseldorf|Düsseldorf||DE|51.22|6.78|618685
+dzodhpur|Jodhpur||IN|26.27|73.01|1056191
+dzodhpura|Jodhpur||IN|26.27|73.01|1056191
+dzodhpuras|Jodhpur||IN|26.27|73.01|1056191
+dzodpur|Jodhpur||IN|26.27|73.01|1056191
+dzodze|Dzodze||GH|6.24|1.00|30905
+dzohor baru|Johor Bahru||MY|1.47|103.76|858118
+dzokhor bakhru|Johor Bahru||MY|1.47|103.76|858118
+dzondzu|Jeonju||KR|35.82|127.15|638421
+dzos|Jos||NG|9.93|8.89|1040000
+dzoukou|Zhoukou||CN|33.61|114.65|505171
+dzsabalpur|Jabalpur||IN|23.17|79.95|1081677
+dzsaipur|Jaipur||IN|26.92|75.79|3046163
+dzsalandhar|Jalandhar||IN|31.33|75.58|868929
+dzsamnagar|Jamnagar||IN|22.47|70.07|600943
+dzsamsedpur|Jamshedpur||IN|22.80|86.19|1339438
+dzsibuti|Djibouti||DJ|11.59|43.15|626512
+dzsidda|Jeddah||SA|21.49|39.19|4697000
+dzsodhpur|Jodhpur||IN|26.27|73.01|1056191
+dzsybwty|Djibouti||DJ|11.59|43.15|626512
+dzubo|Zibo||CN|36.79|118.06|4704138
+dzudda|Jeddah||SA|21.49|39.19|4697000
+dzudzou|Zhuzhou||CN|27.83|113.15|1129687
+dzudzov|Zhuzhou||CN|27.83|113.15|1129687
+dzugun|Zigong||CN|29.34|104.78|1262064
+dzukhaj|Zhuhai||CN|22.28|113.57|2207090
+dzumogne|Dzumogne||YT|-12.72|45.12|6075
+dzungshan|Zhongshan||CN|22.52|113.38|3841873
+dzuni|Zunyi||CN|27.69|106.91|2037775
+dzuunharaa|Dzüünharaa||MN|48.85|106.46|18830
+dzuunmod|Dzuunmod||MN|47.71|106.95|16953
+dzyarzhynsk|Dzyarzhynsk||BY|53.68|27.13|29607

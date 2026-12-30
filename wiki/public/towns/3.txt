@@ -1,0 +1,4552 @@
+36003|Autaugaville|AL|US|32.46|-86.71|
+36006|Billingsley|AL|US|32.66|-86.72|
+36008|Booth|AL|US|32.50|-86.57|
+36051|Marbury|AL|US|32.68|-86.49|
+36066|Prattville|AL|US|32.48|-86.43|
+36067|Prattville|AL|US|32.47|-86.48|
+36068|Prattville|AL|US|32.46|-86.46|
+36749|Jones|AL|US|32.51|-86.81|
+36507|Bay Minette|AL|US|30.86|-87.76|
+36511|Bon Secour|AL|US|30.31|-87.74|
+36526|Daphne|AL|US|30.62|-87.89|
+36527|Spanish Fort|AL|US|30.70|-87.89|
+36530|Elberta|AL|US|30.39|-87.59|
+36532|Fairhope|AL|US|30.50|-87.88|
+36533|Fairhope|AL|US|30.48|-87.86|
+36535|Foley|AL|US|30.40|-87.69|
+36536|Foley|AL|US|30.42|-87.71|
+36542|Gulf Shores|AL|US|30.27|-87.76|
+36547|Gulf Shores|AL|US|30.25|-87.70|
+36549|Lillian|AL|US|30.40|-87.47|
+36550|Little River|AL|US|31.22|-87.75|
+36551|Loxley|AL|US|30.62|-87.76|
+36555|Magnolia Springs|AL|US|30.40|-87.78|
+36559|Montrose|AL|US|30.56|-87.90|
+36561|Orange Beach|AL|US|30.28|-87.58|
+36562|Perdido|AL|US|31.04|-87.67|
+36564|Point Clear|AL|US|30.47|-87.92|
+36567|Robertsdale|AL|US|30.56|-87.64|
+36574|Seminole|AL|US|30.50|-87.47|
+36576|Silverhill|AL|US|30.52|-87.75|
+36577|Spanish Fort|AL|US|30.67|-87.92|
+36578|Stapleton|AL|US|30.75|-87.78|
+36579|Stockton|AL|US|31.01|-87.86|
+36580|Summerdale|AL|US|30.48|-87.70|
+36016|Clayton|AL|US|31.89|-85.45|
+36017|Clio|AL|US|31.69|-85.59|
+36027|Eufaula|AL|US|31.91|-85.17|
+36048|Louisville|AL|US|31.79|-85.56|
+36072|Eufaula|AL|US|31.89|-85.15|
+35034|Brent|AL|US|32.94|-87.21|
+35035|Brierfield|AL|US|33.04|-86.95|
+35042|Centreville|AL|US|32.95|-87.12|
+35074|Green Pond|AL|US|33.23|-87.13|
+35184|West Blocton|AL|US|33.14|-87.14|
+35188|Woodstock|AL|US|33.21|-87.15|
+36792|Randolph|AL|US|32.89|-86.91|
+36793|Lawley|AL|US|32.86|-86.96|
+35013|Allgood|AL|US|33.92|-86.45|
+35031|Blountsville|AL|US|34.09|-86.57|
+35049|Cleveland|AL|US|33.98|-86.56|
+35079|Hayden|AL|US|33.95|-86.75|
+35097|Locust Fork|AL|US|33.91|-86.63|
+35121|Oneonta|AL|US|33.93|-86.47|
+35133|Remlap|AL|US|33.82|-86.60|
+36029|Fitzpatrick|AL|US|32.22|-85.89|
+36053|Midway|AL|US|32.10|-85.53|
+36061|Perote|AL|US|32.09|-85.70|
+36089|Union Springs|AL|US|32.14|-85.71|
+36015|Chapman|AL|US|31.64|-86.73|
+36030|Forest Home|AL|US|31.85|-86.84|
+36033|Georgiana|AL|US|31.63|-86.73|
+36037|Greenville|AL|US|31.81|-86.62|
+36456|Mc Kenzie|AL|US|31.55|-86.74|
+36201|Anniston|AL|US|33.65|-85.84|
+36202|Anniston|AL|US|33.76|-85.84|
+36203|Oxford|AL|US|33.58|-85.83|
+36204|Anniston|AL|US|33.76|-85.84|
+36205|Anniston|AL|US|33.74|-85.79|
+36206|Anniston|AL|US|33.72|-85.84|
+36207|Anniston|AL|US|33.68|-85.71|
+36250|Alexandria|AL|US|33.78|-85.89|
+36253|Bynum|AL|US|33.76|-85.84|
+36254|Choccolocco|AL|US|33.66|-85.70|
+36257|De Armanville|AL|US|33.76|-85.84|
+36260|Eastaboga|AL|US|33.60|-85.96|
+36265|Jacksonville|AL|US|33.83|-85.78|
+36271|Ohatchee|AL|US|33.78|-86.03|
+36272|Piedmont|AL|US|33.84|-85.65|
+36277|Weaver|AL|US|33.76|-85.81|
+36279|Wellington|AL|US|33.82|-85.89|
+36852|Cusseta|AL|US|32.78|-85.28|
+36854|Valley|AL|US|32.81|-85.17|
+36855|Five Points|AL|US|33.04|-85.32|
+36862|Lafayette|AL|US|32.93|-85.44|
+36863|Lanett|AL|US|32.86|-85.22|
+35959|Cedar Bluff|AL|US|34.24|-85.60|
+35960|Centre|AL|US|34.11|-85.61|
+35973|Gaylesville|AL|US|34.36|-85.56|
+35983|Leesburg|AL|US|34.19|-85.77|
+36275|Spring Garden|AL|US|33.98|-85.55|
+35045|Clanton|AL|US|32.84|-86.64|
+35046|Clanton|AL|US|32.92|-86.55|
+35085|Jemison|AL|US|32.98|-86.72|
+35171|Thorsby|AL|US|32.92|-86.72|
+36091|Verbena|AL|US|32.75|-86.51|
+36750|Maplesville|AL|US|32.80|-86.87|
+36790|Stanton|AL|US|32.73|-86.90|
+36904|Butler|AL|US|32.08|-88.21|
+36908|Gilbertown|AL|US|31.87|-88.33|
+36910|Jachin|AL|US|32.23|-88.17|
+36912|Lisman|AL|US|32.22|-88.32|
+36913|Melvin|AL|US|31.93|-88.46|
+36915|Needham|AL|US|31.99|-88.34|
+36916|Pennington|AL|US|32.21|-88.05|
+36919|Silas|AL|US|31.77|-88.31|
+36921|Toxey|AL|US|31.92|-88.15|
+36922|Ward|AL|US|32.30|-88.15|
+36436|Dickinson|AL|US|31.76|-87.71|
+36446|Fulton|AL|US|31.79|-87.72|
+36451|Grove Hill|AL|US|31.71|-87.78|
+36482|Whatley|AL|US|31.64|-87.66|
+36524|Coffeeville|AL|US|31.78|-88.07|
+36540|Gainestown|AL|US|31.43|-87.68|
+36545|Jackson|AL|US|31.51|-87.87|
+36727|Campbell|AL|US|31.92|-88.01|
+36784|Thomasville|AL|US|31.91|-87.76|
+35082|Hollins|AL|US|33.12|-86.14|
+36251|Ashland|AL|US|33.25|-85.83|
+36255|Cragford|AL|US|33.22|-85.71|
+36258|Delta|AL|US|33.46|-85.68|
+36266|Lineville|AL|US|33.33|-85.73|
+36267|Millerville|AL|US|33.19|-85.93|
+36261|Edwardsville|AL|US|33.71|-85.51|
+36262|Fruithurst|AL|US|33.77|-85.44|
+36264|Heflin|AL|US|33.61|-85.59|
+36269|Muscadine|AL|US|33.75|-85.38|
+36273|Ranburne|AL|US|33.56|-85.38|
+36323|Elba|AL|US|31.41|-86.08|
+36330|Enterprise|AL|US|31.34|-85.84|
+36331|Enterprise|AL|US|31.30|-85.90|
+36346|Jack|AL|US|31.57|-85.97|
+36351|New Brockton|AL|US|31.37|-85.94|
+36453|Kinston|AL|US|31.19|-86.15|
+35616|Cherokee|AL|US|34.74|-87.97|
+35646|Leighton|AL|US|34.71|-87.52|
+35660|Sheffield|AL|US|34.76|-87.70|
+35661|Muscle Shoals|AL|US|34.76|-87.63|
+35662|Muscle Shoals|AL|US|34.74|-87.67|
+35674|Tuscumbia|AL|US|34.69|-87.68|
+36401|Evergreen|AL|US|31.46|-86.93|
+36429|Brooklyn|AL|US|31.26|-86.77|
+36432|Castleberry|AL|US|31.30|-87.02|
+36454|Lenox|AL|US|31.34|-87.19|
+36473|Range|AL|US|31.31|-87.21|
+36475|Repton|AL|US|31.43|-87.17|
+35072|Goodwater|AL|US|33.07|-86.08|
+35089|Kellyton|AL|US|32.98|-86.05|
+35136|Rockford|AL|US|32.88|-86.24|
+35183|Weogufka|AL|US|33.02|-86.30|
+36026|Equality|AL|US|32.81|-86.11|
+36038|Gantt|AL|US|31.41|-86.48|
+36420|Andalusia|AL|US|31.30|-86.49|
+36442|Florala|AL|US|31.02|-86.34|
+36455|Lockhart|AL|US|31.01|-86.35|
+36467|Opp|AL|US|31.28|-86.26|
+36474|Red Level|AL|US|31.44|-86.61|
+36476|River Falls|AL|US|31.35|-86.54|
+36483|Wing|AL|US|31.02|-86.63|
+36009|Brantley|AL|US|31.57|-86.27|
+36028|Dozier|AL|US|31.51|-86.37|
+36034|Glenwood|AL|US|31.66|-86.17|
+36041|Highland Home|AL|US|31.93|-86.30|
+36042|Honoraville|AL|US|31.88|-86.40|
+36049|Luverne|AL|US|31.71|-86.26|
+36062|Petrey|AL|US|31.85|-86.21|
+36071|Rutledge|AL|US|31.71|-86.37|
+35019|Baileyton|AL|US|34.27|-86.62|
+35033|Bremen|AL|US|33.97|-87.00|
+35053|Crane Hill|AL|US|34.08|-87.05|
+35055|Cullman|AL|US|34.18|-86.83|
+35056|Cullman|AL|US|34.17|-86.84|
+35057|Cullman|AL|US|34.09|-86.94|
+35058|Cullman|AL|US|34.21|-86.75|
+35070|Garden City|AL|US|34.01|-86.75|
+35077|Hanceville|AL|US|34.05|-86.78|
+35083|Holly Pond|AL|US|34.19|-86.62|
+35087|Joppa|AL|US|34.28|-86.55|
+35098|Logan|AL|US|34.14|-87.03|
+35179|Vinemont|AL|US|34.26|-86.91|
+36311|Ariton|AL|US|31.58|-85.71|
+36317|Clopton|AL|US|31.64|-85.39|
+36322|Daleville|AL|US|31.28|-85.73|
+36350|Midland City|AL|US|31.32|-85.49|
+36352|Newton|AL|US|31.33|-85.60|
+36360|Ozark|AL|US|31.44|-85.64|
+36361|Ozark|AL|US|31.46|-85.64|
+36362|Fort Rucker|AL|US|31.35|-85.72|
+36371|Pinckard|AL|US|31.31|-85.53|
+36374|Skipperville|AL|US|31.57|-85.54|
+36701|Selma|AL|US|32.42|-87.02|
+36702|Selma|AL|US|32.41|-87.02|
+36703|Selma|AL|US|32.42|-87.01|
+36758|Plantersville|AL|US|32.62|-86.95|
+36759|Marion Junction|AL|US|32.43|-87.27|
+36761|Minter|AL|US|32.19|-87.06|
+36767|Orrville|AL|US|32.29|-87.22|
+36773|Safford|AL|US|32.30|-87.37|
+36775|Sardis|AL|US|32.28|-86.99|
+36785|Tyler|AL|US|32.32|-86.86|
+35961|Collinsville|AL|US|34.27|-85.86|
+35962|Crossville|AL|US|34.26|-86.03|
+35963|Dawson|AL|US|34.36|-85.93|
+35967|Fort Payne|AL|US|34.44|-85.71|
+35968|Fort Payne|AL|US|34.49|-85.77|
+35971|Fyffe|AL|US|34.44|-85.93|
+35974|Geraldine|AL|US|34.36|-86.02|
+35975|Groveoak|AL|US|34.44|-86.04|
+35978|Henagar|AL|US|34.62|-85.73|
+35981|Ider|AL|US|34.74|-85.64|
+35984|Mentone|AL|US|34.59|-85.58|
+35986|Rainsville|AL|US|34.50|-85.84|
+35988|Sylvania|AL|US|34.56|-85.79|
+35989|Valley Head|AL|US|34.57|-85.63|
+36020|Coosada|AL|US|32.51|-86.33|
+36022|Deatsville|AL|US|32.61|-86.40|
+36024|Eclectic|AL|US|32.65|-86.03|
+36025|Elmore|AL|US|32.55|-86.32|
+36045|Kent|AL|US|32.62|-85.95|
+36054|Millbrook|AL|US|32.50|-86.36|
+36078|Tallassee|AL|US|32.55|-85.90|
+36080|Titus|AL|US|32.69|-86.24|
+36092|Wetumpka|AL|US|32.59|-86.22|
+36093|Wetumpka|AL|US|32.56|-86.10|
+36426|Brewton|AL|US|31.13|-87.10|
+36427|Brewton|AL|US|31.11|-87.07|
+36441|Flomaton|AL|US|31.04|-87.27|
+36502|Atmore|AL|US|31.06|-87.49|
+36503|Atmore|AL|US|31.02|-87.49|
+36504|Atmore|AL|US|31.02|-87.50|
+36543|Huxford|AL|US|31.22|-87.46|
+35901|Gadsden|AL|US|34.05|-85.92|
+35902|Gadsden|AL|US|34.01|-86.01|
+35903|Gadsden|AL|US|33.98|-85.91|
+35904|Gadsden|AL|US|34.02|-86.05|
+35905|Gadsden|AL|US|33.94|-85.96|
+35906|Rainbow City|AL|US|33.93|-86.09|
+35907|Gadsden|AL|US|33.90|-86.02|
+35952|Altoona|AL|US|34.07|-86.21|
+35954|Attalla|AL|US|34.03|-86.10|
+35972|Gallant|AL|US|34.00|-86.23|
+35990|Walnut Grove|AL|US|34.07|-86.31|
+35542|Bankston|AL|US|33.70|-87.69|
+35545|Belk|AL|US|33.65|-87.93|
+35546|Berry|AL|US|33.69|-87.62|
+35555|Fayette|AL|US|33.70|-87.83|
+35559|Glen Allen|AL|US|33.92|-87.74|
+35571|Hodges|AL|US|34.34|-87.96|
+35581|Phil Campbell|AL|US|34.35|-87.72|
+35582|Red Bay|AL|US|34.45|-88.11|
+35585|Spruce Pine|AL|US|34.42|-87.81|
+35593|Vina|AL|US|34.37|-88.08|
+35653|Russellville|AL|US|34.51|-87.73|
+35654|Russellville|AL|US|34.47|-87.65|
+36313|Bellwood|AL|US|31.17|-85.79|
+36314|Black|AL|US|31.01|-85.75|
+36316|Chancellor|AL|US|31.18|-85.81|
+36318|Coffee Springs|AL|US|31.14|-85.92|
+36340|Geneva|AL|US|31.04|-85.88|
+36344|Hartford|AL|US|31.09|-85.72|
+36349|Malvern|AL|US|31.12|-85.56|
+36375|Slocomb|AL|US|31.10|-85.58|
+36477|Samson|AL|US|31.10|-86.07|
+35443|Boligee|AL|US|32.77|-88.03|
+35448|Clinton|AL|US|32.91|-87.99|
+35462|Eutaw|AL|US|32.89|-87.93|
+35469|Knoxville|AL|US|32.98|-87.79|
+35491|West Greene|AL|US|32.92|-88.09|
+36740|Forkland|AL|US|32.61|-87.84|
+35441|Akron|AL|US|32.86|-87.72|
+35474|Moundville|AL|US|32.91|-87.59|
+36742|Gallion|AL|US|32.53|-87.70|
+36744|Greensboro|AL|US|32.72|-87.59|
+36765|Newbern|AL|US|32.55|-87.56|
+36776|Sawyerville|AL|US|32.76|-87.74|
+36310|Abbeville|AL|US|31.58|-85.28|
+36345|Headland|AL|US|31.35|-85.33|
+36353|Newville|AL|US|31.44|-85.33|
+36373|Shorterville|AL|US|31.50|-85.11|
+36301|Dothan|AL|US|31.15|-85.37|
+36302|Dothan|AL|US|31.22|-85.39|
+36303|Dothan|AL|US|31.27|-85.40|
+36304|Dothan|AL|US|31.16|-85.36|
+36305|Dothan|AL|US|31.22|-85.48|
+36312|Ashford|AL|US|31.19|-85.25|
+36319|Columbia|AL|US|31.34|-85.15|
+36320|Cottonwood|AL|US|31.05|-85.32|
+36321|Cowarts|AL|US|31.20|-85.30|
+36343|Gordon|AL|US|31.10|-85.12|
+36370|Pansey|AL|US|31.14|-85.16|
+36376|Webb|AL|US|31.27|-85.25|
+35740|Bridgeport|AL|US|34.94|-85.73|
+35744|Dutton|AL|US|34.60|-85.91|
+35745|Estillfork|AL|US|34.91|-86.17|
+35746|Fackler|AL|US|34.83|-85.98|
+35751|Hollytree|AL|US|34.80|-86.27|
+35752|Hollywood|AL|US|34.73|-85.95|
+35755|Langston|AL|US|34.50|-86.14|
+35764|Paint Rock|AL|US|34.70|-86.31|
+35765|Pisgah|AL|US|34.68|-85.85|
+35766|Princeton|AL|US|34.87|-86.25|
+35768|Scottsboro|AL|US|34.75|-86.14|
+35769|Scottsboro|AL|US|34.62|-86.06|
+35771|Section|AL|US|34.54|-85.99|
+35772|Stevenson|AL|US|34.88|-85.85|
+35774|Trenton|AL|US|34.76|-86.23|
+35776|Woodville|AL|US|34.67|-86.23|
+35958|Bryant|AL|US|34.95|-85.63|
+35966|Flat Rock|AL|US|34.81|-85.71|
+35979|Higdon|AL|US|34.84|-85.62|
+35005|Adamsville|AL|US|33.59|-86.96|
+35006|Adger|AL|US|33.43|-87.17|
+35015|Alton|AL|US|33.58|-86.64|
+35020|Bessemer|AL|US|33.41|-86.95|
+35021|Bessemer|AL|US|33.54|-86.93|
+35022|Bessemer|AL|US|33.32|-86.97|
+35023|Bessemer|AL|US|33.47|-87.09|
+35036|Brookside|AL|US|33.64|-86.92|
+35048|Clay|AL|US|33.70|-86.60|
+35060|Docena|AL|US|33.56|-86.93|
+35061|Dolomite|AL|US|33.47|-86.96|
+35064|Fairfield|AL|US|33.47|-86.92|
+35068|Fultondale|AL|US|33.60|-86.83|
+35071|Gardendale|AL|US|33.72|-86.82|
+35073|Graysville|AL|US|33.65|-86.98|
+35091|Kimberly|AL|US|33.77|-86.81|
+35094|Leeds|AL|US|33.53|-86.57|
+35111|Mc Calla|AL|US|33.28|-87.10|
+35116|Morris|AL|US|33.74|-86.77|
+35117|Mount Olive|AL|US|33.68|-86.87|
+35118|Mulga|AL|US|33.54|-87.05|
+35119|New Castle|AL|US|33.65|-86.77|
+35123|Palmerdale|AL|US|33.74|-86.65|
+35126|Pinson|AL|US|33.73|-86.65|
+35127|Pleasant Grove|AL|US|33.49|-86.98|
+35139|Sayre|AL|US|33.71|-86.98|
+35142|Shannon|AL|US|33.41|-86.87|
+35172|Trafford|AL|US|33.82|-86.74|
+35173|Trussville|AL|US|33.63|-86.60|
+35180|Warrior|AL|US|33.85|-86.82|
+35181|Watson|AL|US|33.54|-86.93|
+35201|Birmingham|AL|US|33.52|-86.80|
+35202|Birmingham|AL|US|33.52|-86.80|
+35203|Birmingham|AL|US|33.52|-86.81|
+35204|Birmingham|AL|US|33.52|-86.84|
+35205|Birmingham|AL|US|33.50|-86.81|
+35206|Birmingham|AL|US|33.57|-86.72|
+35207|Birmingham|AL|US|33.56|-86.82|
+35208|Birmingham|AL|US|33.50|-86.88|
+35209|Birmingham|AL|US|33.47|-86.81|
+35210|Birmingham|AL|US|33.55|-86.67|
+35211|Birmingham|AL|US|33.48|-86.86|
+35212|Birmingham|AL|US|33.54|-86.75|
+35213|Birmingham|AL|US|33.51|-86.74|
+35214|Birmingham|AL|US|33.56|-86.89|
+35215|Birmingham|AL|US|33.65|-86.71|
+35216|Birmingham|AL|US|33.42|-86.79|
+35217|Birmingham|AL|US|33.59|-86.77|
+35218|Birmingham|AL|US|33.51|-86.89|
+35219|Birmingham|AL|US|33.54|-86.93|
+35220|Birmingham|AL|US|33.54|-86.93|
+35221|Birmingham|AL|US|33.45|-86.89|
+35222|Birmingham|AL|US|33.52|-86.77|
+35223|Birmingham|AL|US|33.50|-86.73|
+35224|Birmingham|AL|US|33.52|-86.93|
+35226|Birmingham|AL|US|33.40|-86.83|
+35228|Birmingham|AL|US|33.46|-86.91|
+35229|Birmingham|AL|US|33.46|-86.79|
+35231|Birmingham|AL|US|33.54|-86.93|
+35232|Birmingham|AL|US|33.54|-86.93|
+35233|Birmingham|AL|US|33.51|-86.80|
+35234|Birmingham|AL|US|33.54|-86.81|
+35235|Birmingham|AL|US|33.63|-86.65|
+35236|Birmingham|AL|US|33.54|-86.93|
+35237|Birmingham|AL|US|33.52|-86.80|
+35238|Birmingham|AL|US|33.54|-86.93|
+35243|Birmingham|AL|US|33.45|-86.75|
+35244|Birmingham|AL|US|33.35|-86.83|
+35246|Birmingham|AL|US|33.52|-86.80|
+35249|Birmingham|AL|US|33.52|-86.80|
+35253|Birmingham|AL|US|33.54|-86.93|
+35254|Birmingham|AL|US|33.54|-86.93|
+35255|Birmingham|AL|US|33.54|-86.93|
+35259|Birmingham|AL|US|33.54|-86.93|
+35260|Birmingham|AL|US|33.54|-86.93|
+35261|Birmingham|AL|US|33.54|-86.93|
+35266|Birmingham|AL|US|33.37|-86.85|
+35270|Birmingham|AL|US|33.52|-86.80|
+35282|Birmingham|AL|US|33.54|-86.93|
+35283|Birmingham|AL|US|33.52|-86.80|
+35285|Birmingham|AL|US|33.54|-86.93|
+35287|Birmingham|AL|US|33.52|-86.80|
+35288|Birmingham|AL|US|33.45|-86.93|
+35290|Birmingham|AL|US|33.54|-86.93|
+35291|Birmingham|AL|US|33.52|-86.80|
+35292|Birmingham|AL|US|33.52|-86.80|
+35293|Birmingham|AL|US|33.54|-86.93|
+35294|Birmingham|AL|US|33.54|-86.93|
+35295|Birmingham|AL|US|33.52|-86.80|
+35296|Birmingham|AL|US|33.54|-86.93|
+35297|Birmingham|AL|US|33.54|-86.93|
+35298|Birmingham|AL|US|33.54|-86.93|
+35544|Beaverton|AL|US|33.94|-88.02|
+35552|Detroit|AL|US|34.03|-88.17|
+35574|Kennedy|AL|US|33.62|-87.99|
+35576|Millport|AL|US|33.54|-88.20|
+35586|Sulligent|AL|US|33.85|-88.15|
+35592|Vernon|AL|US|33.76|-88.10|
+35610|Anderson|AL|US|34.94|-87.27|
+35617|Cloverdale|AL|US|34.94|-87.77|
+35630|Florence|AL|US|34.83|-87.66|
+35631|Florence|AL|US|34.87|-87.71|
+35632|Florence|AL|US|34.87|-87.71|
+35633|Florence|AL|US|34.88|-87.74|
+35634|Florence|AL|US|34.92|-87.61|
+35645|Killen|AL|US|34.90|-87.51|
+35648|Lexington|AL|US|34.96|-87.39|
+35652|Rogersville|AL|US|34.85|-87.32|
+35677|Waterloo|AL|US|34.94|-87.96|
+35618|Courtland|AL|US|34.67|-87.31|
+35643|Hillsboro|AL|US|34.65|-87.18|
+35650|Moulton|AL|US|34.51|-87.22|
+35651|Mount Hope|AL|US|34.48|-87.48|
+35672|Town Creek|AL|US|34.65|-87.43|
+36801|Opelika|AL|US|32.65|-85.38|
+36802|Opelika|AL|US|32.58|-85.35|
+36803|Opelika|AL|US|32.65|-85.38|
+36804|Opelika|AL|US|32.58|-85.31|
+36830|Auburn|AL|US|32.55|-85.47|
+36831|Auburn|AL|US|32.61|-85.48|
+36832|Auburn|AL|US|32.59|-85.52|
+36849|Auburn University|AL|US|32.60|-85.49|
+36865|Loachapoka|AL|US|32.60|-85.59|
+36872|Valley|AL|US|32.58|-85.35|
+36874|Salem|AL|US|32.62|-85.18|
+36877|Smiths Station|AL|US|32.54|-85.10|
+36879|Waverly|AL|US|32.76|-85.51|
+35611|Athens|AL|US|34.80|-86.97|
+35612|Athens|AL|US|34.77|-87.03|
+35613|Athens|AL|US|34.83|-86.89|
+35614|Athens|AL|US|34.85|-87.06|
+35615|Belle Mina|AL|US|34.66|-86.88|
+35620|Elkmont|AL|US|34.93|-86.97|
+35647|Lester|AL|US|34.96|-87.10|
+35649|Mooresville|AL|US|34.63|-86.87|
+35671|Tanner|AL|US|34.68|-86.96|
+35739|Ardmore|AL|US|34.98|-86.83|
+35742|Capshaw|AL|US|34.77|-86.79|
+36032|Fort Deposit|AL|US|32.00|-86.58|
+36040|Hayneville|AL|US|32.20|-86.66|
+36047|Letohatchee|AL|US|32.09|-86.49|
+36752|Lowndesboro|AL|US|32.29|-86.65|
+36031|Fort Davis|AL|US|32.25|-85.75|
+36039|Hardaway|AL|US|32.31|-85.88|
+36075|Shorter|AL|US|32.38|-85.92|
+36083|Tuskegee|AL|US|32.43|-85.69|
+36087|Tuskegee Institute|AL|US|32.41|-85.74|
+36088|Tuskegee Institute|AL|US|32.41|-85.73|
+36866|Notasulga|AL|US|32.54|-85.69|
+35741|Brownsboro|AL|US|34.72|-86.47|
+35748|Gurley|AL|US|34.71|-86.39|
+35749|Harvest|AL|US|34.83|-86.75|
+35750|Hazel Green|AL|US|34.95|-86.59|
+35756|Madison|AL|US|34.64|-86.82|
+35757|Madison|AL|US|34.78|-86.74|
+35758|Madison|AL|US|34.71|-86.74|
+35759|Meridianville|AL|US|34.86|-86.58|
+35760|New Hope|AL|US|34.55|-86.40|
+35761|New Market|AL|US|34.90|-86.45|
+35762|Normal|AL|US|34.79|-86.57|
+35763|Owens Cross Roads|AL|US|34.62|-86.46|
+35767|Ryland|AL|US|34.77|-86.48|
+35773|Toney|AL|US|34.91|-86.70|
+35801|Huntsville|AL|US|34.73|-86.57|
+35802|Huntsville|AL|US|34.67|-86.56|
+35803|Huntsville|AL|US|34.62|-86.55|
+35804|Huntsville|AL|US|34.73|-86.59|
+35805|Huntsville|AL|US|34.71|-86.62|
+35806|Huntsville|AL|US|34.74|-86.67|
+35807|Huntsville|AL|US|34.73|-86.52|
+35808|Huntsville|AL|US|34.68|-86.65|
+35809|Huntsville|AL|US|34.73|-86.52|
+35810|Huntsville|AL|US|34.78|-86.61|
+35811|Huntsville|AL|US|34.78|-86.54|
+35812|Huntsville|AL|US|34.73|-86.52|
+35813|Huntsville|AL|US|34.73|-86.52|
+35814|Huntsville|AL|US|34.73|-86.52|
+35815|Huntsville|AL|US|34.73|-86.52|
+35816|Huntsville|AL|US|34.74|-86.62|
+35824|Huntsville|AL|US|34.66|-86.73|
+35893|Huntsville|AL|US|34.73|-86.59|
+35894|Huntsville|AL|US|34.73|-86.52|
+35895|Huntsville|AL|US|34.73|-86.59|
+35896|Huntsville|AL|US|34.75|-86.65|
+35897|Huntsville|AL|US|34.73|-86.52|
+35898|Huntsville|AL|US|34.73|-86.52|
+35899|Huntsville|AL|US|34.73|-86.65|
+36732|Demopolis|AL|US|32.49|-87.84|
+36736|Dixons Mills|AL|US|32.07|-87.75|
+36738|Faunsdale|AL|US|32.42|-87.62|
+36745|Jefferson|AL|US|32.41|-87.90|
+36748|Linden|AL|US|32.31|-87.80|
+36754|Magnolia|AL|US|32.14|-87.70|
+36763|Myrtlewood|AL|US|32.25|-87.95|
+36764|Nanafalia|AL|US|32.11|-87.99|
+36782|Sweet Water|AL|US|32.08|-87.92|
+36783|Thomaston|AL|US|32.25|-87.60|
+35543|Bear Creek|AL|US|34.16|-87.74|
+35548|Brilliant|AL|US|34.04|-87.76|
+35563|Guin|AL|US|33.97|-87.90|
+35564|Hackleburg|AL|US|34.27|-87.86|
+35570|Hamilton|AL|US|34.15|-88.01|
+35594|Winfield|AL|US|33.93|-87.80|
+35016|Arab|AL|US|34.33|-86.49|
+35175|Union Grove|AL|US|34.41|-86.46|
+35747|Grant|AL|US|34.50|-86.26|
+35950|Albertville|AL|US|34.27|-86.21|
+35951|Albertville|AL|US|34.32|-86.19|
+35956|Boaz|AL|US|34.14|-86.15|
+35957|Boaz|AL|US|34.19|-86.19|
+35964|Douglas|AL|US|34.17|-86.32|
+35976|Guntersville|AL|US|34.34|-86.28|
+35980|Horton|AL|US|34.19|-86.32|
+36421|Andalusia|AL|US|31.32|-86.51|
+36505|Axis|AL|US|30.94|-88.02|
+36509|Bayou La Batre|AL|US|30.41|-88.25|
+36512|Bucks|AL|US|31.01|-88.02|
+36521|Chunchula|AL|US|30.99|-88.13|
+36522|Citronelle|AL|US|31.04|-88.25|
+36523|Coden|AL|US|30.39|-88.21|
+36525|Creola|AL|US|30.90|-88.02|
+36528|Dauphin Island|AL|US|30.25|-88.11|
+36541|Grand Bay|AL|US|30.50|-88.33|
+36544|Irvington|AL|US|30.48|-88.24|
+36560|Mount Vernon|AL|US|31.10|-88.03|
+36568|Saint Elmo|AL|US|30.50|-88.25|
+36571|Saraland|AL|US|30.83|-88.09|
+36572|Satsuma|AL|US|30.85|-88.05|
+36575|Semmes|AL|US|30.75|-88.27|
+36582|Theodore|AL|US|30.54|-88.18|
+36587|Wilmer|AL|US|30.81|-88.33|
+36590|Theodore|AL|US|30.49|-88.25|
+36601|Mobile|AL|US|30.69|-88.04|
+36602|Mobile|AL|US|30.69|-88.05|
+36603|Mobile|AL|US|30.69|-88.06|
+36604|Mobile|AL|US|30.68|-88.07|
+36605|Mobile|AL|US|30.63|-88.08|
+36606|Mobile|AL|US|30.67|-88.10|
+36607|Mobile|AL|US|30.70|-88.10|
+36608|Mobile|AL|US|30.68|-88.29|
+36609|Mobile|AL|US|30.66|-88.16|
+36610|Mobile|AL|US|30.73|-88.08|
+36611|Mobile|AL|US|30.77|-88.08|
+36612|Mobile|AL|US|30.75|-88.11|
+36613|Eight Mile|AL|US|30.80|-88.18|
+36615|Mobile|AL|US|30.64|-88.06|
+36616|Mobile|AL|US|30.67|-88.13|
+36617|Mobile|AL|US|30.71|-88.09|
+36618|Mobile|AL|US|30.73|-88.18|
+36619|Mobile|AL|US|30.59|-88.19|
+36628|Mobile|AL|US|30.69|-88.04|
+36633|Mobile|AL|US|30.66|-88.18|
+36640|Mobile|AL|US|30.66|-88.18|
+36641|Mobile|AL|US|30.66|-88.18|
+36644|Mobile|AL|US|30.69|-88.04|
+36652|Mobile|AL|US|30.69|-88.04|
+36660|Mobile|AL|US|30.66|-88.18|
+36663|Mobile|AL|US|30.69|-88.04|
+36670|Mobile|AL|US|30.66|-88.18|
+36671|Mobile|AL|US|30.66|-88.18|
+36675|Mobile|AL|US|30.69|-88.04|
+36685|Mobile|AL|US|30.66|-88.18|
+36688|Mobile|AL|US|30.70|-88.18|
+36689|Mobile|AL|US|30.66|-88.18|
+36691|Mobile|AL|US|30.69|-88.04|
+36693|Mobile|AL|US|30.63|-88.16|
+36695|Mobile|AL|US|30.65|-88.23|
+36425|Beatrice|AL|US|31.73|-87.17|
+36439|Excel|AL|US|31.43|-87.34|
+36444|Franklin|AL|US|31.72|-87.44|
+36445|Frisco City|AL|US|31.42|-87.38|
+36449|Goodway|AL|US|31.34|-87.43|
+36457|Megargel|AL|US|31.36|-87.44|
+36458|Mexia|AL|US|31.51|-87.41|
+36460|Monroeville|AL|US|31.52|-87.34|
+36461|Monroeville|AL|US|31.52|-87.34|
+36470|Perdue Hill|AL|US|31.51|-87.49|
+36471|Peterman|AL|US|31.59|-87.26|
+36480|Uriah|AL|US|31.31|-87.57|
+36481|Vredenburgh|AL|US|31.81|-87.32|
+36013|Cecil|AL|US|32.29|-85.98|
+36036|Grady|AL|US|32.02|-86.13|
+36043|Hope Hull|AL|US|32.22|-86.39|
+36046|Lapine|AL|US|31.97|-86.28|
+36052|Mathews|AL|US|32.13|-86.04|
+36057|Mount Meigs|AL|US|32.23|-86.21|
+36064|Pike Road|AL|US|32.34|-86.10|
+36065|Pine Level|AL|US|32.07|-86.06|
+36069|Ramer|AL|US|32.07|-86.25|
+36101|Montgomery|AL|US|32.36|-86.26|
+36102|Montgomery|AL|US|32.23|-86.21|
+36103|Montgomery|AL|US|32.35|-86.29|
+36104|Montgomery|AL|US|32.37|-86.31|
+36105|Montgomery|AL|US|32.33|-86.31|
+36106|Montgomery|AL|US|32.35|-86.27|
+36107|Montgomery|AL|US|32.38|-86.28|
+36108|Montgomery|AL|US|32.34|-86.35|
+36109|Montgomery|AL|US|32.38|-86.24|
+36110|Montgomery|AL|US|32.42|-86.28|
+36111|Montgomery|AL|US|32.34|-86.27|
+36112|Montgomery|AL|US|32.38|-86.35|
+36113|Montgomery|AL|US|32.38|-86.30|
+36114|Montgomery|AL|US|32.40|-86.25|
+36115|Montgomery|AL|US|32.41|-86.25|
+36116|Montgomery|AL|US|32.31|-86.24|
+36117|Montgomery|AL|US|32.37|-86.18|
+36118|Montgomery|AL|US|32.23|-86.21|
+36119|Montgomery|AL|US|32.23|-86.21|
+36120|Montgomery|AL|US|32.23|-86.21|
+36121|Montgomery|AL|US|32.23|-86.21|
+36123|Montgomery|AL|US|32.37|-86.30|
+36124|Montgomery|AL|US|32.23|-86.21|
+36125|Montgomery|AL|US|32.23|-86.21|
+36130|Montgomery|AL|US|32.23|-86.21|
+36131|Montgomery|AL|US|32.23|-86.21|
+36132|Montgomery|AL|US|32.23|-86.21|
+36135|Montgomery|AL|US|32.23|-86.21|
+36140|Montgomery|AL|US|32.23|-86.21|
+36141|Montgomery|AL|US|32.23|-86.21|
+36142|Montgomery|AL|US|32.23|-86.21|
+36177|Montgomery|AL|US|32.23|-86.21|
+36191|Montgomery|AL|US|32.23|-86.21|
+35601|Decatur|AL|US|34.59|-86.99|
+35602|Decatur|AL|US|34.61|-86.98|
+35603|Decatur|AL|US|34.55|-87.00|
+35609|Decatur|AL|US|34.61|-86.98|
+35619|Danville|AL|US|34.39|-87.15|
+35621|Eva|AL|US|34.33|-86.76|
+35622|Falkville|AL|US|34.35|-86.91|
+35640|Hartselle|AL|US|34.45|-86.92|
+35670|Somerville|AL|US|34.50|-86.80|
+35673|Trinity|AL|US|34.59|-87.09|
+35699|Decatur|AL|US|34.61|-86.98|
+35754|Laceys Spring|AL|US|34.50|-86.61|
+35775|Valhermoso Springs|AL|US|34.54|-86.69|
+36756|Marion|AL|US|32.65|-87.33|
+36786|Uniontown|AL|US|32.45|-87.49|
+35442|Aliceville|AL|US|33.12|-88.17|
+35447|Carrollton|AL|US|33.25|-88.13|
+35461|Ethelsville|AL|US|33.42|-88.22|
+35466|Gordo|AL|US|33.35|-87.90|
+35471|Mc Shan|AL|US|33.26|-88.09|
+35481|Reform|AL|US|33.40|-88.02|
+36005|Banks|AL|US|31.84|-85.80|
+36010|Brundidge|AL|US|31.70|-85.82|
+36035|Goshen|AL|US|31.79|-86.13|
+36079|Troy|AL|US|31.76|-86.01|
+36081|Troy|AL|US|31.79|-85.97|
+36082|Troy|AL|US|31.80|-85.95|
+36263|Graham|AL|US|33.46|-85.33|
+36274|Roanoke|AL|US|33.15|-85.37|
+36276|Wadley|AL|US|33.15|-85.55|
+36278|Wedowee|AL|US|33.30|-85.47|
+36280|Woodland|AL|US|33.37|-85.40|
+36851|Cottonton|AL|US|32.15|-85.07|
+36856|Fort Mitchell|AL|US|32.30|-85.00|
+36858|Hatchechubbee|AL|US|32.28|-85.30|
+36859|Holy Trinity|AL|US|32.23|-85.01|
+36860|Hurtsboro|AL|US|32.25|-85.40|
+36867|Phenix City|AL|US|32.50|-85.02|
+36868|Phenix City|AL|US|32.46|-85.02|
+36869|Phenix City|AL|US|32.42|-85.08|
+36870|Phenix City|AL|US|32.48|-85.12|
+36871|Pittsview|AL|US|32.17|-85.13|
+36875|Seale|AL|US|32.31|-85.17|
+35004|Moody|AL|US|33.60|-86.47|
+35052|Cook Springs|AL|US|33.59|-86.39|
+35054|Cropwell|AL|US|33.53|-86.30|
+35112|Margaret|AL|US|33.69|-86.47|
+35120|Odenville|AL|US|33.68|-86.41|
+35125|Pell City|AL|US|33.60|-86.34|
+35128|Pell City|AL|US|33.59|-86.34|
+35131|Ragland|AL|US|33.74|-86.16|
+35135|Riverside|AL|US|33.62|-86.20|
+35146|Springville|AL|US|33.74|-86.44|
+35182|Wattsville|AL|US|33.71|-86.26|
+35953|Ashville|AL|US|33.84|-86.26|
+35987|Steele|AL|US|33.94|-86.23|
+35007|Alabaster|AL|US|33.19|-86.79|
+35040|Calera|AL|US|33.11|-86.76|
+35043|Chelsea|AL|US|33.30|-86.66|
+35051|Columbiana|AL|US|33.18|-86.62|
+35078|Harpersville|AL|US|33.32|-86.44|
+35080|Helena|AL|US|33.27|-86.90|
+35114|Maylene|AL|US|33.23|-86.87|
+35115|Montevallo|AL|US|33.12|-86.86|
+35124|Pelham|AL|US|33.29|-86.77|
+35137|Saginaw|AL|US|33.21|-86.78|
+35143|Shelby|AL|US|33.08|-86.55|
+35144|Siluria|AL|US|33.23|-86.83|
+35147|Sterrett|AL|US|33.45|-86.49|
+35176|Vandiver|AL|US|33.48|-86.50|
+35178|Vincent|AL|US|33.40|-86.40|
+35185|Westover|AL|US|33.34|-86.54|
+35186|Wilsonville|AL|US|33.23|-86.53|
+35187|Wilton|AL|US|33.08|-86.88|
+35242|Birmingham|AL|US|33.38|-86.70|
+35459|Emelle|AL|US|32.76|-88.31|
+35460|Epes|AL|US|32.67|-88.12|
+35464|Gainesville|AL|US|32.82|-88.16|
+35470|Livingston|AL|US|32.58|-88.19|
+35477|Panola|AL|US|32.87|-88.24|
+36901|Bellamy|AL|US|32.45|-88.13|
+36907|Cuba|AL|US|32.41|-88.36|
+36925|York|AL|US|32.47|-88.27|
+35014|Alpine|AL|US|33.40|-86.23|
+35032|Bon Air|AL|US|33.26|-86.34|
+35044|Childersburg|AL|US|33.25|-86.36|
+35096|Lincoln|AL|US|33.61|-86.11|
+35149|Sycamore|AL|US|33.25|-86.20|
+35150|Sylacauga|AL|US|33.17|-86.27|
+35151|Sylacauga|AL|US|33.18|-86.36|
+35160|Talladega|AL|US|33.44|-86.11|
+35161|Talladega|AL|US|33.42|-86.10|
+36268|Munford|AL|US|33.54|-85.94|
+35010|Alexander City|AL|US|32.92|-85.94|
+35011|Alexander City|AL|US|32.99|-85.96|
+36023|East Tallassee|AL|US|32.80|-85.80|
+36256|Daviston|AL|US|33.03|-85.75|
+36850|Camp Hill|AL|US|32.78|-85.65|
+36853|Dadeville|AL|US|32.82|-85.77|
+36861|Jacksons Gap|AL|US|32.88|-85.85|
+35401|Tuscaloosa|AL|US|33.20|-87.56|
+35402|Tuscaloosa|AL|US|33.31|-87.45|
+35403|Tuscaloosa|AL|US|33.20|-87.53|
+35404|Tuscaloosa|AL|US|33.18|-87.48|
+35405|Tuscaloosa|AL|US|33.16|-87.51|
+35406|Tuscaloosa|AL|US|33.27|-87.54|
+35407|Tuscaloosa|AL|US|33.31|-87.45|
+35440|Abernant|AL|US|33.31|-87.19|
+35444|Brookwood|AL|US|33.28|-87.31|
+35446|Buhl|AL|US|33.23|-87.75|
+35449|Coaling|AL|US|33.14|-87.34|
+35452|Coker|AL|US|33.29|-87.69|
+35453|Cottondale|AL|US|33.18|-87.39|
+35456|Duncanville|AL|US|33.06|-87.44|
+35457|Echola|AL|US|33.29|-87.78|
+35458|Elrod|AL|US|33.26|-87.79|
+35463|Fosters|AL|US|33.08|-87.70|
+35468|Kellerman|AL|US|33.34|-87.30|
+35473|Northport|AL|US|33.27|-87.58|
+35475|Northport|AL|US|33.40|-87.56|
+35476|Northport|AL|US|33.23|-87.59|
+35478|Peterson|AL|US|33.31|-87.45|
+35480|Ralph|AL|US|33.13|-87.76|
+35482|Samantha|AL|US|33.31|-87.45|
+35486|Tuscaloosa|AL|US|33.21|-87.57|
+35487|Tuscaloosa|AL|US|33.31|-87.59|
+35490|Vance|AL|US|33.17|-87.26|
+35038|Burnwell|AL|US|33.71|-87.09|
+35062|Dora|AL|US|33.74|-87.05|
+35063|Empire|AL|US|33.83|-87.02|
+35130|Quinton|AL|US|33.66|-87.10|
+35148|Sumiton|AL|US|33.77|-87.04|
+35501|Jasper|AL|US|33.83|-87.28|
+35502|Jasper|AL|US|33.83|-87.28|
+35503|Jasper|AL|US|33.92|-87.31|
+35504|Jasper|AL|US|33.89|-87.17|
+35549|Carbon Hill|AL|US|33.91|-87.54|
+35550|Cordova|AL|US|33.77|-87.18|
+35554|Eldridge|AL|US|33.93|-87.62|
+35560|Goodsprings|AL|US|33.68|-87.24|
+35573|Kansas|AL|US|33.90|-87.55|
+35578|Nauvoo|AL|US|33.93|-87.43|
+35579|Oakman|AL|US|33.70|-87.37|
+35580|Parrish|AL|US|33.72|-87.27|
+35584|Sipsey|AL|US|33.82|-87.08|
+35587|Townley|AL|US|33.85|-87.44|
+36513|Calvert|AL|US|31.16|-88.01|
+36518|Chatom|AL|US|31.49|-88.27|
+36529|Deer Park|AL|US|31.22|-88.32|
+36538|Frankville|AL|US|31.65|-88.13|
+36539|Fruitdale|AL|US|31.35|-88.38|
+36548|Leroy|AL|US|31.49|-87.97|
+36553|Mc Intosh|AL|US|31.24|-88.05|
+36556|Malcolm|AL|US|31.19|-88.01|
+36558|Millry|AL|US|31.63|-88.36|
+36569|Saint Stephens|AL|US|31.53|-88.05|
+36581|Sunflower|AL|US|31.37|-88.01|
+36583|Tibbie|AL|US|31.41|-88.18|
+36584|Vinegar Bend|AL|US|31.26|-88.39|
+36585|Wagarville|AL|US|31.41|-88.07|
+36435|Coy|AL|US|31.89|-87.39|
+36720|Alberta|AL|US|32.16|-87.35|
+36722|Arlington|AL|US|32.07|-87.56|
+36723|Boykin|AL|US|32.08|-87.28|
+36726|Camden|AL|US|32.00|-87.30|
+36728|Catherine|AL|US|32.18|-87.48|
+36741|Furman|AL|US|32.01|-86.98|
+36751|Lower Peach Tree|AL|US|31.85|-87.57|
+36753|Mc Williams|AL|US|32.05|-87.26|
+36766|Oak Hill|AL|US|31.95|-87.07|
+36768|Pine Apple|AL|US|31.93|-87.00|
+36769|Pine Hill|AL|US|31.97|-87.58|
+35540|Addison|AL|US|34.21|-87.19|
+35541|Arley|AL|US|34.06|-87.18|
+35551|Delmar|AL|US|34.17|-87.61|
+35553|Double Springs|AL|US|34.14|-87.40|
+35565|Haleyville|AL|US|34.23|-87.59|
+35572|Houston|AL|US|34.12|-87.26|
+35575|Lynn|AL|US|34.05|-87.54|
+35577|Natural Bridge|AL|US|34.09|-87.60|
+32601|Gainesville|FL|US|29.65|-82.33|
+32602|Gainesville|FL|US|29.63|-82.40|
+32603|Gainesville|FL|US|29.65|-82.35|
+32604|Gainesville|FL|US|29.57|-82.40|
+32605|Gainesville|FL|US|29.68|-82.37|
+32606|Gainesville|FL|US|29.70|-82.40|
+32607|Gainesville|FL|US|29.65|-82.40|
+32608|Gainesville|FL|US|29.61|-82.39|
+32609|Gainesville|FL|US|29.70|-82.31|
+32610|Gainesville|FL|US|29.68|-82.35|
+32611|Gainesville|FL|US|29.68|-82.35|
+32612|Gainesville|FL|US|29.68|-82.35|
+32614|Gainesville|FL|US|29.68|-82.35|
+32615|Alachua|FL|US|29.81|-82.47|
+32616|Alachua|FL|US|29.79|-82.50|
+32618|Archer|FL|US|29.56|-82.51|
+32627|Gainesville|FL|US|29.65|-82.32|
+32631|Earleton|FL|US|29.74|-82.10|
+32633|Evinston|FL|US|29.49|-82.23|
+32635|Gainesville|FL|US|29.68|-82.35|
+32640|Hawthorne|FL|US|29.57|-82.11|
+32641|Gainesville|FL|US|29.68|-82.20|
+32643|High Springs|FL|US|29.84|-82.62|
+32653|Gainesville|FL|US|29.77|-82.38|
+32654|Island Grove|FL|US|29.45|-82.11|
+32655|High Springs|FL|US|29.82|-82.60|
+32658|La Crosse|FL|US|29.84|-82.40|
+32662|Lochloosa|FL|US|29.51|-82.10|
+32667|Micanopy|FL|US|29.51|-82.31|
+32669|Newberry|FL|US|29.66|-82.59|
+32694|Waldo|FL|US|29.79|-82.16|
+32040|Glen Saint Mary|FL|US|30.29|-82.20|
+32063|Macclenny|FL|US|30.27|-82.13|
+32072|Olustee|FL|US|30.20|-82.43|
+32087|Sanderson|FL|US|30.25|-82.27|
+32401|Panama City|FL|US|30.16|-85.65|
+32402|Panama City|FL|US|30.23|-85.69|
+32403|Panama City|FL|US|30.06|-85.58|
+32404|Panama City|FL|US|30.17|-85.58|
+32405|Panama City|FL|US|30.19|-85.67|
+32406|Panama City|FL|US|30.23|-85.69|
+32407|Panama City Beach|FL|US|30.20|-85.81|
+32408|Panama City|FL|US|30.17|-85.71|
+32409|Panama City|FL|US|30.31|-85.69|
+32410|Mexico Beach|FL|US|29.94|-85.41|
+32411|Panama City|FL|US|30.23|-85.69|
+32412|Panama City|FL|US|30.23|-85.69|
+32413|Panama City Beach|FL|US|30.31|-85.91|
+32417|Panama City|FL|US|30.16|-85.66|
+32438|Fountain|FL|US|30.48|-85.43|
+32444|Lynn Haven|FL|US|30.24|-85.65|
+32466|Youngstown|FL|US|30.33|-85.52|
+32042|Graham|FL|US|29.97|-82.12|
+32044|Hampton|FL|US|29.86|-82.15|
+32058|Lawtey|FL|US|30.05|-82.11|
+32091|Starke|FL|US|29.96|-82.12|
+32622|Brooker|FL|US|29.92|-82.30|
+32754|Mims|FL|US|28.70|-80.87|
+32775|Scottsmoor|FL|US|28.77|-80.87|
+32780|Titusville|FL|US|28.57|-80.82|
+32781|Titusville|FL|US|28.61|-80.81|
+32783|Titusville|FL|US|28.61|-80.81|
+32796|Titusville|FL|US|28.63|-80.84|
+32815|Orlando|FL|US|28.31|-80.69|
+32899|Orlando|FL|US|28.31|-80.69|
+32901|Melbourne|FL|US|28.07|-80.62|
+32902|Melbourne|FL|US|28.08|-80.61|
+32903|Indialantic|FL|US|28.11|-80.58|
+32904|Melbourne|FL|US|28.07|-80.68|
+32905|Palm Bay|FL|US|28.03|-80.60|
+32906|Palm Bay|FL|US|28.07|-80.65|
+32907|Palm Bay|FL|US|28.02|-80.67|
+32908|Palm Bay|FL|US|27.98|-80.69|
+32909|Palm Bay|FL|US|27.97|-80.65|
+32910|Palm Bay|FL|US|28.03|-80.59|
+32911|Palm Bay|FL|US|28.03|-80.59|
+32912|Melbourne|FL|US|28.08|-80.61|
+32919|Melbourne|FL|US|28.08|-80.61|
+32920|Cape Canaveral|FL|US|28.39|-80.60|
+32922|Cocoa|FL|US|28.37|-80.75|
+32923|Cocoa|FL|US|28.43|-80.83|
+32924|Cocoa|FL|US|28.31|-80.69|
+32925|Patrick Afb|FL|US|28.17|-80.58|
+32926|Cocoa|FL|US|28.39|-80.79|
+32927|Cocoa|FL|US|28.46|-80.80|
+32931|Cocoa Beach|FL|US|28.33|-80.61|
+32932|Cocoa Beach|FL|US|28.32|-80.61|
+32934|Melbourne|FL|US|28.13|-80.71|
+32935|Melbourne|FL|US|28.14|-80.65|
+32936|Melbourne|FL|US|28.08|-80.61|
+32937|Satellite Beach|FL|US|28.18|-80.60|
+32940|Melbourne|FL|US|28.21|-80.69|
+32941|Melbourne|FL|US|27.92|-80.52|
+32949|Grant|FL|US|27.93|-80.53|
+32950|Malabar|FL|US|27.98|-80.58|
+32951|Melbourne Beach|FL|US|28.02|-80.54|
+32952|Merritt Island|FL|US|28.28|-80.66|
+32953|Merritt Island|FL|US|28.39|-80.73|
+32954|Merritt Island|FL|US|28.54|-80.67|
+32955|Rockledge|FL|US|28.31|-80.73|
+32956|Rockledge|FL|US|28.33|-80.73|
+32959|Sharpes|FL|US|28.31|-80.69|
+32976|Sebastian|FL|US|27.87|-80.54|
+33004|Dania|FL|US|26.05|-80.14|
+33008|Hallandale|FL|US|25.98|-80.15|
+33009|Hallandale|FL|US|25.98|-80.14|
+33019|Hollywood|FL|US|26.01|-80.12|
+33020|Hollywood|FL|US|26.02|-80.15|
+33021|Hollywood|FL|US|26.02|-80.19|
+33022|Hollywood|FL|US|26.01|-80.14|
+33023|Hollywood|FL|US|25.99|-80.22|
+33024|Hollywood|FL|US|26.03|-80.25|
+33025|Hollywood|FL|US|25.99|-80.27|
+33026|Hollywood|FL|US|26.02|-80.30|
+33027|Hollywood|FL|US|26.00|-80.32|
+33028|Pembroke Pines|FL|US|26.02|-80.34|
+33029|Hollywood|FL|US|25.99|-80.41|
+33060|Pompano Beach|FL|US|26.23|-80.12|
+33061|Pompano Beach|FL|US|26.25|-80.13|
+33062|Pompano Beach|FL|US|26.23|-80.09|
+33063|Pompano Beach|FL|US|26.27|-80.21|
+33064|Pompano Beach|FL|US|26.28|-80.12|
+33065|Pompano Beach|FL|US|26.27|-80.26|
+33066|Pompano Beach|FL|US|26.25|-80.18|
+33067|Pompano Beach|FL|US|26.30|-80.24|
+33068|Pompano Beach|FL|US|26.22|-80.22|
+33069|Pompano Beach|FL|US|26.23|-80.16|
+33071|Pompano Beach|FL|US|26.24|-80.26|
+33072|Pompano Beach|FL|US|26.23|-80.09|
+33073|Pompano Beach|FL|US|26.30|-80.18|
+33074|Pompano Beach|FL|US|26.24|-80.12|
+33075|Coral Springs|FL|US|26.27|-80.27|
+33076|Pompano Beach|FL|US|26.32|-80.28|
+33077|Pompano Beach|FL|US|26.24|-80.12|
+33081|Hollywood|FL|US|26.01|-80.15|
+33082|Pembroke Pines|FL|US|26.00|-80.22|
+33083|Hollywood|FL|US|26.01|-80.15|
+33084|Hollywood|FL|US|26.01|-80.15|
+33093|Margate|FL|US|26.24|-80.21|
+33097|Coconut Creek|FL|US|26.25|-80.18|
+33301|Fort Lauderdale|FL|US|26.12|-80.13|
+33302|Fort Lauderdale|FL|US|26.12|-80.14|
+33303|Fort Lauderdale|FL|US|26.20|-80.10|
+33304|Fort Lauderdale|FL|US|26.14|-80.12|
+33305|Fort Lauderdale|FL|US|26.15|-80.12|
+33306|Fort Lauderdale|FL|US|26.17|-80.11|
+33307|Fort Lauderdale|FL|US|26.12|-80.14|
+33308|Fort Lauderdale|FL|US|26.10|-80.18|
+33309|Fort Lauderdale|FL|US|26.18|-80.17|
+33310|Fort Lauderdale|FL|US|26.14|-80.21|
+33311|Fort Lauderdale|FL|US|26.14|-80.17|
+33312|Fort Lauderdale|FL|US|26.10|-80.18|
+33313|Fort Lauderdale|FL|US|26.15|-80.21|
+33314|Fort Lauderdale|FL|US|26.07|-80.22|
+33315|Fort Lauderdale|FL|US|26.10|-80.15|
+33316|Fort Lauderdale|FL|US|26.10|-80.13|
+33317|Fort Lauderdale|FL|US|26.11|-80.23|
+33318|Fort Lauderdale|FL|US|26.12|-80.25|
+33319|Fort Lauderdale|FL|US|26.18|-80.24|
+33320|Fort Lauderdale|FL|US|26.16|-80.26|
+33321|Fort Lauderdale|FL|US|26.21|-80.27|
+33322|Fort Lauderdale|FL|US|26.15|-80.27|
+33323|Fort Lauderdale|FL|US|26.15|-80.32|
+33324|Fort Lauderdale|FL|US|26.13|-80.26|
+33325|Fort Lauderdale|FL|US|26.11|-80.32|
+33326|Fort Lauderdale|FL|US|26.12|-80.37|
+33327|Fort Lauderdale|FL|US|26.12|-80.42|
+33328|Fort Lauderdale|FL|US|26.07|-80.27|
+33329|Fort Lauderdale|FL|US|26.12|-80.14|
+33330|Fort Lauderdale|FL|US|26.07|-80.33|
+33331|Fort Lauderdale|FL|US|26.05|-80.37|
+33332|Fort Lauderdale|FL|US|26.06|-80.41|
+33334|Fort Lauderdale|FL|US|26.18|-80.13|
+33335|Fort Lauderdale|FL|US|26.09|-80.34|
+33336|Fort Lauderdale|FL|US|26.12|-80.14|
+33337|Fort Lauderdale|FL|US|26.13|-80.26|
+33338|Fort Lauderdale|FL|US|26.12|-80.14|
+33339|Fort Lauderdale|FL|US|26.12|-80.14|
+33340|Fort Lauderdale|FL|US|26.12|-80.14|
+33345|Fort Lauderdale|FL|US|26.17|-80.30|
+33346|Fort Lauderdale|FL|US|26.12|-80.14|
+33348|Fort Lauderdale|FL|US|26.12|-80.14|
+33349|Fort Lauderdale|FL|US|26.12|-80.14|
+33351|Fort Lauderdale|FL|US|26.18|-80.27|
+33355|Fort Lauderdale|FL|US|26.12|-80.14|
+33359|Fort Lauderdale|FL|US|26.12|-80.14|
+33388|Plantation|FL|US|26.13|-80.23|
+33394|Fort Lauderdale|FL|US|26.12|-80.14|
+33441|Deerfield Beach|FL|US|26.31|-80.10|
+33442|Deerfield Beach|FL|US|26.31|-80.14|
+33443|Deerfield Beach|FL|US|26.32|-80.10|
+33973|Lehigh Acres|FL|US|26.60|-81.73|
+32421|Altha|FL|US|30.53|-85.17|
+32424|Blountstown|FL|US|30.44|-85.06|
+32430|Clarksville|FL|US|30.36|-85.19|
+32449|Wewahitchka|FL|US|30.41|-85.20|
+33927|El Jobean|FL|US|26.93|-82.22|
+33938|Murdock|FL|US|26.90|-82.00|
+33946|Placida|FL|US|26.83|-82.26|
+33947|Rotonda West|FL|US|26.88|-82.27|
+33948|Port Charlotte|FL|US|26.98|-82.14|
+33949|Port Charlotte|FL|US|26.99|-82.10|
+33950|Punta Gorda|FL|US|26.92|-82.05|
+33951|Punta Gorda|FL|US|26.97|-81.98|
+33952|Port Charlotte|FL|US|26.99|-82.10|
+33953|Port Charlotte|FL|US|27.00|-82.21|
+33954|Port Charlotte|FL|US|27.02|-82.11|
+33955|Punta Gorda|FL|US|26.82|-81.95|
+33980|Punta Gorda|FL|US|26.93|-82.05|
+33981|Port Charlotte|FL|US|26.94|-82.24|
+33982|Punta Gorda|FL|US|26.97|-81.95|
+33983|Punta Gorda|FL|US|27.01|-82.02|
+34423|Crystal River|FL|US|28.87|-82.57|
+34428|Crystal River|FL|US|28.96|-82.60|
+34429|Crystal River|FL|US|28.85|-82.67|
+34433|Dunnellon|FL|US|28.99|-82.52|
+34434|Dunnellon|FL|US|28.99|-82.42|
+34436|Floral City|FL|US|28.73|-82.31|
+34441|Hernando|FL|US|28.93|-82.37|
+34442|Hernando|FL|US|28.92|-82.39|
+34445|Holder|FL|US|28.97|-82.42|
+34446|Homosassa|FL|US|28.75|-82.51|
+34447|Homosassa Springs|FL|US|28.80|-82.57|
+34448|Homosassa|FL|US|28.79|-82.57|
+34450|Inverness|FL|US|28.83|-82.28|
+34451|Inverness|FL|US|28.84|-82.33|
+34452|Inverness|FL|US|28.84|-82.33|
+34453|Inverness|FL|US|28.87|-82.35|
+34460|Lecanto|FL|US|28.86|-82.51|
+34461|Lecanto|FL|US|28.85|-82.49|
+34464|Beverly Hills|FL|US|28.92|-82.46|
+34465|Beverly Hills|FL|US|28.93|-82.49|
+34487|Homosassa|FL|US|28.78|-82.62|
+32003|Fleming Island|FL|US|30.09|-81.72|
+32006|Fleming Island|FL|US|30.11|-81.72|
+32030|Doctors Inlet|FL|US|30.11|-81.77|
+32043|Green Cove Springs|FL|US|30.00|-81.76|
+32050|Middleburg|FL|US|30.07|-81.86|
+32065|Orange Park|FL|US|30.14|-81.77|
+32067|Orange Park|FL|US|30.17|-81.71|
+32068|Middleburg|FL|US|30.08|-81.86|
+32073|Orange Park|FL|US|30.16|-81.73|
+32079|Penney Farms|FL|US|29.98|-81.80|
+32160|Lake Geneva|FL|US|29.77|-81.99|
+32656|Keystone Heights|FL|US|29.80|-81.99|
+34101|Naples|FL|US|26.14|-81.80|
+34102|Naples|FL|US|26.13|-81.80|
+34103|Naples|FL|US|26.19|-81.80|
+34104|Naples|FL|US|26.15|-81.74|
+34105|Naples|FL|US|26.19|-81.76|
+34106|Naples|FL|US|26.14|-81.80|
+34107|Naples|FL|US|26.14|-81.80|
+34108|Naples|FL|US|26.24|-81.81|
+34109|Naples|FL|US|26.25|-81.76|
+34110|Naples|FL|US|26.28|-81.76|
+34112|Naples|FL|US|26.12|-81.74|
+34113|Naples|FL|US|26.04|-81.72|
+34114|Naples|FL|US|26.01|-81.59|
+34116|Naples|FL|US|26.19|-81.71|
+34117|Naples|FL|US|26.12|-81.52|
+34119|Naples|FL|US|26.27|-81.71|
+34120|Naples|FL|US|26.33|-81.59|
+34137|Copeland|FL|US|25.95|-81.36|
+34138|Chokoloskee|FL|US|25.81|-81.36|
+34139|Everglades City|FL|US|25.86|-81.38|
+34140|Goodland|FL|US|25.92|-81.65|
+34141|Ochopee|FL|US|25.87|-81.16|
+34142|Immokalee|FL|US|26.18|-81.42|
+34143|Immokalee|FL|US|26.46|-81.50|
+34145|Marco Island|FL|US|25.94|-81.70|
+34146|Marco Island|FL|US|25.94|-81.72|
+32024|Lake City|FL|US|30.11|-82.69|
+32025|Lake City|FL|US|30.16|-82.64|
+32038|Fort White|FL|US|29.92|-82.69|
+32055|Lake City|FL|US|30.27|-82.63|
+32056|Lake City|FL|US|30.19|-82.64|
+32061|Lulu|FL|US|30.08|-82.54|
+34265|Arcadia|FL|US|27.19|-81.81|
+34266|Arcadia|FL|US|27.19|-81.87|
+34267|Fort Ogden|FL|US|27.19|-81.81|
+34268|Nocatee|FL|US|27.16|-81.88|
+34269|Arcadia|FL|US|27.07|-81.99|
+32628|Cross City|FL|US|29.64|-83.20|
+32648|Horseshoe Beach|FL|US|29.49|-83.26|
+32680|Old Town|FL|US|29.67|-83.00|
+32692|Suwannee|FL|US|29.33|-83.14|
+32099|Jacksonville|FL|US|30.34|-81.77|
+32201|Jacksonville|FL|US|30.39|-81.68|
+32202|Jacksonville|FL|US|30.33|-81.65|
+32203|Jacksonville|FL|US|30.32|-81.55|
+32204|Jacksonville|FL|US|30.32|-81.69|
+32205|Jacksonville|FL|US|30.32|-81.72|
+32206|Jacksonville|FL|US|30.35|-81.65|
+32207|Jacksonville|FL|US|30.29|-81.63|
+32208|Jacksonville|FL|US|30.39|-81.69|
+32209|Jacksonville|FL|US|30.36|-81.69|
+32210|Jacksonville|FL|US|30.27|-81.75|
+32211|Jacksonville|FL|US|30.35|-81.59|
+32212|Jacksonville|FL|US|30.21|-81.69|
+32214|Jacksonville|FL|US|30.34|-81.68|
+32216|Jacksonville|FL|US|30.28|-81.58|
+32217|Jacksonville|FL|US|30.24|-81.62|
+32218|Jacksonville|FL|US|30.45|-81.66|
+32219|Jacksonville|FL|US|30.40|-81.76|
+32220|Jacksonville|FL|US|30.33|-81.82|
+32221|Jacksonville|FL|US|30.28|-81.82|
+32222|Jacksonville|FL|US|30.23|-81.81|
+32223|Jacksonville|FL|US|30.15|-81.63|
+32224|Jacksonville|FL|US|30.30|-81.44|
+32225|Jacksonville|FL|US|30.35|-81.51|
+32226|Jacksonville|FL|US|30.47|-81.54|
+32227|Jacksonville|FL|US|30.38|-81.42|
+32228|Jacksonville|FL|US|30.38|-81.44|
+32229|Jacksonville|FL|US|30.34|-81.68|
+32231|Jacksonville|FL|US|30.34|-81.68|
+32232|Jacksonville|FL|US|30.34|-81.68|
+32233|Atlantic Beach|FL|US|30.35|-81.42|
+32234|Jacksonville|FL|US|30.28|-81.97|
+32235|Jacksonville|FL|US|30.34|-81.68|
+32236|Jacksonville|FL|US|30.34|-81.68|
+32237|Jacksonville|FL|US|30.34|-81.68|
+32238|Jacksonville|FL|US|30.34|-81.68|
+32239|Jacksonville|FL|US|30.34|-81.68|
+32240|Jacksonville Beach|FL|US|30.29|-81.39|
+32241|Jacksonville|FL|US|30.34|-81.68|
+32244|Jacksonville|FL|US|30.22|-81.76|
+32245|Jacksonville|FL|US|30.34|-81.68|
+32246|Jacksonville|FL|US|30.29|-81.51|
+32247|Jacksonville|FL|US|30.34|-81.68|
+32250|Jacksonville Beach|FL|US|30.28|-81.42|
+32254|Jacksonville|FL|US|30.34|-81.74|
+32255|Jacksonville|FL|US|30.33|-81.66|
+32256|Jacksonville|FL|US|30.22|-81.56|
+32257|Jacksonville|FL|US|30.19|-81.61|
+32258|Jacksonville|FL|US|30.15|-81.57|
+32266|Neptune Beach|FL|US|30.32|-81.41|
+32277|Jacksonville|FL|US|30.37|-81.59|
+32501|Pensacola|FL|US|30.42|-87.22|
+32502|Pensacola|FL|US|30.41|-87.22|
+32503|Pensacola|FL|US|30.46|-87.21|
+32504|Pensacola|FL|US|30.49|-87.19|
+32505|Pensacola|FL|US|30.45|-87.26|
+32506|Pensacola|FL|US|30.41|-87.31|
+32507|Pensacola|FL|US|30.37|-87.31|
+32508|Pensacola|FL|US|30.35|-87.27|
+32509|Pensacola|FL|US|30.46|-87.34|
+32511|Pensacola|FL|US|30.41|-87.29|
+32512|Pensacola|FL|US|30.39|-87.30|
+32513|Pensacola|FL|US|30.56|-87.26|
+32514|Pensacola|FL|US|30.52|-87.22|
+32516|Pensacola|FL|US|30.42|-87.22|
+32520|Pensacola|FL|US|30.41|-87.20|
+32521|Pensacola|FL|US|30.42|-87.22|
+32522|Pensacola|FL|US|30.42|-87.22|
+32523|Pensacola|FL|US|30.42|-87.22|
+32524|Pensacola|FL|US|30.42|-87.22|
+32526|Pensacola|FL|US|30.48|-87.32|
+32533|Cantonment|FL|US|30.61|-87.33|
+32534|Pensacola|FL|US|30.53|-87.28|
+32535|Century|FL|US|30.97|-87.32|
+32559|Pensacola|FL|US|30.36|-87.28|
+32560|Gonzalez|FL|US|30.58|-87.29|
+32568|Mc David|FL|US|30.87|-87.45|
+32577|Molino|FL|US|30.69|-87.39|
+32591|Pensacola|FL|US|30.42|-87.22|
+32110|Bunnell|FL|US|29.46|-81.32|
+32135|Palm Coast|FL|US|29.47|-81.28|
+32136|Flagler Beach|FL|US|29.48|-81.13|
+32137|Palm Coast|FL|US|29.56|-81.22|
+32142|Palm Coast|FL|US|29.47|-81.28|
+32143|Palm Coast|FL|US|29.59|-81.21|
+32164|Palm Coast|FL|US|29.49|-81.20|
+32318|Tallahassee|FL|US|30.44|-84.28|
+32320|Apalachicola|FL|US|29.73|-85.01|
+32322|Carrabelle|FL|US|29.87|-84.64|
+32323|Lanark Village|FL|US|29.88|-84.60|
+32328|Eastpoint|FL|US|29.75|-84.82|
+32329|Apalachicola|FL|US|29.73|-84.99|
+32324|Chattahoochee|FL|US|30.68|-84.83|
+32330|Greensboro|FL|US|30.57|-84.75|
+32332|Gretna|FL|US|30.62|-84.66|
+32333|Havana|FL|US|30.61|-84.41|
+32343|Midway|FL|US|30.48|-84.48|
+32351|Quincy|FL|US|30.59|-84.61|
+32352|Quincy|FL|US|30.65|-84.59|
+32353|Quincy|FL|US|30.55|-84.61|
+32619|Bell|FL|US|29.78|-82.87|
+32693|Trenton|FL|US|29.61|-82.82|
+33471|Moore Haven|FL|US|26.83|-81.22|
+33944|Palmdale|FL|US|26.95|-81.31|
+32456|Port Saint Joe|FL|US|29.81|-85.30|
+32457|Port Saint Joe|FL|US|29.81|-85.30|
+32465|Wewahitchka|FL|US|30.09|-85.20|
+32052|Jasper|FL|US|30.50|-82.93|
+32053|Jennings|FL|US|30.55|-83.14|
+32096|White Springs|FL|US|30.34|-82.78|
+33834|Bowling Green|FL|US|27.60|-81.85|
+33865|Ona|FL|US|27.41|-81.93|
+33873|Wauchula|FL|US|27.55|-81.81|
+33890|Zolfo Springs|FL|US|27.48|-81.74|
+33440|Clewiston|FL|US|26.72|-80.95|
+33930|Felda|FL|US|26.54|-81.44|
+33935|Labelle|FL|US|26.73|-81.43|
+33975|Labelle|FL|US|26.76|-81.44|
+34601|Brooksville|FL|US|28.57|-82.37|
+34602|Brooksville|FL|US|28.51|-82.30|
+34603|Brooksville|FL|US|28.56|-82.42|
+34604|Brooksville|FL|US|28.44|-82.46|
+34605|Brooksville|FL|US|28.51|-82.42|
+34606|Spring Hill|FL|US|28.47|-82.60|
+34607|Spring Hill|FL|US|28.51|-82.63|
+34608|Spring Hill|FL|US|28.48|-82.56|
+34609|Spring Hill|FL|US|28.48|-82.51|
+34611|Spring Hill|FL|US|28.56|-82.42|
+34613|Brooksville|FL|US|28.55|-82.52|
+34614|Brooksville|FL|US|28.66|-82.52|
+34636|Istachatta|FL|US|28.66|-82.27|
+34661|Nobleton|FL|US|28.64|-82.26|
+33825|Avon Park|FL|US|27.60|-81.50|
+33826|Avon Park|FL|US|27.60|-81.51|
+33852|Lake Placid|FL|US|27.29|-81.36|
+33857|Lorida|FL|US|27.41|-81.20|
+33862|Lake Placid|FL|US|27.29|-81.36|
+33870|Sebring|FL|US|27.49|-81.44|
+33871|Sebring|FL|US|27.49|-81.41|
+33872|Sebring|FL|US|27.47|-81.49|
+33875|Sebring|FL|US|27.47|-81.46|
+33876|Sebring|FL|US|27.43|-81.35|
+33960|Venus|FL|US|27.12|-81.39|
+33503|Balm|FL|US|27.76|-82.27|
+33508|Brandon|FL|US|27.93|-82.30|
+33509|Brandon|FL|US|27.94|-82.29|
+33510|Brandon|FL|US|27.96|-82.30|
+33511|Brandon|FL|US|27.91|-82.29|
+33527|Dover|FL|US|27.99|-82.21|
+33530|Durant|FL|US|27.91|-82.18|
+33534|Gibsonton|FL|US|27.84|-82.37|
+33547|Lithia|FL|US|27.83|-82.14|
+33548|Lutz|FL|US|28.14|-82.48|
+33549|Lutz|FL|US|28.14|-82.46|
+33550|Mango|FL|US|27.98|-82.31|
+33556|Odessa|FL|US|28.14|-82.59|
+33558|Lutz|FL|US|28.15|-82.52|
+33563|Plant City|FL|US|28.01|-82.13|
+33564|Plant City|FL|US|28.03|-82.13|
+33565|Plant City|FL|US|28.07|-82.16|
+33566|Plant City|FL|US|28.01|-82.11|
+33567|Plant City|FL|US|27.92|-82.12|
+33568|Riverview|FL|US|27.87|-82.44|
+33569|Riverview|FL|US|27.84|-82.31|
+33570|Ruskin|FL|US|27.70|-82.44|
+33571|Sun City Center|FL|US|27.72|-82.45|
+33572|Apollo Beach|FL|US|27.77|-82.41|
+33573|Sun City Center|FL|US|27.71|-82.35|
+33575|Ruskin|FL|US|27.71|-82.43|
+33579|Riverview|FL|US|27.80|-82.28|
+33583|Seffner|FL|US|27.87|-82.44|
+33584|Seffner|FL|US|27.99|-82.29|
+33586|Sun City|FL|US|27.68|-82.48|
+33587|Sydney|FL|US|27.96|-82.21|
+33592|Thonotosassa|FL|US|28.06|-82.31|
+33594|Valrico|FL|US|27.94|-82.24|
+33595|Valrico|FL|US|27.94|-82.24|
+33596|Valrico|FL|US|27.89|-82.24|
+33598|Wimauma|FL|US|27.70|-82.32|
+33601|Tampa|FL|US|28.00|-82.58|
+33602|Tampa|FL|US|27.96|-82.46|
+33603|Tampa|FL|US|27.98|-82.46|
+33604|Tampa|FL|US|28.02|-82.46|
+33605|Tampa|FL|US|27.97|-82.43|
+33606|Tampa|FL|US|27.95|-82.46|
+33607|Tampa|FL|US|27.96|-82.49|
+33608|Tampa|FL|US|27.84|-82.49|
+33609|Tampa|FL|US|27.94|-82.51|
+33610|Tampa|FL|US|28.00|-82.40|
+33611|Tampa|FL|US|27.89|-82.51|
+33612|Tampa|FL|US|28.05|-82.45|
+33613|Tampa|FL|US|28.08|-82.45|
+33614|Tampa|FL|US|28.01|-82.50|
+33615|Tampa|FL|US|28.01|-82.58|
+33616|Tampa|FL|US|27.87|-82.52|
+33617|Tampa|FL|US|28.04|-82.39|
+33618|Tampa|FL|US|28.08|-82.49|
+33619|Tampa|FL|US|27.94|-82.38|
+33620|Tampa|FL|US|28.06|-82.41|
+33621|Tampa|FL|US|27.85|-82.49|
+33622|Tampa|FL|US|27.95|-82.46|
+33623|Tampa|FL|US|27.95|-82.46|
+33624|Tampa|FL|US|28.08|-82.53|
+33625|Tampa|FL|US|28.07|-82.56|
+33626|Tampa|FL|US|28.05|-82.62|
+33629|Tampa|FL|US|27.92|-82.51|
+33630|Tampa|FL|US|27.87|-82.44|
+33631|Tampa|FL|US|27.87|-82.44|
+33633|Tampa|FL|US|27.87|-82.44|
+33634|Tampa|FL|US|28.01|-82.56|
+33635|Tampa|FL|US|28.03|-82.60|
+33637|Tampa|FL|US|28.03|-82.37|
+33646|Tampa|FL|US|28.09|-82.40|
+33647|Tampa|FL|US|28.11|-82.37|
+33650|Tampa|FL|US|27.87|-82.44|
+33655|Tampa|FL|US|27.95|-82.46|
+33660|Tampa|FL|US|27.87|-82.44|
+33661|Tampa|FL|US|27.87|-82.44|
+33662|Tampa|FL|US|27.87|-82.44|
+33663|Tampa|FL|US|27.87|-82.44|
+33664|Tampa|FL|US|27.87|-82.44|
+33672|Tampa|FL|US|27.95|-82.46|
+33673|Tampa|FL|US|27.87|-82.44|
+33674|Tampa|FL|US|27.87|-82.44|
+33675|Tampa|FL|US|27.87|-82.44|
+33677|Tampa|FL|US|27.87|-82.44|
+33679|Tampa|FL|US|27.87|-82.44|
+33680|Tampa|FL|US|27.87|-82.44|
+33681|Tampa|FL|US|27.87|-82.44|
+33682|Tampa|FL|US|27.87|-82.44|
+33684|Tampa|FL|US|27.87|-82.44|
+33685|Tampa|FL|US|27.87|-82.44|
+33686|Tampa|FL|US|27.87|-82.44|
+33687|Tampa|FL|US|27.87|-82.44|
+33688|Tampa|FL|US|27.87|-82.44|
+33689|Tampa|FL|US|27.95|-82.46|
+33694|Tampa|FL|US|27.87|-82.44|
+32425|Bonifay|FL|US|30.85|-85.69|
+32452|Noma|FL|US|30.98|-85.62|
+32455|Ponce De Leon|FL|US|30.70|-85.95|
+32464|Westville|FL|US|30.87|-85.91|
+32948|Fellsmere|FL|US|27.76|-80.60|
+32957|Roseland|FL|US|27.84|-80.49|
+32958|Sebastian|FL|US|27.79|-80.48|
+32960|Vero Beach|FL|US|27.63|-80.40|
+32961|Vero Beach|FL|US|27.62|-80.42|
+32962|Vero Beach|FL|US|27.59|-80.39|
+32963|Vero Beach|FL|US|27.69|-80.38|
+32964|Vero Beach|FL|US|27.64|-80.40|
+32965|Vero Beach|FL|US|27.64|-80.40|
+32966|Vero Beach|FL|US|27.64|-80.48|
+32967|Vero Beach|FL|US|27.70|-80.44|
+32968|Vero Beach|FL|US|27.60|-80.44|
+32969|Vero Beach|FL|US|27.71|-80.57|
+32970|Wabasso|FL|US|27.75|-80.44|
+32971|Winter Beach|FL|US|27.72|-80.42|
+32978|Sebastian|FL|US|27.71|-80.57|
+32420|Alford|FL|US|30.64|-85.38|
+32423|Bascom|FL|US|30.95|-85.10|
+32426|Campbellton|FL|US|30.96|-85.38|
+32431|Cottondale|FL|US|30.80|-85.38|
+32432|Cypress|FL|US|30.72|-85.08|
+32440|Graceville|FL|US|30.94|-85.51|
+32442|Grand Ridge|FL|US|30.71|-85.02|
+32443|Greenwood|FL|US|30.87|-85.12|
+32445|Malone|FL|US|30.96|-85.16|
+32446|Marianna|FL|US|30.80|-85.23|
+32447|Marianna|FL|US|30.76|-85.20|
+32448|Marianna|FL|US|30.67|-85.21|
+32460|Sneads|FL|US|30.73|-84.93|
+32336|Lamont|FL|US|30.38|-83.81|
+32337|Lloyd|FL|US|30.48|-84.02|
+32344|Monticello|FL|US|30.52|-83.89|
+32345|Monticello|FL|US|30.55|-83.87|
+32361|Wacissa|FL|US|30.36|-83.99|
+32753|Debary|FL|US|28.88|-81.31|
+32013|Day|FL|US|30.19|-83.29|
+32066|Mayo|FL|US|30.04|-83.15|
+32102|Astor|FL|US|29.16|-81.54|
+32158|Lady Lake|FL|US|28.92|-81.92|
+32159|Lady Lake|FL|US|28.93|-81.93|
+32702|Altoona|FL|US|29.02|-81.63|
+32726|Eustis|FL|US|28.86|-81.68|
+32727|Eustis|FL|US|28.86|-81.67|
+32735|Grand Island|FL|US|28.89|-81.74|
+32736|Eustis|FL|US|28.91|-81.52|
+32756|Mount Dora|FL|US|28.81|-81.65|
+32757|Mount Dora|FL|US|28.77|-81.64|
+32767|Paisley|FL|US|29.00|-81.50|
+32776|Sorrento|FL|US|28.80|-81.53|
+32778|Tavares|FL|US|28.80|-81.73|
+32784|Umatilla|FL|US|28.93|-81.68|
+34705|Astatula|FL|US|28.71|-81.72|
+34711|Clermont|FL|US|28.55|-81.76|
+34712|Clermont|FL|US|28.55|-81.77|
+34713|Clermont|FL|US|28.55|-81.77|
+34715|Clermont|FL|US|28.63|-81.73|
+34729|Ferndale|FL|US|28.62|-81.70|
+34731|Fruitland Park|FL|US|28.86|-81.90|
+34736|Groveland|FL|US|28.56|-81.87|
+34737|Howey In The Hills|FL|US|28.70|-81.80|
+34748|Leesburg|FL|US|28.81|-81.89|
+34749|Leesburg|FL|US|28.81|-81.88|
+34753|Mascotte|FL|US|28.58|-81.89|
+34755|Minneola|FL|US|28.57|-81.75|
+34756|Montverde|FL|US|28.60|-81.68|
+34762|Okahumpka|FL|US|28.75|-81.92|
+34788|Leesburg|FL|US|28.89|-81.78|
+34789|Leesburg|FL|US|28.81|-81.88|
+34797|Yalaha|FL|US|28.74|-81.83|
+33901|Fort Myers|FL|US|26.62|-81.87|
+33902|Fort Myers|FL|US|26.62|-81.88|
+33903|North Fort Myers|FL|US|26.69|-81.91|
+33904|Cape Coral|FL|US|26.61|-81.95|
+33905|Fort Myers|FL|US|26.67|-81.76|
+33906|Fort Myers|FL|US|26.55|-81.95|
+33907|Fort Myers|FL|US|26.57|-81.87|
+33908|Fort Myers|FL|US|26.50|-81.93|
+33909|Cape Coral|FL|US|26.69|-81.95|
+33910|Cape Coral|FL|US|26.55|-81.95|
+33911|Fort Myers|FL|US|26.60|-81.88|
+33912|Fort Myers|FL|US|26.50|-81.82|
+33913|Fort Myers|FL|US|26.52|-81.71|
+33914|Cape Coral|FL|US|26.56|-82.02|
+33915|Cape Coral|FL|US|26.66|-81.89|
+33916|Fort Myers|FL|US|26.65|-81.84|
+33917|North Fort Myers|FL|US|26.74|-81.84|
+33918|North Fort Myers|FL|US|26.67|-81.88|
+33919|Fort Myers|FL|US|26.56|-81.90|
+33920|Alva|FL|US|26.71|-81.64|
+33921|Boca Grande|FL|US|26.75|-82.26|
+33922|Bokeelia|FL|US|26.66|-82.14|
+33924|Captiva|FL|US|26.52|-82.18|
+33928|Estero|FL|US|26.44|-81.81|
+33929|Estero|FL|US|26.44|-81.81|
+33931|Fort Myers Beach|FL|US|26.45|-81.95|
+33932|Fort Myers Beach|FL|US|26.55|-81.95|
+33936|Lehigh Acres|FL|US|26.59|-81.66|
+33945|Pineland|FL|US|26.66|-82.14|
+33956|Saint James City|FL|US|26.53|-82.09|
+33957|Sanibel|FL|US|26.45|-82.09|
+33965|Fort Myers|FL|US|26.46|-81.77|
+33966|Fort Myers|FL|US|26.58|-81.83|
+33970|Lehigh Acres|FL|US|26.56|-81.62|
+33971|Lehigh Acres|FL|US|26.64|-81.70|
+33972|Lehigh Acres|FL|US|26.65|-81.62|
+33974|Lehigh Acres|FL|US|26.57|-81.60|
+33976|Lehigh Acres|FL|US|26.60|-81.68|
+33990|Cape Coral|FL|US|26.63|-81.97|
+33991|Cape Coral|FL|US|26.63|-82.02|
+33993|Cape Coral|FL|US|26.68|-82.03|
+33994|Fort Myers|FL|US|26.55|-81.95|
+34133|Bonita Springs|FL|US|26.34|-81.78|
+34134|Bonita Springs|FL|US|26.36|-81.82|
+34135|Bonita Springs|FL|US|26.38|-81.73|
+34136|Bonita Springs|FL|US|26.34|-81.78|
+32301|Tallahassee|FL|US|30.43|-84.26|
+32302|Tallahassee|FL|US|30.44|-84.28|
+32303|Tallahassee|FL|US|30.49|-84.32|
+32304|Tallahassee|FL|US|30.45|-84.32|
+32305|Tallahassee|FL|US|30.33|-84.29|
+32306|Tallahassee|FL|US|30.44|-84.30|
+32307|Tallahassee|FL|US|30.43|-84.29|
+32308|Tallahassee|FL|US|30.48|-84.22|
+32309|Tallahassee|FL|US|30.54|-84.14|
+32310|Tallahassee|FL|US|30.40|-84.33|
+32311|Tallahassee|FL|US|30.42|-84.19|
+32312|Tallahassee|FL|US|30.52|-84.26|
+32313|Tallahassee|FL|US|30.48|-84.35|
+32314|Tallahassee|FL|US|30.48|-84.35|
+32315|Tallahassee|FL|US|30.48|-84.35|
+32316|Tallahassee|FL|US|30.48|-84.35|
+32317|Tallahassee|FL|US|30.47|-84.11|
+32362|Woodville|FL|US|30.32|-84.27|
+32395|Tallahassee|FL|US|30.48|-84.35|
+32399|Tallahassee|FL|US|30.44|-84.28|
+32621|Bronson|FL|US|29.46|-82.64|
+32625|Cedar Key|FL|US|29.17|-83.02|
+32626|Chiefland|FL|US|29.48|-82.88|
+32639|Gulf Hammock|FL|US|29.24|-82.74|
+32644|Chiefland|FL|US|29.46|-82.86|
+32668|Morriston|FL|US|29.28|-82.49|
+32683|Otter Creek|FL|US|29.31|-82.79|
+32696|Williston|FL|US|29.40|-82.49|
+34449|Inglis|FL|US|29.10|-82.66|
+34498|Yankeetown|FL|US|29.03|-82.72|
+32321|Bristol|FL|US|30.42|-84.95|
+32334|Hosford|FL|US|30.36|-84.81|
+32335|Sumatra|FL|US|30.02|-84.98|
+32360|Telogia|FL|US|30.35|-84.82|
+32059|Lee|FL|US|30.40|-83.28|
+32331|Greenville|FL|US|30.45|-83.65|
+32340|Madison|FL|US|30.48|-83.41|
+32341|Madison|FL|US|30.48|-83.39|
+32350|Pinetta|FL|US|30.60|-83.34|
+34201|Bradenton|FL|US|27.40|-82.47|
+34202|Bradenton|FL|US|27.41|-82.39|
+34203|Bradenton|FL|US|27.45|-82.54|
+34204|Bradenton|FL|US|27.43|-82.44|
+34205|Bradenton|FL|US|27.48|-82.58|
+34206|Bradenton|FL|US|27.50|-82.57|
+34207|Bradenton|FL|US|27.44|-82.58|
+34208|Bradenton|FL|US|27.47|-82.51|
+34209|Bradenton|FL|US|27.48|-82.62|
+34210|Bradenton|FL|US|27.45|-82.64|
+34211|Bradenton|FL|US|27.45|-82.38|
+34212|Bradenton|FL|US|27.50|-82.41|
+34215|Cortez|FL|US|27.47|-82.68|
+34216|Anna Maria|FL|US|27.53|-82.73|
+34217|Bradenton Beach|FL|US|27.49|-82.71|
+34218|Holmes Beach|FL|US|27.50|-82.71|
+34219|Parrish|FL|US|27.56|-82.40|
+34220|Palmetto|FL|US|27.52|-82.57|
+34221|Palmetto|FL|US|27.54|-82.56|
+34222|Ellenton|FL|US|27.54|-82.50|
+34228|Longboat Key|FL|US|27.41|-82.66|
+34243|Sarasota|FL|US|27.41|-82.53|
+34250|Terra Ceia|FL|US|27.57|-82.58|
+34251|Myakka City|FL|US|27.36|-82.18|
+34260|Manasota|FL|US|27.43|-82.44|
+34264|Oneco|FL|US|27.45|-82.55|
+34270|Tallevast|FL|US|27.41|-82.54|
+34280|Bradenton|FL|US|27.43|-82.44|
+34281|Bradenton|FL|US|27.43|-82.44|
+34282|Bradenton|FL|US|27.43|-82.44|
+32111|Candler|FL|US|29.06|-81.97|
+32113|Citra|FL|US|29.39|-82.11|
+32133|Eastlake Weir|FL|US|29.01|-81.91|
+32134|Fort Mc Coy|FL|US|29.39|-81.86|
+32179|Ocklawaha|FL|US|29.06|-81.89|
+32182|Orange Springs|FL|US|29.49|-81.96|
+32183|Ocklawaha|FL|US|29.06|-81.91|
+32192|Sparr|FL|US|29.33|-82.10|
+32195|Weirsdale|FL|US|28.98|-81.89|
+32617|Anthony|FL|US|29.30|-82.13|
+32634|Fairfield|FL|US|29.35|-82.28|
+32663|Lowell|FL|US|29.34|-82.21|
+32664|Mc Intosh|FL|US|29.44|-82.23|
+32681|Orange Lake|FL|US|29.42|-82.22|
+32686|Reddick|FL|US|29.38|-82.24|
+34420|Belleview|FL|US|29.05|-82.04|
+34421|Belleview|FL|US|29.24|-82.09|
+34430|Dunnellon|FL|US|29.05|-82.46|
+34431|Dunnellon|FL|US|29.14|-82.53|
+34432|Dunnellon|FL|US|29.10|-82.34|
+34470|Ocala|FL|US|29.20|-82.09|
+34471|Ocala|FL|US|29.16|-82.13|
+34472|Ocala|FL|US|29.13|-82.01|
+34473|Ocala|FL|US|29.01|-82.18|
+34474|Ocala|FL|US|29.16|-82.21|
+34475|Ocala|FL|US|29.26|-82.16|
+34476|Ocala|FL|US|29.12|-82.24|
+34477|Ocala|FL|US|29.19|-82.14|
+34478|Ocala|FL|US|29.19|-82.11|
+34479|Ocala|FL|US|29.25|-82.11|
+34480|Ocala|FL|US|29.11|-82.10|
+34481|Ocala|FL|US|29.13|-82.30|
+34482|Ocala|FL|US|29.26|-82.22|
+34483|Ocala|FL|US|29.24|-82.09|
+34488|Silver Springs|FL|US|29.26|-81.95|
+34489|Silver Springs|FL|US|29.22|-82.10|
+34491|Summerfield|FL|US|29.01|-82.03|
+34492|Summerfield|FL|US|29.00|-82.02|
+33455|Hobe Sound|FL|US|27.08|-80.15|
+33475|Hobe Sound|FL|US|27.06|-80.14|
+34956|Indiantown|FL|US|27.06|-80.48|
+34957|Jensen Beach|FL|US|27.24|-80.23|
+34958|Jensen Beach|FL|US|27.24|-80.22|
+34990|Palm City|FL|US|27.17|-80.29|
+34991|Palm City|FL|US|27.17|-80.27|
+34992|Port Salerno|FL|US|27.14|-80.20|
+34994|Stuart|FL|US|27.20|-80.25|
+34995|Stuart|FL|US|27.18|-80.24|
+34996|Stuart|FL|US|27.19|-80.22|
+34997|Stuart|FL|US|27.14|-80.21|
+33002|Hialeah|FL|US|25.86|-80.28|
+33010|Hialeah|FL|US|25.83|-80.28|
+33011|Hialeah|FL|US|25.86|-80.28|
+33012|Hialeah|FL|US|25.87|-80.31|
+33013|Hialeah|FL|US|25.86|-80.27|
+33014|Hialeah|FL|US|25.90|-80.31|
+33015|Hialeah|FL|US|25.94|-80.32|
+33016|Hialeah|FL|US|25.88|-80.34|
+33017|Hialeah|FL|US|25.86|-80.28|
+33018|Hialeah|FL|US|25.91|-80.39|
+33030|Homestead|FL|US|25.48|-80.48|
+33031|Homestead|FL|US|25.53|-80.51|
+33032|Homestead|FL|US|25.53|-80.39|
+33033|Homestead|FL|US|25.49|-80.44|
+33034|Homestead|FL|US|25.28|-80.62|
+33035|Homestead|FL|US|25.46|-80.46|
+33039|Homestead|FL|US|25.50|-80.40|
+33054|Opa Locka|FL|US|25.91|-80.25|
+33055|Opa Locka|FL|US|25.95|-80.28|
+33056|Miami Gardens|FL|US|25.94|-80.25|
+33090|Homestead|FL|US|25.56|-80.46|
+33092|Homestead|FL|US|25.56|-80.46|
+33101|Miami|FL|US|25.78|-80.20|
+33102|Miami|FL|US|25.77|-80.19|
+33106|Miami|FL|US|25.85|-80.30|
+33109|Miami Beach|FL|US|25.76|-80.14|
+33111|Miami|FL|US|25.77|-80.19|
+33114|Coral Gables|FL|US|25.72|-80.27|
+33116|Miami|FL|US|25.77|-80.19|
+33119|Miami Beach|FL|US|25.78|-80.13|
+33122|Miami|FL|US|25.80|-80.28|
+33124|Miami|FL|US|25.77|-80.19|
+33125|Miami|FL|US|25.78|-80.23|
+33126|Miami|FL|US|25.78|-80.29|
+33127|Miami|FL|US|25.81|-80.21|
+33128|Miami|FL|US|25.78|-80.21|
+33129|Miami|FL|US|25.76|-80.20|
+33130|Miami|FL|US|25.77|-80.21|
+33131|Miami|FL|US|25.76|-80.19|
+33132|Miami|FL|US|25.79|-80.18|
+33133|Miami|FL|US|25.74|-80.22|
+33134|Miami|FL|US|25.77|-80.27|
+33135|Miami|FL|US|25.77|-80.23|
+33136|Miami|FL|US|25.79|-80.20|
+33137|Miami|FL|US|25.82|-80.19|
+33138|Miami|FL|US|25.85|-80.18|
+33139|Miami Beach|FL|US|25.79|-80.16|
+33140|Miami Beach|FL|US|25.82|-80.13|
+33141|Miami Beach|FL|US|25.85|-80.14|
+33142|Miami|FL|US|25.81|-80.23|
+33143|Miami|FL|US|25.70|-80.30|
+33144|Miami|FL|US|25.76|-80.31|
+33145|Miami|FL|US|25.75|-80.23|
+33146|Miami|FL|US|25.72|-80.27|
+33147|Miami|FL|US|25.85|-80.24|
+33149|Key Biscayne|FL|US|25.69|-80.16|
+33150|Miami|FL|US|25.85|-80.21|
+33151|Miami|FL|US|25.83|-80.21|
+33152|Miami|FL|US|25.80|-80.31|
+33153|Miami|FL|US|25.87|-80.19|
+33154|Miami Beach|FL|US|25.79|-80.13|
+33155|Miami|FL|US|25.74|-80.31|
+33156|Miami|FL|US|25.67|-80.30|
+33157|Miami|FL|US|25.61|-80.34|
+33158|Miami|FL|US|25.64|-80.32|
+33160|North Miami Beach|FL|US|25.94|-80.14|
+33161|Miami|FL|US|25.89|-80.18|
+33162|Miami|FL|US|25.93|-80.18|
+33163|Miami|FL|US|25.95|-80.21|
+33164|Miami|FL|US|25.77|-80.19|
+33165|Miami|FL|US|25.73|-80.36|
+33166|Miami|FL|US|25.83|-80.29|
+33167|Miami|FL|US|25.89|-80.23|
+33168|Miami|FL|US|25.89|-80.21|
+33169|Miami|FL|US|25.94|-80.21|
+33170|Miami|FL|US|25.56|-80.46|
+33172|Miami|FL|US|25.77|-80.36|
+33173|Miami|FL|US|25.70|-80.36|
+33174|Miami|FL|US|25.76|-80.36|
+33175|Miami|FL|US|25.73|-80.41|
+33176|Miami|FL|US|25.66|-80.36|
+33177|Miami|FL|US|25.60|-80.40|
+33178|Miami|FL|US|25.81|-80.35|
+33179|Miami|FL|US|25.96|-80.18|
+33180|Miami|FL|US|25.96|-80.14|
+33181|Miami|FL|US|25.90|-80.16|
+33182|Miami|FL|US|25.79|-80.42|
+33183|Miami|FL|US|25.70|-80.41|
+33184|Miami|FL|US|25.76|-80.40|
+33185|Miami|FL|US|25.73|-80.45|
+33186|Miami|FL|US|25.67|-80.41|
+33187|Miami|FL|US|25.60|-80.51|
+33188|Miami|FL|US|25.77|-80.19|
+33189|Miami|FL|US|25.57|-80.34|
+33190|Miami|FL|US|25.56|-80.35|
+33191|Miami|FL|US|25.77|-80.19|
+33192|Miami|FL|US|25.77|-80.19|
+33193|Miami|FL|US|25.70|-80.44|
+33194|Miami|FL|US|25.56|-80.46|
+33195|Miami|FL|US|25.77|-80.19|
+33196|Miami|FL|US|25.66|-80.44|
+33197|Miami|FL|US|25.77|-80.19|
+33198|Miami|FL|US|25.77|-80.19|
+33199|Miami|FL|US|25.77|-80.19|
+33206|Miami|FL|US|25.77|-80.19|
+33222|Miami|FL|US|25.76|-80.37|
+33231|Miami|FL|US|25.77|-80.19|
+33233|Miami|FL|US|25.77|-80.19|
+33234|Miami|FL|US|25.77|-80.19|
+33238|Miami|FL|US|25.77|-80.19|
+33239|Miami Beach|FL|US|25.79|-80.13|
+33242|Miami|FL|US|25.77|-80.19|
+33243|Miami|FL|US|25.77|-80.19|
+33245|Miami|FL|US|25.77|-80.19|
+33247|Miami|FL|US|25.77|-80.19|
+33255|Miami|FL|US|25.77|-80.19|
+33256|Miami|FL|US|25.77|-80.19|
+33257|Miami|FL|US|25.77|-80.19|
+33261|Miami|FL|US|25.77|-80.19|
+33265|Miami|FL|US|25.77|-80.19|
+33266|Miami|FL|US|25.77|-80.19|
+33269|Miami|FL|US|25.77|-80.19|
+33280|Miami|FL|US|25.77|-80.19|
+33283|Miami|FL|US|25.77|-80.19|
+33296|Miami|FL|US|25.77|-80.19|
+33299|Miami|FL|US|25.77|-80.19|
+33001|Long Key|FL|US|24.83|-80.80|
+33036|Islamorada|FL|US|24.92|-80.63|
+33037|Key Largo|FL|US|25.09|-80.45|
+33040|Key West|FL|US|24.56|-81.78|
+33041|Key West|FL|US|24.56|-81.78|
+33042|Summerland Key|FL|US|24.67|-81.51|
+33043|Big Pine Key|FL|US|24.68|-81.36|
+33045|Key West|FL|US|24.56|-81.78|
+33050|Marathon|FL|US|24.73|-81.04|
+33051|Key Colony Beach|FL|US|24.72|-81.02|
+33052|Marathon Shores|FL|US|24.72|-81.06|
+33070|Tavernier|FL|US|25.01|-80.52|
+32009|Bryceville|FL|US|30.42|-81.97|
+32011|Callahan|FL|US|30.55|-81.81|
+32034|Fernandina Beach|FL|US|30.67|-81.46|
+32035|Fernandina Beach|FL|US|30.67|-81.46|
+32041|Yulee|FL|US|30.62|-81.59|
+32046|Hilliard|FL|US|30.69|-81.93|
+32097|Yulee|FL|US|30.62|-81.59|
+32531|Baker|FL|US|30.83|-86.68|
+32536|Crestview|FL|US|30.76|-86.59|
+32537|Milligan|FL|US|30.74|-86.66|
+32539|Crestview|FL|US|30.78|-86.48|
+32540|Destin|FL|US|30.39|-86.50|
+32541|Destin|FL|US|30.39|-86.47|
+32542|Eglin Afb|FL|US|30.54|-86.61|
+32544|Hurlburt Field|FL|US|30.42|-86.70|
+32547|Fort Walton Beach|FL|US|30.45|-86.63|
+32548|Fort Walton Beach|FL|US|30.42|-86.63|
+32549|Fort Walton Beach|FL|US|30.42|-86.62|
+32564|Holt|FL|US|30.74|-86.72|
+32567|Laurel Hill|FL|US|30.95|-86.40|
+32569|Mary Esther|FL|US|30.41|-86.74|
+32578|Niceville|FL|US|30.52|-86.48|
+32579|Shalimar|FL|US|30.45|-86.57|
+32580|Valparaiso|FL|US|30.51|-86.50|
+32588|Niceville|FL|US|30.66|-86.59|
+34972|Okeechobee|FL|US|27.42|-80.95|
+34973|Okeechobee|FL|US|27.24|-80.83|
+34974|Okeechobee|FL|US|27.20|-80.84|
+32703|Apopka|FL|US|28.64|-81.49|
+32704|Apopka|FL|US|28.68|-81.51|
+32709|Christmas|FL|US|28.55|-81.01|
+32710|Clarcona|FL|US|28.61|-81.50|
+32712|Apopka|FL|US|28.71|-81.51|
+32751|Maitland|FL|US|28.63|-81.36|
+32768|Plymouth|FL|US|28.70|-81.57|
+32777|Tangerine|FL|US|28.77|-81.63|
+32789|Winter Park|FL|US|28.60|-81.35|
+32790|Winter Park|FL|US|28.57|-81.26|
+32792|Winter Park|FL|US|28.60|-81.30|
+32793|Winter Park|FL|US|28.57|-81.26|
+32794|Maitland|FL|US|28.63|-81.36|
+32798|Zellwood|FL|US|28.72|-81.58|
+32801|Orlando|FL|US|28.54|-81.37|
+32802|Orlando|FL|US|28.54|-81.38|
+32803|Orlando|FL|US|28.56|-81.35|
+32804|Orlando|FL|US|28.58|-81.40|
+32805|Orlando|FL|US|28.53|-81.40|
+32806|Orlando|FL|US|28.51|-81.36|
+32807|Orlando|FL|US|28.55|-81.31|
+32808|Orlando|FL|US|28.58|-81.44|
+32809|Orlando|FL|US|28.46|-81.39|
+32810|Orlando|FL|US|28.62|-81.43|
+32811|Orlando|FL|US|28.52|-81.45|
+32812|Orlando|FL|US|28.50|-81.33|
+32814|Orlando|FL|US|28.57|-81.33|
+32816|Orlando|FL|US|28.57|-81.26|
+32817|Orlando|FL|US|28.59|-81.23|
+32818|Orlando|FL|US|28.58|-81.48|
+32819|Orlando|FL|US|28.45|-81.47|
+32820|Orlando|FL|US|28.57|-81.12|
+32821|Orlando|FL|US|28.40|-81.47|
+32822|Orlando|FL|US|28.49|-81.29|
+32824|Orlando|FL|US|28.39|-81.36|
+32825|Orlando|FL|US|28.55|-81.26|
+32826|Orlando|FL|US|28.58|-81.19|
+32827|Orlando|FL|US|28.43|-81.34|
+32828|Orlando|FL|US|28.55|-81.18|
+32829|Orlando|FL|US|28.47|-81.24|
+32830|Orlando|FL|US|28.38|-81.57|
+32831|Orlando|FL|US|28.47|-81.15|
+32832|Orlando|FL|US|28.38|-81.19|
+32833|Orlando|FL|US|28.51|-81.07|
+32834|Orlando|FL|US|28.57|-81.26|
+32835|Orlando|FL|US|28.53|-81.48|
+32836|Orlando|FL|US|28.41|-81.53|
+32837|Orlando|FL|US|28.39|-81.42|
+32839|Orlando|FL|US|28.49|-81.41|
+32853|Orlando|FL|US|28.57|-81.26|
+32854|Orlando|FL|US|28.57|-81.26|
+32855|Orlando|FL|US|28.54|-81.38|
+32856|Orlando|FL|US|28.55|-81.42|
+32857|Orlando|FL|US|28.57|-81.26|
+32858|Orlando|FL|US|28.57|-81.26|
+32859|Orlando|FL|US|28.44|-81.40|
+32860|Orlando|FL|US|28.57|-81.26|
+32861|Orlando|FL|US|28.57|-81.26|
+32862|Orlando|FL|US|28.54|-81.38|
+32867|Orlando|FL|US|28.57|-81.26|
+32868|Orlando|FL|US|28.57|-81.26|
+32869|Orlando|FL|US|28.57|-81.26|
+32872|Orlando|FL|US|28.54|-81.38|
+32877|Orlando|FL|US|28.57|-81.26|
+32878|Orlando|FL|US|28.57|-81.26|
+32885|Orlando|FL|US|28.55|-81.38|
+32886|Orlando|FL|US|28.54|-81.38|
+32887|Orlando|FL|US|28.57|-81.26|
+32891|Orlando|FL|US|28.57|-81.26|
+32896|Orlando|FL|US|28.54|-81.38|
+32897|Orlando|FL|US|28.54|-81.38|
+34734|Gotha|FL|US|28.54|-81.52|
+34740|Killarney|FL|US|28.55|-81.65|
+34760|Oakland|FL|US|28.55|-81.63|
+34761|Ocoee|FL|US|28.58|-81.53|
+34777|Winter Garden|FL|US|28.54|-81.61|
+34778|Winter Garden|FL|US|28.57|-81.59|
+34786|Windermere|FL|US|28.50|-81.54|
+34787|Winter Garden|FL|US|28.54|-81.59|
+33848|Intercession City|FL|US|28.28|-81.51|
+34739|Kenansville|FL|US|27.88|-81.05|
+34741|Kissimmee|FL|US|28.31|-81.42|
+34742|Kissimmee|FL|US|28.30|-81.42|
+34743|Kissimmee|FL|US|28.33|-81.35|
+34744|Kissimmee|FL|US|28.31|-81.37|
+34745|Kissimmee|FL|US|28.30|-81.42|
+34746|Kissimmee|FL|US|28.27|-81.47|
+34747|Kissimmee|FL|US|28.30|-81.59|
+34758|Kissimmee|FL|US|28.20|-81.49|
+34769|Saint Cloud|FL|US|28.25|-81.29|
+34770|Saint Cloud|FL|US|28.25|-81.28|
+34771|Saint Cloud|FL|US|28.27|-81.20|
+34772|Saint Cloud|FL|US|28.19|-81.26|
+34773|Saint Cloud|FL|US|28.13|-81.02|
+33401|West Palm Beach|FL|US|26.72|-80.07|
+33402|West Palm Beach|FL|US|26.72|-80.05|
+33403|West Palm Beach|FL|US|26.80|-80.08|
+33404|West Palm Beach|FL|US|26.78|-80.06|
+33405|West Palm Beach|FL|US|26.67|-80.06|
+33406|West Palm Beach|FL|US|26.64|-80.08|
+33407|West Palm Beach|FL|US|26.75|-80.07|
+33408|North Palm Beach|FL|US|26.83|-80.06|
+33409|West Palm Beach|FL|US|26.72|-80.10|
+33410|Palm Beach Gardens|FL|US|26.82|-80.14|
+33411|West Palm Beach|FL|US|26.66|-80.17|
+33412|West Palm Beach|FL|US|26.81|-80.25|
+33413|West Palm Beach|FL|US|26.66|-80.16|
+33414|Wellington|FL|US|26.66|-80.24|
+33415|West Palm Beach|FL|US|26.66|-80.13|
+33416|West Palm Beach|FL|US|26.67|-80.09|
+33417|West Palm Beach|FL|US|26.72|-80.12|
+33418|Palm Beach Gardens|FL|US|26.82|-80.14|
+33419|West Palm Beach|FL|US|26.72|-80.05|
+33420|West Palm Beach|FL|US|26.72|-80.05|
+33421|Royal Palm Beach|FL|US|26.71|-80.23|
+33422|West Palm Beach|FL|US|26.72|-80.05|
+33424|Boynton Beach|FL|US|26.53|-80.07|
+33425|Boynton Beach|FL|US|26.53|-80.07|
+33426|Boynton Beach|FL|US|26.52|-80.08|
+33427|Boca Raton|FL|US|26.38|-80.11|
+33428|Boca Raton|FL|US|26.34|-80.21|
+33429|Boca Raton|FL|US|26.36|-80.08|
+33430|Belle Glade|FL|US|26.68|-80.67|
+33431|Boca Raton|FL|US|26.38|-80.10|
+33432|Boca Raton|FL|US|26.35|-80.08|
+33433|Boca Raton|FL|US|26.35|-80.16|
+33434|Boca Raton|FL|US|26.38|-80.17|
+33435|Boynton Beach|FL|US|26.53|-80.06|
+33436|Boynton Beach|FL|US|26.54|-80.11|
+33437|Boynton Beach|FL|US|26.53|-80.14|
+33438|Canal Point|FL|US|26.86|-80.63|
+33444|Delray Beach|FL|US|26.46|-80.08|
+33445|Delray Beach|FL|US|26.46|-80.11|
+33446|Delray Beach|FL|US|26.45|-80.16|
+33448|Delray Beach|FL|US|26.46|-80.07|
+33449|Lake Worth|FL|US|26.60|-80.21|
+33454|Greenacres|FL|US|26.62|-80.13|
+33458|Jupiter|FL|US|26.93|-80.12|
+33459|Lake Harbor|FL|US|26.69|-80.81|
+33460|Lake Worth|FL|US|26.62|-80.06|
+33461|Lake Worth|FL|US|26.62|-80.09|
+33462|Lake Worth|FL|US|26.57|-80.08|
+33463|Lake Worth|FL|US|26.60|-80.13|
+33464|Boca Raton|FL|US|26.36|-80.08|
+33465|Lake Worth|FL|US|26.63|-80.13|
+33466|Lake Worth|FL|US|26.62|-80.07|
+33467|Lake Worth|FL|US|26.61|-80.17|
+33468|Jupiter|FL|US|26.93|-80.09|
+33469|Jupiter|FL|US|26.98|-80.11|
+33470|Loxahatchee|FL|US|26.74|-80.28|
+33472|Boynton Beach|FL|US|26.54|-80.19|
+33473|Boynton Beach|FL|US|26.51|-80.19|
+33474|Boynton Beach|FL|US|26.53|-80.07|
+33476|Pahokee|FL|US|26.81|-80.66|
+33477|Jupiter|FL|US|26.92|-80.08|
+33478|Jupiter|FL|US|26.92|-80.21|
+33480|Palm Beach|FL|US|26.72|-80.04|
+33481|Boca Raton|FL|US|26.36|-80.08|
+33482|Delray Beach|FL|US|26.46|-80.07|
+33483|Delray Beach|FL|US|26.45|-80.07|
+33484|Delray Beach|FL|US|26.45|-80.13|
+33486|Boca Raton|FL|US|26.35|-80.11|
+33487|Boca Raton|FL|US|26.41|-80.09|
+33488|Boca Raton|FL|US|26.36|-80.08|
+33493|South Bay|FL|US|26.67|-80.73|
+33496|Boca Raton|FL|US|26.40|-80.18|
+33497|Boca Raton|FL|US|26.36|-80.08|
+33498|Boca Raton|FL|US|26.39|-80.22|
+33499|Boca Raton|FL|US|26.36|-80.08|
+33523|Dade City|FL|US|28.42|-82.22|
+33524|Crystal Springs|FL|US|28.18|-82.15|
+33525|Dade City|FL|US|28.33|-82.24|
+33526|Dade City|FL|US|28.31|-82.25|
+33537|Lacoochee|FL|US|28.47|-82.17|
+33539|Zephyrhills|FL|US|28.21|-82.17|
+33540|Zephyrhills|FL|US|28.22|-82.15|
+33541|Zephyrhills|FL|US|28.23|-82.21|
+33542|Zephyrhills|FL|US|28.23|-82.18|
+33543|Wesley Chapel|FL|US|28.24|-82.33|
+33544|Wesley Chapel|FL|US|28.24|-82.33|
+33545|Wesley Chapel|FL|US|28.27|-82.29|
+33559|Lutz|FL|US|28.18|-82.42|
+33574|Saint Leo|FL|US|28.33|-82.27|
+33576|San Antonio|FL|US|28.34|-82.29|
+33578|Riverview|FL|US|27.86|-82.35|
+33593|Trilby|FL|US|28.46|-82.19|
+34610|Spring Hill|FL|US|28.41|-82.54|
+34637|Land O Lakes|FL|US|28.28|-82.46|
+34638|Land O Lakes|FL|US|28.25|-82.50|
+34639|Land O Lakes|FL|US|28.23|-82.45|
+34652|New Port Richey|FL|US|28.23|-82.73|
+34653|New Port Richey|FL|US|28.24|-82.70|
+34654|New Port Richey|FL|US|28.30|-82.63|
+34655|New Port Richey|FL|US|28.21|-82.68|
+34656|New Port Richey|FL|US|28.24|-82.72|
+34667|Hudson|FL|US|28.36|-82.68|
+34668|Port Richey|FL|US|28.30|-82.69|
+34669|Hudson|FL|US|28.35|-82.63|
+34673|Port Richey|FL|US|28.27|-82.72|
+34674|Hudson|FL|US|28.36|-82.69|
+34679|Aripeka|FL|US|28.43|-82.66|
+34680|Elfers|FL|US|28.22|-82.72|
+34690|Holiday|FL|US|28.19|-82.73|
+34691|Holiday|FL|US|28.19|-82.76|
+34692|Holiday|FL|US|28.19|-82.73|
+33701|Saint Petersburg|FL|US|27.77|-82.64|
+33702|Saint Petersburg|FL|US|27.84|-82.64|
+33703|Saint Petersburg|FL|US|27.82|-82.63|
+33704|Saint Petersburg|FL|US|27.80|-82.64|
+33705|Saint Petersburg|FL|US|27.74|-82.64|
+33706|Saint Petersburg|FL|US|27.75|-82.75|
+33707|Saint Petersburg|FL|US|27.75|-82.72|
+33708|Saint Petersburg|FL|US|27.81|-82.80|
+33709|Saint Petersburg|FL|US|27.82|-82.73|
+33710|Saint Petersburg|FL|US|27.79|-82.72|
+33711|Saint Petersburg|FL|US|27.75|-82.69|
+33712|Saint Petersburg|FL|US|27.74|-82.67|
+33713|Saint Petersburg|FL|US|27.79|-82.68|
+33714|Saint Petersburg|FL|US|27.82|-82.68|
+33715|Saint Petersburg|FL|US|27.67|-82.71|
+33716|Saint Petersburg|FL|US|27.87|-82.64|
+33729|Saint Petersburg|FL|US|27.88|-82.66|
+33730|Saint Petersburg|FL|US|27.77|-82.68|
+33731|Saint Petersburg|FL|US|27.89|-82.72|
+33732|Saint Petersburg|FL|US|27.89|-82.72|
+33733|Saint Petersburg|FL|US|27.77|-82.68|
+33734|Saint Petersburg|FL|US|27.89|-82.72|
+33736|Saint Petersburg|FL|US|27.89|-82.72|
+33737|Saint Petersburg|FL|US|27.89|-82.72|
+33738|Saint Petersburg|FL|US|27.89|-82.72|
+33740|Saint Petersburg|FL|US|27.89|-82.72|
+33741|Saint Petersburg|FL|US|27.89|-82.72|
+33742|Saint Petersburg|FL|US|27.89|-82.72|
+33743|Saint Petersburg|FL|US|27.89|-82.72|
+33744|Bay Pines|FL|US|27.81|-82.78|
+33747|Saint Petersburg|FL|US|27.89|-82.72|
+33755|Clearwater|FL|US|27.98|-82.78|
+33756|Clearwater|FL|US|27.95|-82.79|
+33757|Clearwater|FL|US|27.89|-82.72|
+33758|Clearwater|FL|US|27.89|-82.72|
+33759|Clearwater|FL|US|27.98|-82.70|
+33760|Clearwater|FL|US|27.90|-82.72|
+33761|Clearwater|FL|US|28.03|-82.72|
+33762|Clearwater|FL|US|27.89|-82.67|
+33763|Clearwater|FL|US|28.02|-82.75|
+33764|Clearwater|FL|US|27.92|-82.73|
+33765|Clearwater|FL|US|27.99|-82.74|
+33766|Clearwater|FL|US|27.89|-82.72|
+33767|Clearwater Beach|FL|US|27.96|-82.83|
+33769|Clearwater|FL|US|27.89|-82.72|
+33770|Largo|FL|US|27.92|-82.80|
+33771|Largo|FL|US|27.91|-82.76|
+33772|Seminole|FL|US|27.85|-82.80|
+33773|Largo|FL|US|27.88|-82.75|
+33774|Largo|FL|US|27.88|-82.83|
+33775|Seminole|FL|US|27.84|-82.79|
+33776|Seminole|FL|US|27.85|-82.83|
+33777|Seminole|FL|US|27.87|-82.73|
+33778|Largo|FL|US|27.88|-82.80|
+33779|Largo|FL|US|27.84|-82.77|
+33780|Pinellas Park|FL|US|27.89|-82.72|
+33781|Pinellas Park|FL|US|27.84|-82.72|
+33782|Pinellas Park|FL|US|27.87|-82.71|
+33784|Saint Petersburg|FL|US|27.89|-82.72|
+33785|Indian Rocks Beach|FL|US|27.89|-82.84|
+33786|Belleair Beach|FL|US|27.92|-82.84|
+34660|Ozona|FL|US|28.07|-82.78|
+34677|Oldsmar|FL|US|28.05|-82.68|
+34681|Crystal Beach|FL|US|28.09|-82.78|
+34682|Palm Harbor|FL|US|28.08|-82.76|
+34683|Palm Harbor|FL|US|28.07|-82.76|
+34684|Palm Harbor|FL|US|28.08|-82.73|
+34685|Palm Harbor|FL|US|28.10|-82.70|
+34688|Tarpon Springs|FL|US|28.15|-82.68|
+34689|Tarpon Springs|FL|US|28.14|-82.74|
+34695|Safety Harbor|FL|US|28.01|-82.70|
+34697|Dunedin|FL|US|27.89|-82.72|
+34698|Dunedin|FL|US|28.03|-82.78|
+33801|Lakeland|FL|US|28.04|-81.94|
+33802|Lakeland|FL|US|28.02|-81.99|
+33803|Lakeland|FL|US|28.01|-81.95|
+33804|Lakeland|FL|US|28.04|-81.95|
+33805|Lakeland|FL|US|28.07|-81.96|
+33806|Lakeland|FL|US|28.04|-81.95|
+33807|Lakeland|FL|US|28.04|-81.95|
+33809|Lakeland|FL|US|28.18|-81.96|
+33810|Lakeland|FL|US|28.15|-82.04|
+33811|Lakeland|FL|US|27.99|-82.01|
+33812|Lakeland|FL|US|27.97|-81.89|
+33813|Lakeland|FL|US|27.96|-81.94|
+33815|Lakeland|FL|US|28.05|-82.01|
+33820|Alturas|FL|US|28.00|-81.62|
+33823|Auburndale|FL|US|28.07|-81.81|
+33827|Babson Park|FL|US|27.82|-81.51|
+33830|Bartow|FL|US|27.90|-81.81|
+33831|Bartow|FL|US|27.90|-81.84|
+33835|Bradley|FL|US|27.70|-81.95|
+33836|Davenport|FL|US|28.17|-81.63|
+33837|Davenport|FL|US|28.20|-81.61|
+33838|Dundee|FL|US|28.02|-81.62|
+33839|Eagle Lake|FL|US|27.98|-81.76|
+33840|Eaton Park|FL|US|28.01|-81.91|
+33841|Fort Meade|FL|US|27.75|-81.78|
+33843|Frostproof|FL|US|27.72|-81.51|
+33844|Haines City|FL|US|28.11|-81.62|
+33845|Haines City|FL|US|28.00|-81.62|
+33846|Highland City|FL|US|27.96|-81.87|
+33847|Homeland|FL|US|27.82|-81.82|
+33849|Kathleen|FL|US|28.20|-82.04|
+33850|Lake Alfred|FL|US|28.09|-81.73|
+33851|Lake Hamilton|FL|US|28.04|-81.63|
+33853|Lake Wales|FL|US|27.90|-81.58|
+33854|Lakeshore|FL|US|27.97|-81.70|
+33855|Indian Lake Estates|FL|US|27.80|-81.36|
+33856|Nalcrest|FL|US|27.86|-81.43|
+33858|Loughman|FL|US|28.24|-81.57|
+33859|Lake Wales|FL|US|27.88|-81.62|
+33860|Mulberry|FL|US|27.90|-82.00|
+33863|Nichols|FL|US|27.89|-82.03|
+33867|River Ranch|FL|US|27.77|-81.20|
+33868|Polk City|FL|US|28.20|-81.81|
+33877|Waverly|FL|US|27.98|-81.61|
+33880|Winter Haven|FL|US|27.99|-81.76|
+33881|Winter Haven|FL|US|28.05|-81.73|
+33882|Winter Haven|FL|US|28.03|-81.73|
+33883|Winter Haven|FL|US|28.02|-81.73|
+33884|Winter Haven|FL|US|27.98|-81.67|
+33885|Winter Haven|FL|US|28.00|-81.62|
+33888|Winter Haven|FL|US|28.02|-81.72|
+33896|Davenport|FL|US|28.25|-81.65|
+33897|Davenport|FL|US|28.31|-81.66|
+33898|Lake Wales|FL|US|27.86|-81.57|
+33967|Fort Myers|FL|US|26.47|-81.81|
+34714|Clermont|FL|US|28.41|-81.78|
+34759|Kissimmee|FL|US|28.09|-81.50|
+32007|Bostwick|FL|US|29.80|-81.63|
+32112|Crescent City|FL|US|29.43|-81.56|
+32131|East Palatka|FL|US|29.66|-81.59|
+32138|Grandin|FL|US|29.73|-81.92|
+32139|Georgetown|FL|US|29.38|-81.62|
+32140|Florahome|FL|US|29.76|-81.86|
+32147|Hollister|FL|US|29.62|-81.81|
+32148|Interlachen|FL|US|29.63|-81.89|
+32149|Interlachen|FL|US|29.62|-81.89|
+32157|Lake Como|FL|US|29.48|-81.57|
+32177|Palatka|FL|US|29.66|-81.66|
+32178|Palatka|FL|US|29.65|-81.64|
+32181|Pomona Park|FL|US|29.50|-81.59|
+32185|Putnam Hall|FL|US|29.74|-81.96|
+32187|San Mateo|FL|US|29.59|-81.59|
+32189|Satsuma|FL|US|29.56|-81.64|
+32193|Welaka|FL|US|29.49|-81.65|
+32666|Melrose|FL|US|29.73|-82.03|
+33112|Miami|FL|US|25.80|-80.38|
+32004|Ponte Vedra Beach|FL|US|30.24|-81.39|
+32033|Elkton|FL|US|29.79|-81.46|
+32080|Saint Augustine|FL|US|29.80|-81.26|
+32081|Ponte Vedra|FL|US|30.12|-81.41|
+32082|Ponte Vedra Beach|FL|US|30.12|-81.36|
+32084|Saint Augustine|FL|US|29.92|-81.37|
+32085|Saint Augustine|FL|US|29.94|-81.42|
+32086|Saint Augustine|FL|US|29.83|-81.32|
+32092|Saint Augustine|FL|US|29.95|-81.53|
+32095|Saint Augustine|FL|US|30.01|-81.41|
+32145|Hastings|FL|US|29.71|-81.49|
+32259|Saint Johns|FL|US|30.08|-81.55|
+32260|Jacksonville|FL|US|29.94|-81.42|
+34945|Fort Pierce|FL|US|27.44|-80.44|
+34946|Fort Pierce|FL|US|27.50|-80.36|
+34947|Fort Pierce|FL|US|27.45|-80.36|
+34948|Fort Pierce|FL|US|27.38|-80.41|
+34949|Fort Pierce|FL|US|27.39|-80.26|
+34950|Fort Pierce|FL|US|27.45|-80.34|
+34951|Fort Pierce|FL|US|27.54|-80.41|
+34952|Port Saint Lucie|FL|US|27.29|-80.30|
+34953|Port Saint Lucie|FL|US|27.26|-80.38|
+34954|Fort Pierce|FL|US|27.38|-80.41|
+34979|Fort Pierce|FL|US|27.38|-80.41|
+34981|Fort Pierce|FL|US|27.40|-80.36|
+34982|Fort Pierce|FL|US|27.39|-80.32|
+34983|Port Saint Lucie|FL|US|27.31|-80.34|
+34984|Port Saint Lucie|FL|US|27.27|-80.34|
+34985|Port Saint Lucie|FL|US|27.29|-80.35|
+34986|Port Saint Lucie|FL|US|27.32|-80.40|
+34987|Port Saint Lucie|FL|US|27.26|-80.48|
+34988|Port Saint Lucie|FL|US|27.39|-80.50|
+32530|Bagdad|FL|US|30.60|-87.03|
+32561|Gulf Breeze|FL|US|30.36|-87.16|
+32562|Gulf Breeze|FL|US|30.36|-87.16|
+32563|Gulf Breeze|FL|US|30.40|-87.03|
+32565|Jay|FL|US|30.90|-87.13|
+32566|Navarre|FL|US|30.42|-86.89|
+32570|Milton|FL|US|30.66|-87.05|
+32571|Milton|FL|US|30.67|-87.18|
+32572|Milton|FL|US|30.66|-87.05|
+32583|Milton|FL|US|30.58|-87.07|
+34223|Englewood|FL|US|26.97|-82.36|
+34224|Englewood|FL|US|26.92|-82.30|
+34229|Osprey|FL|US|27.18|-82.49|
+34230|Sarasota|FL|US|27.34|-82.54|
+34231|Sarasota|FL|US|27.27|-82.52|
+34232|Sarasota|FL|US|27.33|-82.47|
+34233|Sarasota|FL|US|27.29|-82.48|
+34234|Sarasota|FL|US|27.37|-82.53|
+34235|Sarasota|FL|US|27.37|-82.48|
+34236|Sarasota|FL|US|27.33|-82.54|
+34237|Sarasota|FL|US|27.34|-82.51|
+34238|Sarasota|FL|US|27.24|-82.48|
+34239|Sarasota|FL|US|27.31|-82.52|
+34240|Sarasota|FL|US|27.34|-82.35|
+34241|Sarasota|FL|US|27.28|-82.42|
+34242|Sarasota|FL|US|27.26|-82.54|
+34249|Sarasota|FL|US|27.27|-82.48|
+34272|Laurel|FL|US|27.15|-82.43|
+34274|Nokomis|FL|US|27.14|-82.46|
+34275|Nokomis|FL|US|27.14|-82.45|
+34276|Sarasota|FL|US|27.34|-82.53|
+34277|Sarasota|FL|US|27.34|-82.53|
+34278|Sarasota|FL|US|27.33|-82.53|
+34284|Venice|FL|US|27.17|-82.38|
+34285|Venice|FL|US|27.09|-82.45|
+34286|North Port|FL|US|27.07|-82.18|
+34287|North Port|FL|US|27.05|-82.24|
+34288|North Port|FL|US|27.05|-82.13|
+34289|North Port|FL|US|27.08|-82.15|
+34290|North Port|FL|US|27.05|-82.25|
+34291|North Port|FL|US|27.10|-82.21|
+34292|Venice|FL|US|27.09|-82.37|
+34293|Venice|FL|US|27.06|-82.35|
+34295|Englewood|FL|US|27.09|-82.44|
+32701|Altamonte Springs|FL|US|28.67|-81.36|
+32707|Casselberry|FL|US|28.66|-81.31|
+32708|Winter Springs|FL|US|28.68|-81.28|
+32714|Altamonte Springs|FL|US|28.66|-81.41|
+32715|Altamonte Springs|FL|US|28.66|-81.37|
+32716|Altamonte Springs|FL|US|28.74|-81.22|
+32718|Casselberry|FL|US|28.74|-81.22|
+32719|Winter Springs|FL|US|28.74|-81.22|
+32730|Casselberry|FL|US|28.65|-81.34|
+32732|Geneva|FL|US|28.75|-81.11|
+32733|Goldenrod|FL|US|28.61|-81.26|
+32746|Lake Mary|FL|US|28.76|-81.35|
+32747|Lake Monroe|FL|US|28.83|-81.33|
+32750|Longwood|FL|US|28.71|-81.36|
+32752|Longwood|FL|US|28.74|-81.22|
+32762|Oviedo|FL|US|28.74|-81.22|
+32765|Oviedo|FL|US|28.65|-81.21|
+32766|Oviedo|FL|US|28.66|-81.11|
+32771|Sanford|FL|US|28.80|-81.28|
+32772|Sanford|FL|US|28.81|-81.25|
+32773|Sanford|FL|US|28.76|-81.28|
+32779|Longwood|FL|US|28.72|-81.41|
+32791|Longwood|FL|US|28.74|-81.22|
+32795|Lake Mary|FL|US|28.74|-81.22|
+32799|Mid Florida|FL|US|28.74|-81.22|
+32162|The Villages|FL|US|28.93|-81.96|
+32163|The Villages|FL|US|28.93|-81.99|
+33513|Bushnell|FL|US|28.66|-82.16|
+33514|Center Hill|FL|US|28.66|-82.00|
+33521|Coleman|FL|US|28.80|-82.07|
+33538|Lake Panasoffkee|FL|US|28.80|-82.14|
+33585|Sumterville|FL|US|28.74|-82.06|
+33597|Webster|FL|US|28.55|-82.08|
+34484|Oxford|FL|US|28.91|-82.06|
+34785|Wildwood|FL|US|28.85|-82.03|
+32008|Branford|FL|US|29.94|-82.90|
+32060|Live Oak|FL|US|30.18|-83.03|
+32062|Mc Alpin|FL|US|30.15|-82.97|
+32064|Live Oak|FL|US|30.30|-82.98|
+32071|O Brien|FL|US|30.04|-82.93|
+32094|Wellborn|FL|US|30.18|-82.85|
+32347|Perry|FL|US|30.17|-83.62|
+32348|Perry|FL|US|29.97|-83.66|
+32356|Salem|FL|US|29.85|-83.44|
+32357|Shady Grove|FL|US|30.29|-83.63|
+32359|Steinhatchee|FL|US|29.67|-83.37|
+32026|Raiford|FL|US|30.07|-82.19|
+32054|Lake Butler|FL|US|30.00|-82.38|
+32083|Raiford|FL|US|30.07|-82.20|
+32697|Worthington Springs|FL|US|29.93|-82.43|
+32105|Barberville|FL|US|29.20|-81.41|
+32114|Daytona Beach|FL|US|29.20|-81.04|
+32115|Daytona Beach|FL|US|29.21|-81.02|
+32116|Daytona Beach|FL|US|29.11|-80.98|
+32117|Daytona Beach|FL|US|29.24|-81.07|
+32118|Daytona Beach|FL|US|29.22|-81.01|
+32119|Daytona Beach|FL|US|29.16|-81.03|
+32120|Daytona Beach|FL|US|29.21|-81.02|
+32121|Daytona Beach|FL|US|29.21|-81.02|
+32122|Daytona Beach|FL|US|29.21|-81.02|
+32123|Port Orange|FL|US|29.14|-81.00|
+32124|Daytona Beach|FL|US|29.14|-81.14|
+32125|Daytona Beach|FL|US|29.21|-81.02|
+32126|Daytona Beach|FL|US|29.21|-81.02|
+32127|Port Orange|FL|US|29.14|-81.00|
+32128|Port Orange|FL|US|29.14|-81.00|
+32129|Port Orange|FL|US|29.14|-81.02|
+32130|De Leon Springs|FL|US|29.12|-81.35|
+32132|Edgewater|FL|US|28.98|-80.91|
+32141|Edgewater|FL|US|28.95|-80.90|
+32168|New Smyrna Beach|FL|US|29.02|-80.96|
+32169|New Smyrna Beach|FL|US|29.02|-80.89|
+32170|New Smyrna Beach|FL|US|29.03|-80.93|
+32173|Ormond Beach|FL|US|29.29|-81.06|
+32174|Ormond Beach|FL|US|29.28|-81.09|
+32175|Ormond Beach|FL|US|29.29|-81.06|
+32176|Ormond Beach|FL|US|29.32|-81.06|
+32180|Pierson|FL|US|29.22|-81.44|
+32190|Seville|FL|US|29.32|-81.53|
+32198|Daytona Beach|FL|US|29.21|-81.02|
+32706|Cassadaga|FL|US|28.97|-81.24|
+32713|Debary|FL|US|28.88|-81.31|
+32720|Deland|FL|US|29.03|-81.33|
+32721|Deland|FL|US|29.00|-81.30|
+32722|Glenwood|FL|US|29.09|-81.35|
+32723|Deland|FL|US|29.03|-81.31|
+32724|Deland|FL|US|29.04|-81.29|
+32725|Deltona|FL|US|28.90|-81.25|
+32728|Deltona|FL|US|29.02|-81.17|
+32738|Deltona|FL|US|28.91|-81.19|
+32739|Deltona|FL|US|29.02|-81.17|
+32744|Lake Helen|FL|US|28.98|-81.23|
+32745|Mid Florida|FL|US|28.77|-81.35|
+32759|Oak Hill|FL|US|28.87|-80.86|
+32763|Orange City|FL|US|28.95|-81.30|
+32764|Osteen|FL|US|28.84|-81.16|
+32774|Orange City|FL|US|28.95|-81.30|
+32326|Crawfordville|FL|US|30.18|-84.38|
+32327|Crawfordville|FL|US|30.21|-84.32|
+32346|Panacea|FL|US|30.02|-84.39|
+32355|Saint Marks|FL|US|30.16|-84.21|
+32358|Sopchoppy|FL|US|30.07|-84.45|
+32422|Argyle|FL|US|30.71|-86.03|
+32433|Defuniak Springs|FL|US|30.85|-86.20|
+32434|Mossy Head|FL|US|30.74|-86.31|
+32435|Defuniak Springs|FL|US|30.72|-86.12|
+32439|Freeport|FL|US|30.49|-86.17|
+32459|Santa Rosa Beach|FL|US|30.37|-86.25|
+32461|Rosemary Beach|FL|US|30.28|-86.03|
+32538|Paxton|FL|US|30.97|-86.31|
+32550|Miramar Beach|FL|US|30.39|-86.35|
+32427|Caryville|FL|US|30.71|-85.80|
+32428|Chipley|FL|US|30.71|-85.55|
+32437|Ebro|FL|US|30.44|-85.89|
+32462|Vernon|FL|US|30.63|-85.76|
+32463|Wausau|FL|US|30.63|-85.59|
+31513|Baxley|GA|US|31.78|-82.35|
+31515|Baxley|GA|US|31.78|-82.35|
+31562|Saint George|GA|US|30.52|-82.04|
+31563|Surrency|GA|US|31.65|-82.20|
+31624|Axson|GA|US|31.30|-82.73|
+31642|Pearson|GA|US|31.31|-82.86|
+31650|Willacoochee|GA|US|31.35|-83.04|
+31510|Alma|GA|US|31.55|-82.46|
+31721|Albany|GA|US|31.51|-84.31|
+39837|Colquitt|GA|US|31.17|-84.73|
+39841|Damascus|GA|US|31.30|-84.72|
+39845|Donalsonville|GA|US|31.05|-84.88|
+39862|Leary|GA|US|31.48|-84.51|
+39870|Newton|GA|US|31.32|-84.34|
+31034|Hardwick|GA|US|33.02|-83.25|
+31059|Milledgeville|GA|US|33.08|-83.24|
+31061|Milledgeville|GA|US|33.08|-83.24|
+31062|Milledgeville|GA|US|33.05|-83.22|
+30511|Baldwin|GA|US|34.46|-83.48|
+30547|Homer|GA|US|34.36|-83.50|
+30558|Maysville|GA|US|34.25|-83.56|
+30011|Auburn|GA|US|34.02|-83.83|
+30620|Bethlehem|GA|US|33.93|-83.73|
+30666|Statham|GA|US|33.96|-83.59|
+30680|Winder|GA|US|34.00|-83.71|
+30103|Adairsville|GA|US|34.36|-84.92|
+30120|Cartersville|GA|US|34.19|-84.82|
+30121|Cartersville|GA|US|34.21|-84.77|
+30123|Cassville|GA|US|34.24|-84.85|
+30137|Emerson|GA|US|34.12|-84.76|
+30145|Kingston|GA|US|34.25|-85.00|
+30171|Rydal|GA|US|34.34|-84.74|
+30178|Taylorsville|GA|US|34.12|-84.97|
+30184|White|GA|US|34.27|-84.74|
+31750|Fitzgerald|GA|US|31.72|-83.25|
+39840|Cuthbert|GA|US|31.77|-84.79|
+31622|Alapaha|GA|US|31.39|-83.21|
+31639|Nashville|GA|US|31.21|-83.23|
+31645|Ray City|GA|US|31.08|-83.21|
+31749|Enigma|GA|US|31.37|-83.36|
+31052|Lizella|GA|US|32.78|-83.83|
+31201|Macon|GA|US|32.81|-83.62|
+31202|Macon|GA|US|32.84|-83.63|
+31203|Macon|GA|US|32.81|-83.69|
+31204|Macon|GA|US|32.84|-83.68|
+31205|Macon|GA|US|32.81|-83.69|
+31206|Macon|GA|US|32.79|-83.68|
+31207|Macon|GA|US|32.83|-83.65|
+31208|Macon|GA|US|32.81|-83.69|
+31209|Macon|GA|US|32.81|-83.69|
+31210|Macon|GA|US|32.89|-83.75|
+31211|Macon|GA|US|32.89|-83.60|
+31213|Macon|GA|US|32.84|-83.64|
+31216|Macon|GA|US|32.75|-83.75|
+31217|Macon|GA|US|32.81|-83.56|
+31220|Macon|GA|US|32.86|-83.80|
+31221|Macon|GA|US|32.84|-83.63|
+31294|Macon|GA|US|32.84|-83.63|
+31295|Macon|GA|US|32.81|-83.57|
+31296|Macon|GA|US|32.81|-83.69|
+31297|Macon|GA|US|32.70|-83.66|
+31014|Cochran|GA|US|32.40|-83.32|
+31542|Hoboken|GA|US|31.14|-82.12|
+31543|Hortense|GA|US|31.32|-81.96|
+31553|Nahunta|GA|US|31.18|-81.97|
+31566|Waynesville|GA|US|31.24|-81.80|
+31625|Barney|GA|US|31.01|-83.52|
+31629|Dixie|GA|US|30.77|-83.68|
+31638|Morven|GA|US|30.94|-83.50|
+31643|Quitman|GA|US|30.78|-83.56|
+31720|Barwick|GA|US|30.89|-83.74|
+31308|Ellabell|GA|US|32.13|-81.50|
+31321|Pembroke|GA|US|32.18|-81.67|
+31324|Richmond Hill|GA|US|31.90|-81.29|
+30415|Brooklet|GA|US|32.29|-81.63|
+30450|Portal|GA|US|32.55|-81.91|
+30452|Register|GA|US|32.34|-81.87|
+30458|Statesboro|GA|US|32.44|-81.77|
+30459|Statesboro|GA|US|32.45|-81.78|
+30460|Statesboro|GA|US|32.42|-81.78|
+30461|Statesboro|GA|US|32.45|-81.72|
+30426|Girard|GA|US|33.04|-81.71|
+30441|Midville|GA|US|32.86|-82.20|
+30456|Sardis|GA|US|32.98|-81.77|
+30811|Gough|GA|US|33.09|-82.23|
+30816|Keysville|GA|US|33.17|-82.18|
+30830|Waynesboro|GA|US|33.10|-81.99|
+30216|Flovilla|GA|US|33.25|-83.91|
+30233|Jackson|GA|US|33.28|-83.98|
+30234|Jenkinsburg|GA|US|33.32|-84.03|
+39842|Dawson|GA|US|31.77|-84.52|
+39866|Morgan|GA|US|31.54|-84.60|
+39886|Shellman|GA|US|31.76|-84.61|
+31547|Kings Bay|GA|US|30.79|-81.56|
+31548|Kingsland|GA|US|30.80|-81.71|
+31558|Saint Marys|GA|US|30.73|-81.55|
+31565|Waverly|GA|US|31.04|-81.57|
+31568|White Oak|GA|US|31.00|-81.78|
+31569|Woodbine|GA|US|30.94|-81.68|
+30439|Metter|GA|US|32.40|-82.06|
+30451|Pulaski|GA|US|32.39|-81.96|
+30108|Bowdon|GA|US|33.54|-85.25|
+30109|Bowdon Junction|GA|US|33.65|-85.14|
+30112|Carrollton|GA|US|33.58|-85.08|
+30116|Carrollton|GA|US|33.60|-85.05|
+30117|Carrollton|GA|US|33.58|-85.08|
+30118|Carrollton|GA|US|33.57|-85.10|
+30119|Carrollton|GA|US|33.62|-85.07|
+30150|Mount Zion|GA|US|33.64|-85.18|
+30170|Roopville|GA|US|33.43|-85.17|
+30179|Temple|GA|US|33.77|-85.01|
+30180|Villa Rica|GA|US|33.72|-84.93|
+30185|Whitesburg|GA|US|33.51|-84.93|
+30726|Graysville|GA|US|34.98|-85.14|
+30736|Ringgold|GA|US|34.92|-85.15|
+30742|Fort Oglethorpe|GA|US|34.95|-85.24|
+31537|Folkston|GA|US|30.85|-82.01|
+31302|Bloomingdale|GA|US|32.12|-81.31|
+31322|Pooler|GA|US|32.11|-81.25|
+31328|Tybee Island|GA|US|32.01|-80.85|
+31401|Savannah|GA|US|32.07|-81.09|
+31402|Savannah|GA|US|32.08|-81.10|
+31403|Savannah|GA|US|31.97|-81.07|
+31404|Savannah|GA|US|32.05|-81.05|
+31405|Savannah|GA|US|32.04|-81.12|
+31406|Savannah|GA|US|31.99|-81.10|
+31407|Port Wentworth|GA|US|32.15|-81.16|
+31408|Savannah|GA|US|32.11|-81.17|
+31409|Savannah|GA|US|32.01|-81.16|
+31410|Savannah|GA|US|32.02|-81.00|
+31411|Savannah|GA|US|31.93|-81.04|
+31412|Savannah|GA|US|32.08|-81.10|
+31414|Savannah|GA|US|31.97|-81.07|
+31415|Savannah|GA|US|32.08|-81.13|
+31416|Savannah|GA|US|32.01|-81.05|
+31418|Savannah|GA|US|31.97|-81.07|
+31419|Savannah|GA|US|32.00|-81.24|
+31420|Savannah|GA|US|31.97|-81.07|
+31421|Savannah|GA|US|31.97|-81.07|
+31805|Cusseta|GA|US|32.30|-84.76|
+30730|Lyerly|GA|US|34.40|-85.40|
+30731|Menlo|GA|US|34.59|-85.48|
+30747|Summerville|GA|US|34.49|-85.34|
+30753|Trion|GA|US|34.55|-85.31|
+30107|Ball Ground|GA|US|34.34|-84.38|
+30114|Canton|GA|US|34.25|-84.49|
+30115|Canton|GA|US|34.20|-84.42|
+30142|Holly Springs|GA|US|34.17|-84.50|
+30146|Lebanon|GA|US|34.24|-84.46|
+30151|Nelson|GA|US|34.38|-84.37|
+30169|Canton|GA|US|34.23|-84.49|
+30183|Waleska|GA|US|34.32|-84.56|
+30188|Woodstock|GA|US|34.11|-84.51|
+30189|Woodstock|GA|US|34.13|-84.57|
+30601|Athens|GA|US|33.98|-83.36|
+30602|Athens|GA|US|33.94|-83.37|
+30603|Athens|GA|US|33.96|-83.38|
+30604|Athens|GA|US|33.94|-83.39|
+30605|Athens|GA|US|33.93|-83.35|
+30606|Athens|GA|US|33.95|-83.42|
+30607|Athens|GA|US|34.01|-83.43|
+30608|Athens|GA|US|33.94|-83.39|
+30609|Athens|GA|US|33.95|-83.38|
+30612|Athens|GA|US|33.94|-83.39|
+30683|Winterville|GA|US|33.95|-83.29|
+39823|Blakely|GA|US|31.38|-84.94|
+39824|Bluffton|GA|US|31.52|-84.87|
+39836|Coleman|GA|US|31.67|-84.89|
+39846|Edison|GA|US|31.56|-84.74|
+39851|Fort Gaines|GA|US|31.63|-85.05|
+39854|Georgetown|GA|US|31.89|-85.11|
+39867|Morris|GA|US|31.83|-84.93|
+30236|Jonesboro|GA|US|33.52|-84.36|
+30237|Jonesboro|GA|US|33.50|-84.35|
+30238|Jonesboro|GA|US|33.49|-84.38|
+30250|Lovejoy|GA|US|33.44|-84.31|
+30260|Morrow|GA|US|33.58|-84.32|
+30273|Rex|GA|US|33.58|-84.28|
+30274|Riverdale|GA|US|33.55|-84.40|
+30287|Morrow|GA|US|33.50|-84.35|
+30288|Conley|GA|US|33.64|-84.34|
+30294|Ellenwood|GA|US|33.62|-84.29|
+30296|Riverdale|GA|US|33.57|-84.44|
+30297|Forest Park|GA|US|33.61|-84.37|
+30298|Forest Park|GA|US|33.50|-84.35|
+31623|Argyle|GA|US|31.07|-82.64|
+31630|Du Pont|GA|US|30.99|-82.87|
+31631|Fargo|GA|US|30.68|-82.57|
+31634|Homerville|GA|US|31.05|-82.76|
+30006|Marietta|GA|US|33.95|-84.55|
+30007|Marietta|GA|US|33.91|-84.56|
+30008|Marietta|GA|US|33.90|-84.59|
+30060|Marietta|GA|US|33.94|-84.54|
+30061|Marietta|GA|US|33.93|-84.56|
+30062|Marietta|GA|US|34.00|-84.46|
+30063|Marietta|GA|US|33.97|-84.51|
+30064|Marietta|GA|US|33.93|-84.61|
+30065|Marietta|GA|US|33.91|-84.56|
+30066|Marietta|GA|US|34.04|-84.50|
+30067|Marietta|GA|US|33.93|-84.47|
+30068|Marietta|GA|US|33.97|-84.44|
+30069|Marietta|GA|US|33.91|-84.56|
+30080|Smyrna|GA|US|33.88|-84.50|
+30081|Smyrna|GA|US|33.86|-84.71|
+30082|Smyrna|GA|US|33.86|-84.54|
+30090|Marietta|GA|US|33.95|-84.55|
+30101|Acworth|GA|US|34.08|-84.65|
+30102|Acworth|GA|US|34.07|-84.59|
+30106|Austell|GA|US|33.84|-84.63|
+30111|Clarkdale|GA|US|33.91|-84.56|
+30126|Mableton|GA|US|33.83|-84.60|
+30127|Powder Springs|GA|US|33.91|-84.69|
+30144|Kennesaw|GA|US|34.03|-84.60|
+30152|Kennesaw|GA|US|34.00|-84.65|
+30156|Kennesaw|GA|US|34.02|-84.63|
+30160|Kennesaw|GA|US|34.02|-84.63|
+30168|Austell|GA|US|33.78|-84.60|
+31144|Kennesaw|GA|US|34.02|-84.62|
+31512|Ambrose|GA|US|31.54|-83.00|
+31519|Broxton|GA|US|31.65|-82.91|
+31533|Douglas|GA|US|31.50|-82.85|
+31534|Douglas|GA|US|31.51|-82.85|
+31535|Douglas|GA|US|31.46|-82.86|
+31554|Nicholls|GA|US|31.45|-82.60|
+31567|West Green|GA|US|31.61|-82.72|
+31722|Berlin|GA|US|31.07|-83.62|
+31744|Doerun|GA|US|31.31|-83.93|
+31747|Ellenton|GA|US|31.18|-83.59|
+31753|Funston|GA|US|31.21|-83.88|
+31756|Hartsfield|GA|US|31.22|-83.97|
+31768|Moultrie|GA|US|31.18|-83.76|
+31771|Norman Park|GA|US|31.25|-83.65|
+31776|Moultrie|GA|US|31.17|-83.79|
+31788|Moultrie|GA|US|31.09|-83.68|
+30802|Appling|GA|US|33.63|-82.29|
+30809|Evans|GA|US|33.54|-82.14|
+30813|Grovetown|GA|US|33.45|-82.20|
+30814|Harlem|GA|US|33.42|-82.31|
+30917|Augusta|GA|US|33.53|-82.24|
+39813|Arlington|GA|US|31.44|-84.72|
+31620|Adel|GA|US|31.13|-83.42|
+31627|Cecil|GA|US|31.04|-83.39|
+31637|Lenox|GA|US|31.27|-83.45|
+31647|Sparks|GA|US|31.18|-83.45|
+30220|Grantville|GA|US|33.25|-84.83|
+30229|Haralson|GA|US|33.23|-84.57|
+30259|Moreland|GA|US|33.27|-84.76|
+30263|Newnan|GA|US|33.37|-84.82|
+30264|Newnan|GA|US|33.36|-84.81|
+30265|Newnan|GA|US|33.40|-84.71|
+30271|Newnan|GA|US|33.35|-84.76|
+30275|Sargent|GA|US|33.43|-84.87|
+30276|Senoia|GA|US|33.28|-84.59|
+30277|Sharpsburg|GA|US|33.40|-84.65|
+30289|Turin|GA|US|33.33|-84.64|
+31050|Knoxville|GA|US|32.72|-84.00|
+31066|Musella|GA|US|32.82|-84.05|
+31078|Roberta|GA|US|32.72|-84.05|
+31010|Cordele|GA|US|31.92|-83.79|
+31015|Cordele|GA|US|31.96|-83.78|
+31712|Arabi|GA|US|31.85|-83.73|
+30738|Rising Fawn|GA|US|34.81|-85.50|
+30752|Trenton|GA|US|34.90|-85.52|
+30757|Wildwood|GA|US|34.98|-85.43|
+30534|Dawsonville|GA|US|34.45|-84.16|
+39815|Attapulgus|GA|US|30.75|-84.48|
+39818|Bainbridge|GA|US|30.88|-84.57|
+39819|Bainbridge|GA|US|30.90|-84.57|
+39852|Fowlstown|GA|US|30.80|-84.55|
+30002|Avondale Estates|GA|US|33.77|-84.26|
+30021|Clarkston|GA|US|33.81|-84.24|
+30030|Decatur|GA|US|33.77|-84.30|
+30031|Decatur|GA|US|33.77|-84.30|
+30032|Decatur|GA|US|33.74|-84.26|
+30033|Decatur|GA|US|33.81|-84.28|
+30034|Decatur|GA|US|33.70|-84.25|
+30035|Decatur|GA|US|33.73|-84.21|
+30036|Decatur|GA|US|33.77|-84.30|
+30037|Decatur|GA|US|33.77|-84.30|
+30038|Lithonia|GA|US|33.68|-84.16|
+30058|Lithonia|GA|US|33.74|-84.10|
+30072|Pine Lake|GA|US|33.79|-84.21|
+30074|Redan|GA|US|33.75|-84.13|
+30079|Scottdale|GA|US|33.79|-84.26|
+30083|Stone Mountain|GA|US|33.79|-84.20|
+30084|Tucker|GA|US|33.86|-84.22|
+30085|Tucker|GA|US|33.85|-84.22|
+30086|Stone Mountain|GA|US|33.89|-84.07|
+30087|Stone Mountain|GA|US|33.81|-84.17|
+30088|Stone Mountain|GA|US|33.76|-84.18|
+30319|Atlanta|GA|US|33.87|-84.34|
+30322|Atlanta|GA|US|33.80|-84.32|
+30329|Atlanta|GA|US|33.82|-84.32|
+30333|Atlanta|GA|US|33.89|-84.07|
+30340|Atlanta|GA|US|33.89|-84.25|
+30341|Atlanta|GA|US|33.89|-84.29|
+30345|Atlanta|GA|US|33.85|-84.29|
+30346|Atlanta|GA|US|33.93|-84.33|
+30350|Atlanta|GA|US|33.98|-84.34|
+30356|Atlanta|GA|US|33.89|-84.07|
+30359|Atlanta|GA|US|33.89|-84.07|
+30360|Atlanta|GA|US|33.94|-84.27|
+30362|Atlanta|GA|US|33.89|-84.07|
+30366|Atlanta|GA|US|33.89|-84.07|
+31119|Atlanta|GA|US|33.89|-84.07|
+31141|Atlanta|GA|US|33.89|-84.07|
+31145|Atlanta|GA|US|33.89|-84.07|
+31146|Atlanta|GA|US|33.89|-84.07|
+39901|Atlanta|GA|US|33.89|-84.07|
+31011|Chauncey|GA|US|32.10|-83.06|
+31012|Chester|GA|US|32.40|-83.17|
+31023|Eastman|GA|US|32.21|-83.19|
+31077|Rhine|GA|US|31.94|-83.18|
+31007|Byromville|GA|US|32.19|-83.93|
+31051|Lilly|GA|US|32.15|-83.88|
+31063|Montezuma|GA|US|32.30|-84.00|
+31070|Pinehurst|GA|US|32.20|-83.72|
+31091|Unadilla|GA|US|32.26|-83.74|
+31092|Vienna|GA|US|32.09|-83.79|
+31701|Albany|GA|US|31.57|-84.16|
+31702|Albany|GA|US|31.59|-84.19|
+31703|Albany|GA|US|31.58|-84.16|
+31704|Albany|GA|US|31.55|-84.06|
+31705|Albany|GA|US|31.55|-84.08|
+31706|Albany|GA|US|31.56|-84.18|
+31707|Albany|GA|US|31.58|-84.21|
+31708|Albany|GA|US|31.59|-84.13|
+31782|Putney|GA|US|31.54|-84.22|
+30122|Lithia Springs|GA|US|33.77|-84.65|
+30133|Douglasville|GA|US|33.69|-84.74|
+30134|Douglasville|GA|US|33.76|-84.75|
+30135|Douglasville|GA|US|33.70|-84.75|
+30154|Douglasville|GA|US|33.75|-84.75|
+30187|Winston|GA|US|33.66|-84.86|
+39832|Cedar Springs|GA|US|31.17|-85.04|
+39834|Climax|GA|US|30.88|-84.44|
+31648|Statenville|GA|US|30.71|-83.02|
+31303|Clyo|GA|US|32.51|-81.31|
+31307|Eden|GA|US|32.17|-81.40|
+31312|Guyton|GA|US|32.31|-81.39|
+31318|Meldrim|GA|US|32.15|-81.37|
+31326|Rincon|GA|US|32.30|-81.24|
+31329|Springfield|GA|US|32.37|-81.36|
+30624|Bowman|GA|US|34.19|-83.03|
+30634|Dewy Rose|GA|US|34.19|-82.94|
+30635|Elberton|GA|US|34.11|-82.84|
+30401|Swainsboro|GA|US|32.57|-82.35|
+30425|Garfield|GA|US|32.65|-82.10|
+30447|Norristown|GA|US|32.50|-82.48|
+30448|Nunez|GA|US|32.48|-82.37|
+30464|Stillmore|GA|US|32.44|-82.22|
+30471|Twin City|GA|US|32.61|-82.20|
+31002|Adrian|GA|US|32.56|-82.57|
+30414|Bellville|GA|US|32.15|-81.97|
+30417|Claxton|GA|US|32.16|-81.91|
+30423|Daisy|GA|US|32.15|-81.83|
+30429|Hagan|GA|US|32.16|-81.93|
+30513|Blue Ridge|GA|US|34.86|-84.33|
+30541|Epworth|GA|US|34.91|-84.54|
+30555|Mc Caysville|GA|US|34.97|-84.43|
+30559|Mineral Bluff|GA|US|34.93|-84.25|
+30560|Morganton|GA|US|34.87|-84.21|
+30205|Brooks|GA|US|33.30|-84.48|
+30214|Fayetteville|GA|US|33.47|-84.48|
+30215|Fayetteville|GA|US|33.39|-84.47|
+30269|Peachtree City|GA|US|33.39|-84.56|
+30290|Tyrone|GA|US|33.47|-84.59|
+31169|Peachtree City|GA|US|33.40|-84.60|
+30105|Armuchee|GA|US|34.44|-85.18|
+30124|Cave Spring|GA|US|34.12|-85.34|
+30129|Coosa|GA|US|34.33|-85.23|
+30147|Lindale|GA|US|34.17|-85.18|
+30149|Mount Berry|GA|US|34.28|-85.18|
+30161|Rome|GA|US|34.25|-85.15|
+30162|Rome|GA|US|34.29|-85.21|
+30163|Rome|GA|US|34.33|-85.23|
+30164|Rome|GA|US|34.33|-85.23|
+30165|Rome|GA|US|34.28|-85.22|
+30172|Shannon|GA|US|34.33|-85.23|
+30173|Silver Creek|GA|US|34.16|-85.14|
+30028|Cumming|GA|US|34.29|-84.18|
+30040|Cumming|GA|US|34.23|-84.16|
+30041|Cumming|GA|US|34.20|-84.10|
+30520|Canon|GA|US|34.35|-83.13|
+30521|Carnesville|GA|US|34.36|-83.25|
+30553|Lavonia|GA|US|34.45|-83.11|
+30639|Franklin Springs|GA|US|34.27|-83.15|
+30662|Royston|GA|US|34.28|-83.14|
+30004|Alpharetta|GA|US|34.11|-84.30|
+30005|Alpharetta|GA|US|34.08|-84.23|
+30009|Alpharetta|GA|US|34.08|-84.30|
+30022|Alpharetta|GA|US|34.03|-84.24|
+30023|Alpharetta|GA|US|34.08|-84.29|
+30075|Roswell|GA|US|34.04|-84.39|
+30076|Roswell|GA|US|34.02|-84.31|
+30077|Roswell|GA|US|34.02|-84.36|
+30213|Fairburn|GA|US|33.56|-84.58|
+30268|Palmetto|GA|US|33.52|-84.68|
+30272|Red Oak|GA|US|33.63|-84.52|
+30291|Union City|GA|US|33.58|-84.55|
+30301|Atlanta|GA|US|33.84|-84.47|
+30302|Atlanta|GA|US|33.75|-84.39|
+30303|Atlanta|GA|US|33.75|-84.39|
+30304|Atlanta|GA|US|33.85|-84.43|
+30305|Atlanta|GA|US|33.83|-84.39|
+30306|Atlanta|GA|US|33.79|-84.35|
+30307|Atlanta|GA|US|33.77|-84.34|
+30308|Atlanta|GA|US|33.77|-84.38|
+30309|Atlanta|GA|US|33.80|-84.39|
+30310|Atlanta|GA|US|33.73|-84.42|
+30311|Atlanta|GA|US|33.72|-84.47|
+30312|Atlanta|GA|US|33.75|-84.38|
+30313|Atlanta|GA|US|33.77|-84.39|
+30314|Atlanta|GA|US|33.76|-84.43|
+30315|Atlanta|GA|US|33.71|-84.38|
+30316|Atlanta|GA|US|33.72|-84.33|
+30317|Atlanta|GA|US|33.75|-84.32|
+30318|Atlanta|GA|US|33.79|-84.45|
+30320|Atlanta|GA|US|33.66|-84.42|
+30321|Atlanta|GA|US|33.75|-84.39|
+30324|Atlanta|GA|US|33.82|-84.35|
+30325|Atlanta|GA|US|33.84|-84.47|
+30326|Atlanta|GA|US|33.85|-84.36|
+30327|Atlanta|GA|US|33.86|-84.42|
+30328|Atlanta|GA|US|33.93|-84.40|
+30331|Atlanta|GA|US|33.72|-84.52|
+30332|Atlanta|GA|US|33.78|-84.40|
+30334|Atlanta|GA|US|33.75|-84.39|
+30336|Atlanta|GA|US|33.74|-84.55|
+30337|Atlanta|GA|US|33.64|-84.46|
+30338|Atlanta|GA|US|33.97|-84.32|
+30339|Atlanta|GA|US|33.87|-84.46|
+30342|Atlanta|GA|US|33.88|-84.38|
+30343|Atlanta|GA|US|33.75|-84.39|
+30344|Atlanta|GA|US|33.69|-84.45|
+30348|Atlanta|GA|US|33.84|-84.47|
+30349|Atlanta|GA|US|33.61|-84.48|
+30353|Atlanta|GA|US|33.75|-84.39|
+30354|Atlanta|GA|US|33.67|-84.39|
+30355|Atlanta|GA|US|33.84|-84.47|
+30357|Atlanta|GA|US|33.84|-84.47|
+30358|Atlanta|GA|US|33.75|-84.39|
+30361|Atlanta|GA|US|33.84|-84.47|
+30363|Atlanta|GA|US|33.79|-84.40|
+30364|Atlanta|GA|US|33.84|-84.47|
+30368|Atlanta|GA|US|33.84|-84.47|
+30369|Atlanta|GA|US|33.84|-84.47|
+30370|Atlanta|GA|US|33.75|-84.39|
+30371|Atlanta|GA|US|33.84|-84.47|
+30374|Atlanta|GA|US|33.75|-84.39|
+30375|Atlanta|GA|US|33.84|-84.47|
+30377|Atlanta|GA|US|33.84|-84.47|
+30378|Atlanta|GA|US|33.84|-84.47|
+30380|Atlanta|GA|US|33.84|-84.47|
+30384|Atlanta|GA|US|33.84|-84.47|
+30385|Atlanta|GA|US|33.84|-84.47|
+30388|Atlanta|GA|US|33.84|-84.47|
+30392|Atlanta|GA|US|33.75|-84.39|
+30394|Atlanta|GA|US|33.75|-84.39|
+30396|Atlanta|GA|US|33.84|-84.47|
+30398|Atlanta|GA|US|33.84|-84.47|
+31106|Atlanta|GA|US|33.84|-84.47|
+31107|Atlanta|GA|US|33.84|-84.47|
+31126|Atlanta|GA|US|33.84|-84.47|
+31131|Atlanta|GA|US|33.84|-84.47|
+31136|Atlanta|GA|US|33.75|-84.38|
+31139|Atlanta|GA|US|33.84|-84.47|
+31150|Atlanta|GA|US|33.84|-84.47|
+31156|Atlanta|GA|US|33.84|-84.47|
+31192|Atlanta|GA|US|33.84|-84.47|
+31193|Atlanta|GA|US|33.84|-84.47|
+31195|Atlanta|GA|US|33.84|-84.47|
+31196|Atlanta|GA|US|33.84|-84.47|
+30522|Cherry Log|GA|US|34.78|-84.39|
+30536|Ellijay|GA|US|34.66|-84.36|
+30539|East Ellijay|GA|US|34.68|-84.47|
+30540|Ellijay|GA|US|34.68|-84.48|
+30810|Gibson|GA|US|33.25|-82.58|
+30820|Mitchell|GA|US|33.21|-82.68|
+31520|Brunswick|GA|US|31.18|-81.49|
+31521|Brunswick|GA|US|31.15|-81.49|
+31522|Saint Simons Island|GA|US|31.23|-81.35|
+31523|Brunswick|GA|US|31.22|-81.55|
+31524|Brunswick|GA|US|31.22|-81.48|
+31525|Brunswick|GA|US|31.28|-81.53|
+31527|Jekyll Island|GA|US|31.07|-81.41|
+31561|Sea Island|GA|US|31.20|-81.33|
+30139|Fairmount|GA|US|34.44|-84.70|
+30701|Calhoun|GA|US|34.50|-84.93|
+30703|Calhoun|GA|US|34.50|-84.95|
+30732|Oakman|GA|US|34.57|-84.71|
+30733|Plainville|GA|US|34.41|-85.03|
+30734|Ranger|GA|US|34.54|-84.73|
+30735|Resaca|GA|US|34.58|-84.91|
+30746|Sugar Valley|GA|US|34.55|-85.03|
+39827|Cairo|GA|US|30.95|-84.21|
+39829|Calvary|GA|US|30.75|-84.31|
+39897|Whigham|GA|US|30.88|-84.32|
+30642|Greensboro|GA|US|33.56|-83.17|
+30665|Siloam|GA|US|33.54|-83.08|
+30669|Union Point|GA|US|33.63|-83.09|
+30678|White Plains|GA|US|33.46|-83.08|
+30003|Norcross|GA|US|33.96|-84.04|
+30010|Norcross|GA|US|33.96|-84.04|
+30017|Grayson|GA|US|33.89|-83.96|
+30019|Dacula|GA|US|33.99|-83.88|
+30024|Suwanee|GA|US|34.04|-84.03|
+30026|North Metro|GA|US|33.98|-84.13|
+30029|North Metro|GA|US|33.98|-84.13|
+30039|Snellville|GA|US|33.82|-84.02|
+30042|Lawrenceville|GA|US|33.93|-84.10|
+30043|Lawrenceville|GA|US|34.00|-84.01|
+30044|Lawrenceville|GA|US|33.94|-84.07|
+30045|Lawrenceville|GA|US|33.94|-83.96|
+30046|Lawrenceville|GA|US|33.95|-83.99|
+30047|Lilburn|GA|US|33.87|-84.07|
+30048|Lilburn|GA|US|33.96|-84.04|
+30049|Lawrenceville|GA|US|33.95|-83.99|
+30052|Loganville|GA|US|33.88|-83.90|
+30071|Norcross|GA|US|33.94|-84.20|
+30078|Snellville|GA|US|33.86|-84.01|
+30091|Norcross|GA|US|33.96|-84.04|
+30092|Peachtree Corners|GA|US|33.97|-84.22|
+30093|Norcross|GA|US|33.91|-84.18|
+30095|Duluth|GA|US|34.03|-84.13|
+30096|Duluth|GA|US|33.98|-84.15|
+30097|Duluth|GA|US|34.03|-84.15|
+30098|Duluth|GA|US|33.96|-84.04|
+30099|Duluth|GA|US|33.96|-84.11|
+30515|Buford|GA|US|33.96|-84.04|
+30518|Buford|GA|US|34.11|-84.00|
+30519|Buford|GA|US|34.08|-83.93|
+30510|Alto|GA|US|34.46|-83.60|
+30523|Clarkesville|GA|US|34.65|-83.52|
+30531|Cornelia|GA|US|34.52|-83.55|
+30535|Demorest|GA|US|34.58|-83.57|
+30563|Mount Airy|GA|US|34.57|-83.47|
+30580|Turnerville|GA|US|34.68|-83.44|
+30501|Gainesville|GA|US|34.31|-83.83|
+30502|Chestnut Mountain|GA|US|34.21|-83.79|
+30503|Gainesville|GA|US|34.35|-83.95|
+30504|Gainesville|GA|US|34.27|-83.88|
+30506|Gainesville|GA|US|34.36|-83.89|
+30507|Gainesville|GA|US|34.26|-83.77|
+30527|Clermont|GA|US|34.48|-83.79|
+30542|Flowery Branch|GA|US|34.18|-83.90|
+30543|Gillsville|GA|US|34.30|-83.68|
+30554|Lula|GA|US|34.39|-83.67|
+30564|Murrayville|GA|US|34.43|-83.89|
+30566|Oakwood|GA|US|34.24|-83.89|
+31087|Sparta|GA|US|33.26|-83.09|
+30110|Bremen|GA|US|33.73|-85.13|
+30113|Buchanan|GA|US|33.83|-85.15|
+30140|Felton|GA|US|33.88|-85.23|
+30176|Tallapoosa|GA|US|33.76|-85.30|
+30182|Waco|GA|US|33.68|-85.22|
+31804|Cataula|GA|US|32.62|-84.92|
+31807|Ellerslie|GA|US|32.63|-84.79|
+31811|Hamilton|GA|US|32.74|-84.88|
+31822|Pine Mountain|GA|US|32.87|-84.90|
+31823|Pine Mountain Valley|GA|US|32.82|-84.82|
+31826|Shiloh|GA|US|32.81|-84.70|
+31831|Waverly Hall|GA|US|32.68|-84.74|
+30516|Bowersville|GA|US|34.40|-83.05|
+30643|Hartwell|GA|US|34.36|-82.93|
+30217|Franklin|GA|US|33.28|-85.13|
+30228|Hampton|GA|US|33.41|-84.29|
+30248|Locust Grove|GA|US|33.34|-84.10|
+30252|Mcdonough|GA|US|33.48|-84.06|
+30253|Mcdonough|GA|US|33.45|-84.15|
+30281|Stockbridge|GA|US|33.56|-84.22|
+31005|Bonaire|GA|US|32.55|-83.60|
+31013|Clinchfield|GA|US|32.34|-83.69|
+31025|Elko|GA|US|32.33|-83.73|
+31028|Centerville|GA|US|32.63|-83.68|
+31047|Kathleen|GA|US|32.47|-83.61|
+31069|Perry|GA|US|32.46|-83.73|
+31088|Warner Robins|GA|US|32.59|-83.64|
+31093|Warner Robins|GA|US|32.64|-83.64|
+31095|Warner Robins|GA|US|32.49|-83.67|
+31098|Warner Robins|GA|US|32.62|-83.57|
+31099|Warner Robins|GA|US|32.65|-83.65|
+31760|Irwinville|GA|US|31.71|-83.41|
+31769|Mystic|GA|US|31.62|-83.25|
+31774|Ocilla|GA|US|31.59|-83.26|
+31798|Wray|GA|US|31.60|-83.11|
+30517|Braselton|GA|US|34.14|-83.78|
+30529|Commerce|GA|US|34.21|-83.45|
+30530|Commerce|GA|US|34.17|-83.40|
+30548|Hoschton|GA|US|34.09|-83.78|
+30549|Jefferson|GA|US|34.11|-83.57|
+30565|Nicholson|GA|US|34.10|-83.42|
+30567|Pendergrass|GA|US|34.18|-83.66|
+30575|Talmo|GA|US|34.20|-83.72|
+30599|Commerce|GA|US|34.20|-83.46|
+30055|Mansfield|GA|US|33.43|-83.79|
+31038|Hillsboro|GA|US|33.14|-83.64|
+31064|Monticello|GA|US|33.31|-83.71|
+31085|Shady Dale|GA|US|33.44|-83.63|
+31532|Denton|GA|US|31.72|-82.75|
+31539|Hazlehurst|GA|US|31.86|-82.59|
+30413|Bartow|GA|US|32.86|-82.47|
+30434|Louisville|GA|US|33.02|-82.38|
+30477|Wadley|GA|US|32.87|-82.40|
+30803|Avera|GA|US|33.14|-82.52|
+30818|Matthews|GA|US|33.27|-82.33|
+30823|Stapleton|GA|US|33.19|-82.46|
+30833|Wrens|GA|US|33.21|-82.38|
+30442|Millen|GA|US|32.79|-81.96|
+30822|Perkins|GA|US|32.91|-81.85|
+31049|Kite|GA|US|32.71|-82.53|
+31096|Wrightsville|GA|US|32.72|-82.73|
+31032|Gray|GA|US|33.02|-83.54|
+31033|Haddock|GA|US|33.05|-83.43|
+30204|Barnesville|GA|US|33.05|-84.15|
+30257|Milner|GA|US|33.14|-84.18|
+31635|Lakeland|GA|US|31.04|-83.09|
+31649|Stockton|GA|US|31.02|-83.01|
+30454|Rockledge|GA|US|32.39|-82.75|
+31009|Cadwell|GA|US|32.32|-83.03|
+31019|Dexter|GA|US|32.44|-83.05|
+31021|Dublin|GA|US|32.46|-82.94|
+31022|Dudley|GA|US|32.53|-83.09|
+31027|East Dublin|GA|US|32.55|-82.87|
+31040|Dublin|GA|US|32.54|-82.92|
+31065|Montrose|GA|US|32.56|-83.16|
+31075|Rentz|GA|US|32.38|-82.97|
+31763|Leesburg|GA|US|31.68|-84.16|
+31787|Smithville|GA|US|31.88|-84.23|
+31301|Allenhurst|GA|US|31.77|-81.62|
+31309|Fleming|GA|US|31.86|-81.42|
+31310|Hinesville|GA|US|31.81|-81.44|
+31313|Hinesville|GA|US|31.85|-81.61|
+31314|Fort Stewart|GA|US|31.87|-81.63|
+31315|Fort Stewart|GA|US|31.89|-81.59|
+31320|Midway|GA|US|31.80|-81.39|
+31323|Riceboro|GA|US|31.74|-81.47|
+31333|Walthourville|GA|US|31.77|-81.62|
+30817|Lincolnton|GA|US|33.78|-82.44|
+31316|Ludowici|GA|US|31.77|-81.75|
+31601|Valdosta|GA|US|30.75|-83.33|
+31602|Valdosta|GA|US|30.89|-83.33|
+31603|Valdosta|GA|US|30.83|-83.25|
+31604|Valdosta|GA|US|30.83|-83.25|
+31605|Valdosta|GA|US|30.95|-83.25|
+31606|Valdosta|GA|US|30.80|-83.19|
+31632|Hahira|GA|US|30.99|-83.37|
+31636|Lake Park|GA|US|30.69|-83.18|
+31641|Naylor|GA|US|30.90|-83.12|
+31698|Valdosta|GA|US|30.85|-83.29|
+31699|Moody Afb|GA|US|30.98|-83.22|
+30533|Dahlonega|GA|US|34.53|-83.98|
+30597|Dahlonega|GA|US|34.53|-83.98|
+30806|Boneville|GA|US|33.53|-82.51|
+30808|Dearing|GA|US|33.41|-82.40|
+30824|Thomson|GA|US|33.48|-82.49|
+31304|Crescent|GA|US|31.51|-81.37|
+31305|Darien|GA|US|31.38|-81.43|
+31319|Meridian|GA|US|31.46|-81.37|
+31327|Sapelo Island|GA|US|31.40|-81.28|
+31331|Townsend|GA|US|31.57|-81.42|
+31041|Ideal|GA|US|32.37|-84.19|
+31057|Marshallville|GA|US|32.45|-83.94|
+31068|Oglethorpe|GA|US|32.28|-84.08|
+30627|Carlton|GA|US|33.99|-83.00|
+30628|Colbert|GA|US|34.04|-83.22|
+30629|Comer|GA|US|34.09|-83.12|
+30633|Danielsville|GA|US|34.17|-83.28|
+30646|Hull|GA|US|34.05|-83.31|
+30647|Ila|GA|US|34.17|-83.29|
+31803|Buena Vista|GA|US|32.25|-84.49|
+30218|Gay|GA|US|33.13|-84.58|
+30222|Greenville|GA|US|33.05|-84.74|
+30251|Luthersville|GA|US|33.21|-84.74|
+30293|Woodbury|GA|US|32.98|-84.60|
+31816|Manchester|GA|US|32.87|-84.63|
+31830|Warm Springs|GA|US|32.91|-84.72|
+39817|Bainbridge|GA|US|30.94|-84.59|
+31716|Baconton|GA|US|31.39|-84.11|
+31730|Camilla|GA|US|31.22|-84.23|
+31739|Cotton|GA|US|31.16|-84.07|
+31779|Pelham|GA|US|31.13|-84.16|
+31784|Sale City|GA|US|31.26|-84.04|
+31004|Bolingbroke|GA|US|32.95|-83.80|
+31016|Culloden|GA|US|32.90|-84.06|
+31029|Forsyth|GA|US|33.05|-83.94|
+31046|Juliette|GA|US|33.12|-83.82|
+31086|Smarr|GA|US|32.99|-83.88|
+30410|Ailey|GA|US|32.21|-82.48|
+30412|Alston|GA|US|32.08|-82.48|
+30445|Mount Vernon|GA|US|32.18|-82.59|
+30470|Tarrytown|GA|US|32.32|-82.56|
+30473|Uvalda|GA|US|32.05|-82.51|
+30623|Bostwick|GA|US|33.74|-83.51|
+30625|Buckhead|GA|US|33.54|-83.34|
+30645|High Shoals|GA|US|33.80|-83.52|
+30650|Madison|GA|US|33.59|-83.46|
+30663|Rutledge|GA|US|33.62|-83.60|
+30705|Chatsworth|GA|US|34.76|-84.79|
+30708|Cisco|GA|US|34.96|-84.66|
+30711|Crandall|GA|US|34.94|-84.76|
+30724|Eton|GA|US|34.83|-84.76|
+30751|Tennga|GA|US|34.98|-84.74|
+31808|Fortson|GA|US|32.63|-85.00|
+31820|Midland|GA|US|32.56|-84.86|
+31829|Upatoi|GA|US|32.56|-84.74|
+31901|Columbus|GA|US|32.47|-84.98|
+31902|Columbus|GA|US|32.52|-84.96|
+31903|Columbus|GA|US|32.42|-84.95|
+31904|Columbus|GA|US|32.52|-84.98|
+31905|Fort Benning|GA|US|32.39|-84.93|
+31906|Columbus|GA|US|32.46|-84.95|
+31907|Columbus|GA|US|32.48|-84.90|
+31908|Columbus|GA|US|32.53|-84.91|
+31909|Columbus|GA|US|32.54|-84.93|
+31914|Columbus|GA|US|32.49|-84.87|
+31917|Columbus|GA|US|32.49|-84.87|
+31993|Columbus|GA|US|32.48|-84.98|
+31995|Fort Benning|GA|US|32.50|-84.96|
+31997|Columbus|GA|US|32.49|-84.87|
+31998|Columbus|GA|US|32.49|-84.87|
+31999|Columbus|GA|US|32.46|-84.99|
+30014|Covington|GA|US|33.53|-83.85|
+30015|Covington|GA|US|33.60|-83.86|
+30016|Covington|GA|US|33.51|-83.86|
+30054|Oxford|GA|US|33.67|-83.87|
+30056|Newborn|GA|US|33.51|-83.71|
+30070|Porterdale|GA|US|33.57|-83.90|
+30621|Bishop|GA|US|33.81|-83.48|
+30622|Bogart|GA|US|33.93|-83.51|
+30638|Farmington|GA|US|33.76|-83.42|
+30677|Watkinsville|GA|US|33.85|-83.41|
+30619|Arnoldsville|GA|US|33.88|-83.23|
+30630|Crawford|GA|US|33.91|-83.16|
+30648|Lexington|GA|US|33.88|-83.09|
+30667|Stephens|GA|US|33.77|-83.12|
+30671|Maxeys|GA|US|33.74|-83.17|
+30132|Dallas|GA|US|33.92|-84.83|
+30141|Hiram|GA|US|33.87|-84.77|
+30157|Dallas|GA|US|33.90|-84.86|
+31008|Byron|GA|US|32.62|-83.79|
+31030|Fort Valley|GA|US|32.55|-83.89|
+30143|Jasper|GA|US|34.46|-84.48|
+30148|Marble Hill|GA|US|34.44|-84.30|
+30175|Talking Rock|GA|US|34.54|-84.49|
+30177|Tate|GA|US|34.40|-84.38|
+31516|Blackshear|GA|US|31.29|-82.26|
+31518|Bristol|GA|US|31.48|-82.22|
+31551|Mershon|GA|US|31.48|-82.22|
+31556|Offerman|GA|US|31.41|-82.12|
+31557|Patterson|GA|US|31.39|-82.13|
+30206|Concord|GA|US|33.10|-84.45|
+30256|Meansville|GA|US|33.01|-84.32|
+30258|Molena|GA|US|33.00|-84.46|
+30292|Williamson|GA|US|33.16|-84.38|
+30295|Zebulon|GA|US|33.10|-84.31|
+30104|Aragon|GA|US|34.07|-85.07|
+30125|Cedartown|GA|US|34.01|-85.25|
+30138|Esom Hill|GA|US|33.95|-85.39|
+30153|Rockmart|GA|US|34.00|-85.06|
+31036|Hawkinsville|GA|US|32.28|-83.49|
+31024|Eatonton|GA|US|33.31|-83.36|
+31026|Eatonton|GA|US|33.33|-83.38|
+30525|Clayton|GA|US|34.88|-83.41|
+30537|Dillard|GA|US|34.98|-83.32|
+30552|Lakemont|GA|US|34.76|-83.40|
+30562|Mountain City|GA|US|34.92|-83.39|
+30568|Rabun Gap|GA|US|34.96|-83.39|
+30573|Tallulah Falls|GA|US|34.74|-83.40|
+30576|Tiger|GA|US|34.82|-83.43|
+30581|Wiley|GA|US|34.80|-83.42|
+30805|Blythe|GA|US|33.29|-82.20|
+30812|Gracewood|GA|US|33.37|-82.03|
+30815|Hephzibah|GA|US|33.34|-82.09|
+30901|Augusta|GA|US|33.46|-81.97|
+30903|Augusta|GA|US|33.39|-82.09|
+30904|Augusta|GA|US|33.47|-82.01|
+30905|Augusta|GA|US|33.41|-82.13|
+30906|Augusta|GA|US|33.36|-82.01|
+30907|Augusta|GA|US|33.52|-82.09|
+30909|Augusta|GA|US|33.47|-82.08|
+30912|Augusta|GA|US|33.47|-81.99|
+30914|Augusta|GA|US|33.39|-82.09|
+30916|Augusta|GA|US|33.39|-82.09|
+30919|Augusta|GA|US|33.39|-82.09|
+30999|Augusta|GA|US|33.39|-82.09|
+30012|Conyers|GA|US|33.72|-84.00|
+30013|Conyers|GA|US|33.64|-83.97|
+30094|Conyers|GA|US|33.61|-84.07|
+31806|Ellaville|GA|US|32.24|-84.30|
+30424|Dover|GA|US|32.58|-81.72|
+30446|Newington|GA|US|32.58|-81.48|
+30449|Oliver|GA|US|32.53|-81.53|
+30455|Rocky Ford|GA|US|32.72|-81.79|
+30467|Sylvania|GA|US|32.74|-81.63|
+39825|Brinson|GA|US|30.98|-84.74|
+39859|Iron City|GA|US|31.01|-84.81|
+39861|Jakin|GA|US|31.18|-85.01|
+30212|Experiment|GA|US|33.28|-84.29|
+30223|Griffin|GA|US|33.25|-84.27|
+30224|Griffin|GA|US|33.24|-84.27|
+30266|Orchard Hill|GA|US|33.27|-84.30|
+30284|Sunny Side|GA|US|33.35|-84.29|
+30538|Eastanollee|GA|US|34.50|-83.26|
+30557|Martin|GA|US|34.49|-83.18|
+30577|Toccoa|GA|US|34.57|-83.31|
+30598|Toccoa Falls|GA|US|34.59|-83.36|
+31814|Louvale|GA|US|32.18|-84.83|
+31815|Lumpkin|GA|US|32.04|-84.80|
+31821|Omaha|GA|US|32.12|-84.97|
+31825|Richland|GA|US|32.08|-84.67|
+31709|Americus|GA|US|32.04|-84.22|
+31711|Andersonville|GA|US|32.16|-84.16|
+31719|Americus|GA|US|32.08|-84.30|
+31735|Cobb|GA|US|31.96|-83.96|
+31743|De Soto|GA|US|31.95|-84.03|
+31764|Leslie|GA|US|31.95|-84.08|
+31780|Plains|GA|US|32.03|-84.36|
+31801|Box Springs|GA|US|32.52|-84.59|
+31810|Geneva|GA|US|32.58|-84.55|
+31812|Junction City|GA|US|32.61|-84.46|
+31827|Talbotton|GA|US|32.68|-84.55|
+31836|Woodland|GA|US|32.79|-84.57|
+30631|Crawfordville|GA|US|33.57|-82.89|
+30664|Sharon|GA|US|33.56|-82.79|
+30420|Cobbtown|GA|US|32.26|-82.13|
+30421|Collins|GA|US|32.19|-82.11|
+30427|Glennville|GA|US|31.95|-81.95|
+30438|Manassas|GA|US|32.16|-82.02|
+30453|Reidsville|GA|US|32.05|-82.15|
+30499|Reidsville|GA|US|32.09|-82.12|
+31006|Butler|GA|US|32.57|-84.23|
+31039|Howard|GA|US|32.60|-84.38|
+31058|Mauk|GA|US|32.51|-84.40|
+31076|Reynolds|GA|US|32.55|-84.10|
+31081|Rupert|GA|US|32.43|-84.27|
+31037|Mc Rae Helena|GA|US|32.07|-82.91|
+31055|Mc Rae Helena|GA|US|32.07|-82.90|
+31060|Milan|GA|US|31.96|-83.06|
+31083|Scotland|GA|US|32.05|-82.82|
+31544|Jacksonville|GA|US|31.85|-82.97|
+31549|Lumber City|GA|US|31.93|-82.71|
+39826|Bronwood|GA|US|31.83|-84.36|
+39828|Cairo|GA|US|30.88|-84.21|
+39885|Sasser|GA|US|31.72|-84.35|
+31626|Boston|GA|US|30.79|-83.80|
+31738|Coolidge|GA|US|30.99|-83.88|
+31757|Thomasville|GA|US|30.85|-83.89|
+31758|Thomasville|GA|US|30.84|-83.98|
+31765|Meigs|GA|US|31.06|-84.08|
+31773|Ochlocknee|GA|US|30.97|-84.06|
+31778|Pavo|GA|US|30.94|-83.74|
+31792|Thomasville|GA|US|30.84|-83.97|
+31799|Thomasville|GA|US|30.84|-83.98|
+31727|Brookfield|GA|US|31.44|-83.50|
+31733|Chula|GA|US|31.54|-83.55|
+31775|Omega|GA|US|31.33|-83.60|
+31793|Tifton|GA|US|31.46|-83.59|
+31794|Tifton|GA|US|31.46|-83.50|
+31795|Ty Ty|GA|US|31.47|-83.65|
+30436|Lyons|GA|US|32.17|-82.31|
+30474|Vidalia|GA|US|32.19|-82.41|
+30475|Vidalia|GA|US|32.18|-82.37|
+30546|Hiawassee|GA|US|34.91|-83.73|
+30582|Young Harris|GA|US|34.96|-83.87|
+30457|Soperton|GA|US|32.39|-82.59|
+30230|Hogansville|GA|US|33.16|-84.93|
+30240|Lagrange|GA|US|33.02|-85.07|
+30241|Lagrange|GA|US|33.02|-84.96|
+30261|Lagrange|GA|US|33.05|-85.05|
+31833|West Point|GA|US|32.83|-85.12|
+31714|Ashburn|GA|US|31.71|-83.66|
+31783|Rebecca|GA|US|31.80|-83.52|
+31790|Sycamore|GA|US|31.66|-83.61|
+31017|Danville|GA|US|32.61|-83.25|
+31020|Dry Branch|GA|US|32.72|-83.46|
+31044|Jeffersonville|GA|US|32.74|-83.39|
+30512|Blairsville|GA|US|34.88|-83.99|
+30514|Blairsville|GA|US|34.88|-83.96|
+30572|Suches|GA|US|34.73|-84.05|
+30285|The Rock|GA|US|32.97|-84.24|
+30286|Thomaston|GA|US|32.90|-84.33|
+31097|Yatesville|GA|US|32.92|-84.16|
+30707|Chickamauga|GA|US|34.86|-85.32|
+30725|Flintstone|GA|US|34.93|-85.35|
+30728|La Fayette|GA|US|34.69|-85.26|
+30739|Rock Spring|GA|US|34.81|-85.24|
+30741|Rossville|GA|US|34.95|-85.30|
+30750|Lookout Mountain|GA|US|34.93|-85.38|
+30018|Jersey|GA|US|33.72|-83.80|
+30025|Social Circle|GA|US|33.68|-83.68|
+30641|Good Hope|GA|US|33.76|-83.59|
+30655|Monroe|GA|US|33.79|-83.70|
+30656|Monroe|GA|US|33.84|-83.71|
+31501|Waycross|GA|US|31.22|-82.36|
+31502|Waycross|GA|US|31.21|-82.36|
+31503|Waycross|GA|US|31.21|-82.36|
+31550|Manor|GA|US|31.11|-82.57|
+31552|Millwood|GA|US|31.25|-82.64|
+31564|Waresboro|GA|US|31.25|-82.47|
+30807|Camak|GA|US|33.45|-82.65|
+30819|Mesena|GA|US|33.46|-82.59|
+30821|Norwood|GA|US|33.48|-82.74|
+30828|Warrenton|GA|US|33.41|-82.64|
+31045|Jewell|GA|US|33.30|-82.78|
+31018|Davisboro|GA|US|32.94|-82.62|
+31035|Harrison|GA|US|32.84|-82.72|
+31067|Oconee|GA|US|32.86|-82.95|
+31082|Sandersville|GA|US|32.98|-82.84|
+31089|Tennille|GA|US|32.91|-82.84|
+31094|Warthen|GA|US|33.13|-82.80|
+31545|Jesup|GA|US|31.60|-81.89|
+31546|Jesup|GA|US|31.53|-81.80|
+31555|Odum|GA|US|31.70|-81.99|
+31560|Screven|GA|US|31.52|-82.04|
+31598|Jesup|GA|US|31.58|-81.88|
+31599|Jesup|GA|US|31.58|-81.88|
+31824|Preston|GA|US|32.07|-84.55|
+31832|Weston|GA|US|31.96|-84.58|
+39877|Parrott|GA|US|31.89|-84.51|
+30411|Alamo|GA|US|32.13|-82.79|
+30428|Glenwood|GA|US|32.16|-82.68|
+30528|Cleveland|GA|US|34.58|-83.75|
+30545|Helen|GA|US|34.69|-83.74|
+30571|Sautee Nacoochee|GA|US|34.72|-83.69|
+30270|Peachtree City|GA|US|33.40|-84.59|
+30710|Cohutta|GA|US|34.93|-84.95|
+30719|Dalton|GA|US|34.77|-84.97|
+30720|Dalton|GA|US|34.76|-84.99|
+30721|Dalton|GA|US|34.78|-84.93|
+30722|Dalton|GA|US|34.76|-84.95|
+30740|Rocky Face|GA|US|34.77|-85.06|
+30755|Tunnel Hill|GA|US|34.85|-85.05|
+30756|Varnell|GA|US|34.90|-84.97|
+31001|Abbeville|GA|US|31.96|-83.31|
+31071|Pineview|GA|US|32.09|-83.52|
+31072|Pitts|GA|US|31.94|-83.56|
+31079|Rochelle|GA|US|31.95|-83.44|
+31084|Seville|GA|US|31.96|-83.60|
+30660|Rayle|GA|US|33.79|-82.95|
+30668|Tignall|GA|US|33.88|-82.75|
+30673|Washington|GA|US|33.73|-82.74|
+31003|Allentown|GA|US|32.61|-83.21|
+31031|Gordon|GA|US|32.88|-83.30|
+31042|Irwinton|GA|US|32.81|-83.17|
+31054|Mc Intyre|GA|US|32.85|-83.20|
+31090|Toomsboro|GA|US|32.82|-83.08|
+31772|Oakfield|GA|US|31.78|-83.97|
+31781|Poulan|GA|US|31.54|-83.78|
+31789|Sumner|GA|US|31.51|-83.74|
+31791|Sylvester|GA|US|31.54|-83.86|
+31796|Warwick|GA|US|31.83|-83.92|
+39120|Natchez|MS|US|31.55|-91.36|
+39121|Natchez|MS|US|31.47|-91.40|
+39122|Natchez|MS|US|31.56|-91.40|
+39165|Sibley|MS|US|31.47|-91.40|
+39190|Washington|MS|US|31.58|-91.30|
+38834|Corinth|MS|US|34.88|-88.59|
+38835|Corinth|MS|US|34.92|-88.52|
+38846|Glen|MS|US|34.88|-88.44|
+38865|Rienzi|MS|US|34.80|-88.58|
+39633|Crosby|MS|US|31.29|-91.18|
+39638|Gloster|MS|US|31.19|-90.92|
+39645|Liberty|MS|US|31.14|-90.71|
+39664|Smithdale|MS|US|31.37|-90.68|
+39067|Ethel|MS|US|33.12|-89.47|
+39090|Kosciusko|MS|US|33.04|-89.57|
+39107|Mc Adams|MS|US|33.08|-89.64|
+39108|Mc Cool|MS|US|33.16|-89.33|
+39160|Sallis|MS|US|33.00|-89.76|
+38603|Ashland|MS|US|34.83|-89.14|
+38633|Hickory Flat|MS|US|34.62|-89.19|
+38647|Michigan City|MS|US|34.96|-89.23|
+38720|Alligator|MS|US|34.13|-90.74|
+38725|Benoit|MS|US|33.64|-91.03|
+38726|Beulah|MS|US|33.79|-90.98|
+38730|Boyle|MS|US|33.69|-90.78|
+38732|Cleveland|MS|US|33.74|-90.73|
+38733|Cleveland|MS|US|33.62|-90.82|
+38740|Duncan|MS|US|34.05|-90.77|
+38746|Gunnison|MS|US|33.94|-90.93|
+38759|Merigold|MS|US|33.84|-90.73|
+38762|Mound Bayou|MS|US|33.89|-90.73|
+38764|Pace|MS|US|33.79|-90.86|
+38769|Rosedale|MS|US|33.84|-90.99|
+38772|Scott|MS|US|33.56|-91.04|
+38773|Shaw|MS|US|33.60|-90.77|
+38774|Shelby|MS|US|33.95|-90.76|
+38781|Winstonville|MS|US|33.91|-90.75|
+38839|Derma|MS|US|33.86|-89.30|
+38878|Vardaman|MS|US|33.92|-89.19|
+38913|Banner|MS|US|34.09|-89.42|
+38914|Big Creek|MS|US|33.85|-89.44|
+38915|Bruce|MS|US|34.01|-89.35|
+38916|Calhoun City|MS|US|33.84|-89.32|
+38951|Pittsboro|MS|US|33.94|-89.34|
+38955|Slate Spring|MS|US|33.74|-89.38|
+39751|Mantee|MS|US|33.71|-89.11|
+38917|Carrollton|MS|US|33.52|-89.95|
+38923|Coila|MS|US|33.37|-89.99|
+38943|Mc Carley|MS|US|33.59|-89.85|
+38947|North Carrollton|MS|US|33.53|-89.90|
+38954|Sidon|MS|US|33.41|-90.18|
+39176|Vaiden|MS|US|33.33|-89.76|
+38850|Houlka|MS|US|34.06|-89.05|
+38851|Houston|MS|US|33.90|-88.97|
+38860|Okolona|MS|US|33.97|-88.76|
+38875|Trebloc|MS|US|33.91|-88.96|
+38877|Van Vleet|MS|US|33.99|-88.90|
+39776|Woodland|MS|US|33.81|-89.03|
+39735|Ackerman|MS|US|33.35|-89.20|
+39745|French Camp|MS|US|33.29|-89.40|
+39772|Weir|MS|US|33.26|-89.28|
+39086|Hermanville|MS|US|31.96|-90.84|
+39144|Pattison|MS|US|31.85|-90.83|
+39150|Port Gibson|MS|US|31.96|-90.98|
+39330|Enterprise|MS|US|32.16|-88.85|
+39347|Pachuta|MS|US|32.02|-88.89|
+39355|Quitman|MS|US|32.07|-88.68|
+39360|Shubuta|MS|US|31.96|-88.72|
+39363|Stonewall|MS|US|32.16|-88.77|
+39741|Cedarbluff|MS|US|33.62|-88.83|
+39754|Montpelier|MS|US|33.72|-88.95|
+39755|Pheba|MS|US|33.60|-88.95|
+39773|West Point|MS|US|33.61|-88.65|
+38614|Clarksdale|MS|US|34.26|-90.63|
+38617|Coahoma|MS|US|34.37|-90.52|
+38630|Farrell|MS|US|34.26|-90.67|
+38631|Friars Point|MS|US|34.37|-90.64|
+38639|Jonestown|MS|US|34.30|-90.43|
+38644|Lula|MS|US|34.46|-90.50|
+38645|Lyon|MS|US|34.25|-90.50|
+38669|Sherard|MS|US|34.20|-90.73|
+38739|Dublin|MS|US|34.06|-90.50|
+38767|Rena Lara|MS|US|34.14|-90.79|
+39059|Crystal Springs|MS|US|31.99|-90.37|
+39077|Gallman|MS|US|31.93|-90.39|
+39078|Georgetown|MS|US|31.86|-90.21|
+39083|Hazlehurst|MS|US|31.86|-90.41|
+39191|Wesson|MS|US|31.69|-90.41|
+39119|Mount Olive|MS|US|31.76|-89.66|
+39428|Collins|MS|US|31.67|-89.54|
+39479|Seminary|MS|US|31.53|-89.48|
+38632|Hernando|MS|US|34.81|-90.01|
+38637|Horn Lake|MS|US|34.95|-90.05|
+38641|Lake Cormorant|MS|US|34.89|-90.16|
+38651|Nesbit|MS|US|34.90|-90.01|
+38654|Olive Branch|MS|US|34.94|-89.85|
+38671|Southaven|MS|US|34.98|-90.00|
+38672|Southaven|MS|US|34.95|-89.93|
+38680|Walls|MS|US|34.96|-90.12|
+38686|Walls|MS|US|34.96|-90.15|
+39401|Hattiesburg|MS|US|31.31|-89.31|
+39402|Hattiesburg|MS|US|31.31|-89.38|
+39403|Hattiesburg|MS|US|31.36|-89.38|
+39404|Hattiesburg|MS|US|31.17|-89.29|
+39406|Hattiesburg|MS|US|31.17|-89.29|
+39407|Hattiesburg|MS|US|31.17|-89.29|
+39425|Brooklyn|MS|US|31.06|-89.08|
+39465|Petal|MS|US|31.35|-89.22|
+39630|Bude|MS|US|31.46|-90.85|
+39647|Mc Call Creek|MS|US|31.49|-90.78|
+39653|Meadville|MS|US|31.43|-90.86|
+39661|Roxie|MS|US|31.50|-91.06|
+39452|Lucedale|MS|US|30.87|-88.65|
+39362|State Line|MS|US|31.39|-88.52|
+39451|Leakesville|MS|US|31.12|-88.56|
+39456|Mc Lain|MS|US|31.09|-88.80|
+39461|Neely|MS|US|31.18|-88.72|
+38901|Grenada|MS|US|33.78|-89.81|
+38902|Grenada|MS|US|33.77|-89.81|
+38926|Elliott|MS|US|33.69|-89.76|
+38929|Gore Springs|MS|US|33.72|-89.58|
+38940|Holcomb|MS|US|33.76|-90.03|
+38960|Tie Plant|MS|US|33.79|-89.82|
+39520|Bay Saint Louis|MS|US|30.30|-89.46|
+39521|Bay Saint Louis|MS|US|30.40|-89.50|
+39522|Stennis Space Center|MS|US|30.40|-89.50|
+39525|Diamondhead|MS|US|30.37|-89.38|
+39529|Stennis Space Center|MS|US|30.40|-89.50|
+39556|Kiln|MS|US|30.49|-89.42|
+39558|Lakeshore|MS|US|30.24|-89.46|
+39572|Pearlington|MS|US|30.25|-89.60|
+39576|Waveland|MS|US|30.29|-89.38|
+39501|Gulfport|MS|US|30.38|-89.10|
+39502|Gulfport|MS|US|30.42|-89.07|
+39503|Gulfport|MS|US|30.46|-89.09|
+39505|Gulfport|MS|US|30.42|-89.07|
+39506|Gulfport|MS|US|30.42|-89.07|
+39507|Gulfport|MS|US|30.40|-89.04|
+39530|Biloxi|MS|US|30.40|-88.90|
+39531|Biloxi|MS|US|30.40|-88.96|
+39532|Biloxi|MS|US|30.51|-88.97|
+39533|Biloxi|MS|US|30.40|-88.89|
+39534|Biloxi|MS|US|30.41|-88.92|
+39535|Biloxi|MS|US|30.42|-89.07|
+39540|Diberville|MS|US|30.44|-88.90|
+39560|Long Beach|MS|US|30.36|-89.16|
+39571|Pass Christian|MS|US|30.40|-89.28|
+39574|Saucier|MS|US|30.60|-89.15|
+39041|Bolton|MS|US|32.38|-90.45|
+39056|Clinton|MS|US|32.34|-90.32|
+39058|Clinton|MS|US|32.34|-90.32|
+39060|Clinton|MS|US|32.31|-90.40|
+39066|Edwards|MS|US|32.32|-90.60|
+39154|Raymond|MS|US|32.20|-90.48|
+39170|Terry|MS|US|32.11|-90.32|
+39174|Tougaloo|MS|US|32.40|-90.15|
+39175|Utica|MS|US|32.12|-90.60|
+39201|Jackson|MS|US|32.29|-90.19|
+39202|Jackson|MS|US|32.31|-90.18|
+39203|Jackson|MS|US|32.31|-90.20|
+39204|Jackson|MS|US|32.28|-90.23|
+39205|Jackson|MS|US|32.30|-90.18|
+39206|Jackson|MS|US|32.37|-90.17|
+39207|Jackson|MS|US|32.30|-90.18|
+39209|Jackson|MS|US|32.32|-90.24|
+39210|Jackson|MS|US|32.32|-90.18|
+39211|Jackson|MS|US|32.37|-90.13|
+39212|Jackson|MS|US|32.24|-90.26|
+39213|Jackson|MS|US|32.36|-90.22|
+39215|Jackson|MS|US|32.30|-90.18|
+39216|Jackson|MS|US|32.34|-90.17|
+39217|Jackson|MS|US|32.30|-90.21|
+39225|Jackson|MS|US|32.30|-90.18|
+39236|Jackson|MS|US|32.30|-90.18|
+39250|Jackson|MS|US|32.30|-90.18|
+39269|Jackson|MS|US|32.30|-90.19|
+39271|Jackson|MS|US|32.30|-90.18|
+39272|Byram|MS|US|32.19|-90.26|
+39282|Jackson|MS|US|32.30|-90.18|
+39283|Jackson|MS|US|32.30|-90.18|
+39284|Jackson|MS|US|32.30|-90.18|
+39286|Jackson|MS|US|32.30|-90.18|
+39289|Jackson|MS|US|32.30|-90.18|
+39296|Jackson|MS|US|32.30|-90.18|
+38924|Cruger|MS|US|33.31|-90.23|
+39063|Durant|MS|US|33.08|-89.86|
+39079|Goodman|MS|US|32.99|-89.94|
+39095|Lexington|MS|US|33.13|-90.06|
+39146|Pickens|MS|US|32.89|-89.97|
+39169|Tchula|MS|US|33.16|-90.25|
+39192|West|MS|US|33.19|-89.77|
+38754|Isola|MS|US|33.25|-90.60|
+39038|Belzoni|MS|US|33.18|-90.49|
+39097|Louise|MS|US|32.99|-90.59|
+39115|Midnight|MS|US|33.05|-90.57|
+39166|Silver City|MS|US|33.05|-90.49|
+38745|Grace|MS|US|32.98|-90.98|
+39113|Mayersville|MS|US|32.90|-91.03|
+39177|Valley Park|MS|US|32.63|-90.85|
+38843|Fulton|MS|US|34.27|-88.38|
+38847|Golden|MS|US|34.48|-88.18|
+38855|Mantachie|MS|US|34.32|-88.49|
+38858|Nettleton|MS|US|34.08|-88.61|
+38876|Tremont|MS|US|34.23|-88.24|
+39552|Escatawpa|MS|US|30.44|-88.63|
+39553|Gautier|MS|US|30.40|-88.64|
+39555|Hurley|MS|US|30.71|-88.52|
+39562|Moss Point|MS|US|30.55|-88.49|
+39563|Moss Point|MS|US|30.43|-88.52|
+39564|Ocean Springs|MS|US|30.44|-88.78|
+39565|Vancleave|MS|US|30.54|-88.69|
+39566|Ocean Springs|MS|US|30.41|-88.83|
+39567|Pascagoula|MS|US|30.37|-88.56|
+39568|Pascagoula|MS|US|30.44|-88.63|
+39569|Pascagoula|MS|US|30.37|-88.56|
+39581|Pascagoula|MS|US|30.37|-88.53|
+39595|Pascagoula|MS|US|30.37|-88.56|
+39338|Louin|MS|US|32.10|-89.22|
+39348|Paulding|MS|US|32.02|-89.06|
+39356|Rose Hill|MS|US|32.15|-89.00|
+39366|Vossburg|MS|US|31.95|-88.97|
+39422|Bay Springs|MS|US|31.94|-89.23|
+39439|Heidelberg|MS|US|31.88|-89.00|
+39460|Moss|MS|US|31.82|-89.18|
+39481|Stringer|MS|US|31.84|-89.26|
+39069|Fayette|MS|US|31.71|-91.06|
+39081|Harriston|MS|US|31.74|-91.05|
+39096|Lorman|MS|US|31.84|-91.10|
+39668|Union Church|MS|US|31.71|-90.83|
+39421|Bassfield|MS|US|31.50|-89.70|
+39427|Carson|MS|US|31.48|-89.83|
+39474|Prentiss|MS|US|31.61|-89.87|
+39436|Eastabuchie|MS|US|31.46|-89.30|
+39437|Ellisville|MS|US|31.58|-89.22|
+39440|Laurel|MS|US|31.71|-89.13|
+39441|Laurel|MS|US|31.73|-89.08|
+39442|Laurel|MS|US|31.68|-89.04|
+39443|Laurel|MS|US|31.71|-89.08|
+39459|Moselle|MS|US|31.48|-89.32|
+39477|Sandersville|MS|US|31.79|-89.04|
+39480|Soso|MS|US|31.76|-89.31|
+39328|De Kalb|MS|US|32.72|-88.73|
+39352|Porterville|MS|US|32.64|-88.50|
+39354|Preston|MS|US|32.88|-88.83|
+39358|Scooba|MS|US|32.84|-88.49|
+38601|Abbeville|MS|US|34.47|-89.45|
+38655|Oxford|MS|US|34.33|-89.48|
+38673|Taylor|MS|US|34.28|-89.63|
+38675|Tula|MS|US|34.36|-89.48|
+38677|University|MS|US|34.37|-89.53|
+38685|Waterford|MS|US|34.55|-89.61|
+38874|Toccopola|MS|US|34.23|-89.25|
+38949|Paris|MS|US|34.18|-89.46|
+39455|Lumberton|MS|US|31.00|-89.45|
+39475|Purvis|MS|US|31.15|-89.46|
+39482|Sumrall|MS|US|31.36|-89.58|
+39301|Meridian|MS|US|32.36|-88.66|
+39302|Meridian|MS|US|32.36|-88.70|
+39303|Meridian|MS|US|32.40|-88.65|
+39304|Meridian|MS|US|32.42|-88.65|
+39305|Meridian|MS|US|32.44|-88.68|
+39307|Meridian|MS|US|32.37|-88.74|
+39309|Meridian|MS|US|32.55|-88.61|
+39320|Bailey|MS|US|32.47|-88.72|
+39325|Collinsville|MS|US|32.56|-88.88|
+39326|Daleville|MS|US|32.55|-88.66|
+39335|Lauderdale|MS|US|32.50|-88.50|
+39342|Marion|MS|US|32.42|-88.65|
+39364|Toomsuba|MS|US|32.43|-88.49|
+39140|Newhebron|MS|US|31.73|-90.02|
+39641|Jayess|MS|US|31.40|-90.19|
+39654|Monticello|MS|US|31.52|-90.13|
+39656|Oak Vale|MS|US|31.44|-89.98|
+39663|Silver Creek|MS|US|31.58|-90.02|
+39665|Sontag|MS|US|31.65|-90.20|
+39051|Carthage|MS|US|32.79|-89.52|
+39094|Lena|MS|US|32.64|-89.55|
+39109|Madden|MS|US|32.69|-89.36|
+39171|Thomastown|MS|US|32.86|-89.67|
+39189|Walnut Grove|MS|US|32.61|-89.41|
+38801|Tupelo|MS|US|34.25|-88.72|
+38802|Tupelo|MS|US|34.23|-88.77|
+38803|Tupelo|MS|US|34.19|-88.78|
+38804|Tupelo|MS|US|34.28|-88.67|
+38824|Baldwyn|MS|US|34.53|-88.64|
+38826|Belden|MS|US|34.31|-88.85|
+38849|Guntown|MS|US|34.46|-88.70|
+38857|Mooreville|MS|US|34.28|-88.59|
+38862|Plantersville|MS|US|34.20|-88.63|
+38866|Saltillo|MS|US|34.38|-88.67|
+38868|Shannon|MS|US|34.12|-88.73|
+38879|Verona|MS|US|34.19|-88.72|
+38930|Greenwood|MS|US|33.52|-90.17|
+38935|Greenwood|MS|US|33.52|-90.18|
+38941|Itta Bena|MS|US|33.48|-90.34|
+38944|Minter City|MS|US|33.75|-90.31|
+38945|Money|MS|US|33.65|-90.20|
+38946|Morgan City|MS|US|33.38|-90.35|
+38952|Schlater|MS|US|33.62|-90.36|
+38959|Swiftown|MS|US|33.38|-90.35|
+39601|Brookhaven|MS|US|31.59|-90.45|
+39602|Brookhaven|MS|US|31.53|-90.49|
+39603|Brookhaven|MS|US|31.61|-90.45|
+39629|Bogue Chitto|MS|US|31.46|-90.47|
+39662|Ruth|MS|US|31.38|-90.29|
+39701|Columbus|MS|US|33.41|-88.50|
+39702|Columbus|MS|US|33.48|-88.36|
+39703|Columbus|MS|US|33.48|-88.28|
+39704|Columbus|MS|US|33.55|-88.38|
+39705|Columbus|MS|US|33.55|-88.49|
+39710|Columbus|MS|US|33.52|-88.46|
+39736|Artesia|MS|US|33.41|-88.64|
+39743|Crawford|MS|US|33.32|-88.57|
+39753|Mayhew|MS|US|33.48|-88.64|
+39766|Steens|MS|US|33.57|-88.33|
+39045|Camden|MS|US|32.79|-89.87|
+39046|Canton|MS|US|32.62|-90.01|
+39071|Flora|MS|US|32.56|-90.32|
+39110|Madison|MS|US|32.47|-90.11|
+39130|Madison|MS|US|32.46|-90.12|
+39157|Ridgeland|MS|US|32.41|-90.12|
+39158|Ridgeland|MS|US|32.43|-90.13|
+39163|Sharon|MS|US|32.64|-90.09|
+39429|Columbia|MS|US|31.26|-89.80|
+39478|Sandy Hook|MS|US|31.05|-89.82|
+39483|Foxworth|MS|US|31.25|-89.93|
+39643|Kokomo|MS|US|31.24|-90.02|
+38611|Byhalia|MS|US|34.89|-89.68|
+38634|Holly Springs|MS|US|34.77|-89.45|
+38635|Holly Springs|MS|US|34.75|-89.49|
+38642|Lamar|MS|US|34.93|-89.32|
+38649|Mount Pleasant|MS|US|34.95|-89.52|
+38659|Potts Camp|MS|US|34.60|-89.32|
+38661|Red Banks|MS|US|34.89|-89.56|
+38679|Victoria|MS|US|34.87|-89.64|
+38821|Amory|MS|US|33.98|-88.47|
+38825|Becker|MS|US|33.87|-88.46|
+38844|Gattman|MS|US|33.87|-88.26|
+38848|Greenwood Springs|MS|US|33.89|-88.31|
+38870|Smithville|MS|US|34.06|-88.39|
+39730|Aberdeen|MS|US|33.83|-88.54|
+39740|Caledonia|MS|US|33.69|-88.31|
+39746|Hamilton|MS|US|33.74|-88.41|
+39756|Prairie|MS|US|33.78|-88.66|
+38925|Duck Hill|MS|US|33.56|-89.64|
+38967|Winona|MS|US|33.49|-89.73|
+39747|Kilmichael|MS|US|33.42|-89.57|
+39767|Stewart|MS|US|33.51|-89.48|
+39350|Philadelphia|MS|US|32.76|-89.12|
+39365|Union|MS|US|32.64|-89.11|
+39057|Conehatta|MS|US|32.47|-89.27|
+39323|Chunky|MS|US|32.35|-88.96|
+39327|Decatur|MS|US|32.44|-89.12|
+39332|Hickory|MS|US|32.32|-89.01|
+39336|Lawrence|MS|US|32.29|-89.27|
+39337|Little Rock|MS|US|32.50|-89.00|
+39345|Newton|MS|US|32.32|-89.18|
+39341|Macon|MS|US|33.10|-88.58|
+39361|Shuqualak|MS|US|32.98|-88.56|
+39739|Brooksville|MS|US|33.23|-88.58|
+39759|Starkville|MS|US|33.45|-88.82|
+39760|Starkville|MS|US|33.46|-88.83|
+39762|Mississippi State|MS|US|33.42|-88.74|
+39769|Sturgis|MS|US|33.36|-89.05|
+38606|Batesville|MS|US|34.31|-89.94|
+38619|Como|MS|US|34.51|-89.92|
+38620|Courtland|MS|US|34.26|-89.94|
+38621|Crenshaw|MS|US|34.45|-90.17|
+38658|Pope|MS|US|34.19|-90.00|
+38665|Sarah|MS|US|34.59|-90.16|
+38666|Sardis|MS|US|34.43|-89.92|
+39426|Carriere|MS|US|30.62|-89.58|
+39457|Mc Neill|MS|US|30.67|-89.67|
+39463|Nicholson|MS|US|30.56|-89.56|
+39466|Picayune|MS|US|30.54|-89.69|
+39470|Poplarville|MS|US|30.85|-89.56|
+39423|Beaumont|MS|US|31.17|-88.92|
+39462|New Augusta|MS|US|31.20|-89.04|
+39464|Ovett|MS|US|31.47|-89.04|
+39476|Richton|MS|US|31.34|-88.91|
+39632|Chatawa|MS|US|31.11|-90.49|
+39635|Fernwood|MS|US|31.19|-90.45|
+39648|Mccomb|MS|US|31.18|-90.40|
+39649|Mccomb|MS|US|31.24|-90.45|
+39652|Magnolia|MS|US|31.12|-90.48|
+39657|Osyka|MS|US|31.02|-90.48|
+39666|Summit|MS|US|31.30|-90.47|
+38820|Algoma|MS|US|34.17|-89.03|
+38841|Ecru|MS|US|34.34|-89.01|
+38863|Pontotoc|MS|US|34.22|-88.99|
+38864|Randolph|MS|US|34.16|-89.18|
+38869|Sherman|MS|US|34.36|-88.84|
+38871|Thaxton|MS|US|34.31|-89.15|
+38829|Booneville|MS|US|34.67|-88.54|
+38856|Marietta|MS|US|34.50|-88.45|
+38859|New Site|MS|US|34.53|-88.39|
+38880|Wheeler|MS|US|34.61|-88.58|
+38609|Belen|MS|US|34.24|-90.29|
+38622|Crowder|MS|US|34.17|-90.14|
+38623|Darling|MS|US|34.36|-90.27|
+38628|Falcon|MS|US|34.39|-90.26|
+38643|Lambert|MS|US|34.18|-90.26|
+38646|Marks|MS|US|34.26|-90.28|
+38964|Vance|MS|US|34.09|-90.38|
+39042|Brandon|MS|US|32.30|-89.96|
+39043|Brandon|MS|US|32.27|-89.99|
+39047|Brandon|MS|US|32.39|-89.96|
+39073|Florence|MS|US|32.15|-90.13|
+39145|Pelahatchie|MS|US|32.32|-89.79|
+39148|Piney Woods|MS|US|32.06|-89.99|
+39151|Puckett|MS|US|32.11|-89.78|
+39161|Sandhill|MS|US|32.50|-89.87|
+39167|Star|MS|US|32.09|-90.05|
+39193|Whitfield|MS|US|32.23|-90.07|
+39208|Pearl|MS|US|32.26|-90.09|
+39218|Richland|MS|US|32.23|-90.16|
+39232|Flowood|MS|US|32.33|-90.09|
+39288|Pearl|MS|US|32.27|-90.13|
+39298|Jackson|MS|US|32.32|-89.99|
+39074|Forest|MS|US|32.35|-89.47|
+39080|Harperville|MS|US|32.49|-89.49|
+39087|Hillsboro|MS|US|32.47|-89.52|
+39092|Lake|MS|US|32.35|-89.34|
+39098|Ludlow|MS|US|32.57|-89.71|
+39117|Morton|MS|US|32.40|-89.59|
+39152|Pulaski|MS|US|32.27|-89.56|
+39359|Sebastopol|MS|US|32.57|-89.34|
+38721|Anguilla|MS|US|32.97|-90.83|
+38765|Panther Burn|MS|US|33.07|-90.87|
+39054|Cary|MS|US|32.81|-90.93|
+39061|Delta City|MS|US|33.07|-90.80|
+39159|Rolling Fork|MS|US|32.87|-90.88|
+39044|Braxton|MS|US|32.00|-89.97|
+39062|D Lo|MS|US|31.99|-89.90|
+39082|Harrisville|MS|US|31.97|-90.11|
+39111|Magee|MS|US|31.85|-89.75|
+39114|Mendenhall|MS|US|31.95|-89.81|
+39149|Pinola|MS|US|31.83|-90.01|
+39116|Mize|MS|US|31.85|-89.57|
+39153|Raleigh|MS|US|32.05|-89.51|
+39168|Taylorsville|MS|US|31.84|-89.40|
+39561|Mc Henry|MS|US|30.70|-89.15|
+39573|Perkinston|MS|US|30.77|-89.14|
+39577|Wiggins|MS|US|30.86|-89.13|
+38736|Doddsville|MS|US|33.63|-90.53|
+38737|Drew|MS|US|33.87|-90.54|
+38738|Parchman|MS|US|33.92|-90.50|
+38749|Indianola|MS|US|33.45|-90.66|
+38751|Indianola|MS|US|33.45|-90.66|
+38753|Inverness|MS|US|33.35|-90.61|
+38761|Moorhead|MS|US|33.48|-90.51|
+38768|Rome|MS|US|33.96|-90.48|
+38771|Ruleville|MS|US|33.72|-90.55|
+38778|Sunflower|MS|US|33.56|-90.55|
+38920|Cascilla|MS|US|33.91|-90.04|
+38921|Charleston|MS|US|33.97|-90.11|
+38927|Enid|MS|US|34.13|-90.00|
+38928|Glendora|MS|US|33.86|-90.29|
+38950|Philipp|MS|US|33.76|-90.21|
+38957|Sumner|MS|US|33.98|-90.39|
+38958|Swan Lake|MS|US|33.93|-90.19|
+38962|Tippo|MS|US|33.91|-90.18|
+38963|Tutwiler|MS|US|34.01|-90.43|
+38966|Webb|MS|US|33.95|-90.34|
+38602|Arkabutla|MS|US|34.69|-90.11|
+38618|Coldwater|MS|US|34.69|-89.99|
+38638|Independence|MS|US|34.70|-89.83|
+38668|Senatobia|MS|US|34.63|-89.89|
+38610|Blue Mountain|MS|US|34.67|-89.01|
+38625|Dumas|MS|US|34.65|-88.81|
+38629|Falkner|MS|US|34.84|-88.95|
+38663|Ripley|MS|US|34.75|-88.92|
+38674|Tiplersville|MS|US|34.90|-88.92|
+38683|Walnut|MS|US|34.95|-88.91|
+38827|Belmont|MS|US|34.51|-88.23|
+38833|Burnsville|MS|US|34.86|-88.31|
+38838|Dennis|MS|US|34.55|-88.21|
+38852|Iuka|MS|US|34.81|-88.20|
+38873|Tishomingo|MS|US|34.65|-88.22|
+38626|Dundee|MS|US|34.54|-90.37|
+38664|Robinsonville|MS|US|34.81|-90.31|
+38670|Sledge|MS|US|34.38|-90.21|
+38676|Tunica|MS|US|34.69|-90.37|
+38627|Etta|MS|US|34.44|-89.18|
+38650|Myrtle|MS|US|34.54|-89.12|
+38652|New Albany|MS|US|34.49|-89.00|
+38828|Blue Springs|MS|US|34.43|-88.86|
+39667|Tylertown|MS|US|31.15|-90.12|
+39156|Redwood|MS|US|32.49|-90.79|
+39180|Vicksburg|MS|US|32.33|-90.85|
+39181|Vicksburg|MS|US|32.35|-90.86|
+39182|Vicksburg|MS|US|32.35|-90.86|
+39183|Vicksburg|MS|US|32.39|-90.84|
+38701|Greenville|MS|US|33.38|-91.05|
+38702|Greenville|MS|US|33.43|-90.99|
+38703|Greenville|MS|US|33.41|-91.02|
+38704|Greenville|MS|US|33.25|-90.92|
+38722|Arcola|MS|US|33.27|-90.88|
+38723|Avon|MS|US|33.23|-91.05|
+38731|Chatham|MS|US|33.10|-91.10|
+38744|Glen Allan|MS|US|33.03|-91.01|
+38748|Hollandale|MS|US|33.15|-90.90|
+38756|Leland|MS|US|33.40|-90.88|
+38760|Metcalfe|MS|US|33.45|-90.99|
+38776|Stoneville|MS|US|33.41|-90.91|
+38780|Wayside|MS|US|33.27|-91.03|
+38782|Winterville|MS|US|33.50|-91.06|
+39322|Buckatunna|MS|US|31.54|-88.53|
+39324|Clara|MS|US|31.59|-88.70|
+39367|Waynesboro|MS|US|31.68|-88.68|
+39737|Bellefontaine|MS|US|33.65|-89.31|
+39744|Eupora|MS|US|33.55|-89.29|
+39750|Maben|MS|US|33.57|-89.06|
+39752|Mathiston|MS|US|33.54|-89.13|
+39771|Walthall|MS|US|33.61|-89.28|
+39631|Centreville|MS|US|31.09|-91.10|
+39669|Woodville|MS|US|31.15|-91.31|
+39339|Louisville|MS|US|33.11|-89.03|
+39346|Noxapater|MS|US|32.98|-89.12|
+38922|Coffeeville|MS|US|33.92|-89.68|
+38948|Oakland|MS|US|34.08|-89.89|
+38953|Scobey|MS|US|33.93|-89.89|
+38961|Tillatoba|MS|US|33.99|-89.89|
+38965|Water Valley|MS|US|34.15|-89.64|
+39039|Benton|MS|US|32.82|-90.28|
+39040|Bentonia|MS|US|32.70|-90.37|
+39088|Holly Bluff|MS|US|32.84|-90.72|
+39162|Satartia|MS|US|32.61|-90.60|
+39173|Tinsley|MS|US|32.76|-90.36|
+39179|Vaughan|MS|US|32.80|-90.10|
+39194|Yazoo City|MS|US|32.86|-90.40|
+37705|Andersonville|TN|US|36.19|-84.05|
+37710|Briceville|TN|US|36.16|-84.30|
+37716|Clinton|TN|US|36.09|-84.19|
+37717|Clinton|TN|US|36.11|-84.17|
+37769|Lake City|TN|US|36.20|-84.14|
+37828|Norris|TN|US|36.20|-84.09|
+37830|Oak Ridge|TN|US|36.02|-84.26|
+37831|Oak Ridge|TN|US|36.11|-84.20|
+37020|Bell Buckle|TN|US|35.64|-86.39|
+37160|Shelbyville|TN|US|35.49|-86.46|
+37161|Shelbyville|TN|US|35.48|-86.46|
+37162|Shelbyville|TN|US|35.51|-86.45|
+37180|Unionville|TN|US|35.62|-86.56|
+37183|Wartrace|TN|US|35.51|-86.33|
+37360|Normandy|TN|US|35.43|-86.26|
+38221|Big Sandy|TN|US|36.23|-88.06|
+38320|Camden|TN|US|36.06|-88.11|
+38333|Eva|TN|US|36.11|-87.98|
+38341|Holladay|TN|US|35.90|-88.09|
+37367|Pikeville|TN|US|35.64|-85.21|
+37701|Alcoa|TN|US|35.79|-83.98|
+37737|Friendsville|TN|US|35.75|-84.11|
+37777|Louisville|TN|US|35.84|-84.01|
+37801|Maryville|TN|US|35.69|-84.08|
+37802|Maryville|TN|US|35.76|-83.97|
+37803|Maryville|TN|US|35.65|-84.00|
+37804|Maryville|TN|US|35.80|-83.89|
+37853|Rockford|TN|US|35.83|-83.94|
+37878|Tallassee|TN|US|35.58|-83.99|
+37882|Townsend|TN|US|35.68|-83.76|
+37886|Walland|TN|US|35.75|-83.82|
+37310|Charleston|TN|US|35.26|-84.77|
+37311|Cleveland|TN|US|35.13|-84.88|
+37312|Cleveland|TN|US|35.20|-84.85|
+37320|Cleveland|TN|US|35.17|-84.86|
+37323|Cleveland|TN|US|35.14|-84.85|
+37353|Mc Donald|TN|US|35.09|-84.99|
+37364|Cleveland|TN|US|35.17|-84.86|
+37714|Caryville|TN|US|36.30|-84.20|
+37729|Duff|TN|US|36.51|-84.05|
+37757|Jacksboro|TN|US|36.33|-84.19|
+37762|Jellico|TN|US|36.58|-84.13|
+37766|La Follette|TN|US|36.42|-84.09|
+37819|Newcomb|TN|US|36.54|-84.18|
+37847|Pioneer|TN|US|36.47|-84.29|
+37016|Auburntown|TN|US|35.93|-86.11|
+37026|Bradyville|TN|US|35.71|-86.09|
+37149|Readyville|TN|US|35.80|-86.24|
+37190|Woodbury|TN|US|35.81|-86.05|
+38201|Mc Kenzie|TN|US|36.13|-88.51|
+38220|Atwood|TN|US|35.97|-88.62|
+38235|Mc Lemoresville|TN|US|35.98|-88.57|
+38258|Trezevant|TN|US|36.02|-88.61|
+38317|Bruceton|TN|US|36.03|-88.25|
+38318|Buena Vista|TN|US|35.94|-88.29|
+38321|Cedar Grove|TN|US|35.86|-88.55|
+38324|Clarksburg|TN|US|35.87|-88.39|
+38342|Hollow Rock|TN|US|36.04|-88.27|
+38344|Huntingdon|TN|US|36.01|-88.42|
+38348|Lavinia|TN|US|35.86|-88.63|
+38387|Westport|TN|US|35.88|-88.29|
+38390|Yuma|TN|US|35.87|-88.38|
+37643|Elizabethton|TN|US|36.34|-82.20|
+37644|Elizabethton|TN|US|36.35|-82.21|
+37658|Hampton|TN|US|36.26|-82.19|
+37682|Milligan College|TN|US|36.30|-82.31|
+37687|Roan Mountain|TN|US|36.18|-82.08|
+37694|Watauga|TN|US|36.37|-82.27|
+37015|Ashland City|TN|US|36.27|-87.04|
+37035|Chapmansboro|TN|US|36.38|-87.11|
+37082|Kingston Springs|TN|US|36.10|-87.12|
+37143|Pegram|TN|US|36.11|-87.03|
+37146|Pleasant View|TN|US|36.38|-87.04|
+38332|Enville|TN|US|35.44|-88.42|
+38340|Henderson|TN|US|35.43|-88.64|
+38347|Jacks Creek|TN|US|35.48|-88.50|
+38352|Luray|TN|US|35.54|-88.54|
+37707|Arthur|TN|US|36.55|-83.67|
+37715|Clairfield|TN|US|36.56|-83.94|
+37724|Cumberland Gap|TN|US|36.55|-83.68|
+37730|Eagan|TN|US|36.55|-83.98|
+37752|Harrogate|TN|US|36.58|-83.61|
+37773|Lone Mountain|TN|US|36.39|-83.58|
+37824|New Tazewell|TN|US|36.45|-83.59|
+37825|New Tazewell|TN|US|36.42|-83.65|
+37851|Pruden|TN|US|36.59|-83.90|
+37867|Shawanee|TN|US|36.58|-83.65|
+37870|Speedwell|TN|US|36.48|-83.81|
+37879|Tazewell|TN|US|36.47|-83.56|
+38551|Celina|TN|US|36.55|-85.50|
+38575|Moss|TN|US|36.60|-85.68|
+37713|Bybee|TN|US|36.05|-83.18|
+37722|Cosby|TN|US|35.83|-83.22|
+37727|Del Rio|TN|US|35.88|-83.02|
+37753|Hartford|TN|US|35.83|-83.10|
+37821|Newport|TN|US|35.95|-83.20|
+37822|Newport|TN|US|35.97|-83.19|
+37843|Parrottsville|TN|US|36.00|-83.07|
+37018|Beechgrove|TN|US|35.64|-86.20|
+37342|Hillsboro|TN|US|35.37|-85.97|
+37349|Manchester|TN|US|35.50|-86.07|
+37355|Manchester|TN|US|35.50|-86.08|
+37382|Summitville|TN|US|35.56|-85.99|
+37388|Tullahoma|TN|US|35.35|-86.22|
+37389|Arnold Afb|TN|US|35.50|-86.07|
+38001|Alamo|TN|US|35.80|-89.18|
+38006|Bells|TN|US|35.72|-89.07|
+38021|Crockett Mills|TN|US|35.87|-89.17|
+38034|Friendship|TN|US|35.91|-89.25|
+38050|Maury City|TN|US|35.84|-89.23|
+38336|Fruitvale|TN|US|35.75|-89.03|
+38337|Gadsden|TN|US|35.78|-88.99|
+37723|Crab Orchard|TN|US|35.95|-84.82|
+38555|Crossville|TN|US|35.96|-85.05|
+38557|Crossville|TN|US|35.99|-85.01|
+38558|Crossville|TN|US|36.01|-84.87|
+38571|Crossville|TN|US|36.05|-85.01|
+38572|Crossville|TN|US|35.85|-85.13|
+38578|Pleasant Hill|TN|US|35.98|-85.20|
+37011|Antioch|TN|US|36.06|-86.67|
+37013|Antioch|TN|US|36.06|-86.66|
+37070|Goodlettsville|TN|US|36.32|-86.71|
+37072|Goodlettsville|TN|US|36.34|-86.72|
+37076|Hermitage|TN|US|36.18|-86.60|
+37080|Joelton|TN|US|36.33|-86.92|
+37115|Madison|TN|US|36.26|-86.70|
+37116|Madison|TN|US|36.19|-86.79|
+37138|Old Hickory|TN|US|36.24|-86.61|
+37189|Whites Creek|TN|US|36.27|-86.83|
+37201|Nashville|TN|US|36.17|-86.78|
+37202|Nashville|TN|US|36.34|-86.83|
+37203|Nashville|TN|US|36.15|-86.79|
+37204|Nashville|TN|US|36.11|-86.77|
+37205|Nashville|TN|US|36.11|-86.87|
+37206|Nashville|TN|US|36.18|-86.74|
+37207|Nashville|TN|US|36.22|-86.77|
+37208|Nashville|TN|US|36.18|-86.81|
+37209|Nashville|TN|US|36.15|-86.86|
+37210|Nashville|TN|US|36.14|-86.74|
+37211|Nashville|TN|US|36.07|-86.72|
+37212|Nashville|TN|US|36.13|-86.80|
+37213|Nashville|TN|US|36.17|-86.77|
+37214|Nashville|TN|US|36.16|-86.66|
+37215|Nashville|TN|US|36.10|-86.82|
+37216|Nashville|TN|US|36.21|-86.73|
+37217|Nashville|TN|US|36.11|-86.66|
+37218|Nashville|TN|US|36.21|-86.85|
+37219|Nashville|TN|US|36.17|-86.78|
+37220|Nashville|TN|US|36.06|-86.77|
+37221|Nashville|TN|US|36.07|-86.96|
+37222|Nashville|TN|US|36.17|-86.78|
+37224|Nashville|TN|US|36.19|-86.79|
+37227|Nashville|TN|US|36.19|-86.79|
+37228|Nashville|TN|US|36.19|-86.81|
+37229|Nashville|TN|US|36.19|-86.79|
+37230|Nashville|TN|US|36.19|-86.79|
+37232|Nashville|TN|US|36.19|-86.79|
+37234|Nashville|TN|US|36.19|-86.79|
+37235|Nashville|TN|US|36.19|-86.79|
+37236|Nashville|TN|US|36.19|-86.79|
+37238|Nashville|TN|US|36.19|-86.79|
+37240|Nashville|TN|US|36.19|-86.79|
+37241|Nashville|TN|US|36.19|-86.79|
+37242|Nashville|TN|US|36.19|-86.79|
+37243|Nashville|TN|US|36.16|-86.78|
+37244|Nashville|TN|US|36.19|-86.79|
+37246|Nashville|TN|US|36.16|-86.79|
+37250|Nashville|TN|US|36.19|-86.79|
+38311|Bath Springs|TN|US|35.45|-88.13|
+38329|Decaturville|TN|US|35.56|-88.13|
+38363|Parsons|TN|US|35.67|-88.12|
+38374|Scotts Hill|TN|US|35.51|-88.24|
+38380|Sugar Tree|TN|US|35.79|-88.03|
+37012|Alexandria|TN|US|36.07|-86.04|
+37059|Dowelltown|TN|US|35.97|-85.91|
+37095|Liberty|TN|US|36.01|-85.97|
+37166|Smithville|TN|US|35.93|-85.80|
+37029|Burns|TN|US|36.05|-87.31|
+37036|Charlotte|TN|US|36.23|-87.28|
+37051|Cumberland Furnace|TN|US|36.27|-87.39|
+37055|Dickson|TN|US|36.08|-87.40|
+37056|Dickson|TN|US|36.15|-87.35|
+37165|Slayden|TN|US|36.29|-87.47|
+37181|Vanleer|TN|US|36.22|-87.46|
+37187|White Bluff|TN|US|36.13|-87.22|
+38007|Bogota|TN|US|36.16|-89.44|
+38024|Dyersburg|TN|US|36.04|-89.38|
+38025|Dyersburg|TN|US|36.03|-89.39|
+38030|Finley|TN|US|36.02|-89.51|
+38047|Lenox|TN|US|36.09|-89.50|
+38059|Newbern|TN|US|36.10|-89.25|
+38070|Tigrett|TN|US|35.95|-89.24|
+38259|Trimble|TN|US|36.20|-89.19|
+38010|Braden|TN|US|35.29|-89.49|
+38036|Gallaway|TN|US|35.33|-89.62|
+38045|Laconia|TN|US|35.29|-89.23|
+38046|La Grange|TN|US|35.05|-89.24|
+38048|Macon|TN|US|35.15|-89.48|
+38057|Moscow|TN|US|35.06|-89.36|
+38060|Oakland|TN|US|35.23|-89.52|
+38066|Rossville|TN|US|35.08|-89.57|
+38068|Somerville|TN|US|35.28|-89.39|
+38076|Williston|TN|US|35.16|-89.37|
+38504|Allardt|TN|US|36.38|-84.78|
+38553|Clarkrange|TN|US|36.21|-84.98|
+38556|Jamestown|TN|US|36.42|-84.94|
+38565|Grimsley|TN|US|36.26|-85.00|
+38577|Pall Mall|TN|US|36.58|-85.04|
+38589|Wilder|TN|US|36.28|-85.09|
+37306|Belvidere|TN|US|35.14|-86.17|
+37318|Cowan|TN|US|35.18|-86.02|
+37324|Decherd|TN|US|35.23|-86.06|
+37330|Estill Springs|TN|US|35.27|-86.14|
+37345|Huntland|TN|US|35.05|-86.27|
+37375|Sewanee|TN|US|35.20|-85.91|
+37376|Sherwood|TN|US|35.05|-85.93|
+37383|Sewanee|TN|US|35.18|-85.90|
+37398|Winchester|TN|US|35.19|-86.11|
+38233|Kenton|TN|US|36.19|-89.02|
+38316|Bradford|TN|US|36.06|-88.80|
+38330|Dyer|TN|US|36.07|-89.02|
+38331|Eaton|TN|US|35.97|-89.13|
+38338|Gibson|TN|US|35.87|-88.85|
+38343|Humboldt|TN|US|35.84|-88.91|
+38346|Idlewild|TN|US|36.03|-88.81|
+38355|Medina|TN|US|35.81|-88.76|
+38358|Milan|TN|US|35.93|-88.77|
+38369|Rutherford|TN|US|36.13|-88.98|
+38382|Trenton|TN|US|35.97|-88.95|
+38389|Yorkville|TN|US|36.14|-89.11|
+38449|Ardmore|TN|US|35.06|-86.88|
+38455|Elkton|TN|US|35.05|-86.89|
+38459|Frankewing|TN|US|35.18|-86.85|
+38460|Goodspring|TN|US|35.12|-87.13|
+38472|Lynnville|TN|US|35.38|-87.06|
+38473|Minor Hill|TN|US|35.05|-87.15|
+38477|Prospect|TN|US|35.07|-87.02|
+38478|Pulaski|TN|US|35.21|-87.04|
+37708|Bean Station|TN|US|36.32|-83.31|
+37709|Blaine|TN|US|36.16|-83.68|
+37848|Powder Springs|TN|US|36.24|-83.68|
+37861|Rutledge|TN|US|36.25|-83.51|
+37881|Thorn Hill|TN|US|36.39|-83.37|
+37888|Washburn|TN|US|36.31|-83.59|
+37616|Afton|TN|US|36.23|-82.75|
+37641|Chuckey|TN|US|36.26|-82.69|
+37743|Greeneville|TN|US|36.13|-82.87|
+37744|Greeneville|TN|US|36.17|-82.85|
+37745|Greeneville|TN|US|36.25|-82.82|
+37809|Midway|TN|US|36.15|-83.03|
+37810|Mohawk|TN|US|36.19|-83.09|
+37818|Mosheim|TN|US|36.18|-82.97|
+37301|Altamont|TN|US|35.43|-85.76|
+37305|Beersheba Springs|TN|US|35.47|-85.69|
+37313|Coalmont|TN|US|35.35|-85.70|
+37339|Gruetli Laager|TN|US|35.37|-85.62|
+37356|Monteagle|TN|US|35.24|-85.82|
+37365|Palmer|TN|US|35.37|-85.56|
+37366|Pelham|TN|US|35.31|-85.84|
+37387|Tracy City|TN|US|35.27|-85.74|
+37778|Lowland|TN|US|36.21|-83.28|
+37813|Morristown|TN|US|36.20|-83.28|
+37814|Morristown|TN|US|36.22|-83.31|
+37815|Morristown|TN|US|36.21|-83.28|
+37816|Morristown|TN|US|36.21|-83.28|
+37860|Russellville|TN|US|36.26|-83.19|
+37877|Talbott|TN|US|36.16|-83.41|
+37891|Whitesburg|TN|US|36.26|-83.15|
+37302|Apison|TN|US|35.01|-85.02|
+37304|Bakewell|TN|US|35.35|-85.14|
+37308|Birchwood|TN|US|35.35|-84.96|
+37315|Collegedale|TN|US|35.05|-85.06|
+37341|Harrison|TN|US|35.17|-85.09|
+37343|Hixson|TN|US|35.16|-85.22|
+37350|Lookout Mountain|TN|US|34.99|-85.35|
+37351|Lupton City|TN|US|35.10|-85.26|
+37363|Ooltewah|TN|US|35.08|-85.06|
+37373|Sale Creek|TN|US|35.39|-85.10|
+37377|Signal Mountain|TN|US|35.15|-85.34|
+37379|Soddy Daisy|TN|US|35.25|-85.16|
+37384|Soddy Daisy|TN|US|35.22|-85.21|
+37401|Chattanooga|TN|US|35.05|-85.31|
+37402|Chattanooga|TN|US|35.05|-85.32|
+37403|Chattanooga|TN|US|35.05|-85.30|
+37404|Chattanooga|TN|US|35.03|-85.27|
+37405|Chattanooga|TN|US|35.08|-85.31|
+37406|Chattanooga|TN|US|35.06|-85.25|
+37407|Chattanooga|TN|US|35.00|-85.28|
+37408|Chattanooga|TN|US|35.03|-85.31|
+37409|Chattanooga|TN|US|35.00|-85.33|
+37410|Chattanooga|TN|US|35.00|-85.31|
+37411|Chattanooga|TN|US|35.03|-85.24|
+37412|Chattanooga|TN|US|35.00|-85.24|
+37414|Chattanooga|TN|US|35.05|-85.31|
+37415|Chattanooga|TN|US|35.13|-85.28|
+37416|Chattanooga|TN|US|35.09|-85.18|
+37419|Chattanooga|TN|US|35.03|-85.37|
+37421|Chattanooga|TN|US|35.02|-85.15|
+37422|Chattanooga|TN|US|35.05|-85.31|
+37424|Chattanooga|TN|US|35.05|-85.31|
+37450|Chattanooga|TN|US|35.05|-85.31|
+37765|Kyles Ford|TN|US|36.57|-83.05|
+37869|Sneedville|TN|US|36.53|-83.25|
+38008|Bolivar|TN|US|35.25|-89.00|
+38039|Grand Junction|TN|US|35.05|-89.19|
+38042|Hickory Valley|TN|US|35.16|-89.13|
+38044|Hornsby|TN|US|35.22|-88.83|
+38052|Middleton|TN|US|35.08|-88.90|
+38061|Pocahontas|TN|US|35.03|-88.81|
+38067|Saulsbury|TN|US|35.05|-89.08|
+38075|Whiteville|TN|US|35.32|-89.13|
+38377|Silerton|TN|US|35.36|-88.83|
+38381|Toone|TN|US|35.36|-88.94|
+38326|Counce|TN|US|35.04|-88.29|
+38327|Crump|TN|US|35.22|-88.32|
+38361|Morris Chapel|TN|US|35.30|-88.32|
+38365|Pickwick Dam|TN|US|35.04|-88.23|
+38370|Saltillo|TN|US|35.38|-88.25|
+38372|Savannah|TN|US|35.20|-88.20|
+38376|Shiloh|TN|US|35.12|-88.36|
+38475|Olivehill|TN|US|35.27|-88.04|
+37642|Church Hill|TN|US|36.54|-82.73|
+37645|Mount Carmel|TN|US|36.56|-82.65|
+37711|Bulls Gap|TN|US|36.28|-83.04|
+37731|Eidson|TN|US|36.50|-83.08|
+37811|Mooresburg|TN|US|36.36|-83.21|
+37857|Rogersville|TN|US|36.42|-83.01|
+37873|Surgoinsville|TN|US|36.47|-82.83|
+38012|Brownsville|TN|US|35.61|-89.26|
+38069|Stanton|TN|US|35.45|-89.33|
+38328|Darden|TN|US|35.66|-88.22|
+38345|Huron|TN|US|35.61|-88.52|
+38351|Lexington|TN|US|35.65|-88.39|
+38368|Reagan|TN|US|35.51|-88.35|
+38371|Sardis|TN|US|35.44|-88.31|
+38388|Wildersville|TN|US|35.77|-88.44|
+38222|Buchanan|TN|US|36.41|-88.15|
+38223|Como|TN|US|36.29|-88.51|
+38224|Cottage Grove|TN|US|36.35|-88.46|
+38231|Henry|TN|US|36.20|-88.42|
+38236|Mansfield|TN|US|36.18|-88.29|
+38242|Paris|TN|US|36.30|-88.31|
+38251|Puryear|TN|US|36.45|-88.35|
+38256|Springville|TN|US|36.27|-88.15|
+37025|Bon Aqua|TN|US|35.95|-87.30|
+37033|Centerville|TN|US|35.78|-87.48|
+37098|Lyles|TN|US|35.85|-87.31|
+37137|Nunnelly|TN|US|35.88|-87.51|
+37140|Only|TN|US|35.87|-87.67|
+38454|Duck River|TN|US|35.75|-87.36|
+38476|Primm Springs|TN|US|35.81|-87.25|
+37061|Erin|TN|US|36.31|-87.68|
+37175|Stewart|TN|US|36.32|-87.87|
+37178|Tennessee Ridge|TN|US|36.33|-87.78|
+37078|Hurricane Mills|TN|US|35.92|-87.81|
+37101|Mc Ewen|TN|US|36.12|-87.64|
+37134|New Johnsonville|TN|US|36.01|-87.95|
+37185|Waverly|TN|US|36.10|-87.80|
+38562|Gainesboro|TN|US|36.34|-85.64|
+38564|Granville|TN|US|36.28|-85.75|
+38588|Whitleyville|TN|US|36.52|-85.69|
+37725|Dandridge|TN|US|36.00|-83.42|
+37760|Jefferson City|TN|US|36.12|-83.48|
+37820|New Market|TN|US|36.08|-83.57|
+37871|Strawberry Plains|TN|US|36.07|-83.66|
+37890|White Pine|TN|US|36.08|-83.30|
+37640|Butler|TN|US|36.33|-81.99|
+37680|Laurel Bloomery|TN|US|36.58|-81.73|
+37683|Mountain City|TN|US|36.47|-81.81|
+37688|Shady Valley|TN|US|36.53|-81.91|
+37691|Trade|TN|US|36.37|-81.76|
+37721|Corryton|TN|US|36.12|-83.81|
+37754|Heiskell|TN|US|36.12|-84.04|
+37806|Mascot|TN|US|36.08|-83.74|
+37849|Powell|TN|US|36.04|-84.04|
+37901|Knoxville|TN|US|36.03|-83.88|
+37902|Knoxville|TN|US|35.96|-83.92|
+37909|Knoxville|TN|US|35.95|-84.02|
+37912|Knoxville|TN|US|36.01|-83.98|
+37914|Knoxville|TN|US|35.99|-83.85|
+37915|Knoxville|TN|US|35.97|-83.90|
+37916|Knoxville|TN|US|35.96|-83.93|
+37917|Knoxville|TN|US|36.00|-83.92|
+37918|Knoxville|TN|US|36.05|-83.92|
+37919|Knoxville|TN|US|35.92|-84.00|
+37920|Knoxville|TN|US|35.89|-83.94|
+37921|Knoxville|TN|US|35.98|-84.00|
+37922|Knoxville|TN|US|35.86|-84.12|
+37923|Knoxville|TN|US|35.93|-84.08|
+37924|Knoxville|TN|US|36.03|-83.80|
+37927|Knoxville|TN|US|35.99|-83.96|
+37928|Knoxville|TN|US|35.99|-83.96|
+37929|Knoxville|TN|US|35.96|-83.92|
+37930|Knoxville|TN|US|35.90|-83.95|
+37931|Knoxville|TN|US|35.99|-84.12|
+37932|Knoxville|TN|US|35.93|-84.15|
+37933|Knoxville|TN|US|35.99|-83.96|
+37934|Knoxville|TN|US|35.88|-84.17|
+37938|Knoxville|TN|US|36.11|-83.95|
+37939|Knoxville|TN|US|35.99|-83.96|
+37940|Knoxville|TN|US|35.99|-83.96|
+37950|Knoxville|TN|US|35.99|-83.96|
+37995|Knoxville|TN|US|35.96|-83.92|
+37996|Knoxville|TN|US|35.99|-83.96|
+37997|Knoxville|TN|US|35.99|-83.96|
+37998|Knoxville|TN|US|35.94|-83.75|
+38077|Wynnburg|TN|US|36.33|-89.47|
+38079|Tiptonville|TN|US|36.38|-89.46|
+38080|Ridgely|TN|US|36.26|-89.49|
+38037|Gates|TN|US|35.80|-89.39|
+38040|Halls|TN|US|35.89|-89.41|
+38041|Henning|TN|US|35.66|-89.70|
+38063|Ripley|TN|US|35.75|-89.53|
+38456|Ethridge|TN|US|35.33|-87.30|
+38457|Five Points|TN|US|35.03|-87.30|
+38463|Iron City|TN|US|35.06|-87.65|
+38464|Lawrenceburg|TN|US|35.25|-87.35|
+38468|Leoma|TN|US|35.14|-87.32|
+38469|Loretto|TN|US|35.07|-87.43|
+38481|Saint Joseph|TN|US|35.04|-87.50|
+38483|Summertown|TN|US|35.43|-87.32|
+38486|Westpoint|TN|US|35.14|-87.54|
+38462|Hohenwald|TN|US|35.53|-87.49|
+37144|Petersburg|TN|US|35.29|-86.64|
+37328|Elora|TN|US|35.03|-86.35|
+37334|Fayetteville|TN|US|35.15|-86.57|
+37335|Flintville|TN|US|35.06|-86.41|
+37348|Kelso|TN|US|35.10|-86.47|
+37359|Mulberry|TN|US|35.19|-86.42|
+38453|Dellrose|TN|US|35.12|-86.81|
+38488|Taft|TN|US|35.05|-86.64|
+37742|Greenback|TN|US|35.66|-84.17|
+37771|Lenoir City|TN|US|35.81|-84.27|
+37772|Lenoir City|TN|US|35.79|-84.22|
+37774|Loudon|TN|US|35.73|-84.34|
+37846|Philadelphia|TN|US|35.68|-84.43|
+37303|Athens|TN|US|35.46|-84.60|
+37309|Calhoun|TN|US|35.32|-84.74|
+37329|Englewood|TN|US|35.43|-84.48|
+37331|Etowah|TN|US|35.33|-84.53|
+37370|Riceville|TN|US|35.37|-84.70|
+37371|Athens|TN|US|35.44|-84.59|
+37826|Niota|TN|US|35.58|-84.57|
+38310|Adamsville|TN|US|35.26|-88.41|
+38315|Bethel Springs|TN|US|35.23|-88.64|
+38334|Finger|TN|US|35.35|-88.59|
+38339|Guys|TN|US|35.01|-88.52|
+38357|Michie|TN|US|35.06|-88.44|
+38359|Milledgeville|TN|US|35.37|-88.37|
+38367|Ramer|TN|US|35.06|-88.60|
+38375|Selmer|TN|US|35.17|-88.60|
+38379|Stantonville|TN|US|35.18|-88.44|
+38393|Chewalla|TN|US|35.00|-88.65|
+37083|Lafayette|TN|US|36.54|-86.02|
+37150|Red Boiling Springs|TN|US|36.52|-85.87|
+38301|Jackson|TN|US|35.61|-88.81|
+38302|Jackson|TN|US|35.61|-88.84|
+38303|Jackson|TN|US|35.61|-88.84|
+38305|Jackson|TN|US|35.68|-88.83|
+38308|Jackson|TN|US|35.61|-88.84|
+38313|Beech Bluff|TN|US|35.59|-88.64|
+38314|Jackson|TN|US|35.61|-88.84|
+38356|Medon|TN|US|35.43|-88.90|
+38362|Oakfield|TN|US|35.72|-88.78|
+38366|Pinson|TN|US|35.48|-88.73|
+38378|Spring Creek|TN|US|35.77|-88.68|
+38391|Denmark|TN|US|35.56|-88.98|
+38392|Mercer|TN|US|35.48|-89.03|
+37340|Guild|TN|US|35.02|-85.51|
+37347|Jasper|TN|US|35.10|-85.59|
+37374|Sequatchie|TN|US|35.16|-85.64|
+37380|South Pittsburg|TN|US|35.03|-85.72|
+37396|Whiteside|TN|US|34.99|-85.50|
+37397|Whitwell|TN|US|35.20|-85.50|
+37019|Belfast|TN|US|35.41|-86.71|
+37034|Chapel Hill|TN|US|35.64|-86.68|
+37047|Cornersville|TN|US|35.34|-86.83|
+37091|Lewisburg|TN|US|35.46|-86.78|
+37174|Spring Hill|TN|US|35.72|-86.90|
+38401|Columbia|TN|US|35.62|-87.04|
+38402|Columbia|TN|US|35.62|-87.04|
+38451|Culleoka|TN|US|35.47|-87.00|
+38461|Hampshire|TN|US|35.59|-87.33|
+38474|Mount Pleasant|TN|US|35.53|-87.20|
+38482|Santa Fe|TN|US|35.76|-87.15|
+38487|Williamsport|TN|US|35.65|-87.23|
+37322|Decatur|TN|US|35.51|-84.81|
+37336|Georgetown|TN|US|35.29|-84.91|
+37880|Ten Mile|TN|US|35.69|-84.65|
+37314|Cokercreek|TN|US|35.25|-84.30|
+37354|Madisonville|TN|US|35.49|-84.34|
+37385|Tellico Plains|TN|US|35.36|-84.31|
+37874|Sweetwater|TN|US|35.60|-84.46|
+37885|Vonore|TN|US|35.54|-84.18|
+37040|Clarksville|TN|US|36.52|-87.35|
+37041|Clarksville|TN|US|36.48|-87.38|
+37042|Clarksville|TN|US|36.59|-87.42|
+37043|Clarksville|TN|US|36.51|-87.28|
+37044|Clarksville|TN|US|36.53|-87.35|
+37052|Cunningham|TN|US|36.38|-87.42|
+37142|Palmyra|TN|US|36.42|-87.49|
+37171|Southside|TN|US|36.36|-87.31|
+37191|Woodlawn|TN|US|36.51|-87.54|
+37352|Lynchburg|TN|US|35.27|-86.37|
+37719|Coalfield|TN|US|36.03|-84.42|
+37726|Deer Lodge|TN|US|36.22|-84.82|
+37733|Rugby|TN|US|36.35|-84.71|
+37770|Lancing|TN|US|36.15|-84.71|
+37829|Oakdale|TN|US|36.01|-84.58|
+37840|Oliver Springs|TN|US|36.04|-84.35|
+37845|Petros|TN|US|36.10|-84.44|
+37872|Sunbright|TN|US|36.26|-84.70|
+37887|Wartburg|TN|US|36.10|-84.57|
+38232|Hornbeak|TN|US|36.36|-89.31|
+38240|Obion|TN|US|36.27|-89.28|
+38253|Rives|TN|US|36.31|-89.07|
+38254|Samburg|TN|US|36.38|-89.35|
+38257|South Fulton|TN|US|36.48|-88.88|
+38260|Troy|TN|US|36.34|-89.16|
+38261|Union City|TN|US|36.43|-89.07|
+38271|Woodland Mills|TN|US|36.46|-89.23|
+38281|Union City|TN|US|36.42|-89.06|
+38541|Allons|TN|US|36.50|-85.32|
+38542|Allred|TN|US|36.32|-85.20|
+38543|Alpine|TN|US|36.38|-85.15|
+38554|Crawford|TN|US|36.24|-85.17|
+38568|Hilham|TN|US|36.42|-85.45|
+38570|Livingston|TN|US|36.39|-85.32|
+38573|Monroe|TN|US|36.46|-85.22|
+38580|Rickman|TN|US|36.28|-85.30|
+37096|Linden|TN|US|35.59|-87.86|
+37097|Lobelville|TN|US|35.75|-87.83|
+38549|Byrdstown|TN|US|36.57|-85.15|
+37307|Benton|TN|US|35.17|-84.65|
+37316|Conasauga|TN|US|35.00|-84.73|
+37317|Copperhill|TN|US|35.02|-84.37|
+37325|Delano|TN|US|35.26|-84.60|
+37326|Ducktown|TN|US|35.03|-84.38|
+37333|Farner|TN|US|35.14|-84.32|
+37361|Ocoee|TN|US|35.10|-84.71|
+37362|Old Fort|TN|US|35.28|-85.26|
+37369|Reliance|TN|US|35.18|-84.54|
+37391|Turtletown|TN|US|35.11|-84.35|
+38501|Cookeville|TN|US|36.22|-85.54|
+38502|Cookeville|TN|US|36.16|-85.50|
+38503|Cookeville|TN|US|36.16|-85.50|
+38505|Cookeville|TN|US|36.16|-85.50|
+38506|Cookeville|TN|US|36.18|-85.44|
+38544|Baxter|TN|US|36.12|-85.64|
+38545|Bloomington Springs|TN|US|36.23|-85.66|
+38548|Buffalo Valley|TN|US|36.18|-85.76|
+38574|Monterey|TN|US|36.15|-85.25|
+38582|Silver Point|TN|US|36.10|-85.73|
+37321|Dayton|TN|US|35.50|-85.01|
+37332|Evensville|TN|US|35.62|-85.02|
+37337|Grandview|TN|US|35.76|-84.86|
+37338|Graysville|TN|US|35.45|-85.18|
+37381|Spring City|TN|US|35.69|-84.82|
+37748|Harriman|TN|US|35.93|-84.52|
+37763|Kingston|TN|US|35.85|-84.50|
+37854|Rockwood|TN|US|35.86|-84.68|
+37010|Adams|TN|US|36.56|-87.12|
+37032|Cedar Hill|TN|US|36.55|-87.00|
+37049|Cross Plains|TN|US|36.55|-86.68|
+37073|Greenbrier|TN|US|36.42|-86.79|
+37141|Orlinda|TN|US|36.61|-86.70|
+37152|Ridgetop|TN|US|36.40|-86.77|
+37172|Springfield|TN|US|36.50|-86.88|
+37188|White House|TN|US|36.46|-86.67|
+37037|Christiana|TN|US|35.70|-86.37|
+37060|Eagleville|TN|US|35.75|-86.63|
+37063|Fosterville|TN|US|35.66|-86.40|
+37085|Lascassas|TN|US|35.95|-86.31|
+37086|La Vergne|TN|US|36.01|-86.56|
+37089|La Vergne|TN|US|35.86|-86.42|
+37118|Milton|TN|US|35.92|-86.18|
+37127|Murfreesboro|TN|US|35.76|-86.37|
+37128|Murfreesboro|TN|US|35.85|-86.49|
+37129|Murfreesboro|TN|US|35.87|-86.42|
+37130|Murfreesboro|TN|US|35.85|-86.39|
+37131|Murfreesboro|TN|US|35.86|-86.42|
+37132|Murfreesboro|TN|US|35.86|-86.42|
+37133|Murfreesboro|TN|US|35.85|-86.39|
+37153|Rockvale|TN|US|35.74|-86.54|
+37167|Smyrna|TN|US|35.97|-86.50|
+37732|Elgin|TN|US|36.33|-84.61|
+37755|Helenwood|TN|US|36.43|-84.54|
+37756|Huntsville|TN|US|36.40|-84.43|
+37841|Oneida|TN|US|36.51|-84.53|
+37852|Robbins|TN|US|36.35|-84.59|
+37892|Winfield|TN|US|36.56|-84.43|
+37327|Dunlap|TN|US|35.38|-85.39|
+37738|Gatlinburg|TN|US|35.73|-83.49|
+37764|Kodak|TN|US|35.97|-83.62|
+37862|Sevierville|TN|US|35.85|-83.54|
+37863|Pigeon Forge|TN|US|35.79|-83.56|
+37864|Sevierville|TN|US|35.85|-83.61|
+37865|Seymour|TN|US|35.87|-83.75|
+37868|Pigeon Forge|TN|US|35.88|-83.56|
+37876|Sevierville|TN|US|35.87|-83.48|
+37501|Memphis|TN|US|35.17|-89.99|
+37544|Memphis|TN|US|35.15|-90.05|
+38002|Arlington|TN|US|35.28|-89.73|
+38014|Brunswick|TN|US|35.27|-89.77|
+38016|Cordova|TN|US|35.16|-89.78|
+38017|Collierville|TN|US|35.06|-89.68|
+38018|Cordova|TN|US|35.16|-89.78|
+38027|Collierville|TN|US|35.04|-89.66|
+38028|Eads|TN|US|35.16|-89.68|
+38029|Ellendale|TN|US|35.23|-89.83|
+38053|Millington|TN|US|35.32|-89.91|
+38054|Millington|TN|US|35.33|-89.87|
+38055|Millington|TN|US|35.34|-89.90|
+38083|Millington|TN|US|35.20|-89.97|
+38088|Cordova|TN|US|35.16|-89.78|
+38101|Memphis|TN|US|35.15|-90.05|
+38103|Memphis|TN|US|35.14|-90.05|
+38104|Memphis|TN|US|35.13|-90.00|
+38105|Memphis|TN|US|35.15|-90.03|
+38106|Memphis|TN|US|35.10|-90.03|
+38107|Memphis|TN|US|35.18|-90.02|
+38108|Memphis|TN|US|35.18|-89.97|
+38109|Memphis|TN|US|35.04|-90.07|
+38111|Memphis|TN|US|35.11|-89.95|
+38112|Memphis|TN|US|35.15|-89.97|
+38113|Memphis|TN|US|35.13|-89.98|
+38114|Memphis|TN|US|35.10|-89.98|
+38115|Memphis|TN|US|35.06|-89.86|
+38116|Memphis|TN|US|35.03|-90.01|
+38117|Memphis|TN|US|35.11|-89.90|
+38118|Memphis|TN|US|35.05|-89.93|
+38119|Memphis|TN|US|35.08|-89.85|
+38120|Memphis|TN|US|35.12|-89.87|
+38122|Memphis|TN|US|35.16|-89.93|
+38124|Memphis|TN|US|35.20|-89.97|
+38125|Memphis|TN|US|35.03|-89.81|
+38126|Memphis|TN|US|35.13|-90.04|
+38127|Memphis|TN|US|35.25|-90.03|
+38128|Memphis|TN|US|35.22|-89.94|
+38130|Memphis|TN|US|35.20|-89.97|
+38131|Memphis|TN|US|35.07|-89.99|
+38132|Memphis|TN|US|35.07|-89.99|
+38133|Memphis|TN|US|35.21|-89.80|
+38134|Memphis|TN|US|35.18|-89.86|
+38135|Memphis|TN|US|35.23|-89.85|
+38136|Memphis|TN|US|35.20|-89.97|
+38137|Memphis|TN|US|35.20|-89.97|
+38138|Germantown|TN|US|35.09|-89.81|
+38139|Germantown|TN|US|35.09|-89.77|
+38141|Memphis|TN|US|35.02|-89.85|
+38145|Memphis|TN|US|35.20|-89.97|
+38148|Memphis|TN|US|35.15|-90.05|
+38150|Memphis|TN|US|35.15|-90.05|
+38151|Memphis|TN|US|35.20|-89.97|
+38152|Memphis|TN|US|35.20|-89.97|
+38157|Memphis|TN|US|35.20|-89.97|
+38159|Memphis|TN|US|35.15|-90.05|
+38161|Memphis|TN|US|35.20|-89.97|
+38163|Memphis|TN|US|35.20|-89.97|
+38166|Memphis|TN|US|35.20|-89.97|
+38167|Memphis|TN|US|35.20|-89.97|
+38168|Memphis|TN|US|35.20|-89.97|
+38173|Memphis|TN|US|35.15|-90.05|
+38174|Memphis|TN|US|35.20|-89.97|
+38175|Memphis|TN|US|35.20|-89.97|
+38177|Memphis|TN|US|35.20|-89.97|
+38181|Memphis|TN|US|35.20|-89.97|
+38182|Memphis|TN|US|35.20|-89.97|
+38183|Germantown|TN|US|35.20|-89.97|
+38184|Memphis|TN|US|35.20|-89.97|
+38186|Memphis|TN|US|35.20|-89.97|
+38187|Memphis|TN|US|35.20|-89.97|
+38188|Memphis|TN|US|35.20|-89.97|
+38190|Memphis|TN|US|35.20|-89.97|
+38193|Memphis|TN|US|35.20|-89.97|
+38194|Memphis|TN|US|35.20|-89.97|
+38197|Memphis|TN|US|35.20|-89.97|
+37030|Carthage|TN|US|36.28|-85.95|
+37057|Dixon Springs|TN|US|36.45|-86.05|
+37145|Pleasant Shade|TN|US|36.35|-85.92|
+37151|Riddleton|TN|US|36.35|-86.03|
+38547|Brush Creek|TN|US|36.11|-86.02|
+38552|Chestnut Mound|TN|US|36.20|-85.83|
+38560|Elmwood|TN|US|36.24|-85.88|
+38563|Gordonsville|TN|US|36.18|-86.00|
+38567|Hickman|TN|US|36.12|-85.90|
+38569|Lancaster|TN|US|36.10|-85.86|
+37023|Big Rock|TN|US|36.57|-87.74|
+37028|Bumpus Mills|TN|US|36.62|-87.86|
+37050|Cumberland City|TN|US|36.37|-87.63|
+37058|Dover|TN|US|36.49|-87.88|
+37079|Indian Mound|TN|US|36.49|-87.68|
+37617|Blountville|TN|US|36.54|-82.37|
+37618|Bluff City|TN|US|36.48|-82.24|
+37620|Bristol|TN|US|36.57|-82.18|
+37621|Bristol|TN|US|36.50|-82.26|
+37625|Bristol|TN|US|36.60|-82.19|
+37660|Kingsport|TN|US|36.55|-82.56|
+37662|Kingsport|TN|US|36.55|-82.56|
+37663|Kingsport|TN|US|36.47|-82.48|
+37664|Kingsport|TN|US|36.52|-82.52|
+37665|Kingsport|TN|US|36.58|-82.57|
+37669|Kingsport|TN|US|36.55|-82.56|
+37686|Piney Flats|TN|US|36.45|-82.33|
+37699|Piney Flats|TN|US|36.42|-82.30|
+37022|Bethpage|TN|US|36.52|-86.31|
+37031|Castalian Springs|TN|US|36.38|-86.31|
+37048|Cottontown|TN|US|36.49|-86.60|
+37066|Gallatin|TN|US|36.38|-86.45|
+37075|Hendersonville|TN|US|36.31|-86.61|
+37077|Hendersonville|TN|US|36.30|-86.62|
+37119|Mitchellville|TN|US|36.63|-86.54|
+37148|Portland|TN|US|36.57|-86.51|
+37186|Westmoreland|TN|US|36.58|-86.24|
+38004|Atoka|TN|US|35.44|-89.78|
+38011|Brighton|TN|US|35.48|-89.73|
+38015|Burlison|TN|US|35.54|-89.82|
+38019|Covington|TN|US|35.56|-89.65|
+38023|Drummonds|TN|US|35.45|-89.92|
+38049|Mason|TN|US|35.44|-89.55|
+38058|Munford|TN|US|35.46|-89.82|
+38071|Tipton|TN|US|35.41|-89.82|
+37074|Hartsville|TN|US|36.39|-86.17|
+37650|Erwin|TN|US|36.13|-82.42|
+37657|Flag Pond|TN|US|36.01|-82.56|
+37692|Unicoi|TN|US|36.21|-82.32|
+37779|Luttrell|TN|US|36.20|-83.76|
+37807|Maynardville|TN|US|36.23|-83.84|
+37866|Sharps Chapel|TN|US|36.37|-83.81|
+38585|Spencer|TN|US|35.73|-85.43|
+37110|Mcminnville|TN|US|35.68|-85.77|
+37111|Mcminnville|TN|US|35.68|-85.77|
+37357|Morrison|TN|US|35.60|-85.92|
+37378|Smartt|TN|US|35.64|-85.84|
+37394|Viola|TN|US|35.54|-85.86|
+38550|Campaign|TN|US|35.77|-85.62|
+38581|Rock Island|TN|US|35.77|-85.68|
+37601|Johnson City|TN|US|36.33|-82.34|
+37602|Johnson City|TN|US|36.27|-82.50|
+37604|Johnson City|TN|US|36.31|-82.38|
+37605|Johnson City|TN|US|36.32|-82.38|
+37614|Johnson City|TN|US|36.16|-82.56|
+37615|Johnson City|TN|US|36.40|-82.45|
+37656|Fall Branch|TN|US|36.42|-82.63|
+37659|Jonesborough|TN|US|36.30|-82.49|
+37681|Limestone|TN|US|36.25|-82.63|
+37684|Mountain Home|TN|US|36.31|-82.37|
+37690|Telford|TN|US|36.25|-82.54|
+38425|Clifton|TN|US|35.38|-87.95|
+38450|Collinwood|TN|US|35.16|-87.72|
+38452|Cypress Inn|TN|US|35.06|-87.79|
+38471|Lutts|TN|US|35.11|-87.89|
+38485|Waynesboro|TN|US|35.32|-87.74|
+38225|Dresden|TN|US|36.30|-88.70|
+38226|Dukedom|TN|US|36.48|-88.69|
+38229|Gleason|TN|US|36.21|-88.62|
+38230|Greenfield|TN|US|36.15|-88.75|
+38237|Martin|TN|US|36.34|-88.86|
+38238|Martin|TN|US|36.34|-88.85|
+38241|Palmersville|TN|US|36.39|-88.61|
+38255|Sharon|TN|US|36.24|-88.85|
+38559|Doyle|TN|US|35.84|-85.52|
+38579|Quebeck|TN|US|35.83|-85.55|
+38583|Sparta|TN|US|35.94|-85.44|
+38587|Walling|TN|US|35.87|-85.62|
+37014|Arrington|TN|US|35.86|-86.66|
+37024|Brentwood|TN|US|36.03|-86.78|
+37027|Brentwood|TN|US|36.01|-86.79|
+37046|College Grove|TN|US|35.78|-86.75|
+37062|Fairview|TN|US|35.98|-87.13|
+37064|Franklin|TN|US|35.93|-86.88|
+37065|Franklin|TN|US|35.93|-86.87|
+37067|Franklin|TN|US|35.91|-86.77|
+37068|Franklin|TN|US|35.87|-86.91|
+37069|Franklin|TN|US|35.98|-86.91|
+37135|Nolensville|TN|US|35.93|-86.68|
+37179|Thompsons Station|TN|US|35.81|-86.89|
+37071|Gladeville|TN|US|36.16|-86.30|
+37087|Lebanon|TN|US|36.21|-86.30|
+37088|Lebanon|TN|US|36.21|-86.29|
+37090|Lebanon|TN|US|36.12|-86.26|
+37121|Mount Juliet|TN|US|36.20|-86.52|
+37122|Mount Juliet|TN|US|36.19|-86.50|
+37136|Norene|TN|US|36.16|-86.30|
+37184|Watertown|TN|US|36.10|-86.14|

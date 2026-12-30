@@ -113,7 +113,6 @@
   "They are in the list, not on the map or in the count.": "Estão na lista, mas não no mapa nem na contagem.",
   "{n} more has no address yet.": "Mais {n} ainda não tem morada.",
   "It is in the list, not on the map or in the count.": "Está na lista, mas não no mapa nem na contagem.",
-  "Map: © <0>, <1>, <2>, <3>": "Mapa: © <0>, <1>, <2>, <3>",
   "Map: © <0>, <1>, <2>,": "Mapa: © <0>, <1>, <2>,",
   "Map: ©": "Mapa: ©",
   "Map credits": "Créditos do mapa",
@@ -154,6 +153,8 @@
   "what they offer": "o que oferecem",
   "Show it too": "Mostrá-la também",
   "Show them too": "Mostrá-las também",
+  "Found: {x} for {x} near {x}": "Encontrado: {x} para {x} perto de {x}",
+  "Found: {x} near {x}": "Encontrado: {x} perto de {x}",
   "Found: {x} for {x}": "Encontrado: {x} para {x}",
   "Found: {x}": "Encontrado: {x}",
   "Guides and equipment for this search": "Guias e equipamento para esta pesquisa",
@@ -1257,5 +1258,7 @@
   "{n} equipment page": {
     "one": "{n} página de equipamento",
     "other": "{n} páginas de equipamento"
-  }
+  },
+  "Nothing near {x} yet. The nearest are on the map.": "Ainda nada perto de {x}. Os mais próximos estão no mapa.",
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Mapa: © <0>, <1>, <2>, <3>, <4>"
 }

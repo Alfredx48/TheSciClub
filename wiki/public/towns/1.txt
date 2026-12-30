@@ -1,0 +1,4423 @@
+19901|Dover|DE|US|39.16|-75.50|
+19902|Dover Afb|DE|US|39.13|-75.48|
+19903|Dover|DE|US|39.11|-75.45|
+19904|Dover|DE|US|39.16|-75.60|
+19905|Dover|DE|US|39.16|-75.52|
+19906|Dover|DE|US|39.16|-75.53|
+19934|Camden Wyoming|DE|US|39.10|-75.60|
+19936|Cheswold|DE|US|39.22|-75.58|
+19938|Clayton|DE|US|39.26|-75.69|
+19943|Felton|DE|US|39.02|-75.58|
+19946|Frederica|DE|US|39.03|-75.45|
+19952|Harrington|DE|US|38.92|-75.58|
+19953|Hartly|DE|US|39.15|-75.69|
+19954|Houston|DE|US|38.91|-75.51|
+19955|Kenton|DE|US|39.23|-75.66|
+19961|Little Creek|DE|US|39.17|-75.45|
+19962|Magnolia|DE|US|39.07|-75.51|
+19964|Marydel|DE|US|39.10|-75.73|
+19977|Smyrna|DE|US|39.29|-75.60|
+19979|Viola|DE|US|39.04|-75.57|
+19980|Woodside|DE|US|39.07|-75.57|
+19701|Bear|DE|US|39.61|-75.67|
+19702|Newark|DE|US|39.63|-75.70|
+19703|Claymont|DE|US|39.80|-75.46|
+19706|Delaware City|DE|US|39.57|-75.60|
+19707|Hockessin|DE|US|39.78|-75.69|
+19708|Kirkwood|DE|US|39.58|-75.69|
+19709|Middletown|DE|US|39.48|-75.68|
+19710|Montchanin|DE|US|39.79|-75.59|
+19711|Newark|DE|US|39.70|-75.74|
+19712|Newark|DE|US|39.56|-75.60|
+19713|Newark|DE|US|39.67|-75.72|
+19714|Newark|DE|US|39.56|-75.60|
+19715|Newark|DE|US|39.56|-75.60|
+19716|Newark|DE|US|39.69|-75.76|
+19717|Newark|DE|US|39.68|-75.75|
+19718|Newark|DE|US|39.56|-75.60|
+19720|New Castle|DE|US|39.59|-75.65|
+19721|New Castle|DE|US|39.56|-75.60|
+19725|Newark|DE|US|39.56|-75.60|
+19726|New Castle|DE|US|39.66|-75.57|
+19730|Odessa|DE|US|39.46|-75.65|
+19731|Port Penn|DE|US|39.51|-75.59|
+19732|Rockland|DE|US|39.79|-75.57|
+19733|Saint Georges|DE|US|39.56|-75.65|
+19734|Townsend|DE|US|39.38|-75.68|
+19735|Winterthur|DE|US|39.80|-75.59|
+19736|Yorklyn|DE|US|39.81|-75.68|
+19801|Wilmington|DE|US|39.74|-75.55|
+19802|Wilmington|DE|US|39.76|-75.53|
+19803|Wilmington|DE|US|39.80|-75.53|
+19804|Wilmington|DE|US|39.72|-75.62|
+19805|Wilmington|DE|US|39.74|-75.58|
+19806|Wilmington|DE|US|39.76|-75.56|
+19807|Wilmington|DE|US|39.79|-75.62|
+19808|Wilmington|DE|US|39.74|-75.66|
+19809|Wilmington|DE|US|39.76|-75.51|
+19810|Wilmington|DE|US|39.82|-75.51|
+19850|Wilmington|DE|US|39.56|-75.60|
+19880|Wilmington|DE|US|39.56|-75.60|
+19884|Wilmington|DE|US|39.75|-75.55|
+19885|Wilmington|DE|US|39.75|-75.55|
+19886|Wilmington|DE|US|39.75|-75.55|
+19890|Wilmington|DE|US|39.56|-75.60|
+19891|Wilmington|DE|US|39.56|-75.60|
+19892|Wilmington|DE|US|39.56|-75.60|
+19893|Wilmington|DE|US|39.75|-75.55|
+19894|Wilmington|DE|US|39.75|-75.55|
+19895|Wilmington|DE|US|39.75|-75.55|
+19896|Wilmington|DE|US|39.56|-75.60|
+19897|Wilmington|DE|US|39.56|-75.60|
+19898|Wilmington|DE|US|39.75|-75.55|
+19899|Wilmington|DE|US|39.75|-75.55|
+19930|Bethany Beach|DE|US|38.53|-75.07|
+19931|Bethel|DE|US|38.57|-75.62|
+19933|Bridgeville|DE|US|38.74|-75.61|
+19939|Dagsboro|DE|US|38.56|-75.21|
+19940|Delmar|DE|US|38.48|-75.58|
+19941|Ellendale|DE|US|38.81|-75.41|
+19944|Fenwick Island|DE|US|38.49|-75.06|
+19945|Frankford|DE|US|38.52|-75.20|
+19947|Georgetown|DE|US|38.68|-75.39|
+19950|Greenwood|DE|US|38.82|-75.59|
+19951|Harbeson|DE|US|38.67|-75.22|
+19956|Laurel|DE|US|38.55|-75.56|
+19958|Lewes|DE|US|38.74|-75.17|
+19960|Lincoln|DE|US|38.86|-75.40|
+19963|Milford|DE|US|38.92|-75.43|
+19966|Millsboro|DE|US|38.66|-75.25|
+19967|Millville|DE|US|38.55|-75.12|
+19968|Milton|DE|US|38.77|-75.30|
+19969|Nassau|DE|US|38.75|-75.19|
+19970|Ocean View|DE|US|38.56|-75.10|
+19971|Rehoboth Beach|DE|US|38.72|-75.08|
+19973|Seaford|DE|US|38.64|-75.60|
+19975|Selbyville|DE|US|38.47|-75.16|
+12007|Alcove|NY|US|42.46|-73.93|
+12009|Altamont|NY|US|42.71|-74.02|
+12023|Berne|NY|US|42.61|-74.15|
+12041|Clarksville|NY|US|42.58|-73.96|
+12045|Coeymans|NY|US|42.48|-73.80|
+12046|Coeymans Hollow|NY|US|42.49|-73.92|
+12047|Cohoes|NY|US|42.78|-73.71|
+12054|Delmar|NY|US|42.62|-73.84|
+12055|Dormansville|NY|US|42.61|-73.97|
+12059|East Berne|NY|US|42.62|-74.06|
+12067|Feura Bush|NY|US|42.55|-73.92|
+12077|Glenmont|NY|US|42.60|-73.80|
+12084|Guilderland|NY|US|42.70|-73.90|
+12085|Guilderland Center|NY|US|42.70|-73.97|
+12107|Knox|NY|US|42.66|-74.12|
+12110|Latham|NY|US|42.75|-73.76|
+12120|Medusa|NY|US|42.45|-74.13|
+12128|Newtonville|NY|US|42.73|-73.76|
+12143|Ravena|NY|US|42.48|-73.82|
+12147|Rensselaerville|NY|US|42.51|-74.15|
+12158|Selkirk|NY|US|42.55|-73.81|
+12159|Slingerlands|NY|US|42.65|-73.87|
+12161|South Bethlehem|NY|US|42.53|-73.85|
+12183|Troy|NY|US|42.75|-73.69|
+12186|Voorheesville|NY|US|42.64|-73.94|
+12189|Watervliet|NY|US|42.73|-73.71|
+12193|Westerlo|NY|US|42.52|-74.04|
+12201|Albany|NY|US|42.65|-73.76|
+12202|Albany|NY|US|42.64|-73.76|
+12203|Albany|NY|US|42.70|-73.86|
+12204|Albany|NY|US|42.68|-73.74|
+12205|Albany|NY|US|42.72|-73.82|
+12206|Albany|NY|US|42.67|-73.77|
+12207|Albany|NY|US|42.65|-73.76|
+12208|Albany|NY|US|42.66|-73.80|
+12209|Albany|NY|US|42.64|-73.79|
+12210|Albany|NY|US|42.66|-73.76|
+12211|Albany|NY|US|42.71|-73.77|
+12212|Albany|NY|US|42.72|-73.81|
+12214|Albany|NY|US|42.65|-73.76|
+12220|Albany|NY|US|42.65|-73.76|
+12222|Albany|NY|US|42.69|-73.83|
+12223|Albany|NY|US|42.65|-73.76|
+12224|Albany|NY|US|42.65|-73.76|
+12225|Albany|NY|US|42.65|-73.76|
+12226|Albany|NY|US|42.65|-73.76|
+12227|Albany|NY|US|42.65|-73.76|
+12228|Albany|NY|US|42.65|-73.76|
+12229|Albany|NY|US|42.65|-73.76|
+12230|Albany|NY|US|42.65|-73.76|
+12231|Albany|NY|US|42.65|-73.76|
+12232|Albany|NY|US|42.65|-73.76|
+12233|Albany|NY|US|42.65|-73.76|
+12234|Albany|NY|US|42.65|-73.76|
+12235|Albany|NY|US|42.65|-73.76|
+12236|Albany|NY|US|42.65|-73.76|
+12237|Albany|NY|US|42.65|-73.76|
+12238|Albany|NY|US|42.65|-73.76|
+12239|Albany|NY|US|42.65|-73.76|
+12240|Albany|NY|US|42.65|-73.76|
+12241|Albany|NY|US|42.65|-73.76|
+12242|Albany|NY|US|42.65|-73.76|
+12243|Albany|NY|US|42.65|-73.76|
+12244|Albany|NY|US|42.65|-73.76|
+12245|Albany|NY|US|42.65|-73.76|
+12246|Albany|NY|US|42.65|-73.75|
+12247|Albany|NY|US|42.65|-73.76|
+12248|Albany|NY|US|42.65|-73.76|
+12249|Albany|NY|US|42.65|-73.76|
+12250|Albany|NY|US|42.65|-73.76|
+12252|Albany|NY|US|42.65|-73.76|
+12255|Albany|NY|US|42.65|-73.76|
+12256|Albany|NY|US|42.65|-73.76|
+12257|Albany|NY|US|42.65|-73.76|
+12260|Albany|NY|US|42.65|-73.76|
+12261|Albany|NY|US|42.65|-73.76|
+12288|Albany|NY|US|42.65|-73.76|
+12469|Preston Hollow|NY|US|42.46|-74.24|
+14029|Centerville|NY|US|42.47|-78.25|
+14707|Allentown|NY|US|42.07|-78.06|
+14708|Alma|NY|US|42.01|-78.06|
+14709|Angelica|NY|US|42.33|-77.99|
+14711|Belfast|NY|US|42.32|-78.09|
+14714|Black Creek|NY|US|42.29|-78.23|
+14715|Bolivar|NY|US|42.07|-78.14|
+14717|Caneadea|NY|US|42.36|-78.18|
+14721|Ceres|NY|US|42.01|-78.26|
+14727|Cuba|NY|US|42.19|-78.28|
+14735|Fillmore|NY|US|42.45|-78.10|
+14739|Friendship|NY|US|42.19|-78.14|
+14744|Houghton|NY|US|42.42|-78.21|
+14745|Hume|NY|US|42.48|-78.14|
+14754|Little Genesee|NY|US|42.03|-78.21|
+14774|Richburg|NY|US|42.09|-78.15|
+14777|Rushford|NY|US|42.39|-78.25|
+14786|West Clarksville|NY|US|42.12|-78.22|
+14802|Alfred|NY|US|42.25|-77.79|
+14803|Alfred Station|NY|US|42.26|-77.78|
+14804|Almond|NY|US|42.32|-77.78|
+14806|Andover|NY|US|42.16|-77.79|
+14813|Belmont|NY|US|42.23|-78.01|
+14822|Canaseraga|NY|US|42.46|-77.80|
+14880|Scio|NY|US|42.17|-77.99|
+14884|Swain|NY|US|42.48|-77.89|
+14895|Wellsville|NY|US|42.11|-77.94|
+14897|Whitesville|NY|US|42.05|-77.81|
+10451|Bronx|NY|US|40.82|-73.92|
+10452|Bronx|NY|US|40.84|-73.92|
+10453|Bronx|NY|US|40.85|-73.91|
+10454|Bronx|NY|US|40.81|-73.92|
+10455|Bronx|NY|US|40.82|-73.91|
+10456|Bronx|NY|US|40.83|-73.91|
+10457|Bronx|NY|US|40.85|-73.90|
+10458|Bronx|NY|US|40.86|-73.89|
+10459|Bronx|NY|US|40.82|-73.89|
+10460|Bronx|NY|US|40.84|-73.88|
+10461|Bronx|NY|US|40.85|-73.84|
+10462|Bronx|NY|US|40.84|-73.86|
+10463|Bronx|NY|US|40.88|-73.91|
+10464|Bronx|NY|US|40.85|-73.79|
+10465|Bronx|NY|US|40.83|-73.82|
+10466|Bronx|NY|US|40.89|-73.85|
+10467|Bronx|NY|US|40.87|-73.87|
+10468|Bronx|NY|US|40.87|-73.90|
+10469|Bronx|NY|US|40.87|-73.85|
+10470|Bronx|NY|US|40.90|-73.86|
+10471|Bronx|NY|US|40.90|-73.91|
+10472|Bronx|NY|US|40.83|-73.87|
+10473|Bronx|NY|US|40.82|-73.86|
+10474|Bronx|NY|US|40.81|-73.88|
+10475|Bronx|NY|US|40.87|-73.83|
+13737|Bible School Park|NY|US|42.08|-76.10|
+13744|Castle Creek|NY|US|42.26|-75.91|
+13745|Chenango Bridge|NY|US|42.17|-75.87|
+13746|Chenango Forks|NY|US|42.28|-75.85|
+13748|Conklin|NY|US|42.05|-75.81|
+13749|Corbettsville|NY|US|42.02|-75.79|
+13754|Deposit|NY|US|42.07|-75.43|
+13760|Endicott|NY|US|42.15|-76.06|
+13761|Endicott|NY|US|42.10|-76.05|
+13762|Endwell|NY|US|42.11|-76.02|
+13763|Endicott|NY|US|42.10|-76.05|
+13777|Glen Aubrey|NY|US|42.26|-75.98|
+13787|Harpursville|NY|US|42.18|-75.65|
+13790|Johnson City|NY|US|42.13|-75.97|
+13794|Killawog|NY|US|42.40|-76.02|
+13795|Kirkwood|NY|US|42.07|-75.80|
+13797|Lisle|NY|US|42.34|-76.03|
+13802|Maine|NY|US|42.25|-76.05|
+13813|Nineveh|NY|US|42.16|-75.55|
+13826|Ouaquaga|NY|US|42.13|-75.65|
+13833|Port Crane|NY|US|42.20|-75.76|
+13848|Tunnel|NY|US|42.21|-75.73|
+13850|Vestal|NY|US|42.08|-76.01|
+13851|Vestal|NY|US|42.09|-76.05|
+13862|Whitney Point|NY|US|42.34|-75.95|
+13865|Windsor|NY|US|42.08|-75.64|
+13901|Binghamton|NY|US|42.15|-75.89|
+13902|Binghamton|NY|US|42.11|-75.89|
+13903|Binghamton|NY|US|42.08|-75.90|
+13904|Binghamton|NY|US|42.12|-75.87|
+13905|Binghamton|NY|US|42.12|-75.93|
+14041|Dayton|NY|US|42.41|-78.98|
+14042|Delevan|NY|US|42.49|-78.48|
+14060|Farmersville Station|NY|US|42.43|-78.36|
+14065|Freedom|NY|US|42.49|-78.35|
+14070|Gowanda|NY|US|42.47|-78.93|
+14101|Machias|NY|US|42.41|-78.51|
+14129|Perrysburg|NY|US|42.47|-79.00|
+14133|Sandusky|NY|US|42.49|-78.37|
+14138|South Dayton|NY|US|42.37|-79.05|
+14168|Versailles|NY|US|42.52|-79.00|
+14171|West Valley|NY|US|42.43|-78.63|
+14173|Yorkshire|NY|US|42.52|-78.48|
+14706|Allegany|NY|US|42.09|-78.50|
+14719|Cattaraugus|NY|US|42.33|-78.89|
+14726|Conewango Valley|NY|US|42.26|-79.02|
+14729|East Otto|NY|US|42.40|-78.74|
+14730|East Randolph|NY|US|42.17|-78.95|
+14731|Ellicottville|NY|US|42.30|-78.66|
+14737|Franklinville|NY|US|42.34|-78.44|
+14741|Great Valley|NY|US|42.21|-78.62|
+14743|Hinsdale|NY|US|42.20|-78.42|
+14748|Kill Buck|NY|US|42.15|-78.65|
+14751|Leon|NY|US|42.30|-79.01|
+14753|Limestone|NY|US|42.06|-78.63|
+14755|Little Valley|NY|US|42.25|-78.81|
+14760|Olean|NY|US|42.08|-78.43|
+14766|Otto|NY|US|42.36|-78.81|
+14770|Portville|NY|US|42.03|-78.33|
+14772|Randolph|NY|US|42.16|-78.96|
+14778|Saint Bonaventure|NY|US|42.08|-78.47|
+14779|Salamanca|NY|US|42.16|-78.73|
+14783|Steamburg|NY|US|42.08|-78.92|
+14788|Westons Mills|NY|US|42.06|-78.38|
+13021|Auburn|NY|US|42.93|-76.56|
+13022|Auburn|NY|US|42.93|-76.57|
+13024|Auburn|NY|US|42.93|-76.57|
+13026|Aurora|NY|US|42.75|-76.68|
+13033|Cato|NY|US|43.18|-76.56|
+13034|Cayuga|NY|US|42.91|-76.70|
+13071|Genoa|NY|US|42.67|-76.54|
+13081|King Ferry|NY|US|42.66|-76.62|
+13092|Locke|NY|US|42.66|-76.42|
+13111|Martville|NY|US|43.27|-76.63|
+13113|Meridian|NY|US|43.17|-76.54|
+13117|Montezuma|NY|US|43.01|-76.70|
+13118|Moravia|NY|US|42.74|-76.40|
+13139|Poplar Ridge|NY|US|42.74|-76.63|
+13140|Port Byron|NY|US|43.04|-76.64|
+13147|Scipio Center|NY|US|42.77|-76.59|
+13156|Sterling|NY|US|43.33|-76.67|
+13160|Union Springs|NY|US|42.83|-76.67|
+13166|Weedsport|NY|US|43.05|-76.54|
+14048|Dunkirk|NY|US|42.49|-79.33|
+14062|Forestville|NY|US|42.45|-79.16|
+14063|Fredonia|NY|US|42.43|-79.33|
+14081|Irving|NY|US|42.57|-79.06|
+14135|Sheridan|NY|US|42.49|-79.24|
+14136|Silver Creek|NY|US|42.54|-79.16|
+14166|Van Buren Point|NY|US|42.45|-79.42|
+14701|Jamestown|NY|US|42.09|-79.24|
+14702|Jamestown|NY|US|42.10|-79.24|
+14710|Ashville|NY|US|42.11|-79.41|
+14712|Bemus Point|NY|US|42.15|-79.36|
+14716|Brocton|NY|US|42.39|-79.43|
+14718|Cassadaga|NY|US|42.35|-79.30|
+14720|Celoron|NY|US|42.11|-79.28|
+14722|Chautauqua|NY|US|42.21|-79.47|
+14723|Cherry Creek|NY|US|42.31|-79.12|
+14724|Clymer|NY|US|42.06|-79.67|
+14728|Dewittville|NY|US|42.24|-79.42|
+14732|Ellington|NY|US|42.23|-79.11|
+14733|Falconer|NY|US|42.12|-79.19|
+14736|Findley Lake|NY|US|42.12|-79.73|
+14738|Frewsburg|NY|US|42.05|-79.13|
+14740|Gerry|NY|US|42.21|-79.16|
+14742|Greenhurst|NY|US|42.12|-79.31|
+14747|Kennedy|NY|US|42.15|-79.10|
+14750|Lakewood|NY|US|42.10|-79.33|
+14752|Lily Dale|NY|US|42.35|-79.32|
+14756|Maple Springs|NY|US|42.20|-79.42|
+14757|Mayville|NY|US|42.24|-79.50|
+14758|Niobe|NY|US|42.01|-79.45|
+14767|Panama|NY|US|42.06|-79.48|
+14769|Portland|NY|US|42.39|-79.46|
+14775|Ripley|NY|US|42.25|-79.71|
+14781|Sherman|NY|US|42.16|-79.59|
+14782|Sinclairville|NY|US|42.25|-79.27|
+14784|Stockton|NY|US|42.32|-79.38|
+14785|Stow|NY|US|42.16|-79.41|
+14787|Westfield|NY|US|42.32|-79.57|
+14814|Big Flats|NY|US|42.15|-76.95|
+14816|Breesport|NY|US|42.19|-76.74|
+14825|Chemung|NY|US|42.04|-76.62|
+14838|Erin|NY|US|42.19|-76.68|
+14845|Horseheads|NY|US|42.18|-76.83|
+14861|Lowman|NY|US|42.07|-76.69|
+14864|Millport|NY|US|42.26|-76.84|
+14871|Pine City|NY|US|42.04|-76.88|
+14872|Pine Valley|NY|US|42.23|-76.87|
+14889|Van Etten|NY|US|42.21|-76.57|
+14894|Wellsburg|NY|US|42.03|-76.77|
+14901|Elmira|NY|US|42.10|-76.81|
+14902|Elmira|NY|US|42.15|-76.75|
+14903|Elmira|NY|US|42.12|-76.89|
+14904|Elmira|NY|US|42.07|-76.80|
+14905|Elmira|NY|US|42.09|-76.84|
+13124|North Pitcher|NY|US|42.64|-75.82|
+13136|Pitcher|NY|US|42.60|-75.85|
+13155|South Otselic|NY|US|42.66|-75.77|
+13332|Earlville|NY|US|42.72|-75.56|
+13411|New Berlin|NY|US|42.62|-75.35|
+13460|Sherburne|NY|US|42.69|-75.48|
+13464|Smyrna|NY|US|42.69|-75.61|
+13730|Afton|NY|US|42.24|-75.54|
+13733|Bainbridge|NY|US|42.31|-75.49|
+13758|East Pharsalia|NY|US|42.58|-75.72|
+13778|Greene|NY|US|42.34|-75.73|
+13780|Guilford|NY|US|42.43|-75.48|
+13801|Mc Donough|NY|US|42.51|-75.76|
+13809|Mount Upton|NY|US|42.41|-75.40|
+13814|North Norwich|NY|US|42.60|-75.53|
+13815|Norwich|NY|US|42.54|-75.53|
+13830|Oxford|NY|US|42.44|-75.57|
+13832|Plymouth|NY|US|42.63|-75.62|
+13841|Smithville Flats|NY|US|42.40|-75.82|
+13843|South New Berlin|NY|US|42.53|-75.39|
+13844|South Plymouth|NY|US|42.61|-75.63|
+12901|Plattsburgh|NY|US|44.69|-73.47|
+12903|Plattsburgh|NY|US|44.69|-73.45|
+12910|Altona|NY|US|44.88|-73.64|
+12911|Keeseville|NY|US|44.51|-73.48|
+12912|Au Sable Forks|NY|US|44.45|-73.69|
+12918|Cadyville|NY|US|44.69|-73.67|
+12919|Champlain|NY|US|44.98|-73.45|
+12921|Chazy|NY|US|44.89|-73.45|
+12923|Churubusco|NY|US|44.94|-73.94|
+12924|Keeseville|NY|US|44.48|-73.58|
+12929|Dannemora|NY|US|44.72|-73.72|
+12933|Ellenburg|NY|US|44.89|-73.84|
+12934|Ellenburg Center|NY|US|44.84|-73.87|
+12935|Ellenburg Depot|NY|US|44.92|-73.79|
+12952|Lyon Mountain|NY|US|44.73|-73.92|
+12955|Lyon Mountain|NY|US|44.80|-73.97|
+12958|Mooers|NY|US|44.96|-73.58|
+12959|Mooers Forks|NY|US|44.96|-73.67|
+12962|Morrisonville|NY|US|44.69|-73.58|
+12972|Peru|NY|US|44.59|-73.53|
+12978|Redford|NY|US|44.62|-73.81|
+12979|Rouses Point|NY|US|44.99|-73.37|
+12981|Saranac|NY|US|44.70|-73.75|
+12985|Schuyler Falls|NY|US|44.63|-73.56|
+12992|West Chazy|NY|US|44.80|-73.51|
+12017|Austerlitz|NY|US|42.32|-73.45|
+12029|Canaan|NY|US|42.41|-73.42|
+12037|Chatham|NY|US|42.35|-73.59|
+12050|Columbiaville|NY|US|42.32|-73.75|
+12060|East Chatham|NY|US|42.43|-73.49|
+12075|Ghent|NY|US|42.30|-73.65|
+12106|Kinderhook|NY|US|42.38|-73.72|
+12115|Malden Bridge|NY|US|42.47|-73.58|
+12125|New Lebanon|NY|US|42.48|-73.38|
+12130|Niverville|NY|US|42.44|-73.67|
+12132|North Chatham|NY|US|42.47|-73.63|
+12136|Old Chatham|NY|US|42.44|-73.55|
+12165|Spencertown|NY|US|42.31|-73.50|
+12172|Stottville|NY|US|42.29|-73.73|
+12173|Stuyvesant|NY|US|42.36|-73.76|
+12174|Stuyvesant Falls|NY|US|42.34|-73.73|
+12184|Valatie|NY|US|42.43|-73.67|
+12195|West Lebanon|NY|US|42.49|-73.47|
+12502|Ancram|NY|US|42.09|-73.64|
+12503|Ancramdale|NY|US|42.04|-73.58|
+12513|Claverack|NY|US|42.23|-73.73|
+12516|Copake|NY|US|42.11|-73.55|
+12517|Copake Falls|NY|US|42.14|-73.51|
+12521|Craryville|NY|US|42.18|-73.66|
+12523|Elizaville|NY|US|42.09|-73.78|
+12526|Germantown|NY|US|42.12|-73.86|
+12529|Hillsdale|NY|US|42.19|-73.55|
+12530|Hollowville|NY|US|42.21|-73.69|
+12534|Hudson|NY|US|42.25|-73.76|
+12541|Livingston|NY|US|42.14|-73.76|
+12544|Mellenville|NY|US|42.26|-73.67|
+12565|Philmont|NY|US|42.25|-73.65|
+13040|Cincinnatus|NY|US|42.54|-75.90|
+13045|Cortland|NY|US|42.60|-76.19|
+13056|East Homer|NY|US|42.68|-76.11|
+13077|Homer|NY|US|42.67|-76.19|
+13087|Little York|NY|US|42.71|-76.16|
+13101|Mc Graw|NY|US|42.59|-76.08|
+13141|Preble|NY|US|42.80|-76.21|
+13158|Truxton|NY|US|42.71|-76.02|
+13738|Blodgett Mills|NY|US|42.57|-76.12|
+13784|Harford|NY|US|42.43|-76.23|
+13803|Marathon|NY|US|42.45|-76.04|
+13863|Willet|NY|US|42.45|-75.90|
+12167|Stamford|NY|US|42.42|-74.61|
+12406|Arkville|NY|US|42.14|-74.57|
+12421|Denver|NY|US|42.25|-74.54|
+12430|Fleischmanns|NY|US|42.18|-74.55|
+12434|Grand Gorge|NY|US|42.36|-74.49|
+12438|Halcottsville|NY|US|42.21|-74.60|
+12455|Margaretville|NY|US|42.19|-74.62|
+12459|New Kingston|NY|US|42.21|-74.68|
+12474|Roxbury|NY|US|42.30|-74.56|
+13731|Andes|NY|US|42.16|-74.79|
+13739|Bloomville|NY|US|42.35|-74.81|
+13740|Bovina Center|NY|US|42.27|-74.77|
+13750|Davenport|NY|US|42.47|-74.84|
+13751|Davenport Center|NY|US|42.45|-74.90|
+13752|Delancey|NY|US|42.29|-75.11|
+13753|Delhi|NY|US|42.29|-74.92|
+13755|Downsville|NY|US|42.07|-75.02|
+13756|East Branch|NY|US|42.00|-75.12|
+13757|East Meredith|NY|US|42.41|-74.90|
+13774|Fishs Eddy|NY|US|41.97|-75.16|
+13775|Franklin|NY|US|42.34|-75.15|
+13782|Hamden|NY|US|42.18|-75.00|
+13783|Hancock|NY|US|41.99|-75.26|
+13786|Harpersfield|NY|US|42.45|-74.69|
+13788|Hobart|NY|US|42.36|-74.68|
+13804|Masonville|NY|US|42.21|-75.37|
+13806|Meridale|NY|US|42.37|-74.97|
+13838|Sidney|NY|US|42.31|-75.39|
+13839|Sidney Center|NY|US|42.24|-75.29|
+13842|South Kortright|NY|US|42.38|-74.73|
+13846|Treadwell|NY|US|42.36|-75.06|
+13847|Trout Creek|NY|US|42.20|-75.28|
+13856|Walton|NY|US|42.18|-75.15|
+13860|West Davenport|NY|US|42.45|-74.96|
+12501|Amenia|NY|US|41.84|-73.55|
+12504|Annandale On Hudson|NY|US|42.01|-73.91|
+12506|Bangall|NY|US|41.88|-73.69|
+12507|Barrytown|NY|US|42.00|-73.92|
+12508|Beacon|NY|US|41.51|-73.96|
+12510|Billings|NY|US|41.67|-73.76|
+12511|Castle Point|NY|US|41.55|-73.96|
+12512|Chelsea|NY|US|41.55|-73.97|
+12514|Clinton Corners|NY|US|41.87|-73.77|
+12522|Dover Plains|NY|US|41.74|-73.59|
+12524|Fishkill|NY|US|41.54|-73.90|
+12527|Glenham|NY|US|41.52|-73.93|
+12531|Holmes|NY|US|41.53|-73.66|
+12533|Hopewell Junction|NY|US|41.56|-73.79|
+12537|Hughsonville|NY|US|41.58|-73.94|
+12538|Hyde Park|NY|US|41.79|-73.91|
+12540|Lagrangeville|NY|US|41.66|-73.75|
+12545|Millbrook|NY|US|41.78|-73.69|
+12546|Millerton|NY|US|41.95|-73.53|
+12564|Pawling|NY|US|41.57|-73.59|
+12567|Pine Plains|NY|US|41.99|-73.66|
+12569|Pleasant Valley|NY|US|41.75|-73.81|
+12570|Poughquag|NY|US|41.62|-73.68|
+12571|Red Hook|NY|US|42.01|-73.85|
+12572|Rhinebeck|NY|US|41.93|-73.89|
+12574|Rhinecliff|NY|US|41.92|-73.95|
+12578|Salt Point|NY|US|41.80|-73.80|
+12580|Staatsburg|NY|US|41.85|-73.90|
+12581|Stanfordville|NY|US|41.89|-73.69|
+12582|Stormville|NY|US|41.55|-73.73|
+12583|Tivoli|NY|US|42.06|-73.90|
+12585|Verbank|NY|US|41.72|-73.72|
+12590|Wappingers Falls|NY|US|41.59|-73.89|
+12592|Wassaic|NY|US|41.78|-73.55|
+12594|Wingdale|NY|US|41.65|-73.56|
+12601|Poughkeepsie|NY|US|41.70|-73.91|
+12602|Poughkeepsie|NY|US|41.76|-73.74|
+12603|Poughkeepsie|NY|US|41.69|-73.86|
+12604|Poughkeepsie|NY|US|41.76|-73.74|
+14001|Akron|NY|US|43.02|-78.51|
+14004|Alden|NY|US|42.90|-78.53|
+14006|Angola|NY|US|42.64|-79.05|
+14010|Athol Springs|NY|US|42.77|-78.89|
+14025|Boston|NY|US|42.63|-78.74|
+14026|Bowmansville|NY|US|42.94|-78.69|
+14027|Brant|NY|US|42.57|-79.03|
+14030|Chaffee|NY|US|42.56|-78.50|
+14031|Clarence|NY|US|42.98|-78.62|
+14032|Clarence Center|NY|US|43.04|-78.64|
+14033|Colden|NY|US|42.66|-78.69|
+14034|Collins|NY|US|42.50|-78.89|
+14035|Collins Center|NY|US|42.49|-78.85|
+14038|Crittenden|NY|US|42.95|-78.47|
+14043|Depew|NY|US|42.91|-78.70|
+14047|Derby|NY|US|42.70|-78.98|
+14051|East Amherst|NY|US|43.04|-78.70|
+14052|East Aurora|NY|US|42.77|-78.60|
+14055|East Concord|NY|US|42.55|-78.61|
+14057|Eden|NY|US|42.65|-78.88|
+14059|Elma|NY|US|42.83|-78.63|
+14061|Farnham|NY|US|42.59|-79.08|
+14068|Getzville|NY|US|43.02|-78.75|
+14069|Glenwood|NY|US|42.60|-78.64|
+14072|Grand Island|NY|US|43.02|-78.96|
+14075|Hamburg|NY|US|42.73|-78.84|
+14080|Holland|NY|US|42.64|-78.54|
+14085|Lake View|NY|US|42.72|-78.93|
+14086|Lancaster|NY|US|42.90|-78.66|
+14091|Lawtons|NY|US|42.54|-78.92|
+14102|Marilla|NY|US|42.83|-78.56|
+14110|North Boston|NY|US|42.69|-78.78|
+14111|North Collins|NY|US|42.59|-78.91|
+14112|North Evans|NY|US|42.70|-78.94|
+14127|Orchard Park|NY|US|42.76|-78.75|
+14134|Sardinia|NY|US|42.53|-78.52|
+14139|South Wales|NY|US|42.71|-78.55|
+14140|Spring Brook|NY|US|42.81|-78.67|
+14141|Springville|NY|US|42.52|-78.68|
+14150|Tonawanda|NY|US|43.00|-78.85|
+14151|Tonawanda|NY|US|43.02|-78.88|
+14169|Wales Center|NY|US|42.77|-78.53|
+14170|West Falls|NY|US|42.71|-78.68|
+14201|Buffalo|NY|US|42.90|-78.88|
+14202|Buffalo|NY|US|42.89|-78.88|
+14203|Buffalo|NY|US|42.89|-78.87|
+14204|Buffalo|NY|US|42.88|-78.86|
+14205|Buffalo|NY|US|42.89|-78.88|
+14206|Buffalo|NY|US|42.88|-78.81|
+14207|Buffalo|NY|US|42.95|-78.90|
+14208|Buffalo|NY|US|42.92|-78.85|
+14209|Buffalo|NY|US|42.91|-78.87|
+14210|Buffalo|NY|US|42.86|-78.82|
+14211|Buffalo|NY|US|42.91|-78.82|
+14212|Buffalo|NY|US|42.89|-78.82|
+14213|Buffalo|NY|US|42.92|-78.89|
+14214|Buffalo|NY|US|42.94|-78.84|
+14215|Buffalo|NY|US|42.93|-78.81|
+14216|Buffalo|NY|US|42.95|-78.86|
+14217|Buffalo|NY|US|42.97|-78.88|
+14218|Buffalo|NY|US|42.81|-78.81|
+14219|Buffalo|NY|US|42.79|-78.83|
+14220|Buffalo|NY|US|42.84|-78.82|
+14221|Buffalo|NY|US|42.97|-78.75|
+14222|Buffalo|NY|US|42.92|-78.88|
+14223|Buffalo|NY|US|42.97|-78.84|
+14224|Buffalo|NY|US|42.84|-78.75|
+14225|Buffalo|NY|US|42.93|-78.75|
+14226|Buffalo|NY|US|42.97|-78.79|
+14227|Buffalo|NY|US|42.89|-78.75|
+14228|Buffalo|NY|US|43.04|-78.78|
+14231|Buffalo|NY|US|42.77|-78.89|
+14233|Buffalo|NY|US|42.77|-78.89|
+14240|Buffalo|NY|US|42.77|-78.89|
+14241|Buffalo|NY|US|42.94|-78.74|
+14260|Buffalo|NY|US|42.77|-78.89|
+14261|Buffalo|NY|US|42.77|-78.89|
+14263|Buffalo|NY|US|42.77|-78.89|
+14264|Buffalo|NY|US|42.89|-78.87|
+14265|Buffalo|NY|US|42.77|-78.89|
+14267|Buffalo|NY|US|42.77|-78.89|
+14269|Buffalo|NY|US|42.77|-78.89|
+14270|Buffalo|NY|US|42.77|-78.89|
+14272|Buffalo|NY|US|42.77|-78.89|
+14273|Buffalo|NY|US|42.76|-78.78|
+14276|Buffalo|NY|US|42.89|-78.88|
+14280|Buffalo|NY|US|42.89|-78.88|
+12851|Minerva|NY|US|43.78|-73.98|
+12852|Newcomb|NY|US|43.95|-74.13|
+12855|North Hudson|NY|US|43.99|-73.71|
+12857|Olmstedville|NY|US|43.78|-73.93|
+12858|Paradox|NY|US|43.89|-73.64|
+12870|Schroon Lake|NY|US|43.84|-73.77|
+12872|Severance|NY|US|43.88|-73.73|
+12879|Newcomb|NY|US|43.97|-74.17|
+12883|Ticonderoga|NY|US|43.85|-73.44|
+12913|Bloomingdale|NY|US|44.40|-74.08|
+12928|Crown Point|NY|US|43.95|-73.47|
+12932|Elizabethtown|NY|US|44.22|-73.60|
+12936|Essex|NY|US|44.28|-73.37|
+12941|Jay|NY|US|44.37|-73.72|
+12942|Keene|NY|US|44.26|-73.79|
+12943|Keene Valley|NY|US|44.20|-73.77|
+12944|Keeseville|NY|US|44.50|-73.47|
+12946|Lake Placid|NY|US|44.28|-73.98|
+12950|Lewis|NY|US|44.31|-73.55|
+12956|Mineville|NY|US|44.09|-73.52|
+12960|Moriah|NY|US|44.04|-73.51|
+12961|Moriah Center|NY|US|44.06|-73.51|
+12964|New Russia|NY|US|44.16|-73.61|
+12974|Port Henry|NY|US|44.05|-73.47|
+12975|Port Kent|NY|US|44.53|-73.41|
+12977|Ray Brook|NY|US|44.28|-74.08|
+12987|Upper Jay|NY|US|44.34|-73.78|
+12993|Westport|NY|US|44.20|-73.47|
+12996|Willsboro|NY|US|44.36|-73.40|
+12997|Wilmington|NY|US|44.38|-73.84|
+12998|Witherbee|NY|US|44.08|-73.53|
+12914|Bombay|NY|US|44.95|-74.59|
+12915|Brainardsville|NY|US|44.86|-74.03|
+12916|Brushton|NY|US|44.83|-74.52|
+12917|Burke|NY|US|44.92|-74.17|
+12920|Chateaugay|NY|US|44.91|-74.07|
+12926|Constable|NY|US|44.94|-74.33|
+12930|Dickinson Center|NY|US|44.72|-74.55|
+12937|Fort Covington|NY|US|44.97|-74.49|
+12939|Gabriels|NY|US|44.43|-74.18|
+12945|Lake Clear|NY|US|44.34|-74.24|
+12953|Malone|NY|US|44.85|-74.29|
+12957|Moira|NY|US|44.85|-74.56|
+12966|North Bangor|NY|US|44.85|-74.42|
+12969|Owls Head|NY|US|44.73|-74.13|
+12970|Paul Smiths|NY|US|44.45|-74.27|
+12976|Rainbow Lake|NY|US|44.47|-74.17|
+12980|Saint Regis Falls|NY|US|44.66|-74.52|
+12983|Saranac Lake|NY|US|44.32|-74.13|
+12986|Tupper Lake|NY|US|44.23|-74.49|
+12989|Vermontville|NY|US|44.46|-74.06|
+12995|Whippleville|NY|US|44.81|-74.25|
+13655|Hogansburg|NY|US|44.98|-74.66|
+12025|Broadalbin|NY|US|43.07|-74.17|
+12032|Caroga Lake|NY|US|43.19|-74.52|
+12078|Gloversville|NY|US|43.06|-74.34|
+12095|Johnstown|NY|US|43.01|-74.37|
+12117|Mayfield|NY|US|43.14|-74.24|
+12134|Northville|NY|US|43.27|-74.23|
+13470|Stratford|NY|US|43.18|-74.68|
+14005|Alexander|NY|US|42.92|-78.26|
+14013|Basom|NY|US|43.08|-78.40|
+14020|Batavia|NY|US|43.00|-78.19|
+14021|Batavia|NY|US|43.00|-78.18|
+14036|Corfu|NY|US|42.98|-78.39|
+14040|Darien Center|NY|US|42.89|-78.39|
+14054|East Bethany|NY|US|42.92|-78.13|
+14056|East Pembroke|NY|US|42.99|-78.31|
+14058|Elba|NY|US|43.09|-78.17|
+14125|Oakfield|NY|US|43.07|-78.27|
+14143|Stafford|NY|US|42.98|-78.09|
+14416|Bergen|NY|US|43.09|-77.96|
+14422|Byron|NY|US|43.07|-78.06|
+14482|Le Roy|NY|US|42.98|-77.99|
+14486|Linwood|NY|US|42.89|-77.92|
+14525|Pavilion|NY|US|42.91|-78.03|
+14557|South Byron|NY|US|43.04|-78.06|
+12015|Athens|NY|US|42.27|-73.82|
+12042|Climax|NY|US|42.37|-73.85|
+12051|Coxsackie|NY|US|42.35|-73.82|
+12058|Earlton|NY|US|42.35|-73.91|
+12083|Greenville|NY|US|42.41|-74.02|
+12087|Hannacroix|NY|US|42.43|-73.81|
+12124|New Baltimore|NY|US|42.44|-73.79|
+12176|Surprise|NY|US|42.39|-73.96|
+12192|West Coxsackie|NY|US|42.40|-73.83|
+12405|Acra|NY|US|42.33|-74.09|
+12407|Ashland|NY|US|42.30|-74.33|
+12413|Cairo|NY|US|42.31|-74.01|
+12414|Catskill|NY|US|42.23|-73.90|
+12418|Cornwallville|NY|US|42.36|-74.16|
+12422|Durham|NY|US|42.40|-74.18|
+12423|East Durham|NY|US|42.39|-74.11|
+12424|East Jewett|NY|US|42.25|-74.14|
+12427|Elka Park|NY|US|42.16|-74.12|
+12431|Freehold|NY|US|42.38|-74.06|
+12436|Haines Falls|NY|US|42.20|-74.10|
+12439|Hensonville|NY|US|42.29|-74.22|
+12442|Hunter|NY|US|42.23|-74.24|
+12444|Jewett|NY|US|42.27|-74.28|
+12450|Lanesville|NY|US|42.13|-74.24|
+12451|Leeds|NY|US|42.30|-73.95|
+12452|Lexington|NY|US|42.24|-74.37|
+12454|Maplecrest|NY|US|42.30|-74.17|
+12460|Oak Hill|NY|US|42.41|-74.15|
+12463|Palenville|NY|US|42.17|-74.02|
+12468|Prattsville|NY|US|42.30|-74.39|
+12470|Purling|NY|US|42.30|-74.08|
+12473|Round Top|NY|US|42.27|-74.05|
+12482|South Cairo|NY|US|42.27|-73.96|
+12485|Tannersville|NY|US|42.20|-74.13|
+12492|West Kill|NY|US|42.20|-74.36|
+12496|Windham|NY|US|42.32|-74.26|
+12108|Lake Pleasant|NY|US|43.67|-74.46|
+12139|Piseco|NY|US|43.45|-74.53|
+12164|Speculator|NY|US|43.50|-74.37|
+12190|Wells|NY|US|43.40|-74.29|
+12812|Blue Mountain Lake|NY|US|43.86|-74.44|
+12842|Indian Lake|NY|US|43.76|-74.28|
+12847|Long Lake|NY|US|43.95|-74.47|
+12864|Sabael|NY|US|43.73|-74.31|
+13353|Hoffmeister|NY|US|43.39|-74.74|
+13360|Inlet|NY|US|43.75|-74.78|
+13436|Raquette Lake|NY|US|43.81|-74.66|
+13324|Cold Brook|NY|US|43.30|-75.00|
+13329|Dolgeville|NY|US|43.10|-74.76|
+13331|Eagle Bay|NY|US|43.82|-74.89|
+13340|Frankfort|NY|US|43.04|-75.11|
+13350|Herkimer|NY|US|43.03|-74.99|
+13357|Ilion|NY|US|43.01|-75.05|
+13361|Jordanville|NY|US|42.91|-74.95|
+13365|Little Falls|NY|US|43.05|-74.86|
+13406|Middleville|NY|US|43.14|-74.92|
+13407|Mohawk|NY|US|42.99|-74.99|
+13416|Newport|NY|US|43.18|-74.99|
+13420|Old Forge|NY|US|43.74|-74.89|
+13431|Poland|NY|US|43.21|-75.07|
+13454|Salisbury Center|NY|US|43.16|-74.78|
+13472|Thendara|NY|US|43.70|-75.00|
+13475|Van Hornesville|NY|US|42.90|-74.83|
+13491|West Winfield|NY|US|42.88|-75.18|
+13601|Watertown|NY|US|43.97|-75.91|
+13602|Fort Drum|NY|US|44.04|-75.75|
+13603|Watertown|NY|US|43.91|-75.90|
+13605|Adams|NY|US|43.81|-76.05|
+13606|Adams Center|NY|US|43.86|-76.00|
+13607|Alexandria Bay|NY|US|44.34|-75.92|
+13608|Antwerp|NY|US|44.24|-75.60|
+13611|Belleville|NY|US|43.78|-76.13|
+13612|Black River|NY|US|44.00|-75.80|
+13615|Brownville|NY|US|44.01|-75.98|
+13616|Calcium|NY|US|44.03|-75.85|
+13618|Cape Vincent|NY|US|44.12|-76.32|
+13619|Carthage|NY|US|43.98|-75.60|
+13622|Chaumont|NY|US|44.08|-76.12|
+13624|Clayton|NY|US|44.14|-76.06|
+13628|Deferiet|NY|US|44.04|-75.68|
+13632|Depauville|NY|US|44.14|-76.06|
+13634|Dexter|NY|US|44.01|-76.06|
+13636|Ellisburg|NY|US|43.74|-76.12|
+13637|Evans Mills|NY|US|44.08|-75.83|
+13638|Felts Mills|NY|US|44.02|-75.75|
+13640|Wellesley Island|NY|US|44.32|-76.02|
+13641|Fishers Landing|NY|US|44.28|-76.00|
+13643|Great Bend|NY|US|44.03|-75.72|
+13650|Henderson|NY|US|43.85|-76.24|
+13651|Henderson Harbor|NY|US|43.87|-76.18|
+13656|La Fargeville|NY|US|44.20|-75.96|
+13657|Limerick|NY|US|44.03|-76.04|
+13659|Lorraine|NY|US|43.76|-75.91|
+13661|Mannsville|NY|US|43.72|-76.08|
+13665|Natural Bridge|NY|US|44.06|-75.50|
+13671|Oxbow|NY|US|44.29|-75.62|
+13673|Philadelphia|NY|US|44.16|-75.71|
+13674|Pierrepont Manor|NY|US|43.73|-76.05|
+13675|Plessis|NY|US|44.28|-75.85|
+13679|Redwood|NY|US|44.32|-75.81|
+13682|Rodman|NY|US|43.86|-75.87|
+13685|Sackets Harbor|NY|US|43.94|-76.11|
+13691|Theresa|NY|US|44.21|-75.80|
+13692|Thousand Island Park|NY|US|44.29|-76.03|
+13693|Three Mile Bay|NY|US|44.06|-76.27|
+11201|Brooklyn|NY|US|40.69|-73.99|
+11202|Brooklyn|NY|US|40.65|-73.94|
+11203|Brooklyn|NY|US|40.65|-73.93|
+11204|Brooklyn|NY|US|40.62|-73.99|
+11205|Brooklyn|NY|US|40.69|-73.97|
+11206|Brooklyn|NY|US|40.70|-73.94|
+11207|Brooklyn|NY|US|40.67|-73.89|
+11208|Brooklyn|NY|US|40.68|-73.87|
+11209|Brooklyn|NY|US|40.63|-74.03|
+11210|Brooklyn|NY|US|40.63|-73.95|
+11211|Brooklyn|NY|US|40.71|-73.96|
+11212|Brooklyn|NY|US|40.66|-73.91|
+11213|Brooklyn|NY|US|40.67|-73.94|
+11214|Brooklyn|NY|US|40.60|-74.00|
+11215|Brooklyn|NY|US|40.67|-73.98|
+11216|Brooklyn|NY|US|40.68|-73.95|
+11217|Brooklyn|NY|US|40.68|-73.98|
+11218|Brooklyn|NY|US|40.64|-73.98|
+11219|Brooklyn|NY|US|40.63|-74.00|
+11220|Brooklyn|NY|US|40.64|-74.01|
+11221|Brooklyn|NY|US|40.69|-73.93|
+11222|Brooklyn|NY|US|40.73|-73.95|
+11223|Brooklyn|NY|US|40.60|-73.97|
+11224|Brooklyn|NY|US|40.58|-73.99|
+11225|Brooklyn|NY|US|40.66|-73.95|
+11226|Brooklyn|NY|US|40.65|-73.96|
+11228|Brooklyn|NY|US|40.62|-74.01|
+11229|Brooklyn|NY|US|40.60|-73.95|
+11230|Brooklyn|NY|US|40.62|-73.97|
+11231|Brooklyn|NY|US|40.68|-74.00|
+11232|Brooklyn|NY|US|40.65|-74.00|
+11233|Brooklyn|NY|US|40.68|-73.92|
+11234|Brooklyn|NY|US|40.62|-73.92|
+11235|Brooklyn|NY|US|40.58|-73.95|
+11236|Brooklyn|NY|US|40.64|-73.90|
+11237|Brooklyn|NY|US|40.70|-73.92|
+11238|Brooklyn|NY|US|40.68|-73.96|
+11239|Brooklyn|NY|US|40.65|-73.88|
+11241|Brooklyn|NY|US|40.65|-73.94|
+11242|Brooklyn|NY|US|40.65|-73.94|
+11243|Brooklyn|NY|US|40.65|-73.94|
+11245|Brooklyn|NY|US|40.65|-73.94|
+11247|Brooklyn|NY|US|40.65|-73.94|
+11249|Brooklyn|NY|US|40.65|-73.94|
+11251|Brooklyn|NY|US|40.65|-73.94|
+11252|Brooklyn|NY|US|40.65|-73.94|
+11256|Brooklyn|NY|US|40.65|-73.94|
+13305|Beaver Falls|NY|US|43.89|-75.43|
+13312|Brantingham|NY|US|43.69|-75.29|
+13325|Constableville|NY|US|43.56|-75.46|
+13327|Croghan|NY|US|43.91|-75.35|
+13343|Glenfield|NY|US|43.73|-75.37|
+13345|Greig|NY|US|43.69|-75.33|
+13367|Lowville|NY|US|43.79|-75.42|
+13368|Lyons Falls|NY|US|43.63|-75.36|
+13404|Martinsburg|NY|US|43.74|-75.47|
+13433|Port Leyden|NY|US|43.58|-75.33|
+13473|Turin|NY|US|43.64|-75.41|
+13489|West Leyden|NY|US|43.46|-75.51|
+13620|Castorland|NY|US|43.88|-75.46|
+13626|Copenhagen|NY|US|43.88|-75.68|
+13627|Deer River|NY|US|43.93|-75.59|
+13631|Denmark|NY|US|43.90|-75.58|
+13648|Harrisville|NY|US|44.16|-75.33|
+14414|Avon|NY|US|42.90|-77.73|
+14423|Caledonia|NY|US|42.96|-77.85|
+14435|Conesus|NY|US|42.72|-77.67|
+14437|Dansville|NY|US|42.57|-77.71|
+14454|Geneseo|NY|US|42.79|-77.80|
+14462|Groveland|NY|US|42.68|-77.76|
+14466|Hemlock|NY|US|42.78|-77.58|
+14480|Lakeville|NY|US|42.83|-77.71|
+14481|Leicester|NY|US|42.77|-77.90|
+14485|Lima|NY|US|42.90|-77.61|
+14487|Livonia|NY|US|42.81|-77.66|
+14488|Livonia Center|NY|US|42.82|-77.64|
+14510|Mount Morris|NY|US|42.68|-77.87|
+14517|Nunda|NY|US|42.59|-77.92|
+14533|Piffard|NY|US|42.84|-77.90|
+14539|Retsof|NY|US|42.83|-77.88|
+14545|Scottsburg|NY|US|42.66|-77.70|
+14556|Sonyea|NY|US|42.68|-77.83|
+14558|South Lima|NY|US|42.86|-77.69|
+14560|Springwater|NY|US|42.68|-77.58|
+14592|York|NY|US|42.88|-77.88|
+14836|Dalton|NY|US|42.54|-77.93|
+14846|Hunt|NY|US|42.54|-77.98|
+13032|Canastota|NY|US|43.09|-75.76|
+13035|Cazenovia|NY|US|42.94|-75.84|
+13037|Chittenango|NY|US|43.06|-75.88|
+13043|Clockville|NY|US|43.04|-75.74|
+13052|De Ruyter|NY|US|42.75|-75.86|
+13061|Erieville|NY|US|42.86|-75.75|
+13072|Georgetown|NY|US|42.76|-75.74|
+13122|New Woodstock|NY|US|42.84|-75.86|
+13134|Peterboro|NY|US|42.97|-75.68|
+13163|Wampsville|NY|US|43.08|-75.71|
+13310|Bouckville|NY|US|42.89|-75.57|
+13314|Brookfield|NY|US|42.81|-75.32|
+13334|Eaton|NY|US|42.85|-75.63|
+13346|Hamilton|NY|US|42.82|-75.54|
+13355|Hubbardsville|NY|US|42.82|-75.44|
+13364|Leonardsville|NY|US|42.81|-75.25|
+13402|Madison|NY|US|42.90|-75.51|
+13408|Morrisville|NY|US|42.91|-75.65|
+13409|Munnsville|NY|US|42.99|-75.59|
+13418|North Brookfield|NY|US|42.85|-75.38|
+13421|Oneida|NY|US|43.09|-75.65|
+13465|Solsville|NY|US|42.91|-75.52|
+13484|West Eaton|NY|US|42.85|-75.66|
+14410|Adams Basin|NY|US|43.20|-77.86|
+14420|Brockport|NY|US|43.21|-77.94|
+14428|Churchville|NY|US|43.07|-77.83|
+14430|Clarkson|NY|US|43.23|-77.93|
+14445|East Rochester|NY|US|43.11|-77.49|
+14450|Fairport|NY|US|43.09|-77.44|
+14464|Hamlin|NY|US|43.31|-77.93|
+14467|Henrietta|NY|US|43.05|-77.61|
+14468|Hilton|NY|US|43.29|-77.79|
+14472|Honeoye Falls|NY|US|42.97|-77.58|
+14506|Mendon|NY|US|43.00|-77.50|
+14511|Mumford|NY|US|42.99|-77.86|
+14514|North Chili|NY|US|43.12|-77.80|
+14515|North Greece|NY|US|43.26|-77.74|
+14526|Penfield|NY|US|43.14|-77.46|
+14534|Pittsford|NY|US|43.07|-77.51|
+14543|Rush|NY|US|43.00|-77.67|
+14546|Scottsville|NY|US|43.02|-77.77|
+14559|Spencerport|NY|US|43.19|-77.80|
+14580|Webster|NY|US|43.22|-77.46|
+14586|West Henrietta|NY|US|43.04|-77.69|
+14602|Rochester|NY|US|43.29|-77.68|
+14603|Rochester|NY|US|43.16|-77.61|
+14604|Rochester|NY|US|43.16|-77.61|
+14605|Rochester|NY|US|43.17|-77.60|
+14606|Rochester|NY|US|43.17|-77.68|
+14607|Rochester|NY|US|43.15|-77.59|
+14608|Rochester|NY|US|43.15|-77.63|
+14609|Rochester|NY|US|43.17|-77.56|
+14610|Rochester|NY|US|43.15|-77.55|
+14611|Rochester|NY|US|43.15|-77.64|
+14612|Rochester|NY|US|43.26|-77.67|
+14613|Rochester|NY|US|43.18|-77.64|
+14614|Rochester|NY|US|43.16|-77.61|
+14615|Rochester|NY|US|43.21|-77.65|
+14616|Rochester|NY|US|43.23|-77.66|
+14617|Rochester|NY|US|43.22|-77.60|
+14618|Rochester|NY|US|43.11|-77.56|
+14619|Rochester|NY|US|43.14|-77.65|
+14620|Rochester|NY|US|43.13|-77.61|
+14621|Rochester|NY|US|43.18|-77.60|
+14622|Rochester|NY|US|43.21|-77.56|
+14623|Rochester|NY|US|43.08|-77.63|
+14624|Rochester|NY|US|43.12|-77.73|
+14625|Rochester|NY|US|43.15|-77.51|
+14626|Rochester|NY|US|43.21|-77.70|
+14627|Rochester|NY|US|43.13|-77.63|
+14638|Rochester|NY|US|43.29|-77.68|
+14639|Rochester|NY|US|43.29|-77.68|
+14642|Rochester|NY|US|43.29|-77.68|
+14643|Rochester|NY|US|43.15|-77.62|
+14644|Rochester|NY|US|43.29|-77.68|
+14646|Rochester|NY|US|43.29|-77.68|
+14647|Rochester|NY|US|43.15|-77.62|
+14649|Rochester|NY|US|43.29|-77.68|
+14650|Rochester|NY|US|43.15|-77.62|
+14651|Rochester|NY|US|43.15|-77.62|
+14652|Rochester|NY|US|43.29|-77.68|
+14653|Rochester|NY|US|43.29|-77.68|
+14692|Rochester|NY|US|43.29|-77.68|
+14694|Rochester|NY|US|43.29|-77.68|
+12010|Amsterdam|NY|US|42.94|-74.19|
+12016|Auriesville|NY|US|42.93|-74.32|
+12066|Esperance|NY|US|42.77|-74.29|
+12068|Fonda|NY|US|42.96|-74.40|
+12069|Fort Hunter|NY|US|42.94|-74.29|
+12070|Fort Johnson|NY|US|42.98|-74.25|
+12072|Fultonville|NY|US|42.90|-74.36|
+12086|Hagaman|NY|US|42.97|-74.16|
+12166|Sprakers|NY|US|42.85|-74.45|
+12177|Tribes Hill|NY|US|42.96|-74.29|
+13317|Canajoharie|NY|US|42.87|-74.60|
+13339|Fort Plain|NY|US|42.94|-74.64|
+13410|Nelliston|NY|US|42.94|-74.61|
+13428|Palatine Bridge|NY|US|42.92|-74.57|
+13452|Saint Johnsville|NY|US|43.02|-74.65|
+11001|Floral Park|NY|US|40.72|-73.71|
+11002|Floral Park|NY|US|40.72|-73.70|
+11003|Elmont|NY|US|40.70|-73.70|
+11010|Franklin Square|NY|US|40.70|-73.68|
+11020|Great Neck|NY|US|40.77|-73.72|
+11021|Great Neck|NY|US|40.79|-73.73|
+11022|Great Neck|NY|US|40.75|-73.60|
+11023|Great Neck|NY|US|40.80|-73.73|
+11024|Great Neck|NY|US|40.82|-73.74|
+11026|Great Neck|NY|US|40.75|-73.60|
+11027|Great Neck|NY|US|40.80|-73.73|
+11030|Manhasset|NY|US|40.79|-73.69|
+11040|New Hyde Park|NY|US|40.73|-73.68|
+11042|New Hyde Park|NY|US|40.76|-73.69|
+11050|Port Washington|NY|US|40.84|-73.70|
+11051|Port Washington|NY|US|40.75|-73.60|
+11052|Port Washington|NY|US|40.75|-73.60|
+11053|Port Washington|NY|US|40.75|-73.60|
+11054|Port Washington|NY|US|40.75|-73.60|
+11055|Port Washington|NY|US|40.75|-73.60|
+11096|Inwood|NY|US|40.62|-73.75|
+11501|Mineola|NY|US|40.75|-73.64|
+11507|Albertson|NY|US|40.77|-73.65|
+11509|Atlantic Beach|NY|US|40.59|-73.73|
+11510|Baldwin|NY|US|40.65|-73.61|
+11514|Carle Place|NY|US|40.75|-73.61|
+11516|Cedarhurst|NY|US|40.62|-73.73|
+11518|East Rockaway|NY|US|40.64|-73.67|
+11520|Freeport|NY|US|40.65|-73.59|
+11530|Garden City|NY|US|40.72|-73.65|
+11531|Garden City|NY|US|40.73|-73.63|
+11542|Glen Cove|NY|US|40.87|-73.63|
+11545|Glen Head|NY|US|40.83|-73.61|
+11547|Glenwood Landing|NY|US|40.83|-73.64|
+11548|Greenvale|NY|US|40.81|-73.63|
+11549|Hempstead|NY|US|40.72|-73.60|
+11550|Hempstead|NY|US|40.70|-73.62|
+11551|Hempstead|NY|US|40.71|-73.62|
+11552|West Hempstead|NY|US|40.69|-73.65|
+11553|Uniondale|NY|US|40.70|-73.59|
+11554|East Meadow|NY|US|40.71|-73.56|
+11555|Uniondale|NY|US|40.70|-73.59|
+11556|Uniondale|NY|US|40.75|-73.60|
+11557|Hewlett|NY|US|40.64|-73.70|
+11558|Island Park|NY|US|40.60|-73.66|
+11559|Lawrence|NY|US|40.61|-73.73|
+11560|Locust Valley|NY|US|40.88|-73.59|
+11561|Long Beach|NY|US|40.59|-73.66|
+11563|Lynbrook|NY|US|40.66|-73.67|
+11565|Malverne|NY|US|40.67|-73.67|
+11566|Merrick|NY|US|40.67|-73.55|
+11568|Old Westbury|NY|US|40.79|-73.59|
+11569|Point Lookout|NY|US|40.59|-73.58|
+11570|Rockville Centre|NY|US|40.66|-73.64|
+11571|Rockville Centre|NY|US|40.66|-73.64|
+11572|Oceanside|NY|US|40.64|-73.64|
+11575|Roosevelt|NY|US|40.68|-73.59|
+11576|Roslyn|NY|US|40.80|-73.65|
+11577|Roslyn Heights|NY|US|40.78|-73.64|
+11579|Sea Cliff|NY|US|40.85|-73.64|
+11580|Valley Stream|NY|US|40.67|-73.71|
+11581|Valley Stream|NY|US|40.65|-73.71|
+11582|Valley Stream|NY|US|40.66|-73.71|
+11590|Westbury|NY|US|40.76|-73.57|
+11596|Williston Park|NY|US|40.76|-73.64|
+11598|Woodmere|NY|US|40.63|-73.71|
+11599|Garden City|NY|US|40.73|-73.63|
+11709|Bayville|NY|US|40.91|-73.56|
+11710|Bellmore|NY|US|40.67|-73.54|
+11714|Bethpage|NY|US|40.74|-73.49|
+11732|East Norwich|NY|US|40.85|-73.53|
+11735|Farmingdale|NY|US|40.73|-73.43|
+11737|Farmingdale|NY|US|40.73|-73.45|
+11753|Jericho|NY|US|40.79|-73.53|
+11756|Levittown|NY|US|40.73|-73.52|
+11758|Massapequa|NY|US|40.67|-73.46|
+11762|Massapequa Park|NY|US|40.68|-73.44|
+11765|Mill Neck|NY|US|40.89|-73.55|
+11771|Oyster Bay|NY|US|40.87|-73.53|
+11773|Syosset|NY|US|40.83|-73.50|
+11783|Seaford|NY|US|40.68|-73.49|
+11791|Syosset|NY|US|40.81|-73.50|
+11793|Wantagh|NY|US|40.69|-73.51|
+11797|Woodbury|NY|US|40.82|-73.47|
+11801|Hicksville|NY|US|40.76|-73.52|
+11802|Hicksville|NY|US|40.77|-73.53|
+11803|Plainview|NY|US|40.78|-73.48|
+11804|Old Bethpage|NY|US|40.77|-73.46|
+11815|Hicksville|NY|US|40.75|-73.60|
+11819|Hicksville|NY|US|40.77|-73.53|
+11853|Jericho|NY|US|40.79|-73.54|
+10001|New York|NY|US|40.75|-74.00|
+10002|New York|NY|US|40.72|-73.99|
+10003|New York|NY|US|40.73|-73.99|
+10004|New York|NY|US|40.71|-74.01|
+10005|New York|NY|US|40.71|-74.01|
+10006|New York|NY|US|40.71|-74.01|
+10007|New York|NY|US|40.71|-74.01|
+10008|New York|NY|US|40.71|-74.01|
+10009|New York|NY|US|40.73|-73.98|
+10010|New York|NY|US|40.74|-73.98|
+10011|New York|NY|US|40.74|-74.00|
+10012|New York|NY|US|40.73|-74.00|
+10013|New York|NY|US|40.72|-74.00|
+10014|New York|NY|US|40.73|-74.01|
+10016|New York|NY|US|40.74|-73.98|
+10017|New York|NY|US|40.75|-73.97|
+10018|New York|NY|US|40.75|-73.99|
+10019|New York|NY|US|40.77|-73.99|
+10020|New York|NY|US|40.74|-74.00|
+10021|New York|NY|US|40.77|-73.96|
+10022|New York|NY|US|40.76|-73.97|
+10023|New York|NY|US|40.78|-73.98|
+10024|New York|NY|US|40.79|-73.98|
+10025|New York|NY|US|40.80|-73.97|
+10026|New York|NY|US|40.80|-73.95|
+10027|New York|NY|US|40.81|-73.95|
+10028|New York|NY|US|40.78|-73.95|
+10029|New York|NY|US|40.79|-73.94|
+10030|New York|NY|US|40.82|-73.94|
+10031|New York|NY|US|40.82|-73.95|
+10032|New York|NY|US|40.84|-73.94|
+10033|New York|NY|US|40.85|-73.94|
+10034|New York|NY|US|40.87|-73.92|
+10035|New York|NY|US|40.80|-73.94|
+10036|New York|NY|US|40.76|-73.99|
+10037|New York|NY|US|40.81|-73.94|
+10038|New York|NY|US|40.71|-74.00|
+10039|New York|NY|US|40.83|-73.94|
+10040|New York|NY|US|40.86|-73.93|
+10041|New York|NY|US|40.70|-74.01|
+10043|New York|NY|US|40.71|-74.01|
+10044|New York|NY|US|40.76|-73.95|
+10045|New York|NY|US|40.71|-74.01|
+10055|New York|NY|US|40.78|-73.98|
+10060|New York|NY|US|40.78|-73.98|
+10065|New York|NY|US|40.77|-73.96|
+10069|New York|NY|US|40.78|-73.99|
+10075|New York|NY|US|40.71|-74.01|
+10080|New York|NY|US|40.71|-74.01|
+10081|New York|NY|US|40.71|-74.01|
+10087|New York|NY|US|40.78|-73.98|
+10090|New York|NY|US|40.78|-73.98|
+10101|New York|NY|US|40.78|-73.98|
+10102|New York|NY|US|40.78|-73.98|
+10103|New York|NY|US|40.76|-73.98|
+10104|New York|NY|US|40.76|-73.98|
+10105|New York|NY|US|40.76|-73.98|
+10106|New York|NY|US|40.77|-73.98|
+10107|New York|NY|US|40.77|-73.98|
+10108|New York|NY|US|40.78|-73.98|
+10109|New York|NY|US|40.78|-73.98|
+10110|New York|NY|US|40.75|-73.98|
+10111|New York|NY|US|40.76|-73.98|
+10112|New York|NY|US|40.76|-73.98|
+10113|New York|NY|US|40.78|-73.98|
+10114|New York|NY|US|40.78|-73.98|
+10115|New York|NY|US|40.81|-73.96|
+10116|New York|NY|US|40.78|-73.98|
+10117|New York|NY|US|40.78|-73.98|
+10118|New York|NY|US|40.75|-73.99|
+10119|New York|NY|US|40.78|-73.98|
+10120|New York|NY|US|40.75|-73.99|
+10121|New York|NY|US|40.75|-73.99|
+10122|New York|NY|US|40.75|-73.99|
+10123|New York|NY|US|40.75|-73.99|
+10124|New York|NY|US|40.78|-73.98|
+10125|New York|NY|US|40.78|-73.98|
+10126|New York|NY|US|40.78|-73.98|
+10128|New York|NY|US|40.78|-73.95|
+10129|New York|NY|US|40.78|-73.98|
+10130|New York|NY|US|40.78|-73.98|
+10131|New York|NY|US|40.78|-73.98|
+10132|New York|NY|US|40.78|-73.98|
+10133|New York|NY|US|40.78|-73.98|
+10138|New York|NY|US|40.78|-73.98|
+10150|New York|NY|US|40.78|-73.98|
+10151|New York|NY|US|40.76|-73.97|
+10152|New York|NY|US|40.76|-73.97|
+10153|New York|NY|US|40.76|-73.97|
+10154|New York|NY|US|40.76|-73.97|
+10155|New York|NY|US|40.76|-73.97|
+10156|New York|NY|US|40.78|-73.98|
+10157|New York|NY|US|40.78|-73.98|
+10158|New York|NY|US|40.75|-73.98|
+10159|New York|NY|US|40.78|-73.98|
+10160|New York|NY|US|40.78|-73.98|
+10161|New York|NY|US|40.78|-73.98|
+10162|New York|NY|US|40.77|-73.95|
+10163|New York|NY|US|40.78|-73.98|
+10164|New York|NY|US|40.78|-73.98|
+10165|New York|NY|US|40.75|-73.98|
+10166|New York|NY|US|40.75|-73.98|
+10167|New York|NY|US|40.75|-73.97|
+10168|New York|NY|US|40.75|-73.98|
+10169|New York|NY|US|40.75|-73.98|
+10170|New York|NY|US|40.75|-73.98|
+10171|New York|NY|US|40.76|-73.97|
+10172|New York|NY|US|40.76|-73.98|
+10173|New York|NY|US|40.75|-73.98|
+10174|New York|NY|US|40.75|-73.98|
+10175|New York|NY|US|40.75|-73.98|
+10176|New York|NY|US|40.76|-73.98|
+10177|New York|NY|US|40.76|-73.98|
+10178|New York|NY|US|40.75|-73.98|
+10179|New York|NY|US|40.78|-73.98|
+10185|New York|NY|US|40.78|-73.98|
+10199|New York|NY|US|40.75|-74.00|
+10203|New York|NY|US|40.71|-74.01|
+10211|New York|NY|US|40.78|-73.98|
+10212|New York|NY|US|40.71|-74.01|
+10213|New York|NY|US|40.71|-74.01|
+10242|New York|NY|US|40.71|-74.01|
+10249|New York|NY|US|40.71|-74.01|
+10256|New York|NY|US|40.71|-74.01|
+10258|New York|NY|US|40.71|-74.01|
+10259|New York|NY|US|40.71|-74.01|
+10260|New York|NY|US|40.71|-74.01|
+10261|New York|NY|US|40.78|-73.98|
+10265|New York|NY|US|40.71|-74.01|
+10268|New York|NY|US|40.78|-73.98|
+10269|New York|NY|US|40.78|-73.98|
+10270|New York|NY|US|40.71|-74.01|
+10271|New York|NY|US|40.71|-74.01|
+10272|New York|NY|US|40.78|-73.98|
+10273|New York|NY|US|40.71|-74.01|
+10274|New York|NY|US|40.78|-73.98|
+10275|New York|NY|US|40.78|-73.98|
+10276|New York|NY|US|40.78|-73.98|
+10277|New York|NY|US|40.78|-73.98|
+10278|New York|NY|US|40.72|-74.00|
+10279|New York|NY|US|40.71|-74.01|
+10280|New York|NY|US|40.71|-74.02|
+10281|New York|NY|US|40.71|-74.02|
+10282|New York|NY|US|40.72|-74.01|
+10285|New York|NY|US|40.71|-74.01|
+10286|New York|NY|US|40.71|-74.01|
+14008|Appleton|NY|US|43.31|-78.64|
+14012|Barker|NY|US|43.34|-78.54|
+14028|Burt|NY|US|43.32|-78.71|
+14067|Gasport|NY|US|43.21|-78.57|
+14092|Lewiston|NY|US|43.17|-79.02|
+14094|Lockport|NY|US|43.16|-78.69|
+14095|Lockport|NY|US|43.17|-78.69|
+14105|Middleport|NY|US|43.22|-78.48|
+14107|Model City|NY|US|43.19|-78.98|
+14108|Newfane|NY|US|43.27|-78.71|
+14109|Niagara University|NY|US|43.14|-79.03|
+14120|North Tonawanda|NY|US|43.05|-78.85|
+14126|Olcott|NY|US|43.34|-78.71|
+14131|Ransomville|NY|US|43.23|-78.90|
+14132|Sanborn|NY|US|43.14|-78.88|
+14144|Stella Niagara|NY|US|43.20|-79.04|
+14172|Wilson|NY|US|43.30|-78.82|
+14174|Youngstown|NY|US|43.25|-79.02|
+14301|Niagara Falls|NY|US|43.10|-79.04|
+14302|Niagara Falls|NY|US|43.09|-79.06|
+14303|Niagara Falls|NY|US|43.09|-79.04|
+14304|Niagara Falls|NY|US|43.09|-78.96|
+14305|Niagara Falls|NY|US|43.11|-79.04|
+13054|Durhamville|NY|US|43.16|-75.67|
+13123|North Bay|NY|US|43.24|-75.78|
+13157|Sylvan Beach|NY|US|43.20|-75.73|
+13162|Verona Beach|NY|US|43.19|-75.71|
+13301|Alder Creek|NY|US|43.42|-75.21|
+13303|Ava|NY|US|43.34|-75.45|
+13304|Barneveld|NY|US|43.22|-75.16|
+13308|Blossvale|NY|US|43.23|-75.69|
+13309|Boonville|NY|US|43.48|-75.34|
+13313|Bridgewater|NY|US|42.88|-75.27|
+13316|Camden|NY|US|43.34|-75.75|
+13318|Cassville|NY|US|42.91|-75.26|
+13319|Chadwicks|NY|US|43.02|-75.27|
+13321|Clark Mills|NY|US|43.09|-75.38|
+13322|Clayville|NY|US|42.98|-75.25|
+13323|Clinton|NY|US|43.06|-75.38|
+13328|Deansboro|NY|US|42.98|-75.44|
+13338|Forestport|NY|US|43.47|-75.18|
+13341|Franklin Springs|NY|US|43.04|-75.40|
+13352|Hinckley|NY|US|43.31|-75.12|
+13354|Holland Patent|NY|US|43.25|-75.25|
+13362|Knoxboro|NY|US|42.98|-75.52|
+13363|Lee Center|NY|US|43.31|-75.51|
+13401|Mc Connellsville|NY|US|43.27|-75.69|
+13403|Marcy|NY|US|43.16|-75.28|
+13413|New Hartford|NY|US|43.07|-75.29|
+13417|New York Mills|NY|US|43.10|-75.29|
+13424|Oriskany|NY|US|43.15|-75.34|
+13425|Oriskany Falls|NY|US|42.96|-75.48|
+13435|Prospect|NY|US|43.31|-75.15|
+13438|Remsen|NY|US|43.34|-75.16|
+13440|Rome|NY|US|43.22|-75.45|
+13441|Rome|NY|US|43.23|-75.41|
+13442|Rome|NY|US|43.21|-75.46|
+13449|Rome|NY|US|43.24|-75.48|
+13455|Sangerfield|NY|US|42.92|-75.35|
+13456|Sauquoit|NY|US|43.01|-75.26|
+13461|Sherrill|NY|US|43.07|-75.60|
+13469|Stittville|NY|US|43.22|-75.29|
+13471|Taberg|NY|US|43.34|-75.60|
+13476|Vernon|NY|US|43.09|-75.56|
+13477|Vernon Center|NY|US|43.04|-75.52|
+13478|Verona|NY|US|43.15|-75.57|
+13479|Washington Mills|NY|US|43.05|-75.27|
+13480|Waterville|NY|US|42.93|-75.38|
+13483|Westdale|NY|US|43.41|-75.82|
+13486|Westernville|NY|US|43.33|-75.32|
+13490|Westmoreland|NY|US|43.10|-75.45|
+13492|Whitesboro|NY|US|43.12|-75.31|
+13494|Woodgate|NY|US|43.52|-75.14|
+13495|Yorkville|NY|US|43.11|-75.28|
+13501|Utica|NY|US|43.09|-75.23|
+13502|Utica|NY|US|43.11|-75.23|
+13503|Utica|NY|US|43.10|-75.23|
+13504|Utica|NY|US|43.10|-75.23|
+13505|Utica|NY|US|43.10|-75.23|
+13599|Utica|NY|US|43.10|-75.23|
+13020|Apulia Station|NY|US|42.82|-76.07|
+13027|Baldwinsville|NY|US|43.16|-76.32|
+13029|Brewerton|NY|US|43.23|-76.14|
+13030|Bridgeport|NY|US|43.16|-75.97|
+13031|Camillus|NY|US|43.04|-76.28|
+13039|Cicero|NY|US|43.17|-76.10|
+13041|Clay|NY|US|43.17|-76.17|
+13051|Delphi Falls|NY|US|42.88|-75.91|
+13057|East Syracuse|NY|US|43.07|-76.06|
+13060|Elbridge|NY|US|43.03|-76.44|
+13063|Fabius|NY|US|42.85|-75.98|
+13066|Fayetteville|NY|US|43.03|-76.01|
+13078|Jamesville|NY|US|42.98|-76.08|
+13080|Jordan|NY|US|43.07|-76.46|
+13082|Kirkville|NY|US|43.10|-75.95|
+13084|La Fayette|NY|US|42.89|-76.11|
+13088|Liverpool|NY|US|43.11|-76.19|
+13089|Liverpool|NY|US|43.02|-76.20|
+13090|Liverpool|NY|US|43.15|-76.22|
+13104|Manlius|NY|US|42.99|-75.97|
+13108|Marcellus|NY|US|42.98|-76.33|
+13110|Marietta|NY|US|42.90|-76.28|
+13112|Memphis|NY|US|43.09|-76.40|
+13116|Minoa|NY|US|43.08|-76.01|
+13119|Mottville|NY|US|42.97|-76.44|
+13120|Nedrow|NY|US|42.96|-76.15|
+13137|Plainville|NY|US|43.16|-76.45|
+13138|Pompey|NY|US|42.90|-76.02|
+13152|Skaneateles|NY|US|42.93|-76.41|
+13153|Skaneateles Falls|NY|US|42.99|-76.46|
+13159|Tully|NY|US|42.81|-76.14|
+13164|Warners|NY|US|43.09|-76.29|
+13201|Syracuse|NY|US|43.05|-76.15|
+13202|Syracuse|NY|US|43.04|-76.15|
+13203|Syracuse|NY|US|43.06|-76.14|
+13204|Syracuse|NY|US|43.04|-76.18|
+13205|Syracuse|NY|US|43.01|-76.15|
+13206|Syracuse|NY|US|43.07|-76.11|
+13207|Syracuse|NY|US|43.02|-76.17|
+13208|Syracuse|NY|US|43.07|-76.15|
+13209|Syracuse|NY|US|43.08|-76.24|
+13210|Syracuse|NY|US|43.04|-76.13|
+13211|Syracuse|NY|US|43.10|-76.12|
+13212|Syracuse|NY|US|43.12|-76.13|
+13214|Syracuse|NY|US|43.04|-76.07|
+13215|Syracuse|NY|US|42.97|-76.23|
+13217|Syracuse|NY|US|43.02|-76.20|
+13218|Syracuse|NY|US|43.02|-76.20|
+13219|Syracuse|NY|US|43.04|-76.23|
+13220|Syracuse|NY|US|43.12|-76.13|
+13221|Syracuse|NY|US|43.05|-76.15|
+13224|Syracuse|NY|US|43.04|-76.10|
+13225|Syracuse|NY|US|43.02|-76.20|
+13235|Syracuse|NY|US|43.06|-76.15|
+13244|Syracuse|NY|US|43.04|-76.14|
+13250|Syracuse|NY|US|43.02|-76.20|
+13251|Syracuse|NY|US|43.02|-76.20|
+13252|Syracuse|NY|US|43.05|-76.16|
+13261|Syracuse|NY|US|43.05|-76.15|
+13290|Syracuse|NY|US|43.07|-76.17|
+14424|Canandaigua|NY|US|42.87|-77.28|
+14425|Farmington|NY|US|42.96|-77.31|
+14432|Clifton Springs|NY|US|42.96|-77.14|
+14443|East Bloomfield|NY|US|42.90|-77.42|
+14453|Fishers|NY|US|43.01|-77.47|
+14456|Geneva|NY|US|42.86|-76.99|
+14461|Gorham|NY|US|42.80|-77.13|
+14463|Hall|NY|US|42.80|-77.06|
+14469|Bloomfield|NY|US|42.89|-77.46|
+14471|Honeoye|NY|US|42.79|-77.52|
+14475|Ionia|NY|US|42.94|-77.50|
+14504|Manchester|NY|US|42.97|-77.23|
+14512|Naples|NY|US|42.64|-77.39|
+14518|Oaks Corners|NY|US|42.93|-77.01|
+14532|Phelps|NY|US|42.96|-77.05|
+14537|Port Gibson|NY|US|43.03|-77.16|
+14547|Seneca Castle|NY|US|42.89|-77.10|
+14548|Shortsville|NY|US|42.98|-77.24|
+14561|Stanley|NY|US|42.83|-77.12|
+14564|Victor|NY|US|42.99|-77.42|
+14585|West Bloomfield|NY|US|42.91|-77.55|
+10910|Arden|NY|US|41.27|-74.15|
+10912|Bellvale|NY|US|41.25|-74.31|
+10914|Blooming Grove|NY|US|41.41|-74.20|
+10915|Bullville|NY|US|41.54|-74.36|
+10916|Campbell Hall|NY|US|41.44|-74.25|
+10917|Central Valley|NY|US|41.33|-74.12|
+10918|Chester|NY|US|41.36|-74.27|
+10919|Circleville|NY|US|41.52|-74.39|
+10921|Florida|NY|US|41.33|-74.35|
+10922|Fort Montgomery|NY|US|41.33|-73.99|
+10924|Goshen|NY|US|41.39|-74.33|
+10925|Greenwood Lake|NY|US|41.21|-74.30|
+10926|Harriman|NY|US|41.30|-74.12|
+10928|Highland Falls|NY|US|41.36|-73.97|
+10930|Highland Mills|NY|US|41.35|-74.12|
+10932|Howells|NY|US|41.48|-74.47|
+10933|Johnson|NY|US|41.37|-74.51|
+10940|Middletown|NY|US|41.45|-74.47|
+10941|Middletown|NY|US|41.49|-74.34|
+10949|Monroe|NY|US|41.33|-74.19|
+10950|Monroe|NY|US|41.33|-74.19|
+10953|Mountainville|NY|US|41.40|-74.08|
+10958|New Hampton|NY|US|41.36|-74.44|
+10959|New Milford|NY|US|41.23|-74.41|
+10963|Otisville|NY|US|41.48|-74.53|
+10969|Pine Island|NY|US|41.29|-74.49|
+10973|Slate Hill|NY|US|41.38|-74.48|
+10975|Southfields|NY|US|41.25|-74.18|
+10979|Sterling Forest|NY|US|41.18|-74.32|
+10981|Sugar Loaf|NY|US|41.32|-74.29|
+10985|Thompson Ridge|NY|US|41.58|-74.32|
+10987|Tuxedo Park|NY|US|41.19|-74.22|
+10988|Unionville|NY|US|41.30|-74.56|
+10990|Warwick|NY|US|41.27|-74.36|
+10992|Washingtonville|NY|US|41.42|-74.16|
+10996|West Point|NY|US|41.39|-73.97|
+10997|West Point|NY|US|41.39|-73.96|
+10998|Westtown|NY|US|41.32|-74.55|
+12518|Cornwall|NY|US|41.42|-74.04|
+12520|Cornwall On Hudson|NY|US|41.43|-74.01|
+12543|Maybrook|NY|US|41.49|-74.22|
+12549|Montgomery|NY|US|41.53|-74.25|
+12550|Newburgh|NY|US|41.54|-74.05|
+12551|Newburgh|NY|US|41.50|-74.01|
+12552|Newburgh|NY|US|41.50|-74.01|
+12553|New Windsor|NY|US|41.47|-74.06|
+12555|Newburgh|NY|US|41.50|-74.01|
+12566|Pine Bush|NY|US|41.62|-74.33|
+12575|Rock Tavern|NY|US|41.46|-74.17|
+12577|Salisbury Mills|NY|US|41.45|-74.12|
+12584|Vails Gate|NY|US|41.46|-74.06|
+12586|Walden|NY|US|41.56|-74.18|
+12729|Cuddebackville|NY|US|41.48|-74.60|
+12746|Huguenot|NY|US|41.42|-74.63|
+12771|Port Jervis|NY|US|41.38|-74.67|
+12780|Sparrow Bush|NY|US|41.44|-74.72|
+14098|Lyndonville|NY|US|43.32|-78.38|
+14103|Medina|NY|US|43.22|-78.39|
+14411|Albion|NY|US|43.24|-78.21|
+14429|Clarendon|NY|US|43.19|-78.06|
+14452|Fancher|NY|US|43.24|-78.09|
+14470|Holley|NY|US|43.22|-78.07|
+14476|Kendall|NY|US|43.33|-78.03|
+14477|Kent|NY|US|43.33|-78.14|
+14479|Knowlesville|NY|US|43.24|-78.31|
+14508|Morton|NY|US|43.33|-78.00|
+14571|Waterport|NY|US|43.33|-78.24|
+13028|Bernhards Bay|NY|US|43.27|-75.94|
+13036|Central Square|NY|US|43.31|-76.18|
+13042|Cleveland|NY|US|43.24|-75.85|
+13044|Constantia|NY|US|43.27|-76.00|
+13064|Fair Haven|NY|US|43.43|-76.20|
+13069|Fulton|NY|US|43.32|-76.40|
+13074|Hannibal|NY|US|43.31|-76.55|
+13076|Hastings|NY|US|43.35|-76.15|
+13083|Lacona|NY|US|43.64|-76.05|
+13093|Lycoming|NY|US|43.50|-76.39|
+13103|Mallory|NY|US|43.32|-76.12|
+13107|Maple View|NY|US|43.46|-76.15|
+13114|Mexico|NY|US|43.46|-76.24|
+13115|Minetto|NY|US|43.40|-76.48|
+13121|New Haven|NY|US|43.48|-76.31|
+13126|Oswego|NY|US|43.44|-76.46|
+13131|Parish|NY|US|43.42|-76.10|
+13132|Pennellville|NY|US|43.26|-76.24|
+13135|Phoenix|NY|US|43.25|-76.31|
+13142|Pulaski|NY|US|43.56|-76.13|
+13144|Richland|NY|US|43.58|-76.00|
+13145|Sandy Creek|NY|US|43.65|-76.13|
+13167|West Monroe|NY|US|43.29|-76.08|
+13302|Altmar|NY|US|43.50|-75.97|
+13426|Orwell|NY|US|43.56|-76.00|
+13437|Redfield|NY|US|43.57|-75.82|
+13493|Williamstown|NY|US|43.41|-75.90|
+12064|East Worcester|NY|US|42.63|-74.67|
+12116|Maryland|NY|US|42.54|-74.90|
+12155|Schenevus|NY|US|42.59|-74.81|
+12197|Worcester|NY|US|42.60|-74.73|
+13315|Burlington Flats|NY|US|42.75|-75.17|
+13320|Cherry Valley|NY|US|42.78|-74.74|
+13326|Cooperstown|NY|US|42.70|-74.92|
+13333|East Springfield|NY|US|42.83|-74.82|
+13335|Edmeston|NY|US|42.70|-75.24|
+13337|Fly Creek|NY|US|42.73|-74.99|
+13342|Garrattsville|NY|US|42.63|-75.19|
+13348|Hartwick|NY|US|42.70|-75.06|
+13415|New Lisbon|NY|US|42.59|-75.20|
+13439|Richfield Springs|NY|US|42.84|-74.97|
+13450|Roseboom|NY|US|42.71|-74.80|
+13457|Schuyler Lake|NY|US|42.78|-75.05|
+13468|Springfield Center|NY|US|42.84|-74.86|
+13482|West Burlington|NY|US|42.70|-75.18|
+13485|West Edmeston|NY|US|42.79|-75.31|
+13488|Westford|NY|US|42.68|-74.77|
+13747|Colliersville|NY|US|42.51|-74.98|
+13776|Gilbertsville|NY|US|42.47|-75.33|
+13796|Laurens|NY|US|42.54|-75.13|
+13807|Milford|NY|US|42.61|-74.97|
+13808|Morris|NY|US|42.55|-75.24|
+13810|Mount Vision|NY|US|42.61|-75.13|
+13820|Oneonta|NY|US|42.46|-75.05|
+13825|Otego|NY|US|42.41|-75.21|
+13834|Portlandville|NY|US|42.53|-74.97|
+13849|Unadilla|NY|US|42.33|-75.34|
+13859|Wells Bridge|NY|US|42.37|-75.25|
+13861|West Oneonta|NY|US|42.50|-75.14|
+10509|Brewster|NY|US|41.41|-73.60|
+10512|Carmel|NY|US|41.44|-73.68|
+10516|Cold Spring|NY|US|41.44|-73.93|
+10524|Garrison|NY|US|41.36|-73.92|
+10537|Lake Peekskill|NY|US|41.34|-73.88|
+10541|Mahopac|NY|US|41.37|-73.75|
+10542|Mahopac Falls|NY|US|41.37|-73.76|
+10579|Putnam Valley|NY|US|41.37|-73.85|
+12563|Patterson|NY|US|41.49|-73.58|
+11004|Glen Oaks|NY|US|40.75|-73.71|
+11005|Floral Park|NY|US|40.76|-73.72|
+11101|Long Island City|NY|US|40.74|-73.93|
+11102|Astoria|NY|US|40.77|-73.93|
+11103|Astoria|NY|US|40.76|-73.91|
+11104|Sunnyside|NY|US|40.74|-73.92|
+11105|Astoria|NY|US|40.78|-73.91|
+11106|Astoria|NY|US|40.76|-73.93|
+11109|Long Island City|NY|US|40.75|-73.96|
+11120|Long Island City|NY|US|40.74|-73.95|
+11351|Flushing|NY|US|40.78|-73.83|
+11352|Flushing|NY|US|40.65|-73.87|
+11354|Flushing|NY|US|40.77|-73.82|
+11355|Flushing|NY|US|40.75|-73.82|
+11356|College Point|NY|US|40.79|-73.84|
+11357|Whitestone|NY|US|40.79|-73.81|
+11358|Flushing|NY|US|40.76|-73.80|
+11359|Bayside|NY|US|40.79|-73.78|
+11360|Bayside|NY|US|40.78|-73.78|
+11361|Bayside|NY|US|40.76|-73.77|
+11362|Little Neck|NY|US|40.76|-73.73|
+11363|Little Neck|NY|US|40.77|-73.75|
+11364|Oakland Gardens|NY|US|40.74|-73.76|
+11365|Fresh Meadows|NY|US|40.74|-73.80|
+11366|Fresh Meadows|NY|US|40.73|-73.79|
+11367|Flushing|NY|US|40.73|-73.82|
+11368|Corona|NY|US|40.75|-73.86|
+11369|East Elmhurst|NY|US|40.76|-73.87|
+11370|East Elmhurst|NY|US|40.76|-73.89|
+11371|Flushing|NY|US|40.77|-73.87|
+11372|Jackson Heights|NY|US|40.75|-73.88|
+11373|Elmhurst|NY|US|40.74|-73.88|
+11374|Rego Park|NY|US|40.73|-73.86|
+11375|Forest Hills|NY|US|40.72|-73.85|
+11377|Woodside|NY|US|40.74|-73.91|
+11378|Maspeth|NY|US|40.72|-73.90|
+11379|Middle Village|NY|US|40.72|-73.88|
+11380|Elmhurst|NY|US|40.74|-73.88|
+11381|Flushing|NY|US|40.65|-73.87|
+11385|Ridgewood|NY|US|40.70|-73.90|
+11386|Ridgewood|NY|US|40.70|-73.91|
+11405|Jamaica|NY|US|40.65|-73.87|
+11411|Cambria Heights|NY|US|40.69|-73.74|
+11412|Saint Albans|NY|US|40.70|-73.76|
+11413|Springfield Gardens|NY|US|40.66|-73.76|
+11414|Howard Beach|NY|US|40.66|-73.84|
+11415|Kew Gardens|NY|US|40.71|-73.83|
+11416|Ozone Park|NY|US|40.68|-73.85|
+11417|Ozone Park|NY|US|40.68|-73.84|
+11418|Richmond Hill|NY|US|40.70|-73.83|
+11419|South Richmond Hill|NY|US|40.69|-73.82|
+11420|South Ozone Park|NY|US|40.67|-73.82|
+11421|Woodhaven|NY|US|40.69|-73.86|
+11422|Rosedale|NY|US|40.66|-73.74|
+11423|Hollis|NY|US|40.71|-73.77|
+11424|Jamaica|NY|US|40.65|-73.87|
+11425|Jamaica|NY|US|40.65|-73.87|
+11426|Bellerose|NY|US|40.73|-73.72|
+11427|Queens Village|NY|US|40.73|-73.75|
+11428|Queens Village|NY|US|40.72|-73.74|
+11429|Queens Village|NY|US|40.71|-73.74|
+11430|Jamaica|NY|US|40.65|-73.78|
+11431|Jamaica|NY|US|40.69|-73.85|
+11432|Jamaica|NY|US|40.71|-73.79|
+11433|Jamaica|NY|US|40.70|-73.79|
+11434|Jamaica|NY|US|40.68|-73.78|
+11435|Jamaica|NY|US|40.70|-73.81|
+11436|Jamaica|NY|US|40.68|-73.80|
+11437|Jamaica|NY|US|40.68|-73.80|
+11439|Jamaica|NY|US|40.72|-73.79|
+11451|Jamaica|NY|US|40.65|-73.87|
+11499|Jamaica|NY|US|40.65|-73.87|
+11690|Far Rockaway|NY|US|40.61|-73.76|
+11691|Far Rockaway|NY|US|40.60|-73.76|
+11692|Arverne|NY|US|40.59|-73.79|
+11693|Far Rockaway|NY|US|40.61|-73.82|
+11694|Rockaway Park|NY|US|40.58|-73.84|
+11695|Far Rockaway|NY|US|40.65|-73.87|
+11697|Breezy Point|NY|US|40.56|-73.91|
+12018|Averill Park|NY|US|42.64|-73.55|
+12022|Berlin|NY|US|42.69|-73.37|
+12024|Brainard|NY|US|42.49|-73.51|
+12028|Buskirk|NY|US|42.96|-73.45|
+12033|Castleton On Hudson|NY|US|42.54|-73.71|
+12040|Cherry Plain|NY|US|42.65|-73.37|
+12052|Cropseyville|NY|US|42.77|-73.47|
+12061|East Greenbush|NY|US|42.60|-73.68|
+12062|East Nassau|NY|US|42.54|-73.50|
+12063|East Schodack|NY|US|42.56|-73.63|
+12082|Grafton|NY|US|42.77|-73.45|
+12089|Hoosick|NY|US|42.87|-73.32|
+12090|Hoosick Falls|NY|US|42.89|-73.36|
+12094|Johnsonville|NY|US|42.88|-73.50|
+12121|Melrose|NY|US|42.84|-73.61|
+12123|Nassau|NY|US|42.53|-73.61|
+12133|North Hoosick|NY|US|42.93|-73.35|
+12138|Petersburg|NY|US|42.75|-73.34|
+12140|Poestenkill|NY|US|42.69|-73.56|
+12144|Rensselaer|NY|US|42.64|-73.72|
+12153|Sand Lake|NY|US|42.64|-73.50|
+12154|Schaghticoke|NY|US|42.91|-73.62|
+12156|Schodack Landing|NY|US|42.48|-73.75|
+12168|Stephentown|NY|US|42.55|-73.37|
+12169|Stephentown|NY|US|42.59|-73.42|
+12180|Troy|NY|US|42.73|-73.67|
+12181|Troy|NY|US|42.74|-73.67|
+12182|Troy|NY|US|42.78|-73.66|
+12185|Valley Falls|NY|US|42.89|-73.54|
+12196|West Sand Lake|NY|US|42.64|-73.61|
+12198|Wynantskill|NY|US|42.69|-73.64|
+10301|Staten Island|NY|US|40.63|-74.09|
+10302|Staten Island|NY|US|40.63|-74.14|
+10303|Staten Island|NY|US|40.63|-74.16|
+10304|Staten Island|NY|US|40.61|-74.09|
+10305|Staten Island|NY|US|40.60|-74.08|
+10306|Staten Island|NY|US|40.57|-74.12|
+10307|Staten Island|NY|US|40.51|-74.24|
+10308|Staten Island|NY|US|40.55|-74.15|
+10309|Staten Island|NY|US|40.54|-74.21|
+10310|Staten Island|NY|US|40.63|-74.12|
+10311|Staten Island|NY|US|40.61|-74.18|
+10312|Staten Island|NY|US|40.55|-74.18|
+10313|Staten Island|NY|US|40.56|-74.15|
+10314|Staten Island|NY|US|40.60|-74.15|
+10901|Suffern|NY|US|41.12|-74.12|
+10911|Bear Mountain|NY|US|41.16|-74.06|
+10913|Blauvelt|NY|US|41.06|-73.96|
+10920|Congers|NY|US|41.15|-73.94|
+10923|Garnerville|NY|US|41.20|-74.00|
+10927|Haverstraw|NY|US|41.20|-73.97|
+10931|Hillburn|NY|US|41.12|-74.17|
+10952|Monsey|NY|US|41.12|-74.07|
+10954|Nanuet|NY|US|41.10|-74.01|
+10956|New City|NY|US|41.15|-74.00|
+10960|Nyack|NY|US|41.09|-73.93|
+10962|Orangeburg|NY|US|41.04|-73.96|
+10964|Palisades|NY|US|41.01|-73.92|
+10965|Pearl River|NY|US|41.06|-74.02|
+10968|Piermont|NY|US|41.04|-73.92|
+10970|Pomona|NY|US|41.19|-74.04|
+10974|Sloatsburg|NY|US|41.16|-74.20|
+10976|Sparkill|NY|US|41.03|-73.92|
+10977|Spring Valley|NY|US|41.12|-74.05|
+10980|Stony Point|NY|US|41.23|-74.00|
+10982|Tallman|NY|US|41.11|-74.10|
+10983|Tappan|NY|US|41.03|-73.95|
+10984|Thiells|NY|US|41.21|-74.02|
+10986|Tomkins Cove|NY|US|41.26|-73.99|
+10989|Valley Cottage|NY|US|41.12|-73.94|
+10993|West Haverstraw|NY|US|41.21|-73.98|
+10994|West Nyack|NY|US|41.10|-73.98|
+12922|Childwold|NY|US|44.29|-74.68|
+12927|Cranberry Lake|NY|US|44.23|-74.86|
+12949|Lawrenceville|NY|US|44.75|-74.66|
+12965|Nicholville|NY|US|44.70|-74.68|
+12967|North Lawrence|NY|US|44.77|-74.67|
+12973|Piercefield|NY|US|44.23|-74.56|
+13613|Brasher Falls|NY|US|44.85|-74.75|
+13614|Brier Hill|NY|US|44.55|-75.67|
+13617|Canton|NY|US|44.59|-75.16|
+13621|Chase Mills|NY|US|44.87|-75.07|
+13623|Chippewa Bay|NY|US|44.44|-75.76|
+13625|Colton|NY|US|44.50|-74.93|
+13630|De Kalb Junction|NY|US|44.49|-75.29|
+13633|De Peyster|NY|US|44.50|-75.48|
+13635|Edwards|NY|US|44.31|-75.25|
+13639|Fine|NY|US|44.25|-75.14|
+13642|Gouverneur|NY|US|44.33|-75.47|
+13645|Hailesboro|NY|US|44.31|-75.45|
+13646|Hammond|NY|US|44.45|-75.67|
+13647|Hannawa Falls|NY|US|44.61|-74.97|
+13649|Helena|NY|US|44.92|-74.71|
+13652|Hermon|NY|US|44.44|-75.20|
+13654|Heuvelton|NY|US|44.59|-75.42|
+13658|Lisbon|NY|US|44.72|-75.27|
+13660|Madrid|NY|US|44.77|-75.14|
+13662|Massena|NY|US|44.93|-74.88|
+13664|Morristown|NY|US|44.58|-75.65|
+13666|Newton Falls|NY|US|44.22|-74.94|
+13667|Norfolk|NY|US|44.84|-74.96|
+13668|Norwood|NY|US|44.75|-75.00|
+13669|Ogdensburg|NY|US|44.69|-75.48|
+13670|Oswegatchie|NY|US|44.19|-75.07|
+13672|Parishville|NY|US|44.59|-74.79|
+13676|Potsdam|NY|US|44.66|-74.97|
+13677|Pyrites|NY|US|44.51|-75.19|
+13678|Raymondville|NY|US|44.83|-74.98|
+13680|Rensselaer Falls|NY|US|44.59|-75.32|
+13681|Richville|NY|US|44.44|-75.38|
+13683|Rooseveltown|NY|US|44.97|-74.73|
+13684|Russell|NY|US|44.38|-75.10|
+13687|South Colton|NY|US|44.50|-74.86|
+13690|Star Lake|NY|US|44.16|-75.03|
+13694|Waddington|NY|US|44.86|-75.20|
+13695|Wanakena|NY|US|44.14|-74.91|
+13696|West Stockholm|NY|US|44.71|-74.90|
+13697|Winthrop|NY|US|44.76|-74.81|
+13699|Potsdam|NY|US|44.67|-74.98|
+12019|Ballston Lake|NY|US|42.92|-73.86|
+12020|Ballston Spa|NY|US|43.01|-73.85|
+12027|Burnt Hills|NY|US|42.93|-73.90|
+12065|Clifton Park|NY|US|42.85|-73.79|
+12074|Galway|NY|US|43.02|-74.03|
+12118|Mechanicville|NY|US|42.92|-73.72|
+12148|Rexford|NY|US|42.85|-73.87|
+12151|Round Lake|NY|US|42.92|-73.79|
+12170|Stillwater|NY|US|43.00|-73.66|
+12188|Waterford|NY|US|42.81|-73.70|
+12803|South Glens Falls|NY|US|43.28|-73.63|
+12822|Corinth|NY|US|43.24|-73.84|
+12831|Gansevoort|NY|US|43.18|-73.71|
+12833|Greenfield Center|NY|US|43.14|-73.84|
+12835|Hadley|NY|US|43.32|-73.85|
+12850|Middle Grove|NY|US|43.10|-74.02|
+12859|Porter Corners|NY|US|43.17|-73.88|
+12863|Rock City Falls|NY|US|43.07|-73.92|
+12866|Saratoga Springs|NY|US|43.07|-73.74|
+12871|Schuylerville|NY|US|43.09|-73.60|
+12884|Victory Mills|NY|US|43.09|-73.59|
+12008|Alplaus|NY|US|42.86|-73.90|
+12053|Delanson|NY|US|42.75|-74.19|
+12056|Duanesburg|NY|US|42.77|-74.08|
+12137|Pattersonville|NY|US|42.85|-74.12|
+12141|Quaker Street|NY|US|42.73|-74.19|
+12150|Rotterdam Junction|NY|US|42.87|-74.05|
+12301|Schenectady|NY|US|42.81|-73.94|
+12302|Schenectady|NY|US|42.88|-73.99|
+12303|Schenectady|NY|US|42.78|-73.94|
+12304|Schenectady|NY|US|42.78|-73.91|
+12305|Schenectady|NY|US|42.82|-73.94|
+12306|Schenectady|NY|US|42.79|-73.98|
+12307|Schenectady|NY|US|42.80|-73.94|
+12308|Schenectady|NY|US|42.82|-73.92|
+12309|Schenectady|NY|US|42.81|-73.87|
+12325|Schenectady|NY|US|42.83|-74.06|
+12345|Schenectady|NY|US|42.81|-73.94|
+12031|Carlisle|NY|US|42.76|-74.46|
+12035|Central Bridge|NY|US|42.74|-74.35|
+12036|Charlotteville|NY|US|42.53|-74.68|
+12043|Cobleskill|NY|US|42.68|-74.49|
+12071|Fultonham|NY|US|42.59|-74.44|
+12073|Gallupville|NY|US|42.66|-74.23|
+12076|Gilboa|NY|US|42.41|-74.40|
+12092|Howes Cave|NY|US|42.70|-74.36|
+12093|Jefferson|NY|US|42.50|-74.61|
+12122|Middleburgh|NY|US|42.56|-74.33|
+12131|North Blenheim|NY|US|42.49|-74.43|
+12149|Richmondville|NY|US|42.64|-74.57|
+12157|Schoharie|NY|US|42.66|-74.30|
+12160|Sloansville|NY|US|42.76|-74.36|
+12175|Summit|NY|US|42.53|-74.55|
+12187|Warnerville|NY|US|42.66|-74.51|
+12194|West Fulton|NY|US|42.55|-74.46|
+13459|Sharon Springs|NY|US|42.76|-74.59|
+14805|Alpine|NY|US|42.35|-76.73|
+14812|Beaver Dams|NY|US|42.28|-76.97|
+14818|Burdett|NY|US|42.44|-76.83|
+14824|Cayuta|NY|US|42.28|-76.70|
+14841|Hector|NY|US|42.50|-76.88|
+14863|Mecklenburg|NY|US|42.45|-76.71|
+14865|Montour Falls|NY|US|42.34|-76.84|
+14869|Odessa|NY|US|42.36|-76.77|
+14876|Reading Center|NY|US|42.43|-76.93|
+14887|Tyrone|NY|US|42.40|-77.03|
+14891|Watkins Glen|NY|US|42.38|-76.90|
+14893|Wayne|NY|US|42.47|-77.10|
+13065|Fayette|NY|US|42.82|-76.80|
+13148|Seneca Falls|NY|US|42.91|-76.79|
+13165|Waterloo|NY|US|42.90|-76.88|
+14521|Ovid|NY|US|42.69|-76.79|
+14541|Romulus|NY|US|42.75|-76.84|
+14588|Willard|NY|US|42.68|-76.87|
+14847|Interlaken|NY|US|42.62|-76.73|
+14860|Lodi|NY|US|42.60|-76.83|
+14529|Perkinsville|NY|US|42.54|-77.63|
+14572|Wayland|NY|US|42.56|-77.59|
+14801|Addison|NY|US|42.10|-77.27|
+14807|Arkport|NY|US|42.42|-77.69|
+14808|Atlanta|NY|US|42.56|-77.47|
+14809|Avoca|NY|US|42.37|-77.46|
+14810|Bath|NY|US|42.36|-77.30|
+14815|Bradford|NY|US|42.38|-77.09|
+14819|Cameron|NY|US|42.21|-77.44|
+14820|Cameron Mills|NY|US|42.19|-77.36|
+14821|Campbell|NY|US|42.24|-77.21|
+14823|Canisteo|NY|US|42.26|-77.59|
+14826|Cohocton|NY|US|42.50|-77.50|
+14827|Coopers Plains|NY|US|42.18|-77.14|
+14830|Corning|NY|US|42.14|-77.05|
+14831|Corning|NY|US|42.14|-77.05|
+14839|Greenwood|NY|US|42.14|-77.64|
+14840|Hammondsport|NY|US|42.43|-77.20|
+14843|Hornell|NY|US|42.33|-77.66|
+14855|Jasper|NY|US|42.13|-77.50|
+14856|Kanona|NY|US|42.37|-77.36|
+14858|Lindley|NY|US|42.03|-77.14|
+14870|Painted Post|NY|US|42.17|-77.12|
+14873|Prattsburgh|NY|US|42.52|-77.30|
+14874|Pulteney|NY|US|42.52|-77.17|
+14877|Rexville|NY|US|42.07|-77.68|
+14879|Savona|NY|US|42.30|-77.21|
+14885|Troupsburg|NY|US|42.05|-77.55|
+14898|Woodhull|NY|US|42.07|-77.42|
+11701|Amityville|NY|US|40.68|-73.42|
+11702|Babylon|NY|US|40.70|-73.33|
+11703|North Babylon|NY|US|40.73|-73.32|
+11704|West Babylon|NY|US|40.71|-73.35|
+11705|Bayport|NY|US|40.74|-73.05|
+11706|Bay Shore|NY|US|40.71|-73.24|
+11707|West Babylon|NY|US|40.72|-73.35|
+11713|Bellport|NY|US|40.77|-72.95|
+11715|Blue Point|NY|US|40.75|-73.04|
+11716|Bohemia|NY|US|40.77|-73.12|
+11717|Brentwood|NY|US|40.78|-73.25|
+11718|Brightwaters|NY|US|40.73|-73.26|
+11719|Brookhaven|NY|US|40.78|-72.89|
+11720|Centereach|NY|US|40.87|-73.08|
+11721|Centerport|NY|US|40.89|-73.38|
+11722|Central Islip|NY|US|40.79|-73.20|
+11724|Cold Spring Harbor|NY|US|40.86|-73.44|
+11725|Commack|NY|US|40.84|-73.28|
+11726|Copiague|NY|US|40.68|-73.40|
+11727|Coram|NY|US|40.88|-73.01|
+11729|Deer Park|NY|US|40.76|-73.33|
+11730|East Islip|NY|US|40.73|-73.18|
+11731|East Northport|NY|US|40.86|-73.31|
+11733|East Setauket|NY|US|40.94|-73.11|
+11738|Farmingville|NY|US|40.84|-73.04|
+11739|Great River|NY|US|40.73|-73.16|
+11740|Greenlawn|NY|US|40.86|-73.36|
+11741|Holbrook|NY|US|40.80|-73.07|
+11742|Holtsville|NY|US|40.81|-73.04|
+11743|Huntington|NY|US|40.87|-73.41|
+11746|Huntington Station|NY|US|40.81|-73.36|
+11747|Melville|NY|US|40.79|-73.40|
+11749|Islandia|NY|US|40.81|-73.17|
+11751|Islip|NY|US|40.73|-73.22|
+11752|Islip Terrace|NY|US|40.75|-73.18|
+11754|Kings Park|NY|US|40.89|-73.24|
+11755|Lake Grove|NY|US|40.86|-73.12|
+11757|Lindenhurst|NY|US|40.69|-73.37|
+11760|Melville|NY|US|40.79|-73.42|
+11763|Medford|NY|US|40.82|-72.99|
+11764|Miller Place|NY|US|40.94|-72.99|
+11766|Mount Sinai|NY|US|40.93|-73.01|
+11767|Nesconset|NY|US|40.85|-73.15|
+11768|Northport|NY|US|40.91|-73.33|
+11769|Oakdale|NY|US|40.74|-73.13|
+11770|Ocean Beach|NY|US|40.64|-73.16|
+11772|Patchogue|NY|US|40.76|-72.99|
+11775|Melville|NY|US|40.79|-73.42|
+11776|Port Jefferson Station|NY|US|40.91|-73.05|
+11777|Port Jefferson|NY|US|40.95|-73.06|
+11778|Rocky Point|NY|US|40.95|-72.94|
+11779|Ronkonkoma|NY|US|40.81|-73.13|
+11780|Saint James|NY|US|40.88|-73.16|
+11782|Sayville|NY|US|40.75|-73.09|
+11784|Selden|NY|US|40.87|-73.04|
+11786|Shoreham|NY|US|40.95|-72.89|
+11787|Smithtown|NY|US|40.85|-73.21|
+11788|Hauppauge|NY|US|40.82|-73.20|
+11789|Sound Beach|NY|US|40.96|-72.97|
+11790|Stony Brook|NY|US|40.91|-73.13|
+11792|Wading River|NY|US|40.95|-72.83|
+11794|Stony Brook|NY|US|40.93|-73.14|
+11795|West Islip|NY|US|40.71|-73.30|
+11796|West Sayville|NY|US|40.73|-73.10|
+11798|Wyandanch|NY|US|40.75|-73.38|
+11901|Riverhead|NY|US|40.93|-72.65|
+11930|Amagansett|NY|US|40.99|-72.10|
+11931|Aquebogue|NY|US|40.94|-72.63|
+11932|Bridgehampton|NY|US|40.93|-72.31|
+11933|Calverton|NY|US|40.93|-72.74|
+11934|Center Moriches|NY|US|40.80|-72.80|
+11935|Cutchogue|NY|US|41.01|-72.48|
+11937|East Hampton|NY|US|40.99|-72.18|
+11939|East Marion|NY|US|41.13|-72.34|
+11940|East Moriches|NY|US|40.81|-72.75|
+11941|Eastport|NY|US|40.83|-72.73|
+11942|East Quogue|NY|US|40.84|-72.58|
+11944|Greenport|NY|US|41.10|-72.37|
+11946|Hampton Bays|NY|US|40.87|-72.52|
+11947|Jamesport|NY|US|40.95|-72.58|
+11948|Laurel|NY|US|40.97|-72.55|
+11949|Manorville|NY|US|40.84|-72.80|
+11950|Mastic|NY|US|40.81|-72.86|
+11951|Mastic Beach|NY|US|40.77|-72.85|
+11952|Mattituck|NY|US|40.99|-72.54|
+11953|Middle Island|NY|US|40.88|-72.95|
+11954|Montauk|NY|US|41.05|-71.94|
+11955|Moriches|NY|US|40.81|-72.82|
+11956|New Suffolk|NY|US|40.99|-72.48|
+11957|Orient|NY|US|41.14|-72.29|
+11958|Peconic|NY|US|41.04|-72.47|
+11959|Quogue|NY|US|40.82|-72.60|
+11960|Remsenburg|NY|US|40.81|-72.71|
+11961|Ridge|NY|US|40.90|-72.89|
+11962|Sagaponack|NY|US|40.93|-72.27|
+11963|Sag Harbor|NY|US|40.98|-72.31|
+11964|Shelter Island|NY|US|41.06|-72.34|
+11965|Shelter Island Heights|NY|US|41.08|-72.36|
+11967|Shirley|NY|US|40.80|-72.87|
+11968|Southampton|NY|US|40.90|-72.41|
+11969|Southampton|NY|US|40.88|-72.39|
+11970|South Jamesport|NY|US|40.94|-72.58|
+11971|Southold|NY|US|41.06|-72.43|
+11972|Speonk|NY|US|40.82|-72.71|
+11973|Upton|NY|US|40.87|-72.88|
+11975|Wainscott|NY|US|40.94|-72.24|
+11976|Water Mill|NY|US|40.92|-72.35|
+11977|Westhampton|NY|US|40.82|-72.67|
+11978|Westhampton Beach|NY|US|40.83|-72.65|
+11980|Yaphank|NY|US|40.84|-72.92|
+12701|Monticello|NY|US|41.65|-74.70|
+12719|Barryville|NY|US|41.49|-74.92|
+12720|Bethel|NY|US|41.67|-74.89|
+12721|Bloomingburg|NY|US|41.56|-74.43|
+12722|Burlingham|NY|US|41.59|-74.38|
+12723|Callicoon|NY|US|41.77|-75.06|
+12724|Callicoon Center|NY|US|41.84|-74.95|
+12725|Claryville|NY|US|41.97|-74.53|
+12726|Cochecton|NY|US|41.69|-74.97|
+12727|Cochecton Center|NY|US|41.65|-74.98|
+12732|Eldred|NY|US|41.53|-74.90|
+12733|Fallsburg|NY|US|41.73|-74.62|
+12734|Ferndale|NY|US|41.73|-74.73|
+12736|Fremont Center|NY|US|41.88|-75.03|
+12737|Glen Spey|NY|US|41.49|-74.80|
+12738|Glen Wild|NY|US|41.65|-74.58|
+12740|Grahamsville|NY|US|41.88|-74.51|
+12741|Hankins|NY|US|41.84|-75.05|
+12742|Harris|NY|US|41.71|-74.73|
+12743|Highland Lake|NY|US|41.53|-74.85|
+12745|Hortonville|NY|US|41.76|-75.03|
+12747|Hurleyville|NY|US|41.74|-74.67|
+12748|Jeffersonville|NY|US|41.78|-74.92|
+12749|Kauneonga Lake|NY|US|41.69|-74.84|
+12750|Kenoza Lake|NY|US|41.73|-74.96|
+12751|Kiamesha Lake|NY|US|41.68|-74.67|
+12752|Lake Huntington|NY|US|41.68|-74.99|
+12754|Liberty|NY|US|41.80|-74.75|
+12758|Livingston Manor|NY|US|41.88|-74.83|
+12759|Loch Sheldrake|NY|US|41.78|-74.66|
+12760|Long Eddy|NY|US|41.86|-75.09|
+12762|Mongaup Valley|NY|US|41.68|-74.80|
+12763|Mountain Dale|NY|US|41.69|-74.54|
+12764|Narrowsburg|NY|US|41.59|-75.01|
+12765|Neversink|NY|US|41.85|-74.61|
+12766|North Branch|NY|US|41.81|-74.98|
+12767|Obernburg|NY|US|41.84|-75.01|
+12768|Parksville|NY|US|41.85|-74.74|
+12769|Phillipsport|NY|US|41.65|-74.44|
+12770|Pond Eddy|NY|US|41.45|-74.84|
+12775|Rock Hill|NY|US|41.61|-74.59|
+12776|Roscoe|NY|US|41.96|-74.93|
+12777|Forestburgh|NY|US|41.57|-74.72|
+12778|Smallwood|NY|US|41.66|-74.82|
+12779|South Fallsburg|NY|US|41.70|-74.64|
+12781|Summitville|NY|US|41.62|-74.45|
+12783|Swan Lake|NY|US|41.73|-74.83|
+12784|Thompsonville|NY|US|41.67|-74.63|
+12785|Westbrookville|NY|US|41.50|-74.56|
+12786|White Lake|NY|US|41.65|-74.87|
+12787|White Sulphur Springs|NY|US|41.80|-74.83|
+12788|Woodbourne|NY|US|41.77|-74.59|
+12789|Woodridge|NY|US|41.72|-74.58|
+12790|Wurtsboro|NY|US|41.59|-74.50|
+12791|Youngsville|NY|US|41.80|-74.89|
+12792|Yulan|NY|US|41.52|-74.93|
+13732|Apalachin|NY|US|42.06|-76.15|
+13734|Barton|NY|US|42.07|-76.40|
+13736|Berkshire|NY|US|42.31|-76.19|
+13743|Candor|NY|US|42.21|-76.33|
+13811|Newark Valley|NY|US|42.23|-76.16|
+13812|Nichols|NY|US|42.03|-76.35|
+13827|Owego|NY|US|42.11|-76.25|
+13835|Richford|NY|US|42.39|-76.19|
+13840|Smithboro|NY|US|42.04|-76.40|
+13845|Tioga Center|NY|US|42.06|-76.35|
+13864|Willseyville|NY|US|42.30|-76.39|
+14859|Lockwood|NY|US|42.11|-76.54|
+14883|Spencer|NY|US|42.25|-76.49|
+14892|Waverly|NY|US|42.02|-76.53|
+13053|Dryden|NY|US|42.49|-76.29|
+13062|Etna|NY|US|42.49|-76.38|
+13068|Freeville|NY|US|42.50|-76.36|
+13073|Groton|NY|US|42.59|-76.36|
+13102|Mc Lean|NY|US|42.55|-76.29|
+14817|Brooktondale|NY|US|42.38|-76.37|
+14850|Ithaca|NY|US|42.44|-76.50|
+14851|Ithaca|NY|US|42.46|-76.51|
+14852|Ithaca|NY|US|42.45|-76.47|
+14853|Ithaca|NY|US|42.45|-76.48|
+14854|Jacksonville|NY|US|42.51|-76.61|
+14867|Newfield|NY|US|42.36|-76.59|
+14881|Slaterville Springs|NY|US|42.40|-76.36|
+14882|Lansing|NY|US|42.56|-76.54|
+14886|Trumansburg|NY|US|42.52|-76.67|
+12401|Kingston|NY|US|41.97|-74.07|
+12402|Kingston|NY|US|41.93|-74.00|
+12404|Accord|NY|US|41.81|-74.24|
+12409|Bearsville|NY|US|42.04|-74.16|
+12410|Big Indian|NY|US|42.07|-74.45|
+12411|Bloomington|NY|US|41.88|-74.04|
+12412|Boiceville|NY|US|42.00|-74.27|
+12416|Chichester|NY|US|42.09|-74.27|
+12417|Connelly|NY|US|41.91|-73.99|
+12419|Cottekill|NY|US|41.85|-74.10|
+12420|Cragsmoor|NY|US|41.67|-74.38|
+12428|Ellenville|NY|US|41.72|-74.41|
+12429|Esopus|NY|US|41.83|-73.97|
+12432|Glasco|NY|US|42.04|-73.95|
+12433|Glenford|NY|US|42.01|-74.15|
+12435|Greenfield Park|NY|US|41.73|-74.52|
+12440|High Falls|NY|US|41.82|-74.13|
+12441|Highmount|NY|US|42.14|-74.49|
+12443|Hurley|NY|US|41.93|-74.07|
+12446|Kerhonkson|NY|US|41.79|-74.30|
+12448|Lake Hill|NY|US|42.07|-74.21|
+12449|Lake Katrine|NY|US|41.99|-73.99|
+12453|Malden On Hudson|NY|US|42.10|-73.94|
+12456|Mount Marion|NY|US|42.04|-74.00|
+12457|Mount Tremper|NY|US|42.04|-74.25|
+12458|Napanoch|NY|US|41.76|-74.38|
+12461|Olivebridge|NY|US|41.88|-74.27|
+12464|Phoenicia|NY|US|42.08|-74.32|
+12465|Pine Hill|NY|US|42.13|-74.48|
+12466|Port Ewen|NY|US|41.89|-73.98|
+12471|Rifton|NY|US|41.84|-74.03|
+12472|Rosendale|NY|US|41.84|-74.07|
+12475|Ruby|NY|US|42.02|-74.01|
+12477|Saugerties|NY|US|42.07|-73.98|
+12480|Shandaken|NY|US|42.14|-74.38|
+12481|Shokan|NY|US|41.98|-74.21|
+12483|Spring Glen|NY|US|41.66|-74.42|
+12484|Stone Ridge|NY|US|41.86|-74.17|
+12486|Tillson|NY|US|41.83|-74.06|
+12487|Ulster Park|NY|US|41.87|-73.99|
+12489|Wawarsing|NY|US|41.76|-74.35|
+12490|West Camp|NY|US|42.12|-73.93|
+12491|West Hurley|NY|US|42.00|-74.10|
+12493|West Park|NY|US|41.80|-73.98|
+12494|West Shokan|NY|US|41.97|-74.29|
+12495|Willow|NY|US|42.08|-74.24|
+12498|Woodstock|NY|US|42.03|-74.11|
+12515|Clintondale|NY|US|41.67|-74.06|
+12525|Gardiner|NY|US|41.66|-74.17|
+12528|Highland|NY|US|41.72|-73.99|
+12542|Marlboro|NY|US|41.61|-73.99|
+12547|Milton|NY|US|41.65|-73.98|
+12548|Modena|NY|US|41.65|-74.10|
+12561|New Paltz|NY|US|41.75|-74.11|
+12568|Plattekill|NY|US|41.64|-74.08|
+12588|Walker Valley|NY|US|41.63|-74.38|
+12589|Wallkill|NY|US|41.62|-74.14|
+12801|Glens Falls|NY|US|43.31|-73.64|
+12804|Queensbury|NY|US|43.33|-73.68|
+12808|Adirondack|NY|US|43.72|-73.78|
+12810|Athol|NY|US|43.48|-73.88|
+12811|Bakers Mills|NY|US|43.61|-74.02|
+12814|Bolton Landing|NY|US|43.58|-73.67|
+12815|Brant Lake|NY|US|43.70|-73.72|
+12817|Chestertown|NY|US|43.65|-73.81|
+12820|Cleverdale|NY|US|43.47|-73.64|
+12824|Diamond Point|NY|US|43.52|-73.70|
+12836|Hague|NY|US|43.75|-73.53|
+12843|Johnsburg|NY|US|43.59|-73.92|
+12844|Kattskill Bay|NY|US|43.48|-73.63|
+12845|Lake George|NY|US|43.42|-73.70|
+12846|Lake Luzerne|NY|US|43.32|-73.82|
+12853|North Creek|NY|US|43.70|-73.99|
+12856|North River|NY|US|43.72|-74.09|
+12860|Pottersville|NY|US|43.73|-73.82|
+12862|Riparius|NY|US|43.66|-73.90|
+12874|Silver Bay|NY|US|43.70|-73.51|
+12878|Stony Creek|NY|US|43.42|-73.95|
+12885|Warrensburg|NY|US|43.50|-73.79|
+12886|Wevertown|NY|US|43.63|-73.94|
+12057|Eagle Bridge|NY|US|42.98|-73.35|
+12809|Argyle|NY|US|43.24|-73.46|
+12816|Cambridge|NY|US|43.05|-73.38|
+12819|Clemons|NY|US|43.64|-73.43|
+12821|Comstock|NY|US|43.46|-73.40|
+12823|Cossayuna|NY|US|43.18|-73.43|
+12827|Fort Ann|NY|US|43.43|-73.48|
+12828|Fort Edward|NY|US|43.27|-73.58|
+12832|Granville|NY|US|43.38|-73.30|
+12834|Greenwich|NY|US|43.09|-73.50|
+12837|Hampton|NY|US|43.52|-73.25|
+12838|Hartford|NY|US|43.35|-73.40|
+12839|Hudson Falls|NY|US|43.31|-73.57|
+12841|Huletts Landing|NY|US|43.64|-73.51|
+12848|Middle Falls|NY|US|43.10|-73.52|
+12849|Middle Granville|NY|US|43.45|-73.30|
+12854|North Granville|NY|US|43.45|-73.34|
+12861|Putnam Station|NY|US|43.76|-73.41|
+12865|Salem|NY|US|43.18|-73.33|
+12873|Shushan|NY|US|43.11|-73.32|
+12887|Whitehall|NY|US|43.55|-73.39|
+13143|Red Creek|NY|US|43.23|-76.71|
+13146|Savannah|NY|US|43.09|-76.76|
+13154|South Butler|NY|US|43.13|-76.77|
+14413|Alton|NY|US|43.22|-76.98|
+14433|Clyde|NY|US|43.09|-76.87|
+14449|East Williamson|NY|US|43.24|-77.14|
+14489|Lyons|NY|US|43.08|-76.99|
+14502|Macedon|NY|US|43.08|-77.34|
+14505|Marion|NY|US|43.15|-77.19|
+14513|Newark|NY|US|43.05|-77.09|
+14516|North Rose|NY|US|43.20|-76.92|
+14519|Ontario|NY|US|43.23|-77.31|
+14520|Ontario Center|NY|US|43.23|-77.31|
+14522|Palmyra|NY|US|43.06|-77.22|
+14538|Pultneyville|NY|US|43.28|-77.14|
+14542|Rose|NY|US|43.14|-76.86|
+14551|Sodus|NY|US|43.22|-77.05|
+14555|Sodus Point|NY|US|43.25|-76.98|
+14563|Union Hill|NY|US|43.22|-77.37|
+14568|Walworth|NY|US|43.14|-77.29|
+14589|Williamson|NY|US|43.24|-77.17|
+14590|Wolcott|NY|US|43.23|-76.82|
+10501|Amawalk|NY|US|41.29|-73.76|
+10502|Ardsley|NY|US|41.01|-73.84|
+10503|Ardsley On Hudson|NY|US|41.03|-73.87|
+10504|Armonk|NY|US|41.14|-73.70|
+10505|Baldwin Place|NY|US|41.34|-73.75|
+10506|Bedford|NY|US|41.19|-73.64|
+10507|Bedford Hills|NY|US|41.23|-73.69|
+10510|Briarcliff Manor|NY|US|41.14|-73.83|
+10511|Buchanan|NY|US|41.26|-73.94|
+10514|Chappaqua|NY|US|41.17|-73.77|
+10517|Crompond|NY|US|41.30|-73.86|
+10518|Cross River|NY|US|41.27|-73.60|
+10519|Croton Falls|NY|US|41.35|-73.66|
+10520|Croton On Hudson|NY|US|41.22|-73.89|
+10521|Croton On Hudson|NY|US|41.23|-73.93|
+10522|Dobbs Ferry|NY|US|41.01|-73.87|
+10523|Elmsford|NY|US|41.06|-73.81|
+10526|Goldens Bridge|NY|US|41.30|-73.65|
+10527|Granite Springs|NY|US|41.31|-73.75|
+10528|Harrison|NY|US|40.97|-73.72|
+10530|Hartsdale|NY|US|41.02|-73.81|
+10532|Hawthorne|NY|US|41.11|-73.80|
+10533|Irvington|NY|US|41.04|-73.86|
+10535|Jefferson Valley|NY|US|41.34|-73.79|
+10536|Katonah|NY|US|41.27|-73.68|
+10538|Larchmont|NY|US|40.94|-73.76|
+10540|Lincolndale|NY|US|41.33|-73.72|
+10543|Mamaroneck|NY|US|40.95|-73.73|
+10545|Maryknoll|NY|US|41.12|-73.73|
+10546|Millwood|NY|US|41.20|-73.79|
+10547|Mohegan Lake|NY|US|41.31|-73.85|
+10548|Montrose|NY|US|41.25|-73.94|
+10549|Mount Kisco|NY|US|41.20|-73.73|
+10550|Mount Vernon|NY|US|40.91|-73.84|
+10551|Mount Vernon|NY|US|40.91|-73.84|
+10552|Mount Vernon|NY|US|40.92|-73.83|
+10553|Mount Vernon|NY|US|40.91|-73.82|
+10560|North Salem|NY|US|41.34|-73.59|
+10562|Ossining|NY|US|41.17|-73.85|
+10566|Peekskill|NY|US|41.29|-73.92|
+10567|Cortlandt Manor|NY|US|41.28|-73.89|
+10570|Pleasantville|NY|US|41.13|-73.78|
+10573|Port Chester|NY|US|41.02|-73.68|
+10576|Pound Ridge|NY|US|41.20|-73.57|
+10577|Purchase|NY|US|41.04|-73.72|
+10578|Purdys|NY|US|41.33|-73.66|
+10580|Rye|NY|US|40.97|-73.69|
+10583|Scarsdale|NY|US|40.99|-73.80|
+10587|Shenorock|NY|US|41.33|-73.74|
+10588|Shrub Oak|NY|US|41.33|-73.83|
+10589|Somers|NY|US|41.33|-73.70|
+10590|South Salem|NY|US|41.26|-73.54|
+10591|Tarrytown|NY|US|41.09|-73.84|
+10594|Thornwood|NY|US|41.12|-73.77|
+10595|Valhalla|NY|US|41.09|-73.78|
+10596|Verplanck|NY|US|41.25|-73.96|
+10597|Waccabuc|NY|US|41.30|-73.60|
+10598|Yorktown Heights|NY|US|41.30|-73.79|
+10601|White Plains|NY|US|41.03|-73.77|
+10602|White Plains|NY|US|41.03|-73.76|
+10603|White Plains|NY|US|41.05|-73.78|
+10604|West Harrison|NY|US|41.06|-73.74|
+10605|White Plains|NY|US|41.01|-73.76|
+10606|White Plains|NY|US|41.02|-73.78|
+10607|White Plains|NY|US|41.04|-73.81|
+10610|White Plains|NY|US|41.12|-73.73|
+10701|Yonkers|NY|US|40.95|-73.87|
+10702|Yonkers|NY|US|40.93|-73.90|
+10703|Yonkers|NY|US|40.95|-73.89|
+10704|Yonkers|NY|US|40.92|-73.86|
+10705|Yonkers|NY|US|40.92|-73.89|
+10706|Hastings On Hudson|NY|US|40.99|-73.86|
+10707|Tuckahoe|NY|US|40.96|-73.82|
+10708|Bronxville|NY|US|40.94|-73.84|
+10709|Eastchester|NY|US|40.95|-73.81|
+10710|Yonkers|NY|US|40.97|-73.84|
+10801|New Rochelle|NY|US|40.92|-73.79|
+10802|New Rochelle|NY|US|40.91|-73.78|
+10803|Pelham|NY|US|40.90|-73.81|
+10804|New Rochelle|NY|US|40.95|-73.79|
+10805|New Rochelle|NY|US|40.90|-73.78|
+14009|Arcade|NY|US|42.56|-78.41|
+14011|Attica|NY|US|42.85|-78.28|
+14024|Bliss|NY|US|42.58|-78.26|
+14037|Cowlesville|NY|US|42.81|-78.45|
+14039|Dale|NY|US|42.83|-78.17|
+14066|Gainesville|NY|US|42.62|-78.18|
+14082|Java Center|NY|US|42.66|-78.39|
+14083|Java Village|NY|US|42.68|-78.44|
+14113|North Java|NY|US|42.68|-78.34|
+14130|Pike|NY|US|42.56|-78.15|
+14145|Strykersville|NY|US|42.72|-78.43|
+14167|Varysburg|NY|US|42.75|-78.32|
+14427|Castile|NY|US|42.64|-78.05|
+14530|Perry|NY|US|42.72|-78.01|
+14536|Portageville|NY|US|42.56|-78.09|
+14549|Silver Lake|NY|US|42.69|-78.02|
+14550|Silver Springs|NY|US|42.67|-78.08|
+14569|Warsaw|NY|US|42.74|-78.14|
+14591|Wyoming|NY|US|42.83|-78.08|
+14415|Bellona|NY|US|42.76|-77.02|
+14418|Branchport|NY|US|42.61|-77.21|
+14441|Dresden|NY|US|42.68|-76.96|
+14478|Keuka Park|NY|US|42.57|-77.12|
+14507|Middlesex|NY|US|42.70|-77.28|
+14527|Penn Yan|NY|US|42.66|-77.06|
+14544|Rushville|NY|US|42.76|-77.24|
+14837|Dundee|NY|US|42.51|-77.00|
+14842|Himrod|NY|US|42.59|-76.95|
+14857|Lakemont|NY|US|42.51|-76.93|
+14878|Rock Stream|NY|US|42.45|-76.94|
+17301|Abbottstown|PA|US|39.89|-76.99|
+17303|Arendtsville|PA|US|39.92|-77.30|
+17304|Aspers|PA|US|39.98|-77.23|
+17306|Bendersville|PA|US|39.98|-77.25|
+17307|Biglerville|PA|US|39.93|-77.29|
+17310|Cashtown|PA|US|39.89|-77.36|
+17316|East Berlin|PA|US|39.96|-77.01|
+17320|Fairfield|PA|US|39.78|-77.36|
+17324|Gardners|PA|US|40.04|-77.19|
+17325|Gettysburg|PA|US|39.83|-77.22|
+17337|Idaville|PA|US|40.02|-77.20|
+17340|Littlestown|PA|US|39.75|-77.10|
+17343|Mc Knightstown|PA|US|39.87|-77.33|
+17344|Mc Sherrystown|PA|US|39.80|-77.02|
+17350|New Oxford|PA|US|39.88|-77.06|
+17353|Orrtanna|PA|US|39.88|-77.38|
+17372|York Springs|PA|US|40.01|-77.11|
+17375|Peach Glen|PA|US|39.89|-77.21|
+15006|Bairdford|PA|US|40.63|-79.88|
+15007|Bakerstown|PA|US|40.65|-79.93|
+15014|Brackenridge|PA|US|40.61|-79.74|
+15015|Bradfordwoods|PA|US|40.64|-80.08|
+15017|Bridgeville|PA|US|40.35|-80.12|
+15018|Buena Vista|PA|US|40.28|-79.80|
+15020|Bunola|PA|US|40.24|-79.95|
+15024|Cheswick|PA|US|40.57|-79.84|
+15025|Clairton|PA|US|40.32|-79.93|
+15026|Clinton|PA|US|40.51|-80.34|
+15028|Coulters|PA|US|40.43|-80.02|
+15030|Creighton|PA|US|40.58|-79.78|
+15031|Cuddy|PA|US|40.35|-80.17|
+15032|Curtisville|PA|US|40.64|-79.85|
+15034|Dravosburg|PA|US|40.35|-79.89|
+15035|East Mc Keesport|PA|US|40.38|-79.81|
+15037|Elizabeth|PA|US|40.27|-79.86|
+15044|Gibsonia|PA|US|40.63|-79.94|
+15045|Glassport|PA|US|40.33|-79.89|
+15046|Crescent|PA|US|40.56|-80.23|
+15047|Greenock|PA|US|40.31|-79.81|
+15049|Harwick|PA|US|40.56|-79.81|
+15051|Indianola|PA|US|40.57|-79.86|
+15056|Leetsdale|PA|US|40.57|-80.21|
+15064|Morgan|PA|US|40.35|-80.14|
+15065|Natrona Heights|PA|US|40.64|-79.73|
+15071|Oakdale|PA|US|40.40|-80.18|
+15075|Rural Ridge|PA|US|40.59|-79.83|
+15076|Russellton|PA|US|40.61|-79.83|
+15082|Sturgeon|PA|US|40.39|-80.21|
+15084|Tarentum|PA|US|40.62|-79.79|
+15086|Warrendale|PA|US|40.65|-80.08|
+15088|West Elizabeth|PA|US|40.27|-79.90|
+15090|Wexford|PA|US|40.61|-80.06|
+15091|Wildwood|PA|US|40.59|-79.97|
+15095|Warrendale|PA|US|40.65|-80.08|
+15096|Warrendale|PA|US|40.65|-80.08|
+15101|Allison Park|PA|US|40.57|-79.97|
+15102|Bethel Park|PA|US|40.32|-80.04|
+15104|Braddock|PA|US|40.40|-79.86|
+15106|Carnegie|PA|US|40.40|-80.09|
+15108|Coraopolis|PA|US|40.50|-80.20|
+15110|Duquesne|PA|US|40.37|-79.85|
+15112|East Pittsburgh|PA|US|40.40|-79.84|
+15116|Glenshaw|PA|US|40.54|-79.96|
+15120|Homestead|PA|US|40.39|-79.91|
+15122|West Mifflin|PA|US|40.36|-79.87|
+15123|West Mifflin|PA|US|40.43|-80.02|
+15126|Imperial|PA|US|40.46|-80.26|
+15127|Ingomar|PA|US|40.58|-80.06|
+15129|South Park|PA|US|40.29|-80.00|
+15131|Mckeesport|PA|US|40.35|-79.86|
+15132|Mckeesport|PA|US|40.35|-79.86|
+15133|Mckeesport|PA|US|40.35|-79.86|
+15134|Mckeesport|PA|US|40.35|-79.86|
+15135|Mckeesport|PA|US|40.35|-79.86|
+15136|Mc Kees Rocks|PA|US|40.47|-80.09|
+15137|North Versailles|PA|US|40.38|-79.81|
+15139|Oakmont|PA|US|40.52|-79.84|
+15140|Pitcairn|PA|US|40.40|-79.78|
+15142|Presto|PA|US|40.38|-80.12|
+15143|Sewickley|PA|US|40.56|-80.16|
+15144|Springdale|PA|US|40.54|-79.78|
+15145|Turtle Creek|PA|US|40.41|-79.82|
+15146|Monroeville|PA|US|40.43|-79.76|
+15147|Verona|PA|US|40.49|-79.83|
+15148|Wilmerding|PA|US|40.39|-79.80|
+15201|Pittsburgh|PA|US|40.48|-79.95|
+15202|Pittsburgh|PA|US|40.51|-80.07|
+15203|Pittsburgh|PA|US|40.43|-79.98|
+15204|Pittsburgh|PA|US|40.46|-80.06|
+15205|Pittsburgh|PA|US|40.43|-80.10|
+15206|Pittsburgh|PA|US|40.47|-79.91|
+15207|Pittsburgh|PA|US|40.40|-79.93|
+15208|Pittsburgh|PA|US|40.45|-79.90|
+15209|Pittsburgh|PA|US|40.50|-79.97|
+15210|Pittsburgh|PA|US|40.41|-79.98|
+15211|Pittsburgh|PA|US|40.43|-80.01|
+15212|Pittsburgh|PA|US|40.44|-80.00|
+15213|Pittsburgh|PA|US|40.44|-79.96|
+15214|Pittsburgh|PA|US|40.49|-80.01|
+15215|Pittsburgh|PA|US|40.50|-79.91|
+15216|Pittsburgh|PA|US|40.40|-80.05|
+15217|Pittsburgh|PA|US|40.43|-79.92|
+15218|Pittsburgh|PA|US|40.42|-79.89|
+15219|Pittsburgh|PA|US|40.44|-79.98|
+15220|Pittsburgh|PA|US|40.42|-80.05|
+15221|Pittsburgh|PA|US|40.43|-79.87|
+15222|Pittsburgh|PA|US|40.45|-79.99|
+15223|Pittsburgh|PA|US|40.51|-79.95|
+15224|Pittsburgh|PA|US|40.46|-79.94|
+15225|Pittsburgh|PA|US|40.51|-80.12|
+15226|Pittsburgh|PA|US|40.40|-80.02|
+15227|Pittsburgh|PA|US|40.38|-79.97|
+15228|Pittsburgh|PA|US|40.37|-80.04|
+15229|Pittsburgh|PA|US|40.52|-80.04|
+15230|Pittsburgh|PA|US|40.43|-80.02|
+15231|Pittsburgh|PA|US|40.50|-80.25|
+15232|Pittsburgh|PA|US|40.45|-79.93|
+15233|Pittsburgh|PA|US|40.46|-80.03|
+15234|Pittsburgh|PA|US|40.37|-80.02|
+15235|Pittsburgh|PA|US|40.46|-79.82|
+15236|Pittsburgh|PA|US|40.34|-79.98|
+15237|Pittsburgh|PA|US|40.55|-80.05|
+15238|Pittsburgh|PA|US|40.53|-79.88|
+15239|Pittsburgh|PA|US|40.48|-79.74|
+15240|Pittsburgh|PA|US|40.43|-80.02|
+15241|Pittsburgh|PA|US|40.33|-80.08|
+15242|Pittsburgh|PA|US|40.43|-80.02|
+15243|Pittsburgh|PA|US|40.37|-80.07|
+15244|Pittsburgh|PA|US|40.43|-80.02|
+15250|Pittsburgh|PA|US|40.43|-80.02|
+15251|Pittsburgh|PA|US|40.43|-80.02|
+15252|Pittsburgh|PA|US|40.43|-80.02|
+15253|Pittsburgh|PA|US|40.43|-80.02|
+15254|Pittsburgh|PA|US|40.43|-80.02|
+15255|Pittsburgh|PA|US|40.43|-80.02|
+15257|Pittsburgh|PA|US|40.43|-80.02|
+15258|Pittsburgh|PA|US|40.43|-80.02|
+15259|Pittsburgh|PA|US|40.43|-80.02|
+15260|Pittsburgh|PA|US|40.44|-79.95|
+15261|Pittsburgh|PA|US|40.43|-80.02|
+15262|Pittsburgh|PA|US|40.43|-80.02|
+15264|Pittsburgh|PA|US|40.43|-80.02|
+15265|Pittsburgh|PA|US|40.43|-80.02|
+15267|Pittsburgh|PA|US|40.43|-80.02|
+15268|Pittsburgh|PA|US|40.43|-80.02|
+15270|Pittsburgh|PA|US|40.43|-80.02|
+15272|Pittsburgh|PA|US|40.43|-80.02|
+15274|Pittsburgh|PA|US|40.43|-80.02|
+15275|Pittsburgh|PA|US|40.45|-80.18|
+15276|Pittsburgh|PA|US|40.43|-80.02|
+15277|Pittsburgh|PA|US|40.43|-80.02|
+15278|Pittsburgh|PA|US|40.43|-80.02|
+15279|Pittsburgh|PA|US|40.43|-80.02|
+15281|Pittsburgh|PA|US|40.43|-80.02|
+15282|Pittsburgh|PA|US|40.44|-80.00|
+15283|Pittsburgh|PA|US|40.43|-80.02|
+15286|Pittsburgh|PA|US|40.43|-80.02|
+15289|Pittsburgh|PA|US|40.44|-79.95|
+15290|Pittsburgh|PA|US|40.43|-80.02|
+15295|Pittsburgh|PA|US|40.46|-80.01|
+15656|Leechburg|PA|US|40.63|-79.62|
+15673|North Apollo|PA|US|40.59|-79.56|
+15682|Schenley|PA|US|40.68|-79.66|
+15686|Spring Church|PA|US|40.62|-79.45|
+15736|Elderton|PA|US|40.69|-79.34|
+15774|Shelocta|PA|US|40.64|-79.32|
+16049|Parker|PA|US|41.10|-79.69|
+16201|Kittanning|PA|US|40.82|-79.51|
+16210|Adrian|PA|US|40.90|-79.51|
+16212|Cadogan|PA|US|40.75|-79.58|
+16218|Cowansville|PA|US|40.92|-79.59|
+16222|Dayton|PA|US|40.87|-79.27|
+16223|Distant|PA|US|40.97|-79.36|
+16226|Ford City|PA|US|40.74|-79.51|
+16228|Ford Cliff|PA|US|40.76|-79.54|
+16229|Freeport|PA|US|40.70|-79.66|
+16236|Mc Grann|PA|US|40.78|-79.52|
+16238|Manorville|PA|US|40.79|-79.52|
+16244|Nu Mine|PA|US|40.85|-79.45|
+16245|Oak Ridge|PA|US|41.01|-79.30|
+16249|Rural Valley|PA|US|40.79|-79.30|
+16250|Sagamore|PA|US|40.78|-79.23|
+16253|Seminole|PA|US|40.95|-79.34|
+16259|Templeton|PA|US|40.94|-79.45|
+16261|Widnoon|PA|US|40.96|-79.47|
+16262|Worthington|PA|US|40.84|-79.63|
+16263|Yatesboro|PA|US|40.80|-79.33|
+15001|Aliquippa|PA|US|40.59|-80.32|
+15003|Ambridge|PA|US|40.60|-80.21|
+15005|Baden|PA|US|40.64|-80.20|
+15009|Beaver|PA|US|40.70|-80.34|
+15010|Beaver Falls|PA|US|40.77|-80.36|
+15027|Conway|PA|US|40.66|-80.23|
+15042|Freedom|PA|US|40.68|-80.21|
+15043|Georgetown|PA|US|40.57|-80.49|
+15050|Hookstown|PA|US|40.56|-80.44|
+15052|Industry|PA|US|40.67|-80.42|
+15059|Midland|PA|US|40.68|-80.49|
+15061|Monaca|PA|US|40.67|-80.29|
+15066|New Brighton|PA|US|40.74|-80.30|
+15074|Rochester|PA|US|40.72|-80.26|
+15077|Shippingport|PA|US|40.63|-80.41|
+15081|South Heights|PA|US|40.58|-80.24|
+16115|Darlington|PA|US|40.80|-80.46|
+16123|Fombell|PA|US|40.81|-80.21|
+16136|Koppel|PA|US|40.83|-80.33|
+16141|New Galilee|PA|US|40.86|-80.39|
+15521|Alum Bank|PA|US|40.19|-78.62|
+15522|Bedford|PA|US|39.99|-78.53|
+15533|Breezewood|PA|US|39.99|-78.25|
+15534|Buffalo Mills|PA|US|39.92|-78.70|
+15535|Clearville|PA|US|39.85|-78.44|
+15537|Everett|PA|US|40.01|-78.37|
+15539|Fishertown|PA|US|40.12|-78.59|
+15545|Hyndman|PA|US|39.80|-78.73|
+15550|Manns Choice|PA|US|39.98|-78.64|
+15554|New Paris|PA|US|40.13|-78.62|
+15559|Schellsburg|PA|US|40.05|-78.65|
+16633|Defiance|PA|US|40.16|-78.23|
+16650|Hopewell|PA|US|40.12|-78.31|
+16655|Imler|PA|US|40.21|-78.52|
+16659|Loysburg|PA|US|40.16|-78.38|
+16664|New Enterprise|PA|US|40.20|-78.43|
+16667|Osterburg|PA|US|40.17|-78.52|
+16670|Queen|PA|US|40.26|-78.51|
+16672|Riddlesburg|PA|US|40.16|-78.25|
+16678|Saxton|PA|US|40.22|-78.25|
+16679|Six Mile Run|PA|US|40.16|-78.21|
+16694|Wood|PA|US|40.17|-78.14|
+16695|Woodbury|PA|US|40.22|-78.37|
+17211|Artemas|PA|US|39.76|-78.40|
+18056|Hereford|PA|US|40.45|-75.55|
+19503|Bally|PA|US|40.41|-75.58|
+19504|Barto|PA|US|40.38|-75.57|
+19505|Bechtelsville|PA|US|40.38|-75.63|
+19506|Bernville|PA|US|40.46|-76.12|
+19507|Bethel|PA|US|40.48|-76.27|
+19508|Birdsboro|PA|US|40.26|-75.83|
+19510|Blandon|PA|US|40.44|-75.88|
+19511|Bowers|PA|US|40.48|-75.74|
+19512|Boyertown|PA|US|40.33|-75.66|
+19516|Centerport|PA|US|40.49|-76.01|
+19518|Douglassville|PA|US|40.27|-75.74|
+19519|Earlville|PA|US|40.32|-75.73|
+19522|Fleetwood|PA|US|40.45|-75.82|
+19523|Geigertown|PA|US|40.20|-75.84|
+19526|Hamburg|PA|US|40.55|-75.99|
+19529|Kempton|PA|US|40.63|-75.85|
+19530|Kutztown|PA|US|40.52|-75.78|
+19533|Leesport|PA|US|40.42|-75.99|
+19534|Lenhartsville|PA|US|40.57|-75.86|
+19535|Limekiln|PA|US|40.34|-75.80|
+19536|Lyon Station|PA|US|40.52|-75.74|
+19538|Maxatawny|PA|US|40.54|-75.69|
+19539|Mertztown|PA|US|40.50|-75.69|
+19540|Mohnton|PA|US|40.26|-75.98|
+19541|Mohrsville|PA|US|40.48|-76.01|
+19543|Morgantown|PA|US|40.16|-75.90|
+19544|Mount Aetna|PA|US|40.42|-76.29|
+19545|New Berlinville|PA|US|40.34|-75.63|
+19547|Oley|PA|US|40.38|-75.77|
+19548|Pine Forge|PA|US|40.28|-75.69|
+19550|Rehrersburg|PA|US|40.46|-76.25|
+19551|Robesonia|PA|US|40.36|-76.14|
+19554|Shartlesville|PA|US|40.51|-76.10|
+19555|Shoemakersville|PA|US|40.50|-75.96|
+19559|Strausstown|PA|US|40.49|-76.18|
+19560|Temple|PA|US|40.40|-75.90|
+19562|Topton|PA|US|40.50|-75.70|
+19564|Virginville|PA|US|40.52|-75.87|
+19565|Wernersville|PA|US|40.33|-76.09|
+19567|Womelsdorf|PA|US|40.37|-76.20|
+19601|Reading|PA|US|40.35|-75.94|
+19602|Reading|PA|US|40.33|-75.92|
+19603|Reading|PA|US|40.39|-75.96|
+19604|Reading|PA|US|40.35|-75.91|
+19605|Reading|PA|US|40.39|-75.93|
+19606|Reading|PA|US|40.34|-75.88|
+19607|Reading|PA|US|40.30|-75.99|
+19608|Reading|PA|US|40.31|-76.03|
+19609|Reading|PA|US|40.33|-75.99|
+19610|Reading|PA|US|40.34|-75.98|
+19611|Reading|PA|US|40.33|-75.94|
+19612|Reading|PA|US|40.44|-75.89|
+16601|Altoona|PA|US|40.52|-78.41|
+16602|Altoona|PA|US|40.51|-78.39|
+16603|Altoona|PA|US|40.50|-78.41|
+16617|Bellwood|PA|US|40.60|-78.34|
+16625|Claysburg|PA|US|40.28|-78.51|
+16631|Curryville|PA|US|40.28|-78.34|
+16635|Duncansville|PA|US|40.43|-78.44|
+16637|East Freedom|PA|US|40.33|-78.45|
+16648|Hollidaysburg|PA|US|40.44|-78.37|
+16662|Martinsburg|PA|US|40.30|-78.32|
+16665|Newry|PA|US|40.39|-78.44|
+16673|Roaring Spring|PA|US|40.33|-78.39|
+16682|Sproul|PA|US|40.27|-78.46|
+16684|Tipton|PA|US|40.64|-78.30|
+16686|Tyrone|PA|US|40.66|-78.24|
+16693|Williamsburg|PA|US|40.40|-78.26|
+16910|Alba|PA|US|41.71|-76.83|
+16914|Columbia Cross Roads|PA|US|41.86|-76.78|
+16925|Gillett|PA|US|41.96|-76.77|
+16926|Granville Summit|PA|US|41.70|-76.72|
+16945|Sylvania|PA|US|41.81|-76.86|
+16947|Troy|PA|US|41.78|-76.77|
+17724|Canton|PA|US|41.65|-76.86|
+17735|Grover|PA|US|41.61|-76.87|
+18810|Athens|PA|US|41.95|-76.49|
+18814|Burlington|PA|US|41.78|-76.61|
+18815|Camptown|PA|US|41.73|-76.23|
+18817|East Smithfield|PA|US|41.86|-76.63|
+18829|Le Raysville|PA|US|41.84|-76.18|
+18831|Milan|PA|US|41.90|-76.53|
+18832|Monroeton|PA|US|41.71|-76.49|
+18833|New Albany|PA|US|41.60|-76.44|
+18837|Rome|PA|US|41.86|-76.30|
+18840|Sayre|PA|US|41.98|-76.52|
+18845|Stevensville|PA|US|41.77|-76.17|
+18846|Sugar Run|PA|US|41.60|-76.26|
+18848|Towanda|PA|US|41.76|-76.46|
+18850|Ulster|PA|US|41.84|-76.49|
+18851|Warren Center|PA|US|41.94|-76.20|
+18853|Wyalusing|PA|US|41.70|-76.28|
+18854|Wysox|PA|US|41.78|-76.38|
+18039|Durham|PA|US|40.58|-75.22|
+18077|Riegelsville|PA|US|40.58|-75.22|
+18081|Springtown|PA|US|40.56|-75.29|
+18901|Doylestown|PA|US|40.31|-75.15|
+18902|Doylestown|PA|US|40.35|-75.10|
+18910|Bedminster|PA|US|40.43|-75.18|
+18911|Blooming Glen|PA|US|40.37|-75.25|
+18912|Buckingham|PA|US|40.32|-75.06|
+18913|Carversville|PA|US|40.39|-75.06|
+18914|Chalfont|PA|US|40.29|-75.21|
+18916|Danboro|PA|US|40.35|-75.13|
+18917|Dublin|PA|US|40.38|-75.20|
+18920|Erwinna|PA|US|40.51|-75.08|
+18921|Ferndale|PA|US|40.53|-75.18|
+18922|Forest Grove|PA|US|40.29|-75.06|
+18923|Fountainville|PA|US|40.36|-75.17|
+18925|Furlong|PA|US|40.29|-75.06|
+18927|Hilltown|PA|US|40.32|-75.25|
+18928|Holicong|PA|US|40.34|-75.04|
+18929|Jamison|PA|US|40.26|-75.10|
+18930|Kintnersville|PA|US|40.53|-75.21|
+18931|Lahaska|PA|US|40.33|-75.10|
+18932|Line Lexington|PA|US|40.29|-75.26|
+18933|Lumberville|PA|US|40.33|-75.10|
+18934|Mechanicsville|PA|US|40.35|-75.07|
+18935|Milford Square|PA|US|40.44|-75.40|
+18938|New Hope|PA|US|40.36|-74.98|
+18940|Newtown|PA|US|40.26|-74.96|
+18942|Ottsville|PA|US|40.46|-75.16|
+18943|Penns Park|PA|US|40.27|-75.01|
+18944|Perkasie|PA|US|40.38|-75.26|
+18946|Pineville|PA|US|40.30|-75.01|
+18947|Pipersville|PA|US|40.43|-75.11|
+18949|Plumsteadville|PA|US|40.39|-75.14|
+18950|Point Pleasant|PA|US|40.42|-75.07|
+18951|Quakertown|PA|US|40.44|-75.35|
+18953|Revere|PA|US|40.52|-75.16|
+18954|Richboro|PA|US|40.22|-75.00|
+18955|Richlandtown|PA|US|40.48|-75.31|
+18956|Rushland|PA|US|40.26|-75.02|
+18960|Sellersville|PA|US|40.36|-75.32|
+18962|Silverdale|PA|US|40.34|-75.27|
+18963|Solebury|PA|US|40.38|-75.01|
+18966|Southampton|PA|US|40.19|-75.01|
+18968|Spinnerstown|PA|US|40.44|-75.44|
+18970|Trumbauersville|PA|US|40.41|-75.38|
+18972|Upper Black Eddy|PA|US|40.54|-75.13|
+18974|Warminster|PA|US|40.21|-75.09|
+18976|Warrington|PA|US|40.25|-75.14|
+18977|Washington Crossing|PA|US|40.28|-74.88|
+18980|Wycombe|PA|US|40.27|-75.02|
+18981|Zionhill|PA|US|40.48|-75.39|
+18991|Warminster|PA|US|40.33|-75.10|
+19007|Bristol|PA|US|40.12|-74.85|
+19020|Bensalem|PA|US|40.11|-74.94|
+19021|Croydon|PA|US|40.09|-74.90|
+19030|Fairless Hills|PA|US|40.17|-74.85|
+19047|Langhorne|PA|US|40.18|-74.91|
+19048|Langhorne|PA|US|40.17|-74.92|
+19049|Langhorne|PA|US|40.17|-74.92|
+19053|Feasterville Trevose|PA|US|40.15|-74.99|
+19054|Levittown|PA|US|40.17|-74.82|
+19055|Levittown|PA|US|40.15|-74.84|
+19056|Levittown|PA|US|40.15|-74.88|
+19057|Levittown|PA|US|40.14|-74.86|
+19058|Levittown|PA|US|40.16|-74.83|
+19067|Morrisville|PA|US|40.21|-74.83|
+16001|Butler|PA|US|40.89|-79.93|
+16002|Butler|PA|US|40.84|-79.86|
+16003|Butler|PA|US|40.86|-79.90|
+16016|Boyers|PA|US|41.11|-79.90|
+16017|Boyers|PA|US|40.92|-79.93|
+16018|Boyers|PA|US|40.92|-79.93|
+16020|Boyers|PA|US|41.11|-79.90|
+16021|Branchton|PA|US|41.07|-79.99|
+16022|Bruin|PA|US|41.06|-79.73|
+16023|Cabot|PA|US|40.79|-79.76|
+16024|Callery|PA|US|40.74|-80.04|
+16025|Chicora|PA|US|40.95|-79.75|
+16027|Connoquenessing|PA|US|40.82|-80.01|
+16029|East Butler|PA|US|40.88|-79.85|
+16030|Eau Claire|PA|US|41.13|-79.80|
+16033|Evans City|PA|US|40.78|-80.06|
+16034|Fenelton|PA|US|40.86|-79.74|
+16035|Forestville|PA|US|41.11|-80.01|
+16037|Harmony|PA|US|40.85|-80.14|
+16038|Harrisville|PA|US|41.16|-79.98|
+16039|Herman|PA|US|40.83|-79.81|
+16040|Hilliards|PA|US|41.10|-79.82|
+16041|Karns City|PA|US|41.00|-79.72|
+16045|Lyndora|PA|US|40.85|-79.92|
+16046|Mars|PA|US|40.70|-80.04|
+16048|North Washington|PA|US|41.05|-79.81|
+16050|Petrolia|PA|US|41.04|-79.77|
+16051|Portersville|PA|US|40.95|-80.14|
+16052|Prospect|PA|US|40.90|-80.07|
+16053|Renfrew|PA|US|40.81|-79.98|
+16055|Sarver|PA|US|40.71|-79.74|
+16056|Saxonburg|PA|US|40.74|-79.84|
+16057|Slippery Rock|PA|US|41.05|-80.05|
+16059|Valencia|PA|US|40.70|-79.92|
+16061|West Sunbury|PA|US|41.00|-79.88|
+16063|Zelienople|PA|US|40.76|-80.11|
+16066|Cranberry Township|PA|US|40.69|-80.11|
+15714|Northern Cambria|PA|US|40.67|-78.79|
+15722|Carrolltown|PA|US|40.59|-78.70|
+15737|Elmora|PA|US|40.61|-78.75|
+15738|Emeigh|PA|US|40.69|-78.79|
+15760|Marsteller|PA|US|40.65|-78.81|
+15762|Nicktown|PA|US|40.60|-78.81|
+15773|Saint Benedict|PA|US|40.63|-78.73|
+15775|Spangler|PA|US|40.64|-78.77|
+15901|Johnstown|PA|US|40.33|-78.91|
+15902|Johnstown|PA|US|40.31|-78.90|
+15904|Johnstown|PA|US|40.28|-78.87|
+15905|Johnstown|PA|US|40.31|-78.94|
+15906|Johnstown|PA|US|40.35|-78.94|
+15907|Johnstown|PA|US|40.33|-78.92|
+15909|Johnstown|PA|US|40.41|-78.87|
+15915|Johnstown|PA|US|40.33|-78.92|
+15921|Beaverdale|PA|US|40.32|-78.70|
+15922|Belsano|PA|US|40.52|-78.88|
+15925|Cassandra|PA|US|40.41|-78.64|
+15927|Colver|PA|US|40.54|-78.79|
+15930|Dunlo|PA|US|40.29|-78.72|
+15931|Ebensburg|PA|US|40.48|-78.73|
+15934|Elton|PA|US|40.28|-78.80|
+15938|Lilly|PA|US|40.42|-78.62|
+15940|Loretto|PA|US|40.51|-78.63|
+15942|Mineral Point|PA|US|40.38|-78.84|
+15943|Nanty Glo|PA|US|40.47|-78.84|
+15945|Parkhill|PA|US|40.36|-78.87|
+15946|Portage|PA|US|40.37|-78.63|
+15948|Revloc|PA|US|40.49|-78.76|
+15951|Saint Michael|PA|US|40.34|-78.77|
+15952|Salix|PA|US|40.30|-78.78|
+15955|Sidman|PA|US|40.33|-78.75|
+15956|South Fork|PA|US|40.36|-78.79|
+15958|Summerhill|PA|US|40.39|-78.76|
+15960|Twin Rocks|PA|US|40.50|-78.87|
+15961|Vintondale|PA|US|40.49|-78.94|
+15962|Wilmore|PA|US|40.39|-78.72|
+16613|Ashville|PA|US|40.55|-78.53|
+16619|Blandburg|PA|US|40.68|-78.41|
+16624|Chest Springs|PA|US|40.57|-78.60|
+16629|Coupon|PA|US|40.52|-78.53|
+16630|Cresson|PA|US|40.46|-78.59|
+16636|Dysart|PA|US|40.61|-78.53|
+16639|Fallentimber|PA|US|40.69|-78.50|
+16640|Flinton|PA|US|40.69|-78.55|
+16641|Gallitzin|PA|US|40.48|-78.55|
+16644|Glasgow|PA|US|40.72|-78.46|
+16646|Hastings|PA|US|40.67|-78.70|
+16668|Patton|PA|US|40.62|-78.64|
+16675|Saint Boniface|PA|US|40.67|-78.68|
+16699|Cresson|PA|US|40.48|-78.70|
+15832|Driftwood|PA|US|41.38|-78.16|
+15834|Emporium|PA|US|41.52|-78.25|
+15861|Sinnamahoning|PA|US|41.38|-78.07|
+18012|Aquashicola|PA|US|40.81|-75.59|
+18030|Bowmanstown|PA|US|40.80|-75.66|
+18071|Palmerton|PA|US|40.82|-75.60|
+18210|Albrightsville|PA|US|40.97|-75.58|
+18212|Ashfield|PA|US|40.78|-75.71|
+18216|Beaver Meadows|PA|US|40.93|-75.91|
+18229|Jim Thorpe|PA|US|40.87|-75.74|
+18230|Junedale|PA|US|40.92|-75.94|
+18232|Lansford|PA|US|40.83|-75.88|
+18235|Lehighton|PA|US|40.83|-75.70|
+18240|Nesquehoning|PA|US|40.86|-75.82|
+18244|Parryville|PA|US|40.82|-75.67|
+18250|Summit Hill|PA|US|40.83|-75.87|
+18254|Tresckow|PA|US|40.92|-75.97|
+18255|Weatherly|PA|US|40.94|-75.83|
+18624|Lake Harmony|PA|US|41.05|-75.63|
+16677|Sandy Ridge|PA|US|40.81|-78.24|
+16801|State College|PA|US|40.79|-77.85|
+16802|University Park|PA|US|40.80|-77.86|
+16803|State College|PA|US|40.81|-77.89|
+16804|State College|PA|US|40.79|-77.86|
+16805|State College|PA|US|40.79|-77.86|
+16820|Aaronsburg|PA|US|40.90|-77.46|
+16823|Bellefonte|PA|US|40.90|-77.77|
+16826|Blanchard|PA|US|41.06|-77.60|
+16827|Boalsburg|PA|US|40.78|-77.78|
+16828|Centre Hall|PA|US|40.83|-77.67|
+16829|Clarence|PA|US|41.06|-77.93|
+16832|Coburn|PA|US|40.84|-77.45|
+16835|Fleming|PA|US|40.90|-77.88|
+16841|Howard|PA|US|41.02|-77.67|
+16844|Julian|PA|US|40.89|-77.93|
+16851|Lemont|PA|US|40.81|-77.81|
+16852|Madisonburg|PA|US|40.93|-77.50|
+16853|Milesburg|PA|US|40.94|-77.78|
+16854|Millheim|PA|US|40.89|-77.47|
+16856|Mingoville|PA|US|40.93|-77.64|
+16859|Moshannon|PA|US|41.03|-78.01|
+16864|Orviston|PA|US|40.97|-77.76|
+16865|Pennsylvania Furnace|PA|US|40.71|-78.00|
+16866|Philipsburg|PA|US|40.89|-78.22|
+16868|Pine Grove Mills|PA|US|40.73|-77.89|
+16870|Port Matilda|PA|US|40.80|-78.08|
+16872|Rebersburg|PA|US|40.95|-77.41|
+16874|Snow Shoe|PA|US|41.04|-77.95|
+16875|Spring Mills|PA|US|40.86|-77.57|
+16882|Woodward|PA|US|40.91|-77.35|
+19301|Paoli|PA|US|40.04|-75.48|
+19310|Atglen|PA|US|39.95|-75.97|
+19311|Avondale|PA|US|39.82|-75.77|
+19312|Berwyn|PA|US|40.04|-75.45|
+19316|Brandamore|PA|US|40.05|-75.84|
+19318|Chatham|PA|US|39.85|-75.81|
+19320|Coatesville|PA|US|39.98|-75.83|
+19330|Cochranville|PA|US|39.88|-75.92|
+19333|Devon|PA|US|40.05|-75.42|
+19335|Downingtown|PA|US|40.02|-75.72|
+19341|Exton|PA|US|40.05|-75.64|
+19343|Glenmoore|PA|US|40.08|-75.77|
+19344|Honey Brook|PA|US|40.08|-75.88|
+19345|Immaculata|PA|US|39.85|-75.72|
+19346|Kelton|PA|US|39.81|-75.88|
+19347|Kemblesville|PA|US|39.75|-75.82|
+19348|Kennett Square|PA|US|39.85|-75.70|
+19350|Landenberg|PA|US|39.77|-75.78|
+19351|Lewisville|PA|US|39.72|-75.87|
+19352|Lincoln University|PA|US|39.78|-75.89|
+19353|Lionville|PA|US|40.01|-75.50|
+19354|Lyndell|PA|US|40.06|-75.74|
+19355|Malvern|PA|US|40.05|-75.53|
+19357|Mendenhall|PA|US|39.85|-75.64|
+19358|Modena|PA|US|39.96|-75.80|
+19360|New London|PA|US|39.73|-75.79|
+19362|Nottingham|PA|US|39.74|-76.04|
+19363|Oxford|PA|US|39.78|-75.98|
+19365|Parkesburg|PA|US|39.97|-75.93|
+19366|Pocopson|PA|US|39.90|-75.63|
+19367|Pomeroy|PA|US|39.96|-75.89|
+19369|Sadsburyville|PA|US|39.99|-75.89|
+19371|Suplee|PA|US|40.10|-75.88|
+19372|Thorndale|PA|US|40.00|-75.76|
+19374|Toughkenamon|PA|US|39.83|-75.76|
+19375|Unionville|PA|US|39.90|-75.73|
+19376|Wagontown|PA|US|39.98|-75.75|
+19380|West Chester|PA|US|39.98|-75.60|
+19381|West Chester|PA|US|39.96|-75.61|
+19382|West Chester|PA|US|39.94|-75.59|
+19383|West Chester|PA|US|39.96|-75.61|
+19390|West Grove|PA|US|39.83|-75.84|
+19395|Westtown|PA|US|39.93|-75.54|
+19397|Southeastern|PA|US|39.98|-75.75|
+19398|Southeastern|PA|US|39.98|-75.75|
+19399|Southeastern|PA|US|39.98|-75.75|
+19421|Birchrunville|PA|US|39.98|-75.75|
+19425|Chester Springs|PA|US|40.10|-75.64|
+19432|Devault|PA|US|40.08|-75.56|
+19442|Kimberton|PA|US|40.13|-75.57|
+19457|Parker Ford|PA|US|40.20|-75.58|
+19460|Phoenixville|PA|US|40.13|-75.53|
+19465|Pottstown|PA|US|40.19|-75.67|
+19470|Saint Peters|PA|US|40.19|-75.73|
+19475|Spring City|PA|US|40.18|-75.57|
+19480|Uwchland|PA|US|40.10|-75.69|
+19481|Valley Forge|PA|US|40.09|-75.45|
+19482|Valley Forge|PA|US|40.08|-75.46|
+19493|Valley Forge|PA|US|40.10|-75.47|
+19494|Valley Forge|PA|US|40.10|-75.47|
+19495|Valley Forge|PA|US|40.10|-75.47|
+19496|Valley Forge|PA|US|40.10|-75.47|
+19520|Elverson|PA|US|40.16|-75.79|
+16028|East Brady|PA|US|40.97|-79.63|
+16036|Foxburg|PA|US|41.14|-79.68|
+16054|Saint Petersburg|PA|US|41.16|-79.65|
+16058|Turkey City|PA|US|41.19|-79.61|
+16213|Callensburg|PA|US|41.13|-79.56|
+16214|Clarion|PA|US|41.21|-79.38|
+16220|Crown|PA|US|41.39|-79.27|
+16221|Curllsville|PA|US|41.20|-79.45|
+16224|Fairmount City|PA|US|41.04|-79.28|
+16225|Fisher|PA|US|41.27|-79.24|
+16230|Hawthorn|PA|US|41.02|-79.28|
+16232|Knox|PA|US|41.22|-79.52|
+16233|Leeper|PA|US|41.37|-79.30|
+16234|Limestone|PA|US|41.20|-79.45|
+16235|Lucinda|PA|US|41.31|-79.38|
+16240|Mayport|PA|US|40.99|-79.26|
+16242|New Bethlehem|PA|US|41.00|-79.35|
+16248|Rimersburg|PA|US|41.04|-79.50|
+16254|Shippenville|PA|US|41.25|-79.43|
+16255|Sligo|PA|US|41.11|-79.48|
+16257|Snydersburg|PA|US|41.33|-79.36|
+16258|Strattanville|PA|US|41.20|-79.31|
+16260|Vowinckel|PA|US|41.40|-79.23|
+16326|Fryburg|PA|US|41.37|-79.41|
+16331|Kossuth|PA|US|41.29|-79.57|
+16332|Lickingville|PA|US|41.38|-79.37|
+16334|Marble|PA|US|41.33|-79.45|
+16361|Tylersburg|PA|US|41.38|-79.32|
+16375|Lamartine|PA|US|41.22|-79.63|
+15721|Burnside|PA|US|40.81|-78.79|
+15753|La Jose|PA|US|40.79|-78.65|
+15757|Mahaffey|PA|US|40.89|-78.74|
+15801|Du Bois|PA|US|41.13|-78.75|
+15848|Luthersburg|PA|US|41.05|-78.74|
+15849|Penfield|PA|US|41.21|-78.58|
+15856|Rockton|PA|US|41.08|-78.66|
+15866|Troutville|PA|US|41.03|-78.79|
+16616|Beccaria|PA|US|40.77|-78.45|
+16620|Brisbin|PA|US|40.84|-78.35|
+16627|Coalport|PA|US|40.75|-78.54|
+16645|Glen Hope|PA|US|40.80|-78.50|
+16651|Houtzdale|PA|US|40.83|-78.36|
+16656|Irvona|PA|US|40.80|-78.56|
+16661|Madera|PA|US|40.83|-78.43|
+16663|Morann|PA|US|40.79|-78.37|
+16666|Osceola Mills|PA|US|40.87|-78.28|
+16671|Ramey|PA|US|40.80|-78.40|
+16680|Smithmill|PA|US|40.75|-78.40|
+16681|Smokerun|PA|US|40.99|-78.42|
+16692|Westover|PA|US|40.76|-78.74|
+16698|Houtzdale|PA|US|40.83|-78.35|
+16821|Allport|PA|US|40.97|-78.20|
+16825|Bigler|PA|US|40.98|-78.31|
+16830|Clearfield|PA|US|41.02|-78.44|
+16833|Curwensville|PA|US|40.97|-78.53|
+16834|Drifting|PA|US|41.02|-78.11|
+16836|Frenchville|PA|US|41.10|-78.23|
+16837|Glen Richey|PA|US|40.95|-78.47|
+16838|Grampian|PA|US|40.98|-78.59|
+16839|Grassflat|PA|US|41.00|-78.11|
+16840|Hawk Run|PA|US|40.92|-78.20|
+16843|Hyde|PA|US|41.00|-78.46|
+16845|Karthaus|PA|US|41.11|-78.09|
+16847|Kylertown|PA|US|40.99|-78.17|
+16849|Lanse|PA|US|40.96|-78.11|
+16850|Lecontes Mills|PA|US|41.08|-78.28|
+16855|Mineral Springs|PA|US|41.00|-78.36|
+16858|Morrisdale|PA|US|41.00|-78.24|
+16860|Munson|PA|US|40.95|-78.17|
+16861|New Millport|PA|US|40.87|-78.52|
+16863|Olanta|PA|US|40.91|-78.50|
+16871|Pottersdale|PA|US|41.19|-78.03|
+16873|Shawville|PA|US|41.07|-78.36|
+16876|Wallaceton|PA|US|40.96|-78.29|
+16878|West Decatur|PA|US|40.95|-78.31|
+16879|Winburne|PA|US|40.97|-78.15|
+16881|Woodland|PA|US|41.01|-78.32|
+16822|Beech Creek|PA|US|41.08|-77.59|
+16848|Lamar|PA|US|41.02|-77.53|
+17721|Avis|PA|US|41.19|-77.32|
+17726|Castanea|PA|US|41.12|-77.43|
+17745|Lock Haven|PA|US|41.14|-77.44|
+17747|Loganton|PA|US|41.03|-77.32|
+17748|Mc Elhattan|PA|US|41.14|-77.37|
+17750|Mackeyville|PA|US|41.05|-77.46|
+17751|Mill Hall|PA|US|41.09|-77.48|
+17760|North Bend|PA|US|41.41|-77.66|
+17764|Renovo|PA|US|41.33|-77.74|
+17778|Westport|PA|US|41.27|-77.93|
+17779|Woolrich|PA|US|41.19|-77.38|
+17814|Benton|PA|US|41.22|-76.34|
+17815|Bloomsburg|PA|US|41.01|-76.44|
+17820|Catawissa|PA|US|40.92|-76.44|
+17846|Millville|PA|US|41.13|-76.52|
+17858|Numidia|PA|US|40.88|-76.40|
+17859|Orangeville|PA|US|41.10|-76.38|
+17878|Stillwater|PA|US|41.15|-76.37|
+17888|Wilburton|PA|US|40.81|-76.39|
+17920|Aristes|PA|US|40.82|-76.35|
+18603|Berwick|PA|US|41.07|-76.24|
+18631|Mifflinville|PA|US|41.03|-76.31|
+16110|Adamsville|PA|US|41.51|-80.38|
+16111|Atlantic|PA|US|41.53|-80.29|
+16131|Hartstown|PA|US|41.55|-80.38|
+16314|Cochranton|PA|US|41.52|-80.06|
+16316|Conneaut Lake|PA|US|41.62|-80.31|
+16327|Guys Mills|PA|US|41.63|-79.97|
+16328|Hydetown|PA|US|41.65|-79.73|
+16335|Meadville|PA|US|41.63|-80.15|
+16354|Titusville|PA|US|41.64|-79.69|
+16360|Townville|PA|US|41.69|-79.88|
+16388|Meadville|PA|US|41.66|-80.16|
+16403|Cambridge Springs|PA|US|41.80|-80.06|
+16404|Centerville|PA|US|41.72|-79.79|
+16406|Conneautville|PA|US|41.75|-80.34|
+16422|Harmonsburg|PA|US|41.66|-80.32|
+16424|Linesville|PA|US|41.62|-80.45|
+16432|Riceville|PA|US|41.78|-79.80|
+16433|Saegertown|PA|US|41.73|-80.15|
+16434|Spartansburg|PA|US|41.79|-79.68|
+16435|Springboro|PA|US|41.81|-80.38|
+16440|Venango|PA|US|41.76|-80.10|
+17001|Camp Hill|PA|US|40.22|-76.92|
+17007|Boiling Springs|PA|US|40.14|-77.12|
+17011|Camp Hill|PA|US|40.24|-76.93|
+17012|Camp Hill|PA|US|40.24|-76.92|
+17013|Carlisle|PA|US|40.24|-77.20|
+17015|Carlisle|PA|US|40.18|-77.23|
+17025|Enola|PA|US|40.29|-76.94|
+17027|Grantham|PA|US|40.16|-77.00|
+17043|Lemoyne|PA|US|40.25|-76.90|
+17050|Mechanicsburg|PA|US|40.21|-77.03|
+17055|Mechanicsburg|PA|US|40.18|-77.00|
+17065|Mount Holly Springs|PA|US|40.11|-77.19|
+17070|New Cumberland|PA|US|40.22|-76.87|
+17072|New Kingstown|PA|US|40.23|-77.08|
+17081|Plainfield|PA|US|40.20|-77.28|
+17089|Camp Hill|PA|US|40.27|-76.94|
+17093|Summerdale|PA|US|40.31|-76.93|
+17240|Newburg|PA|US|40.13|-77.57|
+17241|Newville|PA|US|40.19|-77.41|
+17257|Shippensburg|PA|US|40.05|-77.52|
+17266|Walnut Bottom|PA|US|40.09|-77.41|
+17005|Berrysburg|PA|US|40.60|-76.81|
+17018|Dauphin|PA|US|40.38|-76.93|
+17023|Elizabethville|PA|US|40.55|-76.84|
+17028|Grantville|PA|US|40.36|-76.67|
+17030|Gratz|PA|US|40.61|-76.74|
+17032|Halifax|PA|US|40.48|-76.89|
+17033|Hershey|PA|US|40.26|-76.65|
+17034|Highspire|PA|US|40.21|-76.79|
+17036|Hummelstown|PA|US|40.28|-76.71|
+17048|Lykens|PA|US|40.59|-76.71|
+17057|Middletown|PA|US|40.20|-76.73|
+17061|Millersburg|PA|US|40.56|-76.93|
+17080|Pillow|PA|US|40.64|-76.80|
+17097|Wiconisco|PA|US|40.57|-76.69|
+17098|Williamstown|PA|US|40.58|-76.62|
+17101|Harrisburg|PA|US|40.26|-76.88|
+17102|Harrisburg|PA|US|40.27|-76.89|
+17103|Harrisburg|PA|US|40.27|-76.86|
+17104|Harrisburg|PA|US|40.26|-76.86|
+17105|Harrisburg|PA|US|40.28|-76.88|
+17106|Harrisburg|PA|US|40.29|-76.85|
+17107|Harrisburg|PA|US|40.30|-76.88|
+17108|Harrisburg|PA|US|40.31|-76.80|
+17109|Harrisburg|PA|US|40.29|-76.82|
+17110|Harrisburg|PA|US|40.30|-76.89|
+17111|Harrisburg|PA|US|40.27|-76.80|
+17112|Harrisburg|PA|US|40.34|-76.79|
+17113|Harrisburg|PA|US|40.24|-76.84|
+17120|Harrisburg|PA|US|40.27|-76.88|
+17121|Harrisburg|PA|US|40.29|-76.89|
+17122|Harrisburg|PA|US|40.25|-76.87|
+17123|Harrisburg|PA|US|40.27|-76.88|
+17124|Harrisburg|PA|US|40.27|-76.89|
+17125|Harrisburg|PA|US|40.27|-76.88|
+17126|Harrisburg|PA|US|40.26|-76.88|
+17127|Harrisburg|PA|US|40.26|-76.88|
+17128|Harrisburg|PA|US|40.27|-76.88|
+17129|Harrisburg|PA|US|40.26|-76.88|
+17130|Harrisburg|PA|US|40.27|-76.88|
+17140|Harrisburg|PA|US|40.31|-76.85|
+17177|Harrisburg|PA|US|40.30|-76.85|
+19003|Ardmore|PA|US|40.00|-75.30|
+19008|Broomall|PA|US|39.97|-75.36|
+19010|Bryn Mawr|PA|US|40.02|-75.33|
+19013|Chester|PA|US|39.85|-75.37|
+19014|Aston|PA|US|39.86|-75.43|
+19015|Brookhaven|PA|US|39.87|-75.39|
+19016|Chester|PA|US|39.93|-75.41|
+19017|Chester Heights|PA|US|39.89|-75.48|
+19018|Clifton Heights|PA|US|39.92|-75.29|
+19022|Crum Lynne|PA|US|39.87|-75.34|
+19023|Darby|PA|US|39.92|-75.27|
+19026|Drexel Hill|PA|US|39.95|-75.30|
+19028|Edgemont|PA|US|39.97|-75.45|
+19029|Essington|PA|US|39.86|-75.30|
+19032|Folcroft|PA|US|39.89|-75.28|
+19033|Folsom|PA|US|39.89|-75.33|
+19036|Glenolden|PA|US|39.90|-75.29|
+19037|Glen Riddle Lima|PA|US|39.93|-75.41|
+19039|Gradyville|PA|US|39.94|-75.47|
+19041|Haverford|PA|US|40.01|-75.31|
+19043|Holmes|PA|US|39.90|-75.31|
+19050|Lansdowne|PA|US|39.94|-75.26|
+19052|Lenni|PA|US|39.89|-75.45|
+19060|Garnet Valley|PA|US|39.85|-75.50|
+19061|Marcus Hook|PA|US|39.83|-75.44|
+19063|Media|PA|US|39.92|-75.40|
+19064|Springfield|PA|US|39.93|-75.33|
+19065|Media|PA|US|39.92|-75.39|
+19070|Morton|PA|US|39.91|-75.32|
+19073|Newtown Square|PA|US|39.99|-75.41|
+19074|Norwood|PA|US|39.89|-75.30|
+19076|Prospect Park|PA|US|39.89|-75.31|
+19078|Ridley Park|PA|US|39.88|-75.32|
+19079|Sharon Hill|PA|US|39.90|-75.27|
+19080|Wayne|PA|US|40.04|-75.39|
+19081|Swarthmore|PA|US|39.90|-75.35|
+19082|Upper Darby|PA|US|39.96|-75.27|
+19083|Havertown|PA|US|39.98|-75.31|
+19085|Villanova|PA|US|40.04|-75.35|
+19086|Wallingford|PA|US|39.89|-75.37|
+19087|Wayne|PA|US|40.06|-75.40|
+19088|Wayne|PA|US|39.93|-75.41|
+19089|Wayne|PA|US|40.04|-75.39|
+19091|Media|PA|US|39.93|-75.41|
+19094|Woodlyn|PA|US|39.88|-75.35|
+19098|Holmes|PA|US|39.90|-75.31|
+19113|Philadelphia|PA|US|39.87|-75.28|
+19317|Chadds Ford|PA|US|39.86|-75.59|
+19319|Cheyney|PA|US|39.92|-75.52|
+19331|Concordville|PA|US|39.88|-75.52|
+19339|Concordville|PA|US|39.93|-75.41|
+19340|Concordville|PA|US|39.89|-75.52|
+19342|Glen Mills|PA|US|39.90|-75.50|
+19373|Thornton|PA|US|39.90|-75.53|
+15821|Benezett|PA|US|41.33|-78.36|
+15822|Brandy Camp|PA|US|41.32|-78.69|
+15823|Brockport|PA|US|41.28|-78.71|
+15827|Byrnedale|PA|US|41.29|-78.51|
+15831|Dagus Mines|PA|US|41.35|-78.61|
+15841|Force|PA|US|41.26|-78.53|
+15845|Johnsonburg|PA|US|41.49|-78.68|
+15846|Kersey|PA|US|41.36|-78.60|
+15853|Ridgway|PA|US|41.36|-78.73|
+15857|Saint Marys|PA|US|41.43|-78.55|
+15868|Weedville|PA|US|41.27|-78.50|
+15870|Wilcox|PA|US|41.57|-78.68|
+16728|De Young|PA|US|41.42|-78.67|
+16734|James City|PA|US|41.62|-78.84|
+16401|Albion|PA|US|41.89|-80.31|
+16407|Corry|PA|US|41.92|-79.66|
+16410|Cranesville|PA|US|41.92|-80.31|
+16411|East Springfield|PA|US|41.98|-80.43|
+16412|Edinboro|PA|US|41.88|-80.14|
+16413|Elgin|PA|US|41.90|-79.74|
+16415|Fairview|PA|US|42.04|-80.24|
+16417|Girard|PA|US|41.99|-80.32|
+16421|Harborcreek|PA|US|42.18|-79.94|
+16423|Lake City|PA|US|42.02|-80.34|
+16426|Mc Kean|PA|US|42.00|-80.15|
+16427|Mill Village|PA|US|41.88|-79.97|
+16428|North East|PA|US|42.20|-79.83|
+16430|North Springfield|PA|US|42.00|-80.43|
+16438|Union City|PA|US|41.89|-79.85|
+16441|Waterford|PA|US|41.96|-80.00|
+16442|Wattsburg|PA|US|42.04|-79.84|
+16443|West Springfield|PA|US|41.95|-80.47|
+16444|Edinboro|PA|US|41.87|-80.12|
+16475|Albion|PA|US|41.89|-80.37|
+16501|Erie|PA|US|42.13|-80.09|
+16502|Erie|PA|US|42.11|-80.10|
+16503|Erie|PA|US|42.13|-80.06|
+16504|Erie|PA|US|42.11|-80.05|
+16505|Erie|PA|US|42.11|-80.15|
+16506|Erie|PA|US|42.07|-80.15|
+16507|Erie|PA|US|42.13|-80.09|
+16508|Erie|PA|US|42.10|-80.09|
+16509|Erie|PA|US|42.08|-80.07|
+16510|Erie|PA|US|42.11|-79.95|
+16511|Erie|PA|US|42.16|-80.02|
+16512|Erie|PA|US|42.13|-80.09|
+16514|Erie|PA|US|42.18|-80.06|
+16515|Erie|PA|US|42.18|-80.06|
+16522|Erie|PA|US|42.13|-80.09|
+16530|Erie|PA|US|42.13|-80.09|
+16531|Erie|PA|US|42.18|-80.06|
+16534|Erie|PA|US|42.13|-80.09|
+16538|Erie|PA|US|42.13|-80.09|
+16541|Erie|PA|US|42.13|-80.09|
+16544|Erie|PA|US|42.18|-80.06|
+16546|Erie|PA|US|42.18|-80.06|
+16550|Erie|PA|US|42.13|-80.09|
+16553|Erie|PA|US|42.13|-80.09|
+16563|Erie|PA|US|42.12|-79.99|
+16565|Erie|PA|US|42.18|-80.06|
+15012|Belle Vernon|PA|US|40.16|-79.81|
+15401|Uniontown|PA|US|39.89|-79.73|
+15410|Adah|PA|US|39.90|-79.92|
+15413|Allison|PA|US|39.99|-79.86|
+15415|Brier Hill|PA|US|39.98|-79.85|
+15416|Brownfield|PA|US|39.86|-79.71|
+15417|Brownsville|PA|US|40.02|-79.88|
+15420|Cardale|PA|US|39.96|-79.87|
+15421|Chalk Hill|PA|US|39.85|-79.60|
+15422|Chestnut Ridge|PA|US|39.98|-79.81|
+15425|Connellsville|PA|US|40.03|-79.56|
+15428|Dawson|PA|US|40.06|-79.66|
+15430|Dickerson Run|PA|US|40.04|-79.66|
+15431|Dunbar|PA|US|39.97|-79.64|
+15433|East Millsboro|PA|US|39.98|-79.97|
+15435|Fairbank|PA|US|39.94|-79.85|
+15436|Fairchance|PA|US|39.82|-79.76|
+15437|Farmington|PA|US|39.81|-79.58|
+15438|Fayette City|PA|US|40.10|-79.84|
+15439|Gans|PA|US|39.74|-79.82|
+15440|Gibbon Glade|PA|US|39.74|-79.57|
+15442|Grindstone|PA|US|40.01|-79.84|
+15443|Hibbs|PA|US|39.93|-79.88|
+15444|Hiller|PA|US|40.01|-79.91|
+15445|Hopwood|PA|US|39.87|-79.66|
+15446|Indian Head|PA|US|40.02|-79.39|
+15447|Isabella|PA|US|39.95|-79.94|
+15449|Keisterville|PA|US|39.96|-79.79|
+15450|La Belle|PA|US|40.00|-79.98|
+15451|Lake Lynn|PA|US|39.75|-79.86|
+15454|Leckrone|PA|US|39.86|-79.87|
+15455|Leisenring|PA|US|40.00|-79.64|
+15456|Lemont Furnace|PA|US|39.93|-79.65|
+15458|Mc Clellandtown|PA|US|39.89|-79.87|
+15459|Markleysburg|PA|US|39.76|-79.46|
+15460|Martin|PA|US|39.81|-79.91|
+15461|Masontown|PA|US|39.84|-79.90|
+15462|Melcroft|PA|US|40.05|-79.39|
+15463|Merrittstown|PA|US|39.88|-79.83|
+15464|Mill Run|PA|US|39.97|-79.46|
+15465|Mount Braddock|PA|US|39.93|-79.65|
+15466|Newell|PA|US|40.08|-79.89|
+15467|New Geneva|PA|US|39.79|-79.91|
+15468|New Salem|PA|US|39.92|-79.84|
+15469|Normalville|PA|US|40.04|-79.42|
+15470|Ohiopyle|PA|US|39.85|-79.52|
+15472|Oliver|PA|US|39.92|-79.72|
+15473|Perryopolis|PA|US|40.06|-79.78|
+15474|Point Marion|PA|US|39.74|-79.90|
+15475|Republic|PA|US|39.96|-79.88|
+15476|Ronco|PA|US|39.87|-79.92|
+15478|Smithfield|PA|US|39.79|-79.81|
+15480|Smock|PA|US|40.00|-79.77|
+15482|Star Junction|PA|US|40.07|-79.77|
+15484|Uledi|PA|US|39.89|-79.79|
+15486|Vanderbilt|PA|US|40.02|-79.70|
+15488|Waltersburg|PA|US|39.98|-79.77|
+15489|West Leisenring|PA|US|39.96|-79.70|
+15490|White|PA|US|40.07|-79.43|
+15492|Wickhaven|PA|US|40.12|-79.76|
+15631|Everson|PA|US|40.09|-79.59|
+15828|Clarington|PA|US|41.32|-79.15|
+16217|Cooksburg|PA|US|41.34|-79.20|
+16239|Marienville|PA|US|41.46|-79.13|
+16321|East Hickory|PA|US|41.58|-79.40|
+16322|Endeavor|PA|US|41.59|-79.39|
+16353|Tionesta|PA|US|41.51|-79.37|
+16370|West Hickory|PA|US|41.57|-79.41|
+17201|Chambersburg|PA|US|39.93|-77.66|
+17202|Chambersburg|PA|US|39.91|-77.64|
+17210|Amberson|PA|US|40.17|-77.68|
+17214|Blue Ridge Summit|PA|US|39.74|-77.47|
+17217|Concord|PA|US|40.23|-77.72|
+17219|Doylesburg|PA|US|40.22|-77.68|
+17220|Dry Run|PA|US|40.18|-77.74|
+17221|Fannettsburg|PA|US|40.07|-77.82|
+17222|Fayetteville|PA|US|39.91|-77.53|
+17224|Fort Loudon|PA|US|39.95|-77.90|
+17225|Greencastle|PA|US|39.78|-77.75|
+17231|Lemasters|PA|US|39.86|-77.86|
+17232|Lurgan|PA|US|40.11|-77.64|
+17235|Marion|PA|US|39.86|-77.70|
+17236|Mercersburg|PA|US|39.82|-77.91|
+17237|Mont Alto|PA|US|39.84|-77.55|
+17244|Orrstown|PA|US|40.07|-77.64|
+17246|Pleasant Hall|PA|US|40.05|-77.65|
+17247|Quincy|PA|US|39.80|-77.58|
+17250|Rouzerville|PA|US|39.74|-77.52|
+17251|Roxbury|PA|US|40.11|-77.66|
+17252|Saint Thomas|PA|US|39.92|-77.79|
+17254|Scotland|PA|US|39.97|-77.58|
+17256|Shady Grove|PA|US|39.78|-77.67|
+17261|South Mountain|PA|US|39.85|-77.49|
+17262|Spring Run|PA|US|40.17|-77.71|
+17263|State Line|PA|US|39.72|-77.72|
+17265|Upperstrasburg|PA|US|40.06|-77.74|
+17268|Waynesboro|PA|US|39.76|-77.57|
+17271|Willow Hill|PA|US|40.11|-77.80|
+17272|Zullinger|PA|US|39.77|-77.63|
+15536|Crystal Spring|PA|US|39.92|-78.23|
+16689|Waterfall|PA|US|40.13|-78.06|
+16691|Wells Tannery|PA|US|40.10|-78.14|
+17212|Big Cove Tannery|PA|US|39.81|-78.06|
+17215|Burnt Cabins|PA|US|40.08|-77.90|
+17223|Fort Littleton|PA|US|40.08|-77.95|
+17228|Harrisonville|PA|US|39.98|-78.08|
+17229|Hustontown|PA|US|40.04|-78.01|
+17233|Mc Connellsburg|PA|US|39.94|-77.99|
+17238|Needmore|PA|US|39.87|-78.14|
+17267|Warfordsburg|PA|US|39.77|-78.20|
+15310|Aleppo|PA|US|39.82|-80.46|
+15315|Bobtown|PA|US|39.76|-79.98|
+15316|Brave|PA|US|39.72|-80.25|
+15320|Carmichaels|PA|US|39.88|-79.97|
+15322|Clarksville|PA|US|39.97|-80.05|
+15325|Crucible|PA|US|39.95|-79.97|
+15327|Dilliner|PA|US|39.76|-79.98|
+15334|Garards Fort|PA|US|39.81|-79.97|
+15337|Graysville|PA|US|39.91|-80.40|
+15338|Greensboro|PA|US|39.80|-79.94|
+15341|Holbrook|PA|US|39.85|-80.34|
+15344|Jefferson|PA|US|39.93|-80.05|
+15346|Mather|PA|US|39.94|-80.08|
+15349|Mount Morris|PA|US|39.77|-80.02|
+15351|Nemacolin|PA|US|39.88|-79.93|
+15352|New Freeport|PA|US|39.75|-80.45|
+15353|Nineveh|PA|US|39.96|-80.31|
+15357|Rices Landing|PA|US|39.94|-79.99|
+15359|Rogersville|PA|US|39.88|-80.28|
+15362|Spraggs|PA|US|39.74|-80.21|
+15364|Sycamore|PA|US|39.94|-80.29|
+15370|Waynesburg|PA|US|39.89|-80.18|
+15380|Wind Ridge|PA|US|39.90|-80.46|
+16611|Alexandria|PA|US|40.55|-78.10|
+16621|Broad Top|PA|US|40.20|-78.14|
+16622|Calvin|PA|US|40.34|-78.03|
+16623|Cassville|PA|US|40.29|-78.03|
+16634|Dudley|PA|US|40.21|-78.18|
+16638|Entriken|PA|US|40.33|-78.20|
+16647|Hesston|PA|US|40.41|-78.13|
+16652|Huntingdon|PA|US|40.50|-78.00|
+16654|Huntingdon|PA|US|40.48|-78.01|
+16657|James Creek|PA|US|40.36|-78.19|
+16660|Mc Connellstown|PA|US|40.40|-77.97|
+16669|Petersburg|PA|US|40.60|-78.00|
+16674|Robertsdale|PA|US|40.18|-78.11|
+16683|Spruce Creek|PA|US|40.62|-78.14|
+16685|Todd|PA|US|40.27|-78.08|
+16877|Warriors Mark|PA|US|40.74|-78.08|
+17052|Mapleton Depot|PA|US|40.39|-77.96|
+17060|Mill Creek|PA|US|40.47|-77.90|
+17066|Mount Union|PA|US|40.39|-77.86|
+17213|Blairs Mills|PA|US|40.25|-77.77|
+17239|Neelyton|PA|US|40.14|-77.86|
+17243|Orbisonia|PA|US|40.24|-77.91|
+17249|Rockhill Furnace|PA|US|40.24|-77.90|
+17253|Saltillo|PA|US|40.21|-78.01|
+17255|Shade Gap|PA|US|40.17|-77.87|
+17260|Shirleysburg|PA|US|40.30|-77.87|
+17264|Three Springs|PA|US|40.18|-77.99|
+15681|Saltsburg|PA|US|40.54|-79.40|
+15701|Indiana|PA|US|40.62|-79.16|
+15705|Indiana|PA|US|40.62|-79.15|
+15710|Alverda|PA|US|40.63|-78.86|
+15712|Arcadia|PA|US|40.78|-78.85|
+15713|Aultman|PA|US|40.57|-79.26|
+15716|Black Lick|PA|US|40.47|-79.19|
+15717|Blairsville|PA|US|40.44|-79.25|
+15720|Brush Valley|PA|US|40.53|-79.08|
+15723|Chambersville|PA|US|40.71|-79.16|
+15724|Cherry Tree|PA|US|40.76|-78.85|
+15725|Clarksburg|PA|US|40.50|-79.37|
+15727|Clune|PA|US|40.55|-79.32|
+15728|Clymer|PA|US|40.67|-79.01|
+15729|Commodore|PA|US|40.70|-78.91|
+15731|Coral|PA|US|40.50|-79.17|
+15732|Creekside|PA|US|40.72|-79.20|
+15734|Dixonville|PA|US|40.72|-79.01|
+15739|Ernest|PA|US|40.68|-79.17|
+15741|Gipsy|PA|US|40.81|-78.88|
+15742|Glen Campbell|PA|US|40.85|-78.86|
+15745|Heilwood|PA|US|40.62|-78.92|
+15746|Hillsdale|PA|US|40.75|-78.89|
+15747|Home|PA|US|40.78|-79.16|
+15748|Homer City|PA|US|40.52|-79.08|
+15750|Josephine|PA|US|40.48|-79.19|
+15752|Kent|PA|US|40.54|-79.28|
+15754|Lucernemines|PA|US|40.56|-79.15|
+15756|Mc Intyre|PA|US|40.57|-79.30|
+15758|Marchand|PA|US|40.86|-79.02|
+15759|Marion Center|PA|US|40.78|-79.03|
+15761|Mentcle|PA|US|40.64|-78.88|
+15763|Northpoint|PA|US|40.90|-79.13|
+15765|Penn Run|PA|US|40.62|-78.99|
+15771|Rochester Mills|PA|US|40.83|-78.99|
+15772|Rossiter|PA|US|40.88|-78.94|
+15777|Starford|PA|US|40.70|-78.96|
+15783|West Lebanon|PA|US|40.60|-79.35|
+15920|Armagh|PA|US|40.46|-79.01|
+15929|Dilltown|PA|US|40.47|-79.00|
+15949|Robinson|PA|US|40.40|-79.14|
+15957|Strongstown|PA|US|40.57|-78.90|
+16211|Beyer|PA|US|40.79|-79.20|
+16246|Plumville|PA|US|40.79|-79.18|
+16256|Smicksburg|PA|US|40.84|-79.16|
+15711|Anita|PA|US|41.00|-78.97|
+15715|Big Run|PA|US|40.97|-78.88|
+15730|Coolspring|PA|US|41.04|-79.08|
+15733|De Lancey|PA|US|41.14|-78.96|
+15744|Hamilton|PA|US|40.92|-79.08|
+15764|Oliveburg|PA|US|40.99|-79.03|
+15767|Punxsutawney|PA|US|40.95|-78.97|
+15770|Ringgold|PA|US|41.00|-79.18|
+15776|Sprankle Mills|PA|US|41.01|-79.11|
+15778|Timblin|PA|US|40.97|-79.20|
+15780|Valier|PA|US|40.92|-79.04|
+15781|Walston|PA|US|40.97|-78.99|
+15784|Worthville|PA|US|41.02|-79.14|
+15824|Brockway|PA|US|41.24|-78.81|
+15825|Brookville|PA|US|41.16|-79.08|
+15829|Corsica|PA|US|41.18|-79.20|
+15840|Falls Creek|PA|US|41.15|-78.81|
+15847|Knox Dale|PA|US|41.09|-79.03|
+15851|Reynoldsville|PA|US|41.10|-78.89|
+15860|Sigel|PA|US|41.31|-79.05|
+15863|Stump Creek|PA|US|41.01|-78.84|
+15864|Summerville|PA|US|41.11|-79.17|
+15865|Sykesville|PA|US|41.05|-78.82|
+17014|Cocolamus|PA|US|40.65|-77.21|
+17021|East Waterford|PA|US|40.35|-77.65|
+17035|Honey Grove|PA|US|40.43|-77.58|
+17049|Mc Alisterville|PA|US|40.65|-77.26|
+17056|Mexico|PA|US|40.54|-77.35|
+17058|Mifflin|PA|US|40.57|-77.40|
+17059|Mifflintown|PA|US|40.57|-77.38|
+17076|Oakland Mills|PA|US|40.61|-77.32|
+17082|Port Royal|PA|US|40.51|-77.43|
+17086|Richfield|PA|US|40.69|-77.12|
+17094|Thompsontown|PA|US|40.59|-77.21|
+18403|Archbald|PA|US|41.49|-75.53|
+18407|Carbondale|PA|US|41.58|-75.51|
+18410|Chinchilla|PA|US|41.49|-75.69|
+18411|Clarks Summit|PA|US|41.49|-75.71|
+18414|Dalton|PA|US|41.54|-75.70|
+18416|Elmhurst|PA|US|41.38|-75.55|
+18420|Fleetville|PA|US|41.60|-75.71|
+18433|Jermyn|PA|US|41.57|-75.59|
+18434|Jessup|PA|US|41.47|-75.57|
+18440|La Plume|PA|US|41.55|-75.77|
+18444|Moscow|PA|US|41.34|-75.53|
+18447|Olyphant|PA|US|41.47|-75.60|
+18448|Olyphant|PA|US|41.46|-75.60|
+18452|Peckville|PA|US|41.48|-75.59|
+18471|Waverly|PA|US|41.52|-75.69|
+18501|Scranton|PA|US|41.40|-75.64|
+18502|Scranton|PA|US|41.41|-75.66|
+18503|Scranton|PA|US|41.41|-75.66|
+18504|Scranton|PA|US|41.41|-75.69|
+18505|Scranton|PA|US|41.39|-75.67|
+18507|Moosic|PA|US|41.36|-75.68|
+18508|Scranton|PA|US|41.44|-75.66|
+18509|Scranton|PA|US|41.43|-75.65|
+18510|Scranton|PA|US|41.41|-75.65|
+18512|Scranton|PA|US|41.44|-75.61|
+18515|Scranton|PA|US|41.40|-75.71|
+18517|Taylor|PA|US|41.39|-75.72|
+18518|Old Forge|PA|US|41.37|-75.74|
+18519|Scranton|PA|US|41.41|-75.66|
+18540|Scranton|PA|US|41.40|-75.64|
+18577|Scranton|PA|US|41.40|-75.64|
+18653|Ransom|PA|US|41.39|-75.82|
+17022|Elizabethtown|PA|US|40.16|-76.60|
+17501|Akron|PA|US|40.16|-76.20|
+17502|Bainbridge|PA|US|40.11|-76.67|
+17503|Bart|PA|US|40.02|-76.30|
+17504|Bausman|PA|US|40.02|-76.33|
+17505|Bird In Hand|PA|US|40.06|-76.18|
+17506|Blue Ball|PA|US|40.12|-76.05|
+17507|Bowmansville|PA|US|40.20|-76.02|
+17508|Brownstown|PA|US|40.12|-76.22|
+17509|Christiana|PA|US|39.90|-76.04|
+17512|Columbia|PA|US|40.04|-76.49|
+17516|Conestoga|PA|US|39.94|-76.36|
+17517|Denver|PA|US|40.23|-76.12|
+17518|Drumore|PA|US|39.82|-76.25|
+17519|East Earl|PA|US|40.14|-76.03|
+17520|East Petersburg|PA|US|40.10|-76.35|
+17521|Elm|PA|US|40.20|-76.35|
+17522|Ephrata|PA|US|40.18|-76.18|
+17527|Gap|PA|US|40.00|-76.00|
+17528|Goodville|PA|US|40.13|-76.00|
+17529|Gordonville|PA|US|40.04|-76.11|
+17532|Holtwood|PA|US|39.86|-76.30|
+17533|Hopeland|PA|US|40.23|-76.26|
+17534|Intercourse|PA|US|40.04|-76.11|
+17535|Kinzers|PA|US|40.01|-76.05|
+17536|Kirkwood|PA|US|39.83|-76.09|
+17537|Lampeter|PA|US|39.99|-76.24|
+17538|Landisville|PA|US|40.09|-76.42|
+17540|Leola|PA|US|40.10|-76.19|
+17543|Lititz|PA|US|40.18|-76.30|
+17545|Manheim|PA|US|40.17|-76.42|
+17547|Marietta|PA|US|40.07|-76.56|
+17549|Martindale|PA|US|40.15|-76.09|
+17550|Maytown|PA|US|40.08|-76.58|
+17551|Millersville|PA|US|40.00|-76.36|
+17552|Mount Joy|PA|US|40.11|-76.51|
+17554|Mountville|PA|US|40.04|-76.43|
+17555|Narvon|PA|US|40.13|-75.98|
+17557|New Holland|PA|US|40.10|-76.08|
+17560|New Providence|PA|US|39.91|-76.22|
+17562|Paradise|PA|US|39.99|-76.11|
+17563|Peach Bottom|PA|US|39.77|-76.18|
+17564|Penryn|PA|US|40.02|-76.30|
+17565|Pequea|PA|US|39.91|-76.32|
+17566|Quarryville|PA|US|39.89|-76.15|
+17567|Reamstown|PA|US|40.21|-76.12|
+17568|Refton|PA|US|39.95|-76.23|
+17569|Reinholds|PA|US|40.27|-76.10|
+17570|Rheems|PA|US|40.13|-76.57|
+17572|Ronks|PA|US|40.02|-76.17|
+17573|Ronks|PA|US|40.03|-76.17|
+17575|Silver Spring|PA|US|40.06|-76.43|
+17576|Smoketown|PA|US|40.04|-76.20|
+17578|Stevens|PA|US|40.22|-76.16|
+17579|Strasburg|PA|US|39.97|-76.18|
+17580|Talmage|PA|US|40.12|-76.21|
+17581|Terre Hill|PA|US|40.16|-76.05|
+17582|Washington Boro|PA|US|39.99|-76.44|
+17583|West Willow|PA|US|39.97|-76.29|
+17584|Willow Street|PA|US|39.97|-76.28|
+17585|Witmer|PA|US|40.05|-76.21|
+17601|Lancaster|PA|US|40.08|-76.31|
+17602|Lancaster|PA|US|40.03|-76.28|
+17603|Lancaster|PA|US|40.01|-76.37|
+17604|Lancaster|PA|US|40.07|-76.34|
+17605|Lancaster|PA|US|40.02|-76.30|
+17606|Lancaster|PA|US|40.11|-76.31|
+17607|Lancaster|PA|US|40.02|-76.30|
+17608|Lancaster|PA|US|40.02|-76.30|
+17611|Lancaster|PA|US|40.04|-76.31|
+17622|Lancaster|PA|US|40.04|-76.30|
+17699|Lancaster|PA|US|40.02|-76.30|
+19501|Adamstown|PA|US|40.24|-76.06|
+16101|New Castle|PA|US|40.99|-80.33|
+16102|New Castle|PA|US|40.97|-80.39|
+16103|New Castle|PA|US|40.99|-80.31|
+16105|New Castle|PA|US|41.02|-80.35|
+16107|New Castle|PA|US|40.99|-80.31|
+16108|New Castle|PA|US|40.99|-80.31|
+16112|Bessemer|PA|US|40.98|-80.49|
+16116|Edinburg|PA|US|41.03|-80.46|
+16117|Ellwood City|PA|US|40.87|-80.26|
+16120|Enon Valley|PA|US|40.87|-80.46|
+16132|Hillsville|PA|US|41.01|-80.50|
+16140|New Bedford|PA|US|41.10|-80.50|
+16142|New Wilmington|PA|US|41.14|-80.32|
+16143|Pulaski|PA|US|41.09|-80.47|
+16155|Villa Maria|PA|US|41.07|-80.51|
+16156|Volant|PA|US|41.09|-80.24|
+16157|Wampum|PA|US|40.88|-80.34|
+16160|West Pittsburg|PA|US|40.93|-80.36|
+16172|New Wilmington|PA|US|41.12|-80.33|
+17003|Annville|PA|US|40.35|-76.54|
+17010|Campbelltown|PA|US|40.28|-76.59|
+17016|Cornwall|PA|US|40.28|-76.41|
+17026|Fredericksburg|PA|US|40.45|-76.43|
+17038|Jonestown|PA|US|40.44|-76.50|
+17039|Kleinfeltersville|PA|US|40.30|-76.26|
+17041|Lawn|PA|US|40.22|-76.54|
+17042|Lebanon|PA|US|40.33|-76.40|
+17046|Lebanon|PA|US|40.38|-76.44|
+17064|Mount Gretna|PA|US|40.25|-76.47|
+17067|Myerstown|PA|US|40.38|-76.31|
+17073|Newmanstown|PA|US|40.35|-76.21|
+17077|Ono|PA|US|40.40|-76.53|
+17078|Palmyra|PA|US|40.30|-76.59|
+17083|Quentin|PA|US|40.28|-76.44|
+17085|Rexmont|PA|US|40.28|-76.39|
+17087|Richland|PA|US|40.38|-76.27|
+17088|Schaefferstown|PA|US|40.30|-76.29|
+18011|Alburtis|PA|US|40.51|-75.60|
+18025|Bethlehem|PA|US|40.63|-75.37|
+18031|Breinigsville|PA|US|40.55|-75.66|
+18032|Catasauqua|PA|US|40.66|-75.47|
+18034|Center Valley|PA|US|40.54|-75.42|
+18036|Coopersburg|PA|US|40.51|-75.39|
+18037|Coplay|PA|US|40.67|-75.50|
+18046|East Texas|PA|US|40.55|-75.56|
+18049|Emmaus|PA|US|40.53|-75.50|
+18051|Fogelsville|PA|US|40.59|-75.66|
+18052|Whitehall|PA|US|40.66|-75.50|
+18053|Germansville|PA|US|40.71|-75.71|
+18059|Laurys Station|PA|US|40.72|-75.53|
+18060|Limeport|PA|US|40.51|-75.45|
+18062|Macungie|PA|US|40.53|-75.57|
+18065|Neffs|PA|US|40.70|-75.61|
+18066|New Tripoli|PA|US|40.65|-75.74|
+18068|Old Zionsville|PA|US|40.49|-75.52|
+18069|Orefield|PA|US|40.62|-75.60|
+18078|Schnecksville|PA|US|40.68|-75.62|
+18079|Slatedale|PA|US|40.75|-75.66|
+18080|Slatington|PA|US|40.73|-75.62|
+18087|Trexlertown|PA|US|40.55|-75.60|
+18092|Zionsville|PA|US|40.47|-75.53|
+18098|Emmaus|PA|US|40.54|-75.50|
+18099|Emmaus|PA|US|40.54|-75.50|
+18101|Allentown|PA|US|40.60|-75.47|
+18102|Allentown|PA|US|40.61|-75.48|
+18103|Allentown|PA|US|40.59|-75.46|
+18104|Allentown|PA|US|40.60|-75.52|
+18105|Allentown|PA|US|40.61|-75.49|
+18106|Allentown|PA|US|40.58|-75.59|
+18109|Allentown|PA|US|40.64|-75.44|
+18195|Allentown|PA|US|40.58|-75.62|
+18201|Hazleton|PA|US|40.95|-75.96|
+18202|Hazleton|PA|US|40.95|-76.05|
+18219|Conyngham|PA|US|40.99|-76.06|
+18221|Drifton|PA|US|41.00|-75.91|
+18222|Drums|PA|US|41.03|-75.98|
+18223|Ebervale|PA|US|40.99|-75.94|
+18224|Freeland|PA|US|41.02|-75.89|
+18225|Harleigh|PA|US|40.98|-75.97|
+18234|Lattimer Mines|PA|US|40.99|-75.96|
+18239|Milnesville|PA|US|41.00|-75.98|
+18246|Rock Glen|PA|US|40.97|-76.18|
+18247|Saint Johns|PA|US|41.03|-76.01|
+18249|Sugarloaf|PA|US|41.00|-76.07|
+18251|Sybertsville|PA|US|41.00|-76.08|
+18256|Weston|PA|US|40.94|-76.15|
+18601|Beach Haven|PA|US|41.07|-76.18|
+18602|Bear Creek|PA|US|41.19|-75.72|
+18611|Cambra|PA|US|41.20|-76.31|
+18612|Dallas|PA|US|41.35|-75.98|
+18617|Glen Lyon|PA|US|41.17|-76.07|
+18618|Harveys Lake|PA|US|41.36|-76.05|
+18621|Hunlock Creek|PA|US|41.25|-76.09|
+18622|Huntington Mills|PA|US|41.19|-76.23|
+18627|Lehman|PA|US|41.32|-76.02|
+18634|Nanticoke|PA|US|41.20|-76.00|
+18635|Nescopeck|PA|US|41.05|-76.20|
+18640|Pittston|PA|US|41.32|-75.79|
+18641|Pittston|PA|US|41.34|-75.73|
+18642|Duryea|PA|US|41.35|-75.76|
+18643|Pittston|PA|US|41.37|-75.84|
+18644|Wyoming|PA|US|41.32|-75.85|
+18651|Plymouth|PA|US|41.25|-75.95|
+18654|Shawanese|PA|US|41.35|-76.03|
+18655|Shickshinny|PA|US|41.15|-76.11|
+18656|Sweet Valley|PA|US|41.31|-76.13|
+18660|Wapwallopen|PA|US|41.07|-76.09|
+18661|White Haven|PA|US|41.08|-75.77|
+18690|Dallas|PA|US|41.34|-75.96|
+18701|Wilkes Barre|PA|US|41.24|-75.89|
+18702|Wilkes Barre|PA|US|41.22|-75.77|
+18703|Wilkes Barre|PA|US|41.24|-75.89|
+18704|Kingston|PA|US|41.27|-75.89|
+18705|Wilkes Barre|PA|US|41.27|-75.85|
+18706|Wilkes Barre|PA|US|41.20|-75.91|
+18707|Mountain Top|PA|US|41.13|-75.94|
+18708|Shavertown|PA|US|41.30|-75.97|
+18709|Luzerne|PA|US|41.28|-75.89|
+18710|Wilkes Barre|PA|US|41.27|-75.88|
+18711|Wilkes Barre|PA|US|41.27|-75.88|
+18762|Wilkes Barre|PA|US|41.27|-75.88|
+18764|Wilkes Barre|PA|US|41.27|-75.88|
+18765|Wilkes Barre|PA|US|41.27|-75.88|
+18766|Wilkes Barre|PA|US|41.24|-75.89|
+18767|Wilkes Barre|PA|US|41.27|-75.88|
+18769|Wilkes Barre|PA|US|41.27|-75.88|
+18773|Wilkes Barre|PA|US|41.27|-75.88|
+17701|Williamsport|PA|US|41.24|-77.00|
+17702|Williamsport|PA|US|41.19|-77.05|
+17703|Williamsport|PA|US|41.24|-77.00|
+17705|Williamsport|PA|US|41.33|-77.02|
+17720|Antes Fort|PA|US|41.19|-77.22|
+17723|Jersey Shore|PA|US|41.43|-77.46|
+17727|Cedar Run|PA|US|41.53|-77.49|
+17728|Cogan Station|PA|US|41.32|-77.07|
+17737|Hughesville|PA|US|41.26|-76.71|
+17739|Jersey Mills|PA|US|41.36|-77.41|
+17740|Jersey Shore|PA|US|41.25|-77.27|
+17742|Lairdsville|PA|US|41.24|-76.61|
+17744|Linden|PA|US|41.25|-77.15|
+17752|Montgomery|PA|US|41.18|-76.88|
+17754|Montoursville|PA|US|41.27|-76.90|
+17756|Muncy|PA|US|41.21|-76.76|
+17762|Picture Rocks|PA|US|41.28|-76.71|
+17763|Ralston|PA|US|41.50|-76.96|
+17769|Slate Run|PA|US|41.47|-77.50|
+17771|Trout Run|PA|US|41.41|-77.01|
+17774|Unityville|PA|US|41.24|-76.52|
+17776|Waterville|PA|US|41.31|-77.36|
+16333|Ludlow|PA|US|41.73|-78.94|
+16701|Bradford|PA|US|41.95|-78.65|
+16724|Crosby|PA|US|41.75|-78.39|
+16725|Custer City|PA|US|41.91|-78.65|
+16726|Cyclone|PA|US|41.82|-78.60|
+16727|Derrick City|PA|US|41.97|-78.56|
+16729|Duke Center|PA|US|41.95|-78.49|
+16730|East Smethport|PA|US|41.81|-78.42|
+16731|Eldred|PA|US|41.95|-78.39|
+16732|Gifford|PA|US|41.86|-78.60|
+16733|Hazel Hurst|PA|US|41.71|-78.58|
+16735|Kane|PA|US|41.66|-78.80|
+16738|Lewis Run|PA|US|41.82|-78.68|
+16740|Mount Jewett|PA|US|41.72|-78.64|
+16743|Port Allegany|PA|US|41.82|-78.28|
+16744|Rew|PA|US|41.90|-78.54|
+16745|Rixford|PA|US|41.93|-78.49|
+16749|Smethport|PA|US|41.80|-78.47|
+16750|Turtlepoint|PA|US|41.88|-78.33|
+16113|Clark|PA|US|41.29|-80.42|
+16114|Clarks Mills|PA|US|41.39|-80.18|
+16121|Farrell|PA|US|41.21|-80.49|
+16124|Fredonia|PA|US|41.32|-80.27|
+16125|Greenville|PA|US|41.41|-80.37|
+16127|Grove City|PA|US|41.16|-80.08|
+16130|Hadley|PA|US|41.44|-80.22|
+16133|Jackson Center|PA|US|41.28|-80.10|
+16134|Jamestown|PA|US|41.46|-80.45|
+16137|Mercer|PA|US|41.23|-80.23|
+16145|Sandy Lake|PA|US|41.34|-80.05|
+16146|Sharon|PA|US|41.23|-80.50|
+16148|Hermitage|PA|US|41.23|-80.45|
+16150|Sharpsville|PA|US|41.27|-80.47|
+16151|Sheakleyville|PA|US|41.44|-80.21|
+16153|Stoneboro|PA|US|41.34|-80.10|
+16154|Transfer|PA|US|41.32|-80.42|
+16159|West Middlesex|PA|US|41.17|-80.45|
+16161|Wheatland|PA|US|41.20|-80.50|
+16311|Carlton|PA|US|41.48|-80.02|
+17002|Allensville|PA|US|40.51|-77.84|
+17004|Belleville|PA|US|40.60|-77.74|
+17009|Burnham|PA|US|40.64|-77.56|
+17029|Granville|PA|US|40.55|-77.63|
+17044|Lewistown|PA|US|40.60|-77.58|
+17051|Mc Veytown|PA|US|40.50|-77.72|
+17054|Mattawana|PA|US|40.50|-77.72|
+17063|Milroy|PA|US|40.72|-77.56|
+17075|Newton Hamilton|PA|US|40.39|-77.83|
+17084|Reedsville|PA|US|40.67|-77.61|
+17099|Yeagertown|PA|US|40.64|-77.58|
+18058|Kunkletown|PA|US|40.90|-75.48|
+18301|East Stroudsburg|PA|US|41.04|-75.17|
+18320|Analomink|PA|US|41.07|-75.24|
+18321|Bartonsville|PA|US|41.01|-75.30|
+18322|Brodheadsville|PA|US|40.93|-75.41|
+18323|Buck Hill Falls|PA|US|41.19|-75.27|
+18325|Canadensis|PA|US|41.23|-75.26|
+18326|Cresco|PA|US|41.15|-75.28|
+18327|Delaware Water Gap|PA|US|40.98|-75.14|
+18330|Effort|PA|US|40.97|-75.45|
+18331|Gilbert|PA|US|40.91|-75.43|
+18332|Henryville|PA|US|41.09|-75.28|
+18333|Kresgeville|PA|US|40.90|-75.51|
+18334|Long Pond|PA|US|41.07|-75.45|
+18335|Marshalls Creek|PA|US|41.05|-75.21|
+18341|Minisink Hills|PA|US|41.00|-75.14|
+18342|Mountainhome|PA|US|41.17|-75.27|
+18344|Mount Pocono|PA|US|41.12|-75.35|
+18346|Pocono Summit|PA|US|41.14|-75.41|
+18347|Pocono Lake|PA|US|41.12|-75.56|
+18348|Pocono Lake Preserve|PA|US|41.03|-75.31|
+18349|Pocono Manor|PA|US|41.10|-75.36|
+18350|Pocono Pines|PA|US|41.11|-75.48|
+18352|Reeders|PA|US|41.02|-75.34|
+18353|Saylorsburg|PA|US|40.90|-75.37|
+18354|Sciota|PA|US|40.93|-75.33|
+18355|Scotrun|PA|US|41.08|-75.33|
+18356|Shawnee On Delaware|PA|US|41.01|-75.11|
+18357|Skytop|PA|US|41.23|-75.24|
+18360|Stroudsburg|PA|US|40.99|-75.25|
+18370|Swiftwater|PA|US|41.09|-75.35|
+18372|Tannersville|PA|US|41.05|-75.32|
+18466|Tobyhanna|PA|US|41.18|-75.39|
+18610|Blakeslee|PA|US|41.05|-75.53|
+18041|East Greenville|PA|US|40.41|-75.51|
+18054|Green Lane|PA|US|40.35|-75.44|
+18070|Palm|PA|US|40.43|-75.53|
+18073|Pennsburg|PA|US|40.39|-75.49|
+18074|Perkiomenville|PA|US|40.32|-75.50|
+18076|Red Hill|PA|US|40.38|-75.48|
+18084|Sumneytown|PA|US|40.33|-75.45|
+18915|Colmar|PA|US|40.27|-75.26|
+18918|Earlington|PA|US|40.32|-75.37|
+18924|Franconia|PA|US|40.31|-75.36|
+18936|Montgomeryville|PA|US|40.22|-75.23|
+18957|Salford|PA|US|40.30|-75.45|
+18958|Salfordville|PA|US|40.29|-75.44|
+18964|Souderton|PA|US|40.29|-75.34|
+18969|Telford|PA|US|40.32|-75.35|
+18971|Tylersport|PA|US|40.35|-75.38|
+18979|Woxall|PA|US|40.31|-75.45|
+19001|Abington|PA|US|40.12|-75.11|
+19002|Ambler|PA|US|40.18|-75.22|
+19004|Bala Cynwyd|PA|US|40.01|-75.23|
+19006|Huntingdon Valley|PA|US|40.13|-75.06|
+19009|Bryn Athyn|PA|US|40.13|-75.06|
+19012|Cheltenham|PA|US|40.06|-75.10|
+19025|Dresher|PA|US|40.14|-75.16|
+19027|Elkins Park|PA|US|40.08|-75.13|
+19031|Flourtown|PA|US|40.11|-75.21|
+19034|Fort Washington|PA|US|40.14|-75.20|
+19035|Gladwyne|PA|US|40.05|-75.28|
+19038|Glenside|PA|US|40.11|-75.16|
+19040|Hatboro|PA|US|40.18|-75.11|
+19044|Horsham|PA|US|40.18|-75.15|
+19046|Jenkintown|PA|US|40.10|-75.11|
+19066|Merion Station|PA|US|40.00|-75.25|
+19072|Narberth|PA|US|40.02|-75.26|
+19075|Oreland|PA|US|40.11|-75.19|
+19090|Willow Grove|PA|US|40.16|-75.13|
+19095|Wyncote|PA|US|40.09|-75.15|
+19096|Wynnewood|PA|US|40.00|-75.28|
+19126|Philadelphia|PA|US|40.06|-75.14|
+19401|Norristown|PA|US|40.12|-75.33|
+19403|Norristown|PA|US|40.15|-75.38|
+19404|Norristown|PA|US|40.21|-75.36|
+19405|Bridgeport|PA|US|40.10|-75.34|
+19406|King Of Prussia|PA|US|40.10|-75.37|
+19407|Audubon|PA|US|40.21|-75.36|
+19408|Eagleville|PA|US|40.16|-75.41|
+19409|Fairview Village|PA|US|40.16|-75.39|
+19415|Eagleville|PA|US|40.16|-75.41|
+19422|Blue Bell|PA|US|40.16|-75.28|
+19423|Cedars|PA|US|40.22|-75.36|
+19424|Blue Bell|PA|US|40.15|-75.27|
+19426|Collegeville|PA|US|40.19|-75.44|
+19428|Conshohocken|PA|US|40.08|-75.30|
+19429|Conshohocken|PA|US|40.08|-75.30|
+19430|Creamery|PA|US|40.19|-75.42|
+19435|Frederick|PA|US|40.33|-75.57|
+19436|Gwynedd|PA|US|40.20|-75.25|
+19437|Gwynedd Valley|PA|US|40.18|-75.26|
+19438|Harleysville|PA|US|40.27|-75.39|
+19440|Hatfield|PA|US|40.28|-75.30|
+19441|Harleysville|PA|US|40.28|-75.39|
+19443|Kulpsville|PA|US|40.24|-75.34|
+19444|Lafayette Hill|PA|US|40.09|-75.26|
+19446|Lansdale|PA|US|40.24|-75.30|
+19450|Lederach|PA|US|40.21|-75.36|
+19451|Mainland|PA|US|40.21|-75.36|
+19453|Mont Clare|PA|US|40.14|-75.50|
+19454|North Wales|PA|US|40.22|-75.26|
+19455|North Wales|PA|US|40.21|-75.28|
+19456|Oaks|PA|US|40.13|-75.46|
+19462|Plymouth Meeting|PA|US|40.11|-75.28|
+19464|Pottstown|PA|US|40.26|-75.62|
+19468|Royersford|PA|US|40.21|-75.53|
+19472|Sassamansville|PA|US|40.34|-75.58|
+19473|Schwenksville|PA|US|40.25|-75.46|
+19474|Skippack|PA|US|40.23|-75.40|
+19477|Spring House|PA|US|40.18|-75.23|
+19478|Spring Mount|PA|US|40.28|-75.46|
+19484|Valley Forge|PA|US|40.21|-75.36|
+19486|West Point|PA|US|40.20|-75.30|
+19490|Worcester|PA|US|40.19|-75.36|
+19492|Zieglerville|PA|US|40.29|-75.50|
+19525|Gilbertsville|PA|US|40.31|-75.60|
+17821|Danville|PA|US|40.98|-76.62|
+17822|Danville|PA|US|40.97|-76.60|
+17884|Washingtonville|PA|US|41.05|-76.67|
+18001|Lehigh Valley|PA|US|40.69|-75.47|
+18002|Lehigh Valley|PA|US|40.67|-75.43|
+18003|Lehigh Valley|PA|US|40.69|-75.47|
+18013|Bangor|PA|US|40.85|-75.17|
+18014|Bath|PA|US|40.76|-75.41|
+18015|Bethlehem|PA|US|40.60|-75.38|
+18016|Bethlehem|PA|US|40.69|-75.47|
+18017|Bethlehem|PA|US|40.66|-75.39|
+18018|Bethlehem|PA|US|40.63|-75.39|
+18020|Bethlehem|PA|US|40.67|-75.33|
+18035|Cherryville|PA|US|40.75|-75.54|
+18038|Danielsville|PA|US|40.79|-75.52|
+18040|Easton|PA|US|40.74|-75.22|
+18042|Easton|PA|US|40.65|-75.22|
+18043|Easton|PA|US|40.69|-75.22|
+18044|Easton|PA|US|40.69|-75.22|
+18045|Easton|PA|US|40.70|-75.29|
+18055|Hellertown|PA|US|40.58|-75.33|
+18063|Martins Creek|PA|US|40.78|-75.17|
+18064|Nazareth|PA|US|40.74|-75.32|
+18067|Northampton|PA|US|40.70|-75.49|
+18072|Pen Argyl|PA|US|40.85|-75.27|
+18083|Stockertown|PA|US|40.75|-75.26|
+18085|Tatamy|PA|US|40.74|-75.25|
+18086|Treichlers|PA|US|40.74|-75.54|
+18088|Walnutport|PA|US|40.76|-75.57|
+18091|Wind Gap|PA|US|40.82|-75.33|
+18343|Mount Bethel|PA|US|40.90|-75.11|
+18351|Portland|PA|US|40.92|-75.10|
+17017|Dalmatia|PA|US|40.65|-76.88|
+17730|Dewart|PA|US|41.11|-76.88|
+17749|Mc Ewensville|PA|US|41.07|-76.82|
+17772|Turbotville|PA|US|41.11|-76.74|
+17777|Watsontown|PA|US|41.10|-76.85|
+17801|Sunbury|PA|US|40.86|-76.78|
+17823|Dornsife|PA|US|40.76|-76.76|
+17824|Elysburg|PA|US|40.86|-76.56|
+17830|Herndon|PA|US|40.69|-76.80|
+17832|Marion Heights|PA|US|40.80|-76.47|
+17834|Kulpmont|PA|US|40.79|-76.47|
+17836|Leck Kill|PA|US|40.71|-76.63|
+17840|Locust Gap|PA|US|40.77|-76.44|
+17847|Milton|PA|US|41.02|-76.84|
+17850|Montandon|PA|US|40.97|-76.86|
+17851|Mount Carmel|PA|US|40.80|-76.42|
+17857|Northumberland|PA|US|40.90|-76.79|
+17860|Paxinos|PA|US|40.84|-76.64|
+17865|Potts Grove|PA|US|40.99|-76.79|
+17866|Coal Township|PA|US|40.79|-76.55|
+17867|Rebuck|PA|US|40.71|-76.69|
+17868|Riverside|PA|US|40.95|-76.63|
+17872|Shamokin|PA|US|40.79|-76.56|
+17877|Snydertown|PA|US|40.88|-76.67|
+17881|Trevorton|PA|US|40.78|-76.67|
+17006|Blain|PA|US|40.33|-77.51|
+17020|Duncannon|PA|US|40.41|-77.05|
+17024|Elliottsburg|PA|US|40.41|-77.31|
+17037|Ickesburg|PA|US|40.44|-77.40|
+17040|Landisburg|PA|US|40.33|-77.32|
+17045|Liverpool|PA|US|40.58|-77.01|
+17047|Loysville|PA|US|40.37|-77.41|
+17053|Marysville|PA|US|40.34|-76.97|
+17062|Millerstown|PA|US|40.55|-77.13|
+17068|New Bloomfield|PA|US|40.42|-77.19|
+17069|New Buffalo|PA|US|40.45|-76.97|
+17071|New Germantown|PA|US|40.31|-77.57|
+17074|Newport|PA|US|40.48|-77.17|
+17090|Shermans Dale|PA|US|40.33|-77.18|
+19019|Philadelphia|PA|US|40.00|-75.12|
+19092|Philadelphia|PA|US|40.00|-75.12|
+19093|Philadelphia|PA|US|40.00|-75.12|
+19099|Philadelphia|PA|US|39.95|-75.16|
+19101|Philadelphia|PA|US|40.00|-75.12|
+19102|Philadelphia|PA|US|39.95|-75.17|
+19103|Philadelphia|PA|US|39.95|-75.17|
+19104|Philadelphia|PA|US|39.96|-75.20|
+19105|Philadelphia|PA|US|39.95|-75.16|
+19106|Philadelphia|PA|US|39.95|-75.15|
+19107|Philadelphia|PA|US|39.95|-75.16|
+19108|Philadelphia|PA|US|39.96|-75.16|
+19109|Philadelphia|PA|US|39.95|-75.16|
+19110|Philadelphia|PA|US|39.95|-75.16|
+19111|Philadelphia|PA|US|40.06|-75.08|
+19112|Philadelphia|PA|US|39.89|-75.18|
+19114|Philadelphia|PA|US|40.06|-75.00|
+19115|Philadelphia|PA|US|40.09|-75.04|
+19116|Philadelphia|PA|US|40.12|-75.02|
+19118|Philadelphia|PA|US|40.07|-75.20|
+19119|Philadelphia|PA|US|40.05|-75.19|
+19120|Philadelphia|PA|US|40.03|-75.12|
+19121|Philadelphia|PA|US|39.98|-75.17|
+19122|Philadelphia|PA|US|39.98|-75.15|
+19123|Philadelphia|PA|US|39.97|-75.15|
+19124|Philadelphia|PA|US|40.02|-75.09|
+19125|Philadelphia|PA|US|39.98|-75.13|
+19127|Philadelphia|PA|US|40.03|-75.22|
+19128|Philadelphia|PA|US|40.04|-75.22|
+19129|Philadelphia|PA|US|40.01|-75.19|
+19130|Philadelphia|PA|US|39.97|-75.17|
+19131|Philadelphia|PA|US|39.98|-75.23|
+19132|Philadelphia|PA|US|40.00|-75.17|
+19133|Philadelphia|PA|US|39.99|-75.14|
+19134|Philadelphia|PA|US|39.99|-75.11|
+19135|Philadelphia|PA|US|40.02|-75.05|
+19136|Philadelphia|PA|US|40.04|-75.02|
+19137|Philadelphia|PA|US|40.00|-75.07|
+19138|Philadelphia|PA|US|40.06|-75.16|
+19139|Philadelphia|PA|US|39.96|-75.23|
+19140|Philadelphia|PA|US|40.01|-75.15|
+19141|Philadelphia|PA|US|40.04|-75.15|
+19142|Philadelphia|PA|US|39.92|-75.23|
+19143|Philadelphia|PA|US|39.94|-75.23|
+19144|Philadelphia|PA|US|40.03|-75.17|
+19145|Philadelphia|PA|US|39.92|-75.18|
+19146|Philadelphia|PA|US|39.94|-75.18|
+19147|Philadelphia|PA|US|39.94|-75.16|
+19148|Philadelphia|PA|US|39.92|-75.16|
+19149|Philadelphia|PA|US|40.04|-75.07|
+19150|Philadelphia|PA|US|40.07|-75.17|
+19151|Philadelphia|PA|US|39.98|-75.25|
+19152|Philadelphia|PA|US|40.06|-75.05|
+19153|Philadelphia|PA|US|39.91|-75.24|
+19154|Philadelphia|PA|US|40.09|-74.98|
+19155|Philadelphia|PA|US|40.00|-75.12|
+19160|Philadelphia|PA|US|40.00|-75.12|
+19161|Philadelphia|PA|US|40.00|-75.12|
+19162|Philadelphia|PA|US|40.00|-75.12|
+19170|Philadelphia|PA|US|40.00|-75.12|
+19171|Philadelphia|PA|US|39.95|-75.16|
+19172|Philadelphia|PA|US|39.95|-75.15|
+19173|Philadelphia|PA|US|39.95|-75.16|
+19175|Philadelphia|PA|US|39.99|-75.13|
+19176|Philadelphia|PA|US|39.95|-75.16|
+19177|Philadelphia|PA|US|40.00|-75.12|
+19178|Philadelphia|PA|US|40.00|-75.12|
+19179|Philadelphia|PA|US|40.00|-75.12|
+19181|Philadelphia|PA|US|40.00|-75.12|
+19182|Philadelphia|PA|US|40.00|-75.12|
+19183|Philadelphia|PA|US|39.95|-75.16|
+19184|Philadelphia|PA|US|40.00|-75.12|
+19185|Philadelphia|PA|US|40.00|-75.12|
+19187|Philadelphia|PA|US|39.95|-75.16|
+19188|Philadelphia|PA|US|40.00|-75.12|
+19190|Philadelphia|PA|US|39.95|-75.14|
+19191|Philadelphia|PA|US|39.95|-75.16|
+19192|Philadelphia|PA|US|39.95|-75.17|
+19193|Philadelphia|PA|US|40.00|-75.12|
+19194|Philadelphia|PA|US|40.00|-75.12|
+19195|Philadelphia|PA|US|39.95|-75.16|
+19196|Philadelphia|PA|US|40.00|-75.12|
+19197|Philadelphia|PA|US|40.00|-75.12|
+19244|Philadelphia|PA|US|40.00|-75.12|
+19255|Philadelphia|PA|US|40.00|-75.12|
+18302|East Stroudsburg|PA|US|41.09|-75.12|
+18324|Bushkill|PA|US|41.13|-75.01|
+18328|Dingmans Ferry|PA|US|41.24|-74.94|
+18336|Matamoras|PA|US|41.37|-74.72|
+18337|Milford|PA|US|41.32|-74.88|
+18340|Millrift|PA|US|41.41|-74.74|
+18371|Tamiment|PA|US|41.14|-75.03|
+18425|Greeley|PA|US|41.44|-75.01|
+18426|Greentown|PA|US|41.33|-75.28|
+18435|Lackawaxen|PA|US|41.48|-74.99|
+18451|Paupack|PA|US|41.40|-75.20|
+18457|Rowland|PA|US|41.47|-75.05|
+18458|Shohola|PA|US|41.42|-74.92|
+18464|Tafton|PA|US|41.40|-75.18|
+16720|Austin|PA|US|41.63|-78.09|
+16746|Roulette|PA|US|41.77|-78.15|
+16748|Shinglehouse|PA|US|41.96|-78.19|
+16915|Coudersport|PA|US|41.78|-77.96|
+16922|Galeton|PA|US|41.72|-77.65|
+16923|Genesee|PA|US|41.94|-77.87|
+16927|Harrison Valley|PA|US|41.96|-77.66|
+16937|Mills|PA|US|41.97|-77.71|
+16941|Genesee|PA|US|41.99|-77.76|
+16948|Ulysses|PA|US|41.85|-77.71|
+17729|Cross Fork|PA|US|41.47|-77.81|
+17901|Pottsville|PA|US|40.68|-76.21|
+17921|Ashland|PA|US|40.77|-76.34|
+17922|Auburn|PA|US|40.60|-76.13|
+17923|Branchdale|PA|US|40.66|-76.33|
+17925|Brockton|PA|US|40.75|-76.06|
+17929|Cressona|PA|US|40.63|-76.19|
+17930|Cumbola|PA|US|40.71|-76.14|
+17931|Frackville|PA|US|40.78|-76.23|
+17932|Frackville|PA|US|40.78|-76.23|
+17933|Friedensburg|PA|US|40.60|-76.24|
+17934|Gilberton|PA|US|40.80|-76.22|
+17935|Girardville|PA|US|40.79|-76.29|
+17936|Gordon|PA|US|40.75|-76.34|
+17938|Hegins|PA|US|40.67|-76.47|
+17941|Klingerstown|PA|US|40.67|-76.65|
+17943|Lavelle|PA|US|40.76|-76.38|
+17944|Llewellyn|PA|US|40.67|-76.28|
+17945|Locustdale|PA|US|40.78|-76.38|
+17946|Lost Creek|PA|US|40.81|-76.24|
+17948|Mahanoy City|PA|US|40.81|-76.14|
+17949|Mahanoy Plane|PA|US|40.79|-76.24|
+17951|Mar Lin|PA|US|40.68|-76.24|
+17952|Mary D|PA|US|40.75|-76.06|
+17953|Middleport|PA|US|40.73|-76.09|
+17954|Minersville|PA|US|40.69|-76.26|
+17957|Muir|PA|US|40.59|-76.52|
+17959|New Philadelphia|PA|US|40.72|-76.12|
+17960|New Ringgold|PA|US|40.71|-75.95|
+17961|Orwigsburg|PA|US|40.64|-76.08|
+17963|Pine Grove|PA|US|40.57|-76.33|
+17964|Pitman|PA|US|40.70|-76.52|
+17965|Port Carbon|PA|US|40.70|-76.17|
+17966|Ravine|PA|US|40.57|-76.40|
+17967|Ringtown|PA|US|40.86|-76.23|
+17968|Sacramento|PA|US|40.64|-76.61|
+17970|Saint Clair|PA|US|40.72|-76.19|
+17972|Schuylkill Haven|PA|US|40.63|-76.17|
+17974|Seltzer|PA|US|40.70|-76.23|
+17976|Shenandoah|PA|US|40.82|-76.20|
+17978|Spring Glen|PA|US|40.63|-76.62|
+17979|Summit Station|PA|US|40.55|-76.20|
+17980|Tower City|PA|US|40.58|-76.55|
+17981|Tremont|PA|US|40.63|-76.39|
+17982|Tuscarora|PA|US|40.78|-76.01|
+17983|Valley View|PA|US|40.64|-76.54|
+17985|Zion Grove|PA|US|40.91|-76.19|
+18211|Andreas|PA|US|40.75|-75.83|
+18214|Barnesville|PA|US|40.81|-76.06|
+18218|Coaldale|PA|US|40.82|-75.91|
+18220|Delano|PA|US|40.84|-76.07|
+18231|Kelayres|PA|US|40.90|-76.01|
+18237|Mcadoo|PA|US|40.90|-76.00|
+18241|Nuremberg|PA|US|40.94|-76.17|
+18242|Oneida|PA|US|40.91|-76.12|
+18245|Quakake|PA|US|40.85|-76.04|
+18248|Sheppton|PA|US|40.90|-76.12|
+18252|Tamaqua|PA|US|40.80|-75.97|
+19549|Port Clinton|PA|US|40.58|-76.03|
+17812|Beaver Springs|PA|US|40.75|-77.23|
+17813|Beavertown|PA|US|40.78|-77.17|
+17827|Freeburg|PA|US|40.77|-76.94|
+17831|Hummels Wharf|PA|US|40.83|-76.84|
+17833|Kreamer|PA|US|40.80|-76.96|
+17841|Mc Clure|PA|US|40.70|-77.38|
+17842|Middleburg|PA|US|40.80|-77.05|
+17843|Beaver Springs|PA|US|40.75|-77.21|
+17853|Mount Pleasant Mills|PA|US|40.72|-77.01|
+17861|Paxtonville|PA|US|40.77|-77.08|
+17862|Penns Creek|PA|US|40.86|-77.06|
+17864|Port Trevorton|PA|US|40.70|-76.91|
+17870|Selinsgrove|PA|US|40.82|-76.87|
+17876|Shamokin Dam|PA|US|40.85|-76.82|
+17882|Troxelville|PA|US|40.80|-77.21|
+15411|Addison|PA|US|39.75|-79.35|
+15424|Confluence|PA|US|39.81|-79.36|
+15485|Ursina|PA|US|39.82|-79.33|
+15501|Somerset|PA|US|40.02|-79.08|
+15502|Hidden Valley|PA|US|40.05|-79.26|
+15510|Somerset|PA|US|39.96|-79.04|
+15520|Acosta|PA|US|40.11|-79.07|
+15530|Berlin|PA|US|39.92|-78.96|
+15531|Boswell|PA|US|40.19|-79.04|
+15532|Boynton|PA|US|39.77|-79.06|
+15538|Fairhope|PA|US|39.87|-78.84|
+15540|Fort Hill|PA|US|39.80|-79.25|
+15541|Friedens|PA|US|40.01|-78.90|
+15542|Garrett|PA|US|39.86|-79.06|
+15544|Gray|PA|US|40.14|-79.09|
+15546|Jenners|PA|US|40.14|-79.04|
+15547|Jennerstown|PA|US|40.16|-79.06|
+15548|Kantner|PA|US|40.10|-78.94|
+15549|Listie|PA|US|40.02|-79.01|
+15551|Markleton|PA|US|39.87|-79.29|
+15552|Meyersdale|PA|US|39.79|-79.03|
+15553|New Baltimore|PA|US|39.98|-78.77|
+15555|Quecreek|PA|US|40.09|-79.09|
+15557|Rockwood|PA|US|39.94|-79.19|
+15558|Salisbury|PA|US|39.75|-79.08|
+15560|Shanksville|PA|US|40.02|-78.91|
+15561|Sipesville|PA|US|40.10|-79.09|
+15562|Springs|PA|US|39.75|-79.12|
+15563|Stoystown|PA|US|40.09|-78.97|
+15564|Wellersburg|PA|US|39.73|-78.84|
+15565|West Salisbury|PA|US|39.75|-79.09|
+15924|Cairnbrook|PA|US|40.11|-78.79|
+15926|Central City|PA|US|40.09|-78.84|
+15928|Davidsville|PA|US|40.22|-78.94|
+15935|Hollsopple|PA|US|40.23|-78.95|
+15936|Hooversville|PA|US|40.15|-78.91|
+15937|Jerome|PA|US|40.21|-78.99|
+15953|Seanor|PA|US|40.21|-78.90|
+15959|Tire Hill|PA|US|40.27|-78.92|
+15963|Windber|PA|US|40.23|-78.83|
+17731|Eagles Mere|PA|US|41.41|-76.58|
+17758|Muncy Valley|PA|US|41.34|-76.59|
+17768|Shunk|PA|US|41.55|-76.75|
+18614|Dushore|PA|US|41.52|-76.40|
+18616|Forksville|PA|US|41.53|-76.60|
+18619|Hillsgrove|PA|US|41.45|-76.70|
+18626|Laporte|PA|US|41.43|-76.52|
+18628|Lopez|PA|US|41.42|-76.30|
+18632|Mildred|PA|US|41.48|-76.38|
+18413|Clifford|PA|US|41.65|-75.60|
+18421|Forest City|PA|US|41.65|-75.47|
+18430|Herrick Center|PA|US|41.74|-75.49|
+18441|Lenoxville|PA|US|41.66|-75.63|
+18465|Thompson|PA|US|41.83|-75.53|
+18470|Union Dale|PA|US|41.71|-75.55|
+18801|Montrose|PA|US|41.84|-75.88|
+18812|Brackney|PA|US|41.97|-75.94|
+18813|Brooklyn|PA|US|41.75|-75.81|
+18816|Dimock|PA|US|41.75|-75.90|
+18818|Friendsville|PA|US|41.92|-76.03|
+18820|Gibson|PA|US|41.80|-75.64|
+18821|Great Bend|PA|US|41.97|-75.74|
+18822|Hallstead|PA|US|41.96|-75.78|
+18823|Harford|PA|US|41.78|-75.69|
+18824|Hop Bottom|PA|US|41.69|-75.79|
+18825|Jackson|PA|US|41.82|-75.80|
+18826|Kingsley|PA|US|41.77|-75.78|
+18827|Lanesboro|PA|US|41.96|-75.58|
+18828|Lawton|PA|US|41.76|-76.09|
+18830|Little Meadows|PA|US|41.98|-76.12|
+18834|New Milford|PA|US|41.87|-75.72|
+18842|South Gibson|PA|US|41.73|-75.63|
+18843|South Montrose|PA|US|41.80|-75.89|
+18844|Springville|PA|US|41.71|-75.90|
+18847|Susquehanna|PA|US|41.95|-75.59|
+16901|Wellsboro|PA|US|41.74|-77.31|
+16911|Arnot|PA|US|41.66|-77.12|
+16912|Blossburg|PA|US|41.67|-77.08|
+16917|Covington|PA|US|41.74|-77.08|
+16920|Elkland|PA|US|41.99|-77.31|
+16921|Gaines|PA|US|41.75|-77.57|
+16928|Knoxville|PA|US|41.96|-77.44|
+16929|Lawrenceville|PA|US|41.98|-77.11|
+16930|Liberty|PA|US|41.57|-77.12|
+16932|Mainesburg|PA|US|41.78|-77.00|
+16933|Mansfield|PA|US|41.81|-77.07|
+16935|Middlebury Center|PA|US|41.87|-77.31|
+16936|Millerton|PA|US|41.96|-76.97|
+16938|Morris|PA|US|41.55|-77.29|
+16939|Morris Run|PA|US|41.68|-77.02|
+16940|Nelson|PA|US|41.98|-77.24|
+16942|Osceola|PA|US|41.98|-77.35|
+16943|Sabinsville|PA|US|41.84|-77.62|
+16946|Tioga|PA|US|41.91|-77.14|
+16950|Westfield|PA|US|41.92|-77.52|
+17765|Roaring Branch|PA|US|41.57|-76.94|
+17810|Allenwood|PA|US|41.13|-76.97|
+17829|Hartleton|PA|US|40.90|-77.16|
+17835|Laurelton|PA|US|40.88|-77.20|
+17837|Lewisburg|PA|US|40.97|-76.91|
+17844|Mifflinburg|PA|US|40.92|-77.05|
+17845|Millmont|PA|US|40.88|-77.19|
+17855|New Berlin|PA|US|40.88|-76.99|
+17856|New Columbia|PA|US|41.05|-76.90|
+17880|Swengel|PA|US|40.89|-77.13|
+17883|Vicksburg|PA|US|40.94|-76.99|
+17885|Weikert|PA|US|40.86|-77.30|
+17886|West Milton|PA|US|41.02|-76.87|
+17887|White Deer|PA|US|41.08|-76.87|
+17889|Winfield|PA|US|40.89|-76.87|
+16301|Oil City|PA|US|41.43|-79.69|
+16317|Cooperstown|PA|US|41.50|-79.88|
+16319|Cranberry|PA|US|41.32|-79.63|
+16323|Franklin|PA|US|41.40|-79.83|
+16341|Pleasantville|PA|US|41.59|-79.57|
+16342|Polk|PA|US|41.36|-79.93|
+16343|Reno|PA|US|41.41|-79.75|
+16344|Rouseville|PA|US|41.47|-79.69|
+16346|Seneca|PA|US|41.37|-79.68|
+16362|Utica|PA|US|41.48|-79.94|
+16364|Venus|PA|US|41.38|-79.50|
+16372|Clintonville|PA|US|41.20|-79.87|
+16373|Emlenton|PA|US|41.20|-79.75|
+16374|Kennerdell|PA|US|41.28|-79.74|
+16312|Chandlers Valley|PA|US|41.94|-79.31|
+16313|Clarendon|PA|US|41.73|-79.17|
+16329|Irvine|PA|US|41.81|-79.26|
+16340|Pittsfield|PA|US|41.84|-79.42|
+16345|Russell|PA|US|41.95|-79.13|
+16347|Sheffield|PA|US|41.70|-79.03|
+16350|Sugar Grove|PA|US|41.95|-79.32|
+16351|Tidioute|PA|US|41.70|-79.38|
+16352|Tiona|PA|US|41.74|-79.05|
+16365|Warren|PA|US|41.84|-79.17|
+16366|Warren|PA|US|41.84|-79.14|
+16367|Warren|PA|US|41.84|-79.14|
+16368|Irvine|PA|US|41.81|-79.26|
+16369|Irvine|PA|US|41.81|-79.26|
+16371|Youngsville|PA|US|41.85|-79.32|
+16402|Bear Lake|PA|US|41.97|-79.46|
+16405|Columbus|PA|US|41.94|-79.57|
+16416|Garland|PA|US|41.82|-79.45|
+16420|Grand Valley|PA|US|41.70|-79.55|
+16436|Spring Creek|PA|US|41.92|-79.45|
+15004|Atlasburg|PA|US|40.34|-80.38|
+15019|Bulger|PA|US|40.41|-80.36|
+15021|Burgettstown|PA|US|40.38|-80.40|
+15022|Charleroi|PA|US|40.14|-79.92|
+15033|Donora|PA|US|40.18|-79.86|
+15038|Elrama|PA|US|40.25|-79.93|
+15053|Joffre|PA|US|40.38|-80.36|
+15054|Langeloth|PA|US|40.36|-80.41|
+15055|Lawrence|PA|US|40.31|-80.12|
+15057|Mc Donald|PA|US|40.37|-80.26|
+15060|Midway|PA|US|40.37|-80.29|
+15063|Monongahela|PA|US|40.19|-79.92|
+15067|New Eagle|PA|US|40.21|-79.95|
+15078|Slovan|PA|US|40.36|-80.39|
+15301|Washington|PA|US|40.17|-80.26|
+15311|Amity|PA|US|40.05|-80.17|
+15312|Avella|PA|US|40.27|-80.46|
+15313|Beallsville|PA|US|40.07|-80.02|
+15314|Bentleyville|PA|US|40.12|-80.01|
+15317|Canonsburg|PA|US|40.27|-80.17|
+15321|Cecil|PA|US|40.32|-80.19|
+15323|Claysville|PA|US|40.12|-80.41|
+15324|Cokeburg|PA|US|40.10|-80.07|
+15329|Prosperity|PA|US|40.02|-80.26|
+15330|Eighty Four|PA|US|40.19|-80.06|
+15331|Ellsworth|PA|US|40.11|-80.02|
+15332|Finleyville|PA|US|40.26|-79.98|
+15333|Fredericktown|PA|US|40.00|-80.00|
+15336|Gastonville|PA|US|40.26|-79.99|
+15339|Hendersonville|PA|US|40.30|-80.15|
+15340|Hickory|PA|US|40.29|-80.30|
+15342|Houston|PA|US|40.24|-80.22|
+15345|Marianna|PA|US|40.03|-80.11|
+15347|Meadow Lands|PA|US|40.22|-80.23|
+15348|Millsboro|PA|US|39.99|-79.99|
+15350|Muse|PA|US|40.29|-80.20|
+15358|Richeyville|PA|US|40.06|-79.99|
+15360|Scenery Hill|PA|US|40.09|-80.07|
+15361|Southview|PA|US|40.33|-80.26|
+15363|Strabane|PA|US|40.25|-80.20|
+15365|Taylorstown|PA|US|40.16|-80.38|
+15366|Van Voorhis|PA|US|40.16|-79.97|
+15367|Venetia|PA|US|40.28|-80.06|
+15368|Vestaburg|PA|US|40.01|-79.99|
+15376|West Alexander|PA|US|40.11|-80.50|
+15377|West Finley|PA|US|39.99|-80.44|
+15378|Westland|PA|US|40.28|-80.27|
+15379|West Middletown|PA|US|40.24|-80.42|
+15412|Allenport|PA|US|40.10|-79.85|
+15419|California|PA|US|40.06|-79.90|
+15423|Coal Center|PA|US|40.10|-79.88|
+15427|Daisytown|PA|US|40.07|-79.97|
+15429|Denbo|PA|US|40.01|-79.94|
+15432|Dunlevy|PA|US|40.12|-79.86|
+15434|Elco|PA|US|40.08|-79.88|
+15477|Roscoe|PA|US|40.08|-79.87|
+15483|Stockdale|PA|US|40.08|-79.85|
+18405|Beach Lake|PA|US|41.60|-75.12|
+18415|Damascus|PA|US|41.74|-75.13|
+18417|Equinunk|PA|US|41.81|-75.19|
+18424|Gouldsboro|PA|US|41.24|-75.50|
+18427|Hamlin|PA|US|41.40|-75.41|
+18428|Hawley|PA|US|41.48|-75.20|
+18431|Honesdale|PA|US|41.58|-75.25|
+18436|Lake Ariel|PA|US|41.44|-75.43|
+18437|Lake Como|PA|US|41.87|-75.32|
+18438|Lakeville|PA|US|41.42|-75.26|
+18439|Lakewood|PA|US|41.82|-75.38|
+18443|Milanville|PA|US|41.67|-75.12|
+18445|Newfoundland|PA|US|41.30|-75.34|
+18449|Orson|PA|US|41.81|-75.45|
+18453|Pleasant Mount|PA|US|41.73|-75.40|
+18454|Poyntelle|PA|US|41.82|-75.42|
+18455|Preston Park|PA|US|41.89|-75.36|
+18456|Prompton|PA|US|41.58|-75.32|
+18459|South Canaan|PA|US|41.62|-75.27|
+18460|South Sterling|PA|US|41.26|-75.35|
+18461|Starlight|PA|US|41.93|-75.32|
+18462|Starrucca|PA|US|41.89|-75.45|
+18463|Sterling|PA|US|41.34|-75.39|
+18469|Tyler Hill|PA|US|41.70|-75.14|
+18472|Waymart|PA|US|41.57|-75.41|
+18473|White Mills|PA|US|41.53|-75.20|
+15062|Monessen|PA|US|40.15|-79.88|
+15068|New Kensington|PA|US|40.56|-79.71|
+15069|New Kensington|PA|US|40.57|-79.76|
+15072|Pricedale|PA|US|40.14|-79.86|
+15083|Sutersville|PA|US|40.24|-79.79|
+15085|Trafford|PA|US|40.39|-79.72|
+15087|Webster|PA|US|40.19|-79.85|
+15089|West Newton|PA|US|40.21|-79.76|
+15448|Jacobs Creek|PA|US|40.13|-79.74|
+15479|Smithton|PA|US|40.16|-79.74|
+15601|Greensburg|PA|US|40.31|-79.54|
+15605|Greensburg|PA|US|40.36|-79.44|
+15606|Greensburg|PA|US|40.30|-79.54|
+15610|Acme|PA|US|40.12|-79.41|
+15611|Adamsburg|PA|US|40.31|-79.66|
+15612|Alverton|PA|US|40.14|-79.60|
+15613|Apollo|PA|US|40.56|-79.58|
+15615|Ardara|PA|US|40.36|-79.73|
+15616|Armbrust|PA|US|40.22|-79.55|
+15617|Arona|PA|US|40.27|-79.66|
+15618|Avonmore|PA|US|40.52|-79.49|
+15619|Bovard|PA|US|40.32|-79.50|
+15620|Bradenville|PA|US|40.32|-79.34|
+15621|Calumet|PA|US|40.21|-79.49|
+15622|Champion|PA|US|40.04|-79.32|
+15623|Claridge|PA|US|40.37|-79.62|
+15624|Crabtree|PA|US|40.36|-79.47|
+15625|Darragh|PA|US|40.27|-79.68|
+15626|Delmont|PA|US|40.41|-79.58|
+15627|Derry|PA|US|40.33|-79.33|
+15628|Donegal|PA|US|40.10|-79.38|
+15629|East Vandergrift|PA|US|40.60|-79.56|
+15632|Export|PA|US|40.43|-79.61|
+15633|Forbes Road|PA|US|40.35|-79.52|
+15634|Grapeville|PA|US|40.32|-79.60|
+15635|Hannastown|PA|US|40.35|-79.50|
+15636|Harrison City|PA|US|40.37|-79.66|
+15637|Herminie|PA|US|40.25|-79.72|
+15638|Hostetter|PA|US|40.27|-79.40|
+15639|Hunker|PA|US|40.21|-79.58|
+15640|Hutchinson|PA|US|40.23|-79.73|
+15641|Hyde Park|PA|US|40.63|-79.59|
+15642|Irwin|PA|US|40.32|-79.72|
+15644|Jeannette|PA|US|40.33|-79.61|
+15646|Jones Mills|PA|US|40.09|-79.34|
+15647|Larimer|PA|US|40.35|-79.73|
+15650|Latrobe|PA|US|40.29|-79.41|
+15655|Laughlintown|PA|US|40.21|-79.20|
+15658|Ligonier|PA|US|40.24|-79.24|
+15660|Lowber|PA|US|40.25|-79.77|
+15661|Loyalhanna|PA|US|40.32|-79.36|
+15662|Luxor|PA|US|40.33|-79.48|
+15663|Madison|PA|US|40.25|-79.68|
+15664|Mammoth|PA|US|40.31|-79.62|
+15665|Manor|PA|US|40.33|-79.67|
+15666|Mount Pleasant|PA|US|40.17|-79.51|
+15668|Murrysville|PA|US|40.45|-79.68|
+15670|New Alexandria|PA|US|40.40|-79.42|
+15671|New Derry|PA|US|40.35|-79.32|
+15672|New Stanton|PA|US|40.22|-79.61|
+15674|Norvelt|PA|US|40.22|-79.49|
+15675|Penn|PA|US|40.33|-79.64|
+15676|Pleasant Unity|PA|US|40.24|-79.45|
+15677|Rector|PA|US|40.19|-79.25|
+15678|Rillton|PA|US|40.29|-79.73|
+15679|Ruffs Dale|PA|US|40.16|-79.63|
+15680|Salina|PA|US|40.52|-79.50|
+15683|Scottdale|PA|US|40.10|-79.59|
+15684|Slickville|PA|US|40.47|-79.51|
+15685|Southwest|PA|US|40.36|-79.44|
+15687|Stahlstown|PA|US|40.14|-79.34|
+15688|Tarrs|PA|US|40.17|-79.58|
+15689|United|PA|US|40.22|-79.49|
+15690|Vandergrift|PA|US|40.64|-79.54|
+15691|Wendel|PA|US|40.29|-79.69|
+15692|Westmoreland City|PA|US|40.33|-79.68|
+15693|Whitney|PA|US|40.25|-79.41|
+15695|Wyano|PA|US|40.20|-79.69|
+15696|Youngstown|PA|US|40.28|-79.37|
+15697|Youngwood|PA|US|40.24|-79.58|
+15698|Yukon|PA|US|40.22|-79.68|
+15779|Torrance|PA|US|40.40|-79.22|
+15923|Bolivar|PA|US|40.37|-79.16|
+15944|New Florence|PA|US|40.38|-79.10|
+15954|Seward|PA|US|40.41|-79.02|
+18419|Factoryville|PA|US|41.58|-75.77|
+18446|Nicholson|PA|US|41.64|-75.76|
+18615|Falls|PA|US|41.47|-75.86|
+18623|Laceyville|PA|US|41.67|-76.14|
+18625|Lake Winola|PA|US|41.51|-75.85|
+18629|Mehoopany|PA|US|41.56|-76.10|
+18630|Meshoppen|PA|US|41.64|-76.02|
+18636|Noxen|PA|US|41.42|-76.05|
+18657|Tunkhannock|PA|US|41.54|-75.95|
+17019|Dillsburg|PA|US|40.10|-77.03|
+17302|Airville|PA|US|39.82|-76.40|
+17309|Brogue|PA|US|39.86|-76.47|
+17311|Codorus|PA|US|39.87|-76.76|
+17312|Craley|PA|US|39.95|-76.51|
+17313|Dallastown|PA|US|39.91|-76.65|
+17314|Delta|PA|US|39.75|-76.34|
+17315|Dover|PA|US|40.01|-76.86|
+17317|East Prospect|PA|US|39.97|-76.52|
+17318|Emigsville|PA|US|40.02|-76.73|
+17319|Etters|PA|US|40.15|-76.80|
+17321|Fawn Grove|PA|US|39.75|-76.44|
+17322|Felton|PA|US|39.84|-76.59|
+17323|Franklintown|PA|US|40.08|-77.03|
+17327|Glen Rock|PA|US|39.78|-76.75|
+17329|Glenville|PA|US|39.76|-76.82|
+17331|Hanover|PA|US|39.79|-76.98|
+17332|Hanover|PA|US|39.80|-76.98|
+17333|Hanover|PA|US|39.80|-76.98|
+17334|Hanover|PA|US|39.80|-76.97|
+17335|Hanover|PA|US|39.81|-76.98|
+17339|Lewisberry|PA|US|40.15|-76.87|
+17342|Loganville|PA|US|39.85|-76.71|
+17345|Manchester|PA|US|40.07|-76.73|
+17347|Mount Wolf|PA|US|40.07|-76.70|
+17349|New Freedom|PA|US|39.74|-76.68|
+17352|New Park|PA|US|39.76|-76.50|
+17354|Porters Sideling|PA|US|39.82|-76.90|
+17355|Railroad|PA|US|39.76|-76.70|
+17356|Red Lion|PA|US|39.90|-76.61|
+17358|Rossville|PA|US|39.97|-76.69|
+17360|Seven Valleys|PA|US|39.86|-76.74|
+17361|Shrewsbury|PA|US|39.76|-76.67|
+17362|Spring Grove|PA|US|39.86|-76.88|
+17363|Stewartstown|PA|US|39.77|-76.60|
+17364|Thomasville|PA|US|39.93|-76.88|
+17365|Wellsville|PA|US|40.06|-76.94|
+17366|Windsor|PA|US|39.92|-76.56|
+17368|Wrightsville|PA|US|40.00|-76.53|
+17370|York Haven|PA|US|40.12|-76.77|
+17371|York New Salem|PA|US|39.90|-76.79|
+17401|York|PA|US|39.96|-76.73|
+17402|York|PA|US|39.96|-76.66|
+17403|York|PA|US|39.95|-76.71|
+17404|York|PA|US|40.00|-76.77|
+17405|York|PA|US|40.01|-76.60|
+17406|York|PA|US|40.00|-76.59|
+17407|York|PA|US|39.88|-76.71|
+17408|York|PA|US|39.95|-76.80|

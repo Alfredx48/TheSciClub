@@ -14,6 +14,7 @@ import {
   organizationFrom,
   type Place,
   type Row,
+  regionNames,
   regionOf,
   shownPlaces,
 } from './organization';
@@ -114,6 +115,21 @@ const searched = new Map(
 
 const HAVE = new Map(Object.entries(SAID).map(([activity, ids]) => [activity, new Set(ids)]));
 
+/** The states and countries by their names: "Washington" is the state, not everybody of that name. */
+const AREAS = new Map<string, (place: Place) => boolean>();
+for (const [country, regions] of Object.entries(regionNames))
+  for (const [code, name] of Object.entries(regions))
+    AREAS.set(plain(name), (place) => place.country === country && place.region === code);
+const ALSO_CALLED: Readonly<Record<string, readonly string[]>> = {
+  USA: ['us', 'united states', 'america'],
+  UK: ['united kingdom'],
+};
+for (const country of new Set(EVERYWHERE.flatMap((place) => place.country ?? [])))
+  for (const name of [plain(country), ...(ALSO_CALLED[country] ?? [])])
+    if (!AREAS.has(name)) AREAS.set(name, (place) => place.country === country);
+/** Whether this is the name of a state or a country, and nothing else. */
+export const isArea = (words: string): boolean => AREAS.has(plain(words));
+
 /** What is shown and has every one of these words, or offers the sport they name where they say. With an activity, only those that say they have it, and not who makes chairs for it. */
 export function matching(kind: Kind, words: string, activity?: ActivityId): Place[] {
   // Each word from its beginning, so that "co" finds Colorado and not Moscow.
@@ -133,14 +149,19 @@ export function matching(kind: Kind, words: string, activity?: ActivityId): Plac
   const those = activity
     ? offering(kind).filter(({ id, maker }) => !maker && HAVE.get(activity)?.has(id) === true)
     : offering(kind);
-  return those.filter(
-    ({ id, maker, organization, sports }) =>
+  const whole = AREAS.get(english.join(' '));
+  if (whole) return those.filter(whole);
+  const within = AREAS.get(others.join(' '));
+  return those.filter((place) => {
+    const { id, maker, organization, sports } = place;
+    return (
       ((has(id, each) || has(id, english)) && !otherTennis(id)) ||
       (meant !== null &&
         (meant.activity
           ? // Only clubs that say they have tennis, not whoever has a ball game. Nor who makes chairs for one.
             !maker && HAVE.get(meant.activity)?.has(id) === true
           : (maker ? madeFor(organization) : sports).includes(meant.sport)) &&
-        has(id, others)),
-  );
+        (within ? within(place) : has(id, others)))
+    );
+  });
 }
