@@ -1,77 +1,24 @@
 import { countsOfActivity } from './counted-sports';
-import pages from './data/games.json';
+import { GAME_DATA, type GameData, modelsOf } from './game-equipment';
 import { GAMES, type Game, type GameSlug } from './games';
 import { ItemCards, More, QuadTag, References, Shown, TypeCards } from './guide-cards';
-import { type Guide, type Item, inUse, type Picture, type Price, priceText } from './guides';
+import { type Guide, inUse, priceText } from './guides';
 import { Points, SIGN } from './handcycle-cards';
-import { ITEMS, itemsOf } from './items';
 import { Find } from './lazy-find';
 import { withGuide } from './load-guide';
-import { inOrder } from './order';
 import { Credit } from './rich-text';
 import { Camps, Join, Paying } from './sections';
 import { HEADING, LINK, PageLink, WIDTH } from './shell';
 import { SportTop } from './sport-top';
 import { sportName } from './sports';
 import { FirstSteps } from './steps';
-import { type VideoLink, Videos } from './video';
+import { Videos } from './video';
 
 const SECTION = 'mt-14 sm:mt-16';
 const CARD = 'rounded-2xl border border-line bg-paper p-5 sm:p-6';
 
-interface Reference {
-  title: string;
-  by?: string;
-  url: string;
-  about?: string;
-  gone?: boolean;
-}
-
-/** What data/games.json has of each. The rest is in the guide of the sport it belongs to. */
-interface GameData {
-  /** What it is played in. With a type, what that type's page says fills in what is not here. */
-  chair: {
-    heading: string;
-    type?: string;
-    about?: string;
-    points?: readonly string[];
-    starting: string;
-    price?: Price;
-    picture?: Picture;
-  };
-  /** Types of equipment to show as cards. */
-  gear?: readonly string[];
-  /** Products: those of some types, with or without a word in their name, or the ones named. */
-  models?: {
-    /** Where they are not the chairs named above. */
-    heading?: string;
-    types?: readonly string[];
-    only?: string;
-    without?: string;
-    items?: readonly string[];
-  };
-  extras?: readonly string[];
-  start: readonly string[];
-  safety: readonly string[];
-  videos: readonly VideoLink[];
-  links: readonly Reference[];
-  sources: readonly Reference[];
-  /** Some who offer it play it standing, and the map can't tell. */
-  ask?: boolean;
-}
-const PAGES: Readonly<Record<GameSlug, GameData>> = pages;
-
 /** Games, as all court sports are. The others are done, not played. */
 const PLAYED_ON_ICE: ReadonlySet<GameSlug> = new Set(['sled-hockey', 'wheelchair-curling']);
-
-function modelsOf({ sport }: Game, models: GameData['models']): Item[] {
-  if (!models) return [];
-  const { types = [], only, without, items } = models;
-  if (items) return inOrder(ITEMS.filter(({ slug }) => items.includes(slug)));
-  return types
-    .flatMap((type) => itemsOf(sport, type))
-    .filter(({ slug }) => (!only || slug.includes(only)) && !(without && slug.includes(without)));
-}
 
 /** The chair made for it, or what people sit in where it has none. */
 function Chair({ game, guide, data }: { game: Game; guide: Guide; data: GameData }) {
@@ -144,7 +91,7 @@ interface GameProps {
 /** One single sport, such as wheelchair basketball: where to play it, in what, and how to begin. */
 function GameGuide({ game, day, guide }: GameProps & { guide: Guide }) {
   const { slug, sport, id, activity, name } = game;
-  const data = PAGES[slug];
+  const data = GAME_DATA[slug];
   const said = guide.sports?.find((one) => one.id === id);
   const models = modelsOf(game, data.models);
   const extras = (guide.accessories ?? []).filter((one) => data.extras?.includes(one.id));

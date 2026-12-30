@@ -1249,5 +1249,13 @@
   "{x} Offered by {n} organizations worldwide.": {
     "one": "{x} Offerto da {n} organizzazione nel mondo.",
     "other": "{x} Offerto da {n} organizzazioni nel mondo."
+  },
+  "{n} equipment pages": {
+    "one": "{n} pagina di attrezzatura",
+    "other": "{n} pagine di attrezzatura"
+  },
+  "{n} equipment page": {
+    "one": "{n} pagina di attrezzatura",
+    "other": "{n} pagine di attrezzatura"
   }
 }

@@ -1,4 +1,6 @@
 import { ACTIVITIES } from './activities';
+import { equipmentPagesOf } from './game-equipment';
+import { GAMES } from './games';
 import { byOrganization, isPlaced } from './organization';
 import { ORGANIZATIONS, PLACE_COUNT, PLACES } from './organizations';
 import { SAID } from './said';
@@ -26,4 +28,6 @@ export const COUNTS = {
       inUsa: there.filter((place) => isPlaced(place) && place.country === 'USA').length,
     };
   }),
+  /** What the page of each single sport leads to. */
+  equipmentPages: Object.fromEntries(GAMES.map((game) => [game.slug, equipmentPagesOf(game)])),
 };

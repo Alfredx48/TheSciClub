@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { COUNTED_SPORTS, countsOf, countsOfActivity } from './counted-sports';
+import { COUNTED_SPORTS, countsOf, countsOfActivity, equipmentPagesOf } from './counted-sports';
 import { Dealers, Sources } from './dealers';
 import { Examples } from './examples';
 import { TagNote } from './facts';
@@ -76,7 +76,8 @@ function Games({ guide: { id: sport, sports = [] } }: { guide: Guide }) {
         {sports.map(({ id, name, about, who, how, start }) => {
           const photo = inUse(sport, `game-${id}`);
           const game = GAMES.find((one) => one.sport === sport && one.id === id);
-          if (game)
+          if (game) {
+            const gear = equipmentPagesOf(game.slug);
             return (
               <li key={id}>
                 <PageLink
@@ -92,10 +93,16 @@ function Games({ guide: { id: sport, sports = [] } }: { guide: Guide }) {
                     <span className="mt-auto pt-3 text-ink2">
                       {countsOfActivity(game.activity).organizations} organizations
                     </span>
+                    {gear > 0 && (
+                      <span className="text-ink2">
+                        {gear} equipment {gear === 1 ? 'page' : 'pages'}
+                      </span>
+                    )}
                   </span>
                 </PageLink>
               </li>
             );
+          }
           return (
             <li key={id} className="overflow-hidden rounded-2xl border border-line bg-paper">
               {photo && <Shown picture={photo} sport={sport} className="h-48 w-full" />}
