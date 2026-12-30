@@ -101,7 +101,10 @@ function formData(): Plugin {
 /** Google Analytics (wiki/analytics.ts). */
 const COUNTED = 'https://*.google-analytics.com https://*.analytics.google.com';
 
-/** Its headers: the page may talk to the map's server and the visit counter, so never to a database. */
+/** Where feedback is sent (wiki/feedback-form.tsx): the script answers from the second address. */
+const FEEDBACK = 'https://script.google.com https://script.googleusercontent.com';
+
+/** Its headers: the page may talk to the map's server, the visit counter and the feedback script, so never to a database. */
 function headersFile(): Plugin {
   const policy = [
     "default-src 'self'",
@@ -112,7 +115,7 @@ function headersFile(): Plugin {
     "font-src 'self'",
     // A guide's videos, once one is played, and an organization's posts, once asked for.
     'frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://www.instagram.com',
-    `connect-src 'self' ${MAP_TILES} https://www.googletagmanager.com ${COUNTED}`,
+    `connect-src 'self' ${MAP_TILES} https://www.googletagmanager.com ${COUNTED} ${FEEDBACK}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
