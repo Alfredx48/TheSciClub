@@ -30,8 +30,8 @@ import { byline, type CardLikes, RoomTag } from '@/routes/home/topic-card';
  *
  * - Not one link: the photos are buttons, and a button inside a link fights over the tap. The
  *   title link stretches over the card; other controls sit above it.
- * - The headline is above the photographs and everything is kept short, so the next post's
- *   headline shows under a card (2026-12-30). The whole post is a tap away.
+ * - The headline is above the photographs and the words are kept short, so more of the next post
+ *   shows under a card. The photographs keep their shape: shorter ones looked squished (2026-12-30).
  * - `fill`: Chat's grid sizes one photo for a bubble, which leaves half a card blank.
  * - No city: `ChatAuthor` leaves it out so a member hidden from Peers is not placed on a map.
  *   Do not add one.
