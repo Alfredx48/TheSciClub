@@ -1249,5 +1249,13 @@
   "{x} Offered by {n} organizations worldwide.": {
     "one": "{x} Aangeboden door {n} organisatie wereldwijd.",
     "other": "{x} Aangeboden door {n} organisaties wereldwijd."
+  },
+  "{n} equipment pages": {
+    "one": "{n} pagina over materiaal",
+    "other": "{n} pagina’s over materiaal"
+  },
+  "{n} equipment page": {
+    "one": "{n} pagina over materiaal",
+    "other": "{n} pagina’s over materiaal"
   }
 }

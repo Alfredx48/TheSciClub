@@ -1282,5 +1282,15 @@
     "one": "{x} Oferuje to {n} organizacja na całym świecie.",
     "few": "{x} Oferują to {n} organizacje na całym świecie.",
     "many": "{x} Oferuje to {n} organizacji na całym świecie."
+  },
+  "{n} equipment pages": {
+    "one": "{n} strona o sprzęcie",
+    "few": "{n} strony o sprzęcie",
+    "many": "{n} stron o sprzęcie"
+  },
+  "{n} equipment page": {
+    "one": "{n} strona o sprzęcie",
+    "few": "{n} strony o sprzęcie",
+    "many": "{n} stron o sprzęcie"
   }
 }
