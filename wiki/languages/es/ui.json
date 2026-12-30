@@ -1260,5 +1260,15 @@
     "other": "{n} páginas de material"
   },
   "Nothing near {x} yet. The nearest are on the map.": "Todavía no hay nada cerca de {x}. Lo más cercano está en el mapa.",
-  "Map: © <0>, <1>, <2>, <3>, <4>": "Mapa: © <0>, <1>, <2>, <3>, <4>"
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Mapa: © <0>, <1>, <2>, <3>, <4>",
+  "Give feedback": "Danos tu opinión",
+  "What’s wrong, or what could be better?": "¿Qué está mal o qué podría mejorar?",
+  "Your email (optional), if we may write back": "Tu correo (opcional), si podemos responderte",
+  "We also get this page’s address and your browser’s name and size.": "También recibimos la dirección de esta página y el nombre y tamaño de tu navegador.",
+  "That didn’t go through. Please try again, or <0>.": "No se pudo enviar. Inténtalo de nuevo o <0>.",
+  "email us": "escríbenos",
+  "Sending…": "Enviando…",
+  "Send feedback": "Enviar opinión",
+  "Thank you!": "¡Gracias!",
+  "We got your feedback.": "Recibimos tu opinión."
 }

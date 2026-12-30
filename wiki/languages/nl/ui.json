@@ -1260,5 +1260,15 @@
     "other": "{n} pagina’s over materiaal"
   },
   "Nothing near {x} yet. The nearest are on the map.": "Nog niets in de buurt van {x}. De dichtstbijzijnde staan op de kaart.",
-  "Map: © <0>, <1>, <2>, <3>, <4>": "Kaart: © <0>, <1>, <2>, <3>, <4>"
+  "Map: © <0>, <1>, <2>, <3>, <4>": "Kaart: © <0>, <1>, <2>, <3>, <4>",
+  "Give feedback": "Feedback geven",
+  "What’s wrong, or what could be better?": "Wat klopt er niet, of wat kan beter?",
+  "Your email (optional), if we may write back": "Je e-mail (niet verplicht), als we mogen antwoorden",
+  "We also get this page’s address and your browser’s name and size.": "We krijgen ook het adres van deze pagina en de naam en grootte van je browser.",
+  "That didn’t go through. Please try again, or <0>.": "Dat is niet gelukt. Probeer het opnieuw of <0>.",
+  "email us": "mail ons",
+  "Sending…": "Verzenden…",
+  "Send feedback": "Feedback versturen",
+  "Thank you!": "Bedankt!",
+  "We got your feedback.": "We hebben je feedback ontvangen."
 }

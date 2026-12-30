@@ -3,6 +3,7 @@ import { AbleBodiedLogo } from './able-bodied-logo';
 import { hrefOf, type Page } from './address';
 import { CompareBar } from './compare-bar';
 import { CountAgain, CountQuestion } from './count-question';
+import { Feedback } from './feedback';
 import { LanguageMenu } from './languages/language-menu';
 import { languageNow } from './languages/words';
 import { PRIVACY } from './privacy';
@@ -205,6 +206,7 @@ export function Shell({
           <PageLink page="" part="#sports" className={`${LINK} flex min-h-11 items-center`}>
             All sport guides
           </PageLink>
+          <Feedback className={`${LINK} flex min-h-11 items-center gap-2`} />
           <CountAgain className={`${LINK} flex min-h-11 items-center`} />
           {languageNow() !== 'en' && (
             <p className="w-full text-ink2">
