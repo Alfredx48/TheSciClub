@@ -27,8 +27,10 @@ function nativeCspPlugin(): Plugin {
 
 // Tests-only analytics trial runtime and UI: grouped out of the SW precache and
 // release pack, and dead-code-eliminated entirely when VITE_POSTHOG_TRIAL !== '1'.
+// Keep the runtime's allowlists in this chunk too. A separate runtime facade
+// would import the trial before those lists exist when Me loads first.
 const TRIAL_MODULES =
-  /[\\/]src[\\/]lib[\\/]posthog[\\/](?!index\.ts$|auth-bridge\.ts$|mount\.tsx$)|[\\/]src[\\/]routes[\\/]home[\\/]trial-cards\.tsx$/;
+  /[\\/]src[\\/]lib[\\/](?:trial-contract\.ts$|posthog[\\/](?!index\.ts$|auth-bridge\.ts$|mount\.tsx$))|[\\/]src[\\/]routes[\\/]home[\\/]trial-cards\.tsx$/;
 const TRIAL_FILES = ['assets/trial-analytics-*'];
 
 // The map's modules (src/lib/map/ but its index.ts, which the app imports) and
