@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import worker, { type Env } from './worker';
 
 /**
@@ -70,4 +70,32 @@ describe('the site on Cloudflare', () => {
     const withoutCf = await worker.fetch(new Request('https://thesciclub.com/near'), env);
     expect(await withoutCf.json()).toEqual({ latitude: null, longitude: null });
   });
+});
+
+it('only forwards approved test sections, without browser identifiers or private paths', async () => {
+  const send = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response());
+  try {
+    const origin = 'https://tests.thesciclub.com';
+    const count = (section: string, source = origin) =>
+      worker.fetch(
+        new Request(origin + '/page-count?private', {
+          method: 'POST',
+          headers: { Origin: source, 'X-Section': section, Cookie: 'private' },
+        }),
+        { ASSETS: { fetch }, POSTHOG_PROJECT_TOKEN: 'example' },
+      );
+    await count('events/private');
+    await count('chat', 'https://thesciclub.com');
+    expect(send).not.toHaveBeenCalled();
+    await count('events');
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(JSON.stringify(send.mock.calls)).not.toContain('private');
+    expect(JSON.parse(String(send.mock.calls[0]?.[1]?.body)).properties).toMatchObject({
+      $current_url: origin + '/events',
+      $process_person_profile: false,
+      $geoip_disable: true,
+    });
+  } finally {
+    send.mockRestore();
+  }
 });
