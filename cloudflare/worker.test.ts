@@ -90,10 +90,14 @@ it('only forwards approved test sections, without browser identifiers or private
     await count('events');
     expect(send).toHaveBeenCalledTimes(1);
     expect(JSON.stringify(send.mock.calls)).not.toContain('private');
-    expect(JSON.parse(String(send.mock.calls[0]?.[1]?.body)).properties).toMatchObject({
-      $current_url: origin + '/events',
-      $process_person_profile: false,
-      $geoip_disable: true,
+    const body = send.mock.calls[0]?.[1]?.body;
+    if (typeof body !== 'string') throw new Error('Expected JSON');
+    expect(JSON.parse(body)).toMatchObject({
+      properties: {
+        $current_url: origin + '/events',
+        $process_person_profile: false,
+        $geoip_disable: true,
+      },
     });
   } finally {
     send.mockRestore();
