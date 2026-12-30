@@ -46,6 +46,7 @@ export function InviteRequestPanel({
   initialName = '',
   initialEmail = '',
   initialPhone = '',
+  initialNote = '',
   phone = null,
   askPhone = false,
   done = null,
@@ -56,6 +57,8 @@ export function InviteRequestPanel({
   initialEmail?: string;
   /** The number they tried at Welcome back, in the number box (askPhone). */
   initialPhone?: string;
+  /** How they heard about the club, where the page they came from says it. */
+  initialNote?: string;
   /** The number they tried to join by, as it is shown: the request goes with it. */
   phone?: string | null;
   /** A number box of their own, with the email or in its place: /request-invite. */
@@ -65,7 +68,7 @@ export function InviteRequestPanel({
 }) {
   const [name, setName] = useState(() => initialName || (pendingRegistration()?.name ?? ''));
   const [email, setEmail] = useState(() => initialEmail || (pendingRegistration()?.email ?? ''));
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(() => initialNote.slice(0, 500));
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as AuthEmail from '@/lib/auth-email';
 import type { InviteRequest } from '@/lib/invite-requests';
@@ -67,9 +67,15 @@ beforeEach(() => {
 const { default: RequestInvitePage } = await import('@/routes/request-invite/page');
 const { InviteRequestPanel } = await import('@/routes/request-invite/request-panel');
 
-function open(state?: unknown) {
+function Address() {
+  const { pathname, hash } = useLocation();
+  return <p data-testid="address">{pathname + hash}</p>;
+}
+
+function open(state?: unknown, hash = '') {
   return render(
-    <MemoryRouter initialEntries={[{ pathname: '/request-invite', state }]}>
+    <MemoryRouter initialEntries={[{ pathname: '/request-invite', state, hash }]}>
+      <Address />
       <Routes>
         <Route path="/request-invite" element={<RequestInvitePage />} />
         <Route path="/join" element={<h1>Join</h1>} />
@@ -84,6 +90,16 @@ describe('asking for an invite', () => {
   it('fills in the number Welcome back tried', () => {
     open({ phone: '5105550142' });
     expect(screen.getByLabelText('Mobile number')).toHaveValue('(510) 555-0142');
+  });
+
+  // From the wiki's update form (2026-12-29): one tap sends it.
+  it('fills in what the wiki passed on, and takes it out of the address', async () => {
+    const words = { name: 'Sample Person', email: 'sample@example.com', note: 'I just updated X' };
+    open(undefined, `#${new URLSearchParams(words)}`);
+    expect(screen.getByTestId('address')).toHaveTextContent(/^\/request-invite$/);
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
+    expect(await screen.findByText('Request sent')).toBeInTheDocument();
+    expect(asked.requests).toEqual([words]);
   });
 
   it('fills in the address Welcome back tried', () => {
