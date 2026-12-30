@@ -12,6 +12,7 @@
 import eventPreview from '../netlify/edge-functions/event-preview.ts';
 import topicPreview from '../netlify/edge-functions/topic-preview.ts';
 import youtubeEmbed from '../netlify/edge-functions/youtube-embed.ts';
+import { sections } from '../src/lib/count-sections.ts';
 import { homeFirst } from './home-first.ts';
 
 export interface Env {
@@ -116,17 +117,6 @@ export function near({ cf }: FromCloudflare): Response {
 }
 
 // Use only broad categories, never a supplied address or a stable visitor ID.
-const sections = new Set([
-  'home',
-  'events',
-  'chat',
-  'peers',
-  'notifications',
-  'profile',
-  'me',
-  'organizations',
-]);
-
 async function countPage(request: Request, token?: string): Promise<Response> {
   const origin = 'https://tests.thesciclub.com';
   const section = request.headers.get('X-Section');

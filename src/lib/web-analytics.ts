@@ -1,3 +1,4 @@
+import { sections } from '@/lib/count-sections';
 import { screenOf } from '@/lib/page-speed';
 import { isNative } from '@/lib/standalone';
 
@@ -28,13 +29,15 @@ let wanted = '';
 // checks the category again and builds a fresh request without browser data.
 function countTestPage(screen: string): void {
   if (location.origin !== 'https://tests.thesciclub.com' || navigator.doNotTrack === '1') return;
-  const section = screen.split('/')[1];
+  const name = screen.split('/')[1];
+  const section = name === 'e' ? 'events' : name;
+  if (!section || !sections.has(section)) return;
   void fetch('/page-count', {
     method: 'POST',
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
-    headers: { 'X-Section': section === 'e' ? 'events' : section || 'home' },
-  }).catch(() => {});
+    headers: { 'X-Section': section },
+  }).catch(() => undefined);
 }
 
 function tell(origin: string): void {
