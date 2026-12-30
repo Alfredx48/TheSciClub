@@ -27,15 +27,6 @@ const PhotoViewer = lazy(() =>
 /** Tiles drawn at most; the rest are in the viewer. */
 const TILES = 4;
 
-/**
- * How tall photographs may be on Home, so the next post's headline shows under a card
- * (2026-12-30): one or two photographs, or each of two rows, about the same in all.
- */
-const FILL_HEIGHT = {
-  row: 'max-h-[12rem] min-[30rem]:max-h-[18rem]',
-  half: 'max-h-[5.8rem] min-[30rem]:max-h-[8.8rem] md:max-h-[10.8rem]',
-};
-
 export function AttachmentGrid({
   paths,
   from,
@@ -47,7 +38,7 @@ export function AttachmentGrid({
 }: {
   paths: readonly string[];
   from: string;
-  /** Fills the width, cropped, and no taller than `FILL_HEIGHT`. Home's cards only. */
+  /** A single photograph fills the width, cropped. Home's cards only. */
   fill?: boolean;
   /** Home opens the containing topic; Chat keeps the full-picture viewer. */
   onOpen?: (() => void) | undefined;
@@ -97,6 +88,7 @@ export function AttachmentGrid({
   // Watched while nothing is drawn yet, so the store app learns when to fetch the tiles.
   if (shown.length === 0) return keep ? null : <div ref={watch} />;
   const single = shown.length === 1;
+  const filled = fill && single;
   const tiles = shown.slice(0, TILES);
   const more = shown.length - tiles.length;
 
@@ -124,7 +116,7 @@ export function AttachmentGrid({
               more > 0 && index === tiles.length - 1 ? `, and ${more} more` : ''
             }. ${openLabel ?? (isVideoPath(path) ? (stillNow(paused.has(path)) ? 'Play it.' : 'Pause it.') : 'Open it.')}`}
             className={`${more > 0 && index === tiles.length - 1 ? 'relative ' : ''}block overflow-hidden rounded-[10px] ${
-              fill ? filledTile(shown.length) : single ? 'w-fit max-w-full' : 'aspect-square'
+              filled ? 'aspect-[400/260] w-full' : single ? 'w-fit max-w-full' : 'aspect-square'
             }`}
           >
             {isVideoPath(path) ? (
@@ -134,7 +126,7 @@ export function AttachmentGrid({
                 bucket={bucket}
                 load={loadNow}
                 paused={paused.has(path)}
-                fill={fill || !single}
+                fill={!(single && !filled)}
               />
             ) : (
               <img
@@ -150,7 +142,7 @@ export function AttachmentGrid({
                 loading={loadNow ? 'eager' : 'lazy'}
                 fetchPriority={eager === 'first' ? 'high' : eager === 'near' ? 'low' : undefined}
                 className={
-                  single && !fill
+                  single && !filled
                     ? 'block h-auto max-h-[20rem] w-auto max-w-full'
                     : 'block h-full w-full object-cover'
                 }
@@ -187,13 +179,6 @@ export function AttachmentGrid({
       ) : null}
     </>
   );
-}
-
-/** A tile's shape on Home, by how many photographs the post has. */
-function filledTile(count: number): string {
-  if (count === 1) return `aspect-[400/260] w-full ${FILL_HEIGHT.row}`;
-  if (count === 2) return `aspect-square w-full ${FILL_HEIGHT.row}`;
-  return `aspect-[400/260] w-full ${FILL_HEIGHT.half}`;
 }
 
 /** A stored path's file name, for debug mode. */
