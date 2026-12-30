@@ -24,10 +24,24 @@ let starting = false;
 let shown = '';
 let wanted = '';
 
+// Only the test website participates in the PostHog trial. The Worker
+// checks the category again and builds a fresh request without browser data.
+function countTestPage(screen: string): void {
+  if (location.origin !== 'https://tests.thesciclub.com' || navigator.doNotTrack === '1') return;
+  const section = screen.split('/')[1];
+  void fetch('/page-count', {
+    method: 'POST',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    headers: { 'X-Section': section === 'e' ? 'events' : section || 'home' },
+  }).catch(() => {});
+}
+
 function tell(origin: string): void {
   if (!frame || !ready || wanted === shown) return;
   frame.contentWindow?.postMessage(wanted, origin);
   shown = wanted;
+  countTestPage(shown);
 }
 
 /** Counts this page by its kind; the frame follows each page after. */
@@ -58,6 +72,7 @@ export function countVisit(pathname: string, origin: string = COUNT_ORIGIN): voi
       tell(origin);
     });
     shown = wanted;
+    countTestPage(shown);
     frame = made;
     document.body.append(made);
   }, START_MS);

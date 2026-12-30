@@ -94,6 +94,7 @@ jobs:
 
       - name: Deploy
         env:
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -101,7 +102,12 @@ jobs:
         run: |
           set -euo pipefail
           site=()
-          [ "$GITHUB_REF" = refs/heads/main ] || site=(--env tests)
+          if [ "$GITHUB_REF" = refs/heads/tests ]; then
+            site=(--env tests)
+            if [ -n "$POSTHOG_PROJECT_TOKEN" ]; then
+              site+=(--var "POSTHOG_PROJECT_TOKEN:$POSTHOG_PROJECT_TOKEN")
+            fi
+          fi
           pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \
             --config cloudflare/wrangler.toml "${site[@]}" \
             --var "VITE_SUPABASE_URL:$VITE_SUPABASE_URL" \
