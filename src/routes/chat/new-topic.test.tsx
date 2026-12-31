@@ -1,5 +1,6 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Activity } from 'react';
 import type * as Router from 'react-router-dom';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -68,6 +69,8 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
   },
 }));
 
+vi.mock('@/lib/chat/similar', () => ({ useSimilarTopics: () => [] }));
+
 vi.mock('@/lib/chat/attachments', async (importOriginal) => ({
   ...(await importOriginal<typeof Attachments>()),
   uploadAttachments: (files: File[], folder: string) => {
@@ -88,6 +91,7 @@ vi.mock('react-router-dom', async (importOriginal) => ({
 }));
 
 const { default: NewTopicPage, topicProblem } = await import('@/routes/chat/new-topic');
+const { QuickAsk } = await import('@/routes/chat/quick-ask');
 
 beforeEach(() => {
   localStorage.clear();
@@ -218,6 +222,48 @@ describe('asking, from a room', () => {
     expect(screen.getByText('“Which side guards last?”')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Switch to it' }));
     expect(await screen.findByLabelText(/^Details/)).toHaveValue('Aluminium or plastic?');
+  });
+
+  // 2026-12-31: posted with details, the question still sat in Home's box. Home is kept mounted,
+  // hidden, behind the form, so the box had the words in memory as well as on the device.
+  it('leaves Home’s box empty once its words are posted with details, and not before', async () => {
+    const user = userEvent.setup();
+    const at = (home: boolean) => (
+      <MemoryRouter
+        initialEntries={[
+          { pathname: '/chat/rooms/equip/new', state: { from: 'home', draft: 'Best cushion?' } },
+        ]}
+      >
+        <Activity mode={home ? 'visible' : 'hidden'}>
+          <QuickAsk rooms={db.rooms} memberId="member" />
+        </Activity>
+        {home ? null : (
+          <Routes>
+            <Route path="/chat/rooms/:roomId/new" element={<NewTopicPage />} />
+          </Routes>
+        )}
+      </MemoryRouter>
+    );
+    const { rerender } = render(at(true));
+    const box = screen.getByRole('textbox', { name: 'Ask or post to the club' });
+    await user.type(box, 'Best cushion?');
+
+    // Back from the form without posting: still there.
+    rerender(at(false));
+    rerender(at(true));
+    expect(box).toHaveValue('Best cushion?');
+
+    rerender(at(false));
+    await user.type(screen.getByLabelText('What is it about?'), ' For long days');
+    await user.type(screen.getByLabelText(/Details/), 'Eight hours or more.');
+    await user.click(post());
+    await waitFor(() => {
+      expect(db.navigated).toHaveLength(1);
+    });
+    rerender(at(true));
+    expect(box).toHaveValue('');
+    expect(screen.queryByRole('button', { name: 'Post' })).toBeNull();
+    expect(localStorage).toHaveLength(0);
   });
 
   it('opens the topic with no state for Home', async () => {

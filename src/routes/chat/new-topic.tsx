@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
 import { useAccount } from '@/lib/account';
 import { attachmentFolder, deleteAttachments, uploadAttachments } from '@/lib/chat/attachments';
-import { memberDraftKey, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
+import { clearAsked, memberDraftKey, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
 import { PRICED_ROOM, parsePrice, setListingPrice } from '@/lib/chat/listing-prices';
 import {
   holdsOtherPost,
@@ -274,6 +274,7 @@ function NewTopicForm({
       if (!result.ok) void deleteAttachments(paths);
       else {
         draft.finish();
+        clearAsked(account.userId, draft.value.askedAs || title);
         photoDraft.clear();
         // The listing stands even if its price does not save.
         if (typeof price === 'number') await setListingPrice(result.value, price);
