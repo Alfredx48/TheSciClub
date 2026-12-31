@@ -34,14 +34,14 @@ permissions:
   contents: read
 
 env:
-  XCODE_VERSION: '26.6'
+  XCODE_VERSION: '27.2'
 
 jobs:
   testflight:
     if: >-
       github.repository == 'Alfredx48/TheSciClub' &&
       (github.ref_type == 'tag' || github.ref == 'refs/heads/main')
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 60
     environment: app-store
 

@@ -5,10 +5,8 @@
 # work lives. Pushes reach Able-Bodied/thesciclub too, and macOS minutes are
 # not free in either.
 #
-# Pick an Xcode whose iOS platform and Simulator runtime the image has
-# installed (the README for macos-26 lists them). 26.0.1 has the SDK but not
-# the platform, and xcodebuild then finds no destination. If XCODE_VERSION
-# goes missing, the "Pick Xcode" step lists the ones that are.
+# Use the same stable Xcode and iOS SDK as the TestFlight workflow.
+# The xcode-27 runner includes both the device and Simulator SDKs.
 
 name: iOS build check
 
@@ -31,12 +29,12 @@ permissions:
   contents: read
 
 env:
-  XCODE_VERSION: '26.6'
+  XCODE_VERSION: '27.2'
 
 jobs:
   simulator-build:
     if: github.repository == 'Alfredx48/TheSciClub'
-    runs-on: macos-26
+    runs-on: xcode-27
     timeout-minutes: 40
 
     steps:
