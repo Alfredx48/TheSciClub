@@ -101,6 +101,10 @@ export function buildTrialContext(
 }
 
 // A removed binding or exhausted budget must not generate a stream of retries.
+let denied: ((status: number) => void) | undefined;
+export function onGatewayDenied(callback: (status: number) => void) {
+  denied = callback;
+}
 let pilotStopped = false;
 async function gatewayFetch(url: string, init: RequestInit): Promise<Response> {
   if (
@@ -110,6 +114,8 @@ async function gatewayFetch(url: string, init: RequestInit): Promise<Response> {
     return new Response(null, { status: 404 });
   }
   const result = await fetch(url, init);
+  if (!init.signal?.aborted && (result.status === 403 || result.status === 503))
+    denied?.(result.status);
   if (LIVE_ANALYTICS && [404, 405, 429, 503].includes(result.status)) pilotStopped = true;
   return result;
 }
@@ -278,6 +284,7 @@ export async function fetchTrialFlags(
 ): Promise<TrialFlags | null> {
   if (options?.signal?.aborted) return null;
   const isMember = MEMBER_ID_RE.test(ctx.distinct_id);
+  if (TRIAL_ENABLED && !LIVE_ANALYTICS && !isMember) return null;
   if (isMember && !proof) return null;
   try {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
@@ -382,6 +389,7 @@ export async function sendTrialBatch(
   if (options?.signal?.aborted) return false;
   const distinctId = batch.events[0]?.distinct_id ?? '';
   const isMember = MEMBER_ID_RE.test(distinctId);
+  if (TRIAL_ENABLED && !LIVE_ANALYTICS && !isMember) return false;
   if (isMember && !proof) return false;
   const body = JSON.stringify(batch);
   if (utf8ByteLength(body) > TRIAL_MAX_BATCH_BYTES) return false;
@@ -554,6 +562,7 @@ export async function sendTrialReplay(
   if (options?.signal?.aborted) return false;
   if (options?.shouldContinue && !options.shouldContinue()) return false;
   const isMember = MEMBER_ID_RE.test(replay.distinct_id);
+  if (TRIAL_ENABLED && !LIVE_ANALYTICS && !isMember) return false;
   if (isMember && !proof) return false;
   const expectedSnapshots = replay.frames.filter((f) => f.type === 2).length;
   const chunks = splitTrialReplayChunks(replay);

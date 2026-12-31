@@ -1,7 +1,8 @@
 import { getTrialAuthSession } from '@/lib/posthog/auth-bridge';
+import { ACCOUNT_CHOICE, accountChoice, accountOwnerTag, subscribeChoice } from './account-choice';
 
 /**
- * Separate, voluntary device consent for the tests-only analytics trial and
+ * Separate, voluntary account consent for the tests-only analytics trial and
  * geometry-only masked playback.
  *
  * - Default is OFF before explicit choice.
@@ -35,22 +36,6 @@ interface StoredConsent {
   owner: ConsentOwner | null;
 }
 
-/**
- * Non-reversible 64-bit tag for scoping localStorage consent to one account
- * on shared devices without writing raw user IDs to storage.
- */
-function accountOwnerTag(accountId: string): `u_${string}` {
-  let h1 = 0x811c9dc5;
-  let h2 = 0x01000193;
-  const input = `sciclub.trial.owner:${accountId}`;
-  for (let i = 0; i < input.length; i += 1) {
-    const c = input.charCodeAt(i);
-    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
-    h2 = Math.imul(h2 ^ (c + i), 0x85ebca6b) >>> 0;
-  }
-  return `u_${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`;
-}
-
 let replayState: { enabled: boolean; accountId: string | null; expiresAt: number } = {
   enabled: false,
   accountId: null,
@@ -59,6 +44,8 @@ let replayState: { enabled: boolean; accountId: string | null; expiresAt: number
 let cachedSnapshot: TrialConsentSnapshot | null = null;
 const listeners = new Set<() => void>();
 let storageListenerAttached = false;
+
+if (ACCOUNT_CHOICE) subscribeChoice(syncConsentFromStorage);
 
 function handleStorageEvent(event: StorageEvent): void {
   if (event.key !== null && event.key !== ANALYTICS_KEY) return;
@@ -176,8 +163,12 @@ function buildSnapshotForAccount(
   now = Date.now(),
 ): TrialConsentSnapshot {
   const privacySignal = privacySignalActive();
-  const stored = readStoredConsent(now);
-  const effective = effectiveStoredChoice(stored, activeAccountId);
+  const pref = accountChoice();
+  const effective = ACCOUNT_CHOICE
+    ? activeAccountId && activeAccountId === pref.owner && pref.status === 'ready'
+      ? pref
+      : { choice: 'unset' as const, at: 0 }
+    : effectiveStoredChoice(readStoredConsent(now), activeAccountId);
   const analyticsChoice = effective.choice;
   const analyticsAllowed = !privacySignal && analyticsChoice === 'granted';
   const grantedAt = analyticsAllowed ? effective.at : null;

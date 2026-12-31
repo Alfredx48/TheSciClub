@@ -28,6 +28,7 @@ const live: GatewaySite = {
   host: 'thesciclub.com',
   addresses: ['https://thesciclub.com'],
   trialTools: false,
+  accountConsent: false,
   qa: (listed) => listed,
 };
 

@@ -10,6 +10,8 @@ import {
 import { getTrialRuntime, type TrialUiStatus } from '@/lib/posthog/runtime';
 import { isBannerEligiblePath } from '@/lib/posthog/screens';
 import { cn } from '@/lib/utils';
+import { ACCOUNT_CHOICE, saveChoice } from './account-choice';
+import { ChoiceError, MemberChoice, useChoice } from './choice-ui';
 
 function isSignedOut(): boolean {
   return getTrialAuthSession() === null;
@@ -28,6 +30,11 @@ function getUiStatusSnapshot(): TrialUiStatus {
  * (including pre-login /join and signed-in tabs) until the tester chooses.
  */
 export function TrialConsentBanner({ pathname }: { pathname: string }) {
+  if (ACCOUNT_CHOICE) return <MemberChoice pathname={pathname} />;
+  return <DeviceBanner pathname={pathname} />;
+}
+
+function DeviceBanner({ pathname }: { pathname: string }) {
   const consent = useSyncExternalStore(subscribeTrialConsent, getTrialConsent, getTrialConsent);
   const status = useSyncExternalStore(subscribeUiStatus, getUiStatusSnapshot, getUiStatusSnapshot);
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
@@ -164,11 +171,14 @@ export function TrialRecordingIndicator() {
  * for test analytics and geometry-only masked playback.
  */
 export function TrialSettingsCard() {
+  const pref = useChoice();
   const consent = useSyncExternalStore(subscribeTrialConsent, getTrialConsent, getTrialConsent);
   const status = useSyncExternalStore(subscribeUiStatus, getUiStatusSnapshot, getUiStatusSnapshot);
   // Always allow withdrawing an existing opt-in even if flags failed or kill_switch is on.
+  const accountOn = ACCOUNT_CHOICE ? pref.choice === 'granted' : consent.analyticsAllowed;
   const analyticsDisabled =
-    consent.privacySignal || (!consent.analyticsAllowed && status.killSwitch);
+    (ACCOUNT_CHOICE && pref.status !== 'ready') ||
+    (!accountOn && (consent.privacySignal || status.killSwitch));
   const replayDisabled =
     consent.privacySignal ||
     !consent.analyticsAllowed ||
@@ -183,42 +193,51 @@ export function TrialSettingsCard() {
               {LIVE_ANALYTICS ? 'Website analytics' : 'Test site analytics'}
             </p>
             <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-              {consent.privacySignal
-                ? 'Off because your browser sends Do Not Track or Global Privacy Control.'
-                : consent.analyticsAllowed
-                  ? status.killSwitch
-                    ? 'On for this account, currently paused. You can turn it off anytime.'
-                    : 'On for this account. Sends broad screen counts, fixed actions, and timings to PostHog (US) using a coded ID.'
-                  : LIVE_ANALYTICS
-                    ? 'Off. Share visits, clicks, pointer positions and timings with PostHog in the US using a coded ID.'
-                    : 'Off. Turn on to help evaluate PostHog on this test site. Never sends names, messages, or private pages.'}
+              {ACCOUNT_CHOICE && pref.status === 'saving'
+                ? 'Saving your choice…'
+                : ACCOUNT_CHOICE && pref.status === 'loading'
+                  ? 'Checking your choice…'
+                  : consent.privacySignal
+                    ? accountOn
+                      ? 'Off in this browser because of its privacy settings. Turn off the switch to stop analytics on all devices.'
+                      : 'Off because your browser sends Do Not Track or Global Privacy Control.'
+                    : consent.analyticsAllowed
+                      ? status.killSwitch
+                        ? 'On for this account, currently paused. You can turn it off anytime.'
+                        : 'On for this account. Sends broad screen counts, fixed actions, and timings to PostHog (US) using a coded ID.'
+                      : LIVE_ANALYTICS
+                        ? 'Off. Share visits, clicks, pointer positions and timings with PostHog in the US using a coded ID.'
+                        : 'Off. Allow PostHog to measure visits, taps, scrolling and errors across your devices with a coded ID.'}
             </p>
           </div>
           <button
             type="button"
             role="switch"
-            aria-checked={consent.analyticsAllowed}
+            aria-checked={accountOn}
             aria-label={LIVE_ANALYTICS ? 'Website analytics' : 'Test site analytics'}
             disabled={analyticsDisabled}
             data-target="small"
             onClick={() => {
-              setAnalyticsConsent(consent.analyticsAllowed ? 'declined' : 'granted');
+              const choice = accountOn ? 'declined' : 'granted';
+              if (ACCOUNT_CHOICE) saveChoice(choice, pref);
+              else setAnalyticsConsent(choice);
             }}
             className={cn(
               'relative h-[30px] w-[52px] flex-none rounded-full transition-colors disabled:opacity-50',
-              consent.analyticsAllowed ? 'bg-action hover:bg-action-hi' : 'bg-line hover:bg-grey',
+              accountOn ? 'bg-action hover:bg-action-hi' : 'bg-line hover:bg-grey',
             )}
           >
             <span
               className={cn(
                 'absolute top-[3px] h-6 w-6 rounded-full bg-paper transition-[left]',
-                consent.analyticsAllowed ? 'left-[25px]' : 'left-[3px]',
+                accountOn ? 'left-[25px]' : 'left-[3px]',
               )}
             />
           </button>
         </div>
       </div>
 
+      {ACCOUNT_CHOICE && pref.status === 'error' && <ChoiceError />}
       {(!LIVE_ANALYTICS || status.replayServerAllowed || consent.replayAllowed) && (
         <div className="rounded-[17px] border border-line bg-paper p-3.5">
           <div className="flex items-center gap-3.5">

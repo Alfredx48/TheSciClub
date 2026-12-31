@@ -482,6 +482,7 @@ export default function OnboardingPage() {
   // Asked once, signed out, and only filled in when nothing has been typed yet: a
   // typo in the address is a confirmation email that goes nowhere. It stays a
   // suggestion: the Email field is theirs to change (Decision 3, any address works).
+  const analyticsChoice = useRef<(() => void) | null>(null);
   const askedAddress = useRef(false);
   useEffect(() => {
     if (askedAddress.current || account.status !== 'signed-out' || heldInviteToken() === null) {
@@ -674,12 +675,14 @@ export default function OnboardingPage() {
   async function submitAgree() {
     setBusy(true);
     setError(null);
+    const saveAnalytics = analyticsChoice.current;
     const agreed = await agreeToTerms();
     setBusy(false);
     if (!agreed.ok) {
       setError(agreed.error);
       return;
     }
+    saveAnalytics?.();
     enterWizard(resumeAfterAgreeing.current);
   }
 
@@ -2001,7 +2004,7 @@ export default function OnboardingPage() {
           <Sub>One moment.</Sub>
         </>
       ) : null}
-      {step === 'agree' ? <AgreeStep /> : null}
+      {step === 'agree' ? <AgreeStep submit={analyticsChoice} /> : null}
       {step === 'your-email' ? (
         <YourEmailStep
           email={addedEmail}

@@ -12,7 +12,20 @@ import {
   tipsKey,
   variantKey,
 } from './trial-capture.ts';
-import { authorizedTrialId, type IdentitySettings, trialIdentity } from './trial-identity.ts';
+import {
+  accountConsent,
+  ConsentUnavailable,
+  consentAllows,
+  consentDisclosure,
+  parseConsent,
+} from './trial-consent.ts';
+import {
+  authorizedTrialId,
+  type IdentitySettings,
+  memberProof,
+  trialIdentity,
+  verifiedMember,
+} from './trial-identity.ts';
 import { captureReplay } from './trial-replay.ts';
 import { trialScripts } from './trial-scripts.ts';
 import { validTrialBatch, validTrialContext, validTrialReplay } from './trial-validation.ts';
@@ -23,6 +36,8 @@ export interface TrialEnv extends IdentitySettings {
   TRIAL_RECORDERS?: string;
   TRIAL_NATIVE?: string;
   TRIAL_BUDGET?: BudgetBinding;
+  /** The test site's: one object per member (trial-consent.ts). */
+  TRIAL_CONSENT?: BudgetBinding;
   TRIAL_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   POSTHOG_PROJECT_TOKEN?: string;
   TRIAL_SURVEY_ID?: string;
@@ -36,6 +51,8 @@ export interface GatewaySite extends AnalyticsSite {
   addresses: readonly string[];
   /** The test site's flag, experiment and survey, and its store-app builds. */
   trialTools: boolean;
+  /** Members choose once for their account, and nothing of theirs is sent on without it. */
+  accountConsent: boolean;
   /** Whether a visit is the club's own testing, from whether its member is listed. */
   qa(listed: boolean): boolean;
 }
@@ -43,9 +60,12 @@ const tests: GatewaySite = {
   ...testsSite,
   addresses: [`https://${testsSite.host}`, 'https://thesciclub-tests.sciclub.workers.dev'],
   trialTools: true,
+  accountConsent: true,
   // Unknown visits, including all pre-login traffic, are QA by default.
   qa: (listed) => !listed,
 };
+const paths = ['/analytics/identity', '/analytics/flags', '/analytics/events', '/analytics/replay'];
+const consentPath = '/analytics/consent';
 const upstream = 'https://us.i.posthog.com';
 const stopped: TrialFlags = {
   kill_switch: true,
@@ -150,23 +170,25 @@ export async function trialGateway(
     (!native && origin !== `https://${site.host}`) ||
     !site.addresses.includes(url.origin) ||
     url.search ||
-    !['/analytics/identity', '/analytics/flags', '/analytics/events', '/analytics/replay'].includes(
-      url.pathname,
-    )
+    !(paths.includes(url.pathname) || (site.accountConsent && url.pathname === consentPath))
   )
     return reply(404);
   headers.set('Access-Control-Allow-Origin', origin);
   if (request.method === 'OPTIONS') {
     headers.set('Access-Control-Allow-Methods', 'POST');
-    headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Trial-Proof');
+    headers.set(
+      'Access-Control-Allow-Headers',
+      'Content-Type, Authorization, X-Trial-Proof, X-Consent-Disclosure',
+    );
     // Asked once in a while, not before every request: each one counts on the free plan.
     headers.set('Access-Control-Max-Age', '7200');
     return reply(204);
   }
+  const optedOut = request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1';
   if (
     request.method !== 'POST' ||
-    request.headers.get('Sec-GPC') === '1' ||
-    request.headers.get('DNT') === '1' ||
+    // A browser that asks not to be tracked may still see and withdraw the account's choice.
+    (optedOut && url.pathname !== consentPath) ||
     request.headers.get('Content-Type')?.split(';')[0]?.trim() !== 'application/json' ||
     request.headers.has('Content-Encoding')
   )
@@ -175,16 +197,40 @@ export async function trialGateway(
     id.startsWith('m_') && env.TRIAL_TESTERS?.split(',').includes(id) === true;
   const fromHere = ({ platform }: TrialContext) =>
     site.trialTools || platform === 'web' || platform === 'pwa';
+  const proof = request.headers.get('X-Trial-Proof');
   try {
     const key = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (!(await env.TRIAL_LIMITER?.limit({ key }))?.success) return reply(429);
+    if (url.pathname === consentPath) {
+      // Outside the analytics budget: a used-up day must not keep anybody from withdrawing.
+      const member = await verifiedMember(request.headers.get('Authorization'), env);
+      if (!member) return reply(401);
+      const write = parseConsent(await boundedJson(request, 256));
+      if (write === undefined) return reply(400);
+      if (
+        write?.choice === 'granted' &&
+        (optedOut || request.headers.get('X-Consent-Disclosure') !== consentDisclosure)
+      )
+        return reply(403);
+      const { stale, consent } = await accountConsent(env.TRIAL_CONSENT, member.id, write);
+      return Response.json(consent, { status: stale ? 409 : 200, headers });
+    }
+    // Asked last, right before anything goes to PostHog.
+    const allowed = async (id: string) =>
+      !site.accountConsent || (await consentAllows(env.TRIAL_CONSENT, id, proof));
     if (url.pathname === '/analytics/identity') {
       if (!(await reserve(env.TRIAL_BUDGET, {}))) return reply(429);
+      if (site.accountConsent) {
+        const member = await verifiedMember(request.headers.get('Authorization'), env);
+        if (!member) return reply(401);
+        const { consent } = await accountConsent(env.TRIAL_CONSENT, member.id);
+        if (consent.choice !== 'granted') return reply(403);
+        return Response.json(await memberProof(member, env, consent.revision), { headers });
+      }
       const id = await trialIdentity(request.headers.get('Authorization'), env);
       return id ? Response.json(id, { headers }) : reply(401);
     }
     if (request.headers.has('Authorization')) return reply(403);
-    const proof = request.headers.get('X-Trial-Proof');
     if (url.pathname === '/analytics/replay') {
       if (env.TRIAL_REPLAY !== '1') return reply(404);
       const replay = await boundedJson(request, TRIAL_MAX_REPLAY_BYTES);
@@ -202,6 +248,7 @@ export async function trialGateway(
         }))
       )
         return reply(429);
+      if (!(await allowed(replay.distinct_id))) return reply(403);
       const snapshot = captureReplay(replay, token, site.qa(listed(replay.distinct_id)), site);
       const result = await send('/s/', [snapshot]);
       return reply(result.ok ? 204 : 502);
@@ -216,6 +263,7 @@ export async function trialGateway(
       if (!(await authorizedTrialId(data.distinct_id, proof, env))) return reply(401);
       let flags = stopped;
       if (await reserve(env.TRIAL_BUDGET, site.trialTools ? { flags: 1 } : {})) {
+        if (!(await allowed(data.distinct_id))) return reply(403);
         // Live has no flag, experiment or survey, so nothing is asked of PostHog.
         flags = site.trialTools
           ? await evaluateFlags(token, data.distinct_id, !!survey)
@@ -253,9 +301,10 @@ export async function trialGateway(
       }))
     )
       return reply(429);
+    if (!(await allowed(first.distinct_id))) return reply(403);
     const sent = await send('/batch/', { api_key: token, batch });
     return reply(sent.ok ? 204 : 502);
-  } catch {
-    return reply(400);
+  } catch (error) {
+    return reply(error instanceof ConsentUnavailable ? 503 : 400);
   }
 }

@@ -1,4 +1,5 @@
 import { Handshake, Stethoscope, Users } from 'lucide-react';
+import { TrialSignupChoice } from '@/lib/posthog/mount';
 import { Fine, Question, Sub } from '@/routes/onboarding/chrome';
 import { NewTabLink } from '@/routes/onboarding/steps';
 
@@ -11,7 +12,7 @@ import { NewTabLink } from '@/routes/onboarding/steps';
  * The Terms say each of these at more length: "Not medical advice", "Events
  * and other sites", and "Adults only".
  */
-export function AgreeStep() {
+export function AgreeStep({ submit }: { submit: React.RefObject<(() => void) | null> }) {
   return (
     <>
       <Question>Before you join</Question>
@@ -28,6 +29,7 @@ export function AgreeStep() {
       >
         Meeting people from the club, at an event or one to one, is up to you and at your own risk.
       </Point>
+      <TrialSignupChoice submit={submit} />
       <Fine>
         By tapping Continue, you confirm you are 18 or older and agree to our{' '}
         <NewTabLink href="/terms">Terms of Service</NewTabLink> and{' '}

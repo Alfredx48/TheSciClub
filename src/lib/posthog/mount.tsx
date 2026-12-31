@@ -14,6 +14,7 @@ import { useLocation } from 'react-router-dom';
 import { afterFirstContent } from '@/lib/page-speed';
 import { LIVE_ANALYTICS } from '@/lib/posthog';
 import { whenIdle } from '@/lib/when-idle';
+import type { SignupChoiceRef } from './choice-ui';
 
 interface LoadedTrialRuntime {
   getTrialRuntime(): { onRouteChange(pathname: string): void };
@@ -34,6 +35,22 @@ export class TrialErrorBoundary extends Component<{ children: ReactNode }, { fai
   override render(): ReactNode {
     return this.state.failed ? null : this.props.children;
   }
+}
+
+const LazySignupChoice =
+  import.meta.env.VITE_POSTHOG_TRIAL === '1' && import.meta.env.VITE_LIVE_ANALYTICS !== '1'
+    ? lazy(() => import('./choice-ui').then((m) => ({ default: m.SignupChoice })))
+    : null;
+
+export function TrialSignupChoice({ submit }: { submit: SignupChoiceRef }) {
+  if (!LazySignupChoice) return null;
+  return (
+    <TrialErrorBoundary>
+      <Suspense fallback={null}>
+        <LazySignupChoice submit={submit} />
+      </Suspense>
+    </TrialErrorBoundary>
+  );
 }
 
 const LazyConsentOverlay =

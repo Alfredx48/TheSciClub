@@ -10,12 +10,18 @@ export interface IdentitySettings {
 }
 const testsIssuer = 'club-test-analytics';
 
-// This endpoint cannot grant access to the club. It only returns a label for
-// a token already issued by the test project. Never send the token upstream.
-export async function trialIdentity(
+interface VerifiedMember {
+  id: TrialIdentity['id'];
+  /** When the member's own token ends, in seconds. */
+  exp: number;
+}
+
+// Checks a token already issued by the project and returns only a coded label
+// for its member. Never send the token upstream.
+export async function verifiedMember(
   authorization: string | null,
   settings: IdentitySettings,
-): Promise<TrialIdentity | null> {
+): Promise<VerifiedMember | null> {
   const {
     TRIAL_TEST_JWKS: keys,
     TRIAL_MEMBER_SECRET: secret,
@@ -68,20 +74,38 @@ export async function trialIdentity(
       key,
       enc.encode(`trial-v1/${issuer}/${payload.sub}`),
     );
-    const id: TrialIdentity['id'] = `m_${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
-    const proof = await new SignJWT({})
-      .setProtectedHeader({ alg: 'HS256', typ: 'trial+jwt' })
-      .setIssuer(settings.PROOF_ISSUER ?? testsIssuer)
-      .setAudience('trial-ingestion')
-      .setSubject(id)
-      .setIssuedAt()
-      .setExpirationTime(Math.min(payload.exp, Math.floor(Date.now() / 1000) + 3600))
-      .sign(enc.encode(secret));
-    return { id, proof };
+    const id: VerifiedMember['id'] = `m_${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+    return { id, exp: payload.exp };
   } catch {
     // Invalid, expired or rotated signing key. Never refresh a session for analytics.
     return null;
   }
+}
+
+/** `consent` ties the proof to one grant (trial-consent.ts), where the site keeps those. */
+export async function memberProof(
+  { id, exp }: VerifiedMember,
+  settings: IdentitySettings,
+  consent?: number,
+): Promise<TrialIdentity> {
+  const proof = await new SignJWT(consent === undefined ? {} : { consent })
+    .setProtectedHeader({ alg: 'HS256', typ: 'trial+jwt' })
+    .setIssuer(settings.PROOF_ISSUER ?? testsIssuer)
+    .setAudience('trial-ingestion')
+    .setSubject(id)
+    .setIssuedAt()
+    .setExpirationTime(Math.min(exp, Math.floor(Date.now() / 1000) + 3600))
+    .sign(new TextEncoder().encode(settings.TRIAL_MEMBER_SECRET));
+  return { id, proof };
+}
+
+// This cannot grant access to the club. It only labels a member's visits.
+export async function trialIdentity(
+  authorization: string | null,
+  settings: IdentitySettings,
+): Promise<TrialIdentity | null> {
+  const member = await verifiedMember(authorization, settings);
+  return member && memberProof(member, settings);
 }
 
 // The analytics label is visible to report readers. A label alone must not

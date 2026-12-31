@@ -29,7 +29,16 @@ export default function PrivacyPage() {
   const trial = import.meta.env.VITE_POSTHOG_TRIAL === '1';
   const analytics = trial !== liveAnalytics;
   return (
-    <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
+    <LegalPage
+      title="Privacy Policy"
+      updated={trial && analytics ? 'December 31, 2026' : PRIVACY_UPDATED}
+    >
+      {trial && analytics && (
+        <Note title="What changed on December 31, 2026">
+          Test website analytics are optional. Your choice applies across devices. You can change it
+          in Me → Settings. Masked recording still requires separate permission.
+        </Note>
+      )}
       {byText ? (
         <Note title="What changes with signing in by text">
           <List>
@@ -557,24 +566,31 @@ export default function PrivacyPage() {
         {analytics && (
           <>
             <P>
-              <b>Optional {liveAnalytics ? 'website' : 'test website'} analytics.</b> If you agree,
-              we send PostHog in the United States the kinds of screens you visit, time and
-              scrolling, actions such as sending a message, device type, traffic source category,
-              loading times and error codes. On selected screens we use taps and pointer movements
-              to make activity maps that show where people get stuck. We exclude private screens
-              such as chat from these maps. After you sign in, we ask again for permission to
-              collect analytics. A coded ID lets us recognize the same{' '}
-              {liveAnalytics ? 'account' : 'test account'} across devices. This means visits can be
-              linked even though we leave out names and email addresses.
+              <b id="analytics">Optional {liveAnalytics ? 'website' : 'test website'} analytics.</b>{' '}
+              If you agree, we send PostHog in the United States the kinds of screens you visit,
+              time and scrolling, actions such as sending a message, device type, traffic source
+              category, loading times and error codes. On selected screens we use taps and pointer
+              movements to make activity maps that show where people get stuck. We exclude private
+              screens such as chat from these maps.{' '}
+              {liveAnalytics
+                ? 'After you sign in, we ask again for permission to collect analytics.'
+                : 'We only collect these statistics after you sign in and opt in.'}{' '}
+              A coded ID lets us recognize the same {liveAnalytics ? 'account' : 'test account'}{' '}
+              across devices. This means visits can be linked even though we leave out names and
+              email addresses.
             </P>
             <P>
               With separate permission, approved testers can also share a recording of layout and
               interactions on selected screens. We mask text and images and exclude forms, messages
               and health information. Your actions may still be recognizable. Use Stop while
               recording or turn off sharing in Me → Settings. Saying no does not limit your access.
-              Your analytics choice lasts up to 30 days on this device. Turning it off stops new
-              collection but does not erase earlier activity. To ask about access, retention or
-              deletion, contact <ContactEmail />.
+            </P>
+            <P>
+              {liveAnalytics
+                ? 'Your analytics choice lasts up to 30 days on this device.'
+                : 'Cloudflare saves your choice, the date and the notice version under a coded account ID across devices. Recording permission is separate and only applies to this session.'}{' '}
+              Turning off analytics stops new collection but does not erase earlier activity. To ask
+              about access, retention or deletion, contact <ContactEmail />.
             </P>
           </>
         )}

@@ -61,6 +61,7 @@ import {
   trialControls,
   trialErrorCodes,
 } from '@/lib/trial-contract';
+import { ACCOUNT_CHOICE } from './account-choice';
 
 const ACTION_SET: ReadonlySet<string> = new Set(trialActions);
 const CONTROL_SET: ReadonlySet<string> = new Set(trialControls);
@@ -838,6 +839,7 @@ class TrialClientRuntime implements TrialRuntime {
   }
 
   private isAwaitingMemberIdentity(): boolean {
+    if (ACCOUNT_CHOICE) return !this.hasValidMemberProof();
     return (
       this.memberUserId !== null &&
       this.memberToken !== null &&
@@ -1393,6 +1395,7 @@ class TrialClientRuntime implements TrialRuntime {
       return;
     }
 
+    if (ACCOUNT_CHOICE && !this.hasValidMemberProof()) return;
     const distinctId = this.activeDistinctId();
     const state = this.clock.current();
     const key = `${distinctId}|${state.sessionId}`;

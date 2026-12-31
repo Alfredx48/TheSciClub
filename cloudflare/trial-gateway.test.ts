@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest';
 import { type TrialEnv, trialGateway } from './trial-gateway';
+import { memberProof } from './trial-identity';
 
 const origin = 'https://tests.thesciclub.com';
 const env: TrialEnv = {
@@ -12,6 +13,21 @@ const env: TrialEnv = {
     get: () => ({ fetch: () => Promise.resolve(new Response(null, { status: 204 })) }),
   },
 };
+const grantedConsent = {
+  idFromName: () => 0,
+  get: () => ({
+    fetch: () => Promise.resolve(Response.json({ choice: 'granted', revision: 1 })),
+  }),
+};
+async function grantedVisit() {
+  const settings = { ...env, TRIAL_MEMBER_SECRET: 'b'.repeat(64), TRIAL_CONSENT: grantedConsent };
+  const { id, proof } = await memberProof(
+    { id: `m_${'b'.repeat(64)}`, exp: Math.floor(Date.now() / 1000) + 3600 },
+    settings,
+    1,
+  );
+  return { event: { ...sample(), distinct_id: id }, headers: { 'X-Trial-Proof': proof }, settings };
+}
 function request(body: unknown, headers: Record<string, string> = {}, path = '/analytics/events') {
   return new Request(origin + path, {
     method: 'POST',
@@ -47,9 +63,16 @@ function sample() {
 afterEach(() => {
   vi.restoreAllMocks();
 });
+it('rejects anonymous fallback from older clients before forwarding anything', async () => {
+  const post = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ status: 1 }));
+  const { settings } = await grantedVisit();
+  expect((await trialGateway(request({ events: [sample()] }), settings)).status).toBe(403);
+  expect(post).not.toHaveBeenCalled();
+});
 it('sends only the rebuilt test event with no browser secrets or page address', async () => {
   const post = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json({ status: 1 }));
-  const result = await trialGateway(request({ events: [sample()] }), env);
+  const { event, headers, settings } = await grantedVisit();
+  const result = await trialGateway(request({ events: [event] }, headers), settings);
   expect(result.status).toBe(204);
   expect(post).toHaveBeenCalledTimes(1);
   expect(post.mock.calls[0]?.[0]).toBe('https://us.i.posthog.com/batch/');
@@ -67,7 +90,7 @@ it('sends only the rebuilt test event with no browser secrets or page address', 
           qa: true,
           env: 'tests',
           $geoip_disable: true,
-          $process_person_profile: false,
+          $process_person_profile: true,
         },
       },
     ],
@@ -110,7 +133,7 @@ it('keeps replay off by default and accepts only signed, masked test geometry', 
   const { SignJWT } = await import('jose');
   const secret = 'd'.repeat(64);
   const member = `m_${'f'.repeat(64)}`;
-  const proof = await new SignJWT({})
+  const proof = await new SignJWT({ consent: 1 })
     .setProtectedHeader({ alg: 'HS256', typ: 'trial+jwt' })
     .setIssuer('club-test-analytics')
     .setAudience('trial-ingestion')
@@ -142,7 +165,12 @@ it('keeps replay off by default and accepts only signed, masked test geometry', 
       })),
     ],
   };
-  const enabled = { ...env, TRIAL_REPLAY: '1', TRIAL_MEMBER_SECRET: secret };
+  const enabled = {
+    ...env,
+    TRIAL_REPLAY: '1',
+    TRIAL_MEMBER_SECRET: secret,
+    TRIAL_CONSENT: grantedConsent,
+  };
   const settings = { ...enabled, TRIAL_RECORDERS: member };
   const replay = (input: unknown) =>
     request(input, { 'X-Trial-Proof': proof }, '/analytics/replay');
@@ -217,8 +245,8 @@ it('distinguishes retryable upstream failures from invalid input and stops tools
   const post = vi
     .spyOn(globalThis, 'fetch')
     .mockRejectedValue(new DOMException('private', 'TimeoutError'));
-  const event = sample();
-  const failed = await trialGateway(request({ events: [event] }), env);
+  const { event, headers, settings } = await grantedVisit();
+  const failed = await trialGateway(request({ events: [event] }, headers), settings);
   expect(failed.status).toBe(502);
   expect(await failed.text()).toBe('');
   expect((await trialGateway(request({ events: [] }), env)).status).toBe(400);
@@ -228,10 +256,10 @@ it('distinguishes retryable upstream failures from invalid input and stops tools
     trialGateway(
       request(
         { distinct_id, session_id, platform, device, viewport_band, app_version, release },
-        {},
+        headers,
         '/analytics/flags',
       ),
-      env,
+      settings,
     );
   const timedOut = await flags();
   post.mockResolvedValueOnce(new Response('{'));
@@ -251,16 +279,16 @@ it('never follows an upstream redirect with a trial payload', async () => {
   const post = vi
     .spyOn(globalThis, 'fetch')
     .mockResolvedValue(Response.redirect('https://elsewhere.invalid/', 302));
-  const event = sample();
-  expect((await trialGateway(request({ events: [event] }), env)).status).toBe(502);
+  const { event, headers, settings } = await grantedVisit();
+  expect((await trialGateway(request({ events: [event] }, headers), settings)).status).toBe(502);
   const { distinct_id, session_id, platform, device, viewport_band, app_version, release } = event;
   const result = await trialGateway(
     request(
       { distinct_id, session_id, platform, device, viewport_band, app_version, release },
-      {},
+      headers,
       '/analytics/flags',
     ),
-    env,
+    settings,
   );
   expect(await result.json()).toMatchObject({ kill_switch: true, replay_allowed: false });
   expect(post).toHaveBeenCalledTimes(2);

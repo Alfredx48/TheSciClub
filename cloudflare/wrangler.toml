@@ -106,6 +106,15 @@ class_name = "TrialBudget"
 tag = "trial-v1"
 new_sqlite_classes = ["TrialBudget"]
 
+# Each member's analytics choice, one object per account (trial-consent.ts).
+[[env.tests.durable_objects.bindings]]
+name = "TRIAL_CONSENT"
+class_name = "TrialConsent"
+
+[[env.tests.migrations]]
+tag = "trial-v2"
+new_sqlite_classes = ["TrialConsent"]
+
 [[env.tests.ratelimits]]
 name = "TRIAL_LIMITER"
 namespace_id = "1004"

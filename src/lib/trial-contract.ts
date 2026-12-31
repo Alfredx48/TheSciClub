@@ -194,6 +194,9 @@ export type TrialEvent = TrialContext & {
 export interface TrialBatch {
   events: TrialEvent[];
 }
+// Update when the scope of the optional test-site analytics notice changes.
+export const TRIAL_DISCLOSURE = '2026-12-31';
+
 export const TRIAL_MAX_BATCH_EVENTS = 25;
 export const TRIAL_MAX_BATCH_BYTES = 32 * 1024;
 export const TRIAL_MAX_REPLAY_BYTES = 96 * 1024;
