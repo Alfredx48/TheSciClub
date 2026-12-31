@@ -667,6 +667,11 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+/* A post edited on a computer: as tall as its words (post-composer.tsx). */
+.rich-editor.rich-editor-grows {
+  max-height: none;
+  overflow: visible;
+}
 .rich-editor > * + *,
 .rich-editor blockquote > * + * {
   margin-top: 0.5rem;

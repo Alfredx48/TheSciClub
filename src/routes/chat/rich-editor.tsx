@@ -11,7 +11,14 @@ import {
 } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { X } from 'lucide-react';
-import { type Ref, useContext, useEffect, useImperativeHandle, useRef } from 'react';
+import {
+  type ReactNode,
+  type Ref,
+  useContext,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+} from 'react';
 import { useSmallCopies } from '@/lib/chat/attachments';
 import { hasTypedLink } from '@/lib/markdown-blocks';
 import { docToMarkdown, markdownToDoc } from '@/lib/markdown-doc';
@@ -46,7 +53,7 @@ import { type MentionField, useMentionSuggestions } from '@/routes/chat/mention-
 export type Format = 'bold' | 'italic' | 'heading' | 'quote' | 'bullets' | 'numbers';
 
 export interface RichEditorHandle {
-  focus: (at?: 'end') => void;
+  focus: (at?: 'start' | 'end') => void;
   format: (kind: Format) => void;
   /** A link over the selected words, or the address as words when none are. */
   link: (href: string) => void;
@@ -63,6 +70,7 @@ export function RichEditor({
   onPhotos,
   onKeyDown,
   mentionScope = {},
+  grows = false,
   ref,
 }: {
   value: string;
@@ -75,6 +83,8 @@ export function RichEditor({
   /** Before the editor's own keys; true when it used the key. */
   onKeyDown?: (event: KeyboardEvent) => boolean;
   mentionScope?: MentionScope;
+  /** As tall as its words, with no scroll of its own (post-composer.tsx). */
+  grows?: boolean;
   ref?: Ref<RichEditorHandle>;
 }) {
   // What this editor last said the words were: a different `value` came
@@ -107,8 +117,10 @@ export function RichEditor({
         role: 'textbox',
         'aria-multiline': 'true',
         'aria-label': label,
-        class: 'rich-editor',
+        class: grows ? 'rich-editor rich-editor-grows' : 'rich-editor',
       },
+      // The caret clears the bars that stay over a box that grows.
+      ...(grows ? { scrollMargin: BARS, scrollThreshold: BARS } : {}),
       handleKeyDown: (_view, event) =>
         mentionKeys.current(event) || (latest.current.onKeyDown?.(event) ?? false),
       handlePaste: (view, event): boolean => {
@@ -136,7 +148,7 @@ export function RichEditor({
       latest.current.onChange(markdown);
     },
   });
-  const pendingFocus = useRef<'current' | 'end' | null>(null);
+  const pendingFocus = useRef<'current' | 'start' | 'end' | null>(null);
   const editorRef = useRef<Editor | null>(editor);
   editorRef.current = editor;
 
@@ -154,14 +166,14 @@ export function RichEditor({
     if (!editor || pendingFocus.current === null) return;
     const at = pendingFocus.current;
     pendingFocus.current = null;
-    editor.commands.focus(at === 'end' ? 'end' : null);
+    editor.commands.focus(at === 'current' ? null : at);
   }, [editor]);
 
   useImperativeHandle(
     ref,
     () => ({
       focus: (at) => {
-        if (editor) editor.commands.focus(at === 'end' ? 'end' : null);
+        if (editor) editor.commands.focus(at ?? null);
         else pendingFocus.current = at ?? 'current';
       },
       format: (kind) => {
@@ -223,11 +235,17 @@ export function RichEditor({
         .run();
     },
   };
+  // Where the box is as tall as its words, the @ list opens in the half of the
+  // screen the caret is not in.
+  const listAbove =
+    !grows ||
+    !editor?.isFocused ||
+    editor.view.coordsAtPos(editor.state.selection.head).top <= window.innerHeight / 2;
   const mention = useMentionSuggestions({
     field,
     value,
     onChange: () => undefined,
-    above: true,
+    above: listAbove,
     among: mentionScope.among,
     first: mentionScope.first,
   });
@@ -263,10 +281,24 @@ export function RichEditor({
 
   return (
     <div className="relative">
-      {mention.list}
+      {grows && listAbove ? null : <MentionPlace grows={grows}>{mention.list}</MentionPlace>}
       <EditorContent editor={editor} />
+      {grows && listAbove ? <MentionPlace grows>{mention.list}</MentionPlace> : null}
     </div>
   );
+}
+
+/** What stays over a box that grows: the X and formatting above, Save below. */
+const BARS = { top: 116, bottom: 84, left: 0, right: 0 };
+
+/**
+ * Where the @ list hangs: over what is above the box, or, for a box as tall as
+ * its words, from the formatting bar (drawn before the words) or from Save
+ * (drawn after them), taking no room of its own.
+ */
+export function MentionPlace({ grows, children }: { grows: boolean; children: ReactNode }) {
+  if (!grows) return children;
+  return <div className="sticky top-[6.5rem] bottom-[3rem] z-20 mx-2 h-0">{children}</div>;
 }
 
 /** Markdown as the editor's JSON: the shapes are the same, typed apart. */

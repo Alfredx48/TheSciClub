@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useWideLayout } from '@/components/notification-bell';
 import { useAnnounce } from '@/lib/announce';
 import { noteError } from '@/lib/app-errors';
 import {
@@ -44,7 +45,12 @@ import { LocalPhotos } from '@/routes/chat/local-photos';
 import { useMentionSuggestions } from '@/routes/chat/mention-suggestions';
 import { POST_TEXT, PostBody } from '@/routes/chat/post-body';
 import { PostOptions } from '@/routes/chat/post-options';
-import { type Format, RichEditor, type RichEditorHandle } from '@/routes/chat/rich-editor';
+import {
+  type Format,
+  MentionPlace,
+  RichEditor,
+  type RichEditorHandle,
+} from '@/routes/chat/rich-editor';
 import { SendingPhotos } from '@/routes/chat/sending-photos';
 import { insertLink, prefixLines, wrap } from '@/routes/events/description-editor';
 import { readLink } from '@/routes/events/event-draft';
@@ -69,6 +75,11 @@ import { readLink } from '@/routes/events/event-draft';
  *
  * It sits at the end of the topic, below the last reply, and scrolls with it
  * (the owner, 2026-11-19); Reply and Edit bring it into view.
+ *
+ * A post edited on a computer is one long page (a member, 2026-12-31): the box
+ * grows to hold all its words, so only the topic scrolls, and the X, the
+ * formatting and Save stay in sight. A box that scrolled inside the topic took
+ * the wheel from it and left Save below the screen.
  *
  * As Composer: the draft and its photos stay on this device, put aside while
  * a post is edited. Escape cancels an edit, and an
@@ -249,6 +260,8 @@ export function PostComposer({
     editing !== null &&
     (editing.plain === true || (editing.appendOnly === true && !roundTrips(editing.initial)));
   const shown = asMarkdown ? 'markdown' : mode;
+  const wide = useWideLayout() === true;
+  const grows = editing !== null && wide;
 
   useEffect(() => {
     if (!draftKey || editingId !== null || loadingPhotos) return;
@@ -293,6 +306,20 @@ export function PostComposer({
   useEffect(() => {
     if (!replyingToId && !editingId && !autoFocus) return;
     const into = section.current;
+    if (grows && !editing.appendOnly) {
+      // A long post opens at its beginning, once its words are in the box.
+      const frame = requestAnimationFrame(() => {
+        if (shown === 'rich') rich.current?.focus('start');
+        else {
+          box.current?.focus({ preventScroll: true });
+          box.current?.setSelectionRange(0, 0);
+        }
+        into?.scrollIntoView({ block: 'start' });
+      });
+      return () => {
+        cancelAnimationFrame(frame);
+      };
+    }
     // jsdom has no scrollIntoView.
     if (into && 'scrollIntoView' in into) into.scrollIntoView({ block: 'nearest' });
     if (shown === 'rich') rich.current?.focus('end');
@@ -357,11 +384,14 @@ export function PostComposer({
     setDraft(next);
   }
 
+  // The @ list of a box as tall as its words opens in the half of the screen the
+  // caret is not in, which a textarea can only say roughly.
+  const listAbove = !grows || !caretLow(box.current);
   const markdownMention = useMentionSuggestions({
     box,
     value: draft,
     onChange: change,
-    above: true,
+    above: listAbove,
     enabled: shown === 'markdown' && !editing?.plain,
     among: mentionScope.among,
     first: mentionScope.first,
@@ -581,7 +611,7 @@ export function PostComposer({
     <section
       ref={section}
       aria-label={editing ? `Editing your ${editing.noun}` : 'Your reply'}
-      className="@container mt-4 scroll-mb-4 rounded-[14px] border-[1.6px] border-line bg-paper focus-within:border-emphasis"
+      className="@container mt-4 scroll-mt-2 scroll-mb-4 rounded-[14px] border-[1.6px] border-line bg-paper focus-within:border-emphasis"
     >
       {failure ? (
         <p
@@ -691,7 +721,12 @@ export function PostComposer({
           Details
         </p>
       ) : null}
-      <fieldset className="flex flex-wrap items-center border-line border-b px-1 py-0.5">
+      <fieldset
+        className={cn(
+          'flex flex-wrap items-center border-line border-b bg-paper px-1 py-0.5',
+          grows && 'sticky top-[3.25rem] z-10',
+        )}
+      >
         <legend className="sr-only">Formatting</legend>
         {tools ? (
           <>
@@ -838,10 +873,13 @@ export function PostComposer({
             onPhotos={addPhotos}
             onKeyDown={onKeys}
             mentionScope={mentionScope}
+            grows={grows}
           />
         ) : (
           <div className="relative">
-            {markdownMention.list}
+            {grows && listAbove ? null : (
+              <MentionPlace grows={grows}>{markdownMention.list}</MentionPlace>
+            )}
             <textarea
               ref={box}
               value={draft}
@@ -871,8 +909,12 @@ export function PostComposer({
                 if (markdownMention.onKeyDown(event)) return;
                 onKeys(event);
               }}
-              className="block max-h-[50dvh] min-h-[7.5rem] w-full resize-none bg-transparent [field-sizing:content] px-3.5 py-2.5 font-mono text-[0.875rem] text-ink leading-[1.5] outline-none"
+              className={cn(
+                'block min-h-[7.5rem] w-full resize-none bg-transparent [field-sizing:content] px-3.5 py-2.5 font-mono text-[0.875rem] text-ink leading-[1.5] outline-none',
+                !grows && 'max-h-[50dvh]',
+              )}
             />
+            {grows && listAbove ? <MentionPlace grows>{markdownMention.list}</MentionPlace> : null}
           </div>
         )}
 
@@ -899,7 +941,13 @@ export function PostComposer({
         </p>
       ) : null}
       <SendingPhotos progress={progress} className="mx-3.5 mb-2" />
-      <div className="flex items-center gap-1 border-line border-t py-2 pr-3 pl-2">
+      <div
+        className={cn(
+          'flex items-center gap-1 rounded-b-[12px] border-line border-t bg-paper py-2 pr-3 pl-2',
+          // Down to the topic's edge: its scroller has 18px under the box.
+          grows && 'sticky -bottom-[18px] z-10',
+        )}
+      >
         <button
           type="button"
           disabled={sending || loadingPhotos || full}
@@ -964,6 +1012,14 @@ export function PostComposer({
   );
 }
 
+/** Whether a textarea's caret is in the lower half of the screen, roughly. */
+function caretLow(element: HTMLTextAreaElement | null): boolean {
+  if (!element) return false;
+  const { top, height } = element.getBoundingClientRect();
+  const before = element.selectionEnd / Math.max(1, element.value.length);
+  return top + height * before > window.innerHeight / 2;
+}
+
 function photoLine(path: string): string {
   return `![Photo](${path})`;
 }
@@ -990,17 +1046,31 @@ function EditBar({
 }) {
   const { small } = useSmallCopies(below);
   const staying = below.filter((path) => !takenOut.has(path));
+  const which = excerpt(editing.title?.initial ?? editing.initial);
   return (
-    <div className="m-2 mb-0 flex items-center gap-2 rounded-[11px] border-emphasis border-l-[3px] bg-tint py-1 pr-1 pl-3">
-      <div className="min-w-0 flex-1 py-1 text-[0.8125rem] text-ink2 leading-[1.4]">
-        <p className="font-semibold text-ink">Editing {editing.noun}</p>
+    <>
+      {/* Stays at the top while a long post scrolls under it (2026-12-31). */}
+      <div className="sticky top-0 z-20 flex h-[3.25rem] items-center gap-2 rounded-t-[12px] border-line border-b bg-tint pr-1 pl-3.5">
+        <div className="min-w-0 flex-1 leading-[1.35]">
+          <p className="font-semibold text-[0.8125rem] text-ink">Editing {editing.noun}</p>
+          {which ? <p className="truncate text-[0.8125rem] text-ink2">{which}</p> : null}
+        </div>
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={sending}
+          aria-label="Cancel editing"
+          title="Cancel editing"
+          className="grid h-11 w-11 flex-none place-items-center rounded-full text-ink hover:bg-line disabled:opacity-50"
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
+      </div>
+      <div className="px-3.5 py-1 text-[0.8125rem] text-ink2 leading-[1.4]">
         {editing.appendOnly ? (
           <p>
             Someone has replied, so you can add words or photographs but not change what it says.
           </p>
-        ) : null}
-        {(editing.title?.initial ?? editing.initial).trim() ? (
-          <p className="truncate">{excerpt(editing.title?.initial ?? editing.initial)}</p>
         ) : null}
         {editing.appendOnly && editing.photos > 0 ? (
           <p>{editing.photos === 1 ? 'Its photograph stays.' : 'Its photographs stay.'}</p>
@@ -1057,17 +1127,7 @@ function EditBar({
           {blank ? `A ${editing.noun} needs words. To delete it, use Remove.` : ''}
         </p>
       </div>
-      <button
-        type="button"
-        onClick={onCancel}
-        disabled={sending}
-        aria-label="Cancel editing"
-        className="inline-flex min-h-11 flex-none items-center gap-1 rounded-full px-3 font-semibold text-[0.8125rem] text-emphasis hover:bg-line disabled:opacity-50"
-      >
-        <X className="h-4 w-4" aria-hidden="true" />
-        Cancel
-      </button>
-    </div>
+    </>
   );
 }
 

@@ -32,6 +32,10 @@ describe('the toolbar edits', () => {
     expect(prefixLines('Park\nRoll in', 0, 12, (n) => `${n}. `, 'x').value).toBe(
       '1. Park\n2. Roll in',
     );
+    // A list already bulleted becomes numbered, not both.
+    expect(prefixLines('- Park\n- Roll in', 0, 16, (n) => `${n}. `, 'x').value).toBe(
+      '1. Park\n2. Roll in',
+    );
     expect(prefixLines('Intro\nWhat to bring', 8, 8, () => '## ', 'x').value).toBe(
       'Intro\n## What to bring',
     );
