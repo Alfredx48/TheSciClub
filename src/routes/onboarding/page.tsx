@@ -1510,6 +1510,16 @@ export default function OnboardingPage() {
         checkingInvite={heldCode !== null && !codeChecked}
         expiredInvite={cameByCode && codeGone}
         registered={onTheList ? registered : null}
+        plainVisit={
+          registered === null &&
+          !invited &&
+          heldInviteToken() === null &&
+          !cameByCode &&
+          heldCode === null &&
+          !cameByText &&
+          heldText === null &&
+          !textCodeAsked
+        }
         onJoin={() => {
           void startJoining();
         }}
@@ -1673,6 +1683,7 @@ export default function OnboardingPage() {
       stepNumber={n}
       totalSteps={questions.length}
       onSubmit={advance}
+      trialMap={step === 'agree' && !error && !notice ? '/join/agree' : undefined}
       onBack={
         step === 'agree' || step === 'name'
           ? leaveForAnotherAccount

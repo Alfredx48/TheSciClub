@@ -24,6 +24,7 @@ export function WelcomeScreen({
   invite = null,
   checkingInvite = false,
   expiredInvite = false,
+  plainVisit = false,
 }: {
   onJoin: () => void;
   onSignIn: () => void;
@@ -55,9 +56,14 @@ export function WelcomeScreen({
    * (the owner, 2026-12-10). Not while anybody can join: they can all the same.
    */
   expiredInvite?: boolean;
+  /** Came with no invitation, code or registration: what the test site's click map may see. */
+  plainVisit?: boolean;
 }) {
   return (
-    <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas">
+    <main
+      data-trial-map={plainVisit ? '/join/welcome' : undefined}
+      className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas"
+    >
       {/* The same words whoever registered: never whether an address is a
           member's. A registration is not an invite (20261022230000). */}
       {registered ? (

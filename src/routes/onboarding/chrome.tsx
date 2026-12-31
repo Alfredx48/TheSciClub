@@ -22,6 +22,7 @@ export function StepFrame({
   children,
   footer,
   onSubmit,
+  trialMap,
 }: {
   stepNumber: number | null;
   totalSteps: number;
@@ -30,6 +31,8 @@ export function StepFrame({
   footer: React.ReactNode;
   /** Runs when the step is submitted — by the footer button or by Enter. */
   onSubmit: () => void;
+  /** Only a step that reads the same for everybody and asks nothing (trialHeatmapParts). */
+  trialMap?: '/join/agree' | undefined;
 }) {
   const direction = useStepDirection(stepNumber);
   const scroller = useRef<HTMLDivElement>(null);
@@ -43,7 +46,10 @@ export function StepFrame({
      * of eight screens. It also tells a phone keyboard to show Go rather than a
      * newline, which is the same fix in a different place.
      */
-    <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas">
+    <main
+      data-trial-map={trialMap}
+      className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas"
+    >
       <form
         onSubmit={(e) => {
           e.preventDefault();

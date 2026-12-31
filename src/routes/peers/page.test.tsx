@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -307,6 +307,28 @@ describe('the filter sheet', () => {
     await userEvent.click(within(sheet).getByRole('button', { name: 'Cervical' }));
     await userEvent.click(within(sheet).getByRole('button', { name: 'Clear (1)' }));
     expect(within(sheet).getByRole('button', { name: 'Show 3' })).toBeInTheDocument();
+  });
+
+  // Where somebody presses while the list is narrowed says what they look for.
+  it('lets the test site map its top controls only on the plain list, never a card', async () => {
+    const mapped = (element: HTMLElement) => element.closest('[data-trial-map]') !== null;
+    const filters = () => screen.getByRole('button', { name: /Filters/ });
+    const sheet = await open();
+    expect(mapped(filters())).toBe(false);
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Cervical' }));
+    await userEvent.click(within(sheet).getByRole('button', { name: /^Show/ }));
+    expect(mapped(filters())).toBe(false);
+    cleanup();
+
+    renderPage();
+    expect(mapped(filters())).toBe(true);
+    expect(mapped(await screen.findByText('Nicole'))).toBe(false);
+    await userEvent.type(screen.getByRole('searchbox'), 'N');
+    expect(mapped(filters())).toBe(false);
+    await userEvent.clear(screen.getByRole('searchbox'));
+    expect(mapped(filters())).toBe(true);
+    await userEvent.click(screen.getByRole('button', { name: 'Map' }));
+    expect(mapped(filters())).toBe(false);
   });
 
   it('disables Clear when there is nothing to clear', async () => {

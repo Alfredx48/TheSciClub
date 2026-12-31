@@ -1,8 +1,10 @@
 import {
+  type TrialHeatmapPart,
   type TrialHeatmapScreen,
   type TrialReplayScreen,
   type TrialScreen,
   type TrialTrackedScreen,
+  trialHeatmapParts,
   trialHeatmapScreens,
   trialReplayScreens,
   trialTrackedScreens,
@@ -56,6 +58,22 @@ export function isTrackedScreen(screen: TrialScreen): screen is TrialTrackedScre
 
 export function isHeatmapScreen(screen: TrialScreen): screen is TrialHeatmapScreen {
   return HEATMAP_SET.has(screen);
+}
+
+/** The parts of the screen at this address that may ask for a click heatmap. */
+export function heatmapPartsAt(pathname: string): readonly TrialHeatmapPart[] {
+  const clean = pathname.replace(/\/+$/, '');
+  return clean === '/peers' || clean === '/join' ? trialHeatmapParts[clean] : [];
+}
+
+/** The part a click landed in: named by the page, and one its address may have. */
+export function heatmapPartOf(
+  target: EventTarget | null,
+  pathname: string,
+): TrialHeatmapPart | null {
+  if (!(target instanceof Element)) return null;
+  const named = target.closest('[data-trial-map]')?.getAttribute('data-trial-map');
+  return heatmapPartsAt(pathname).find((part) => part === named) ?? null;
 }
 
 /** Masked replay's own, shorter list: a heatmap screen is not a replay screen. */

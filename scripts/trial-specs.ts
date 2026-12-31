@@ -1338,6 +1338,10 @@ const heatmaps = (
     ['Terms', '/terms'],
     ['Organization pages, grouped', '/organizations'],
     ['Wheelie points guide', '/wheelie-points'],
+    // Clicks on these parts alone (trialHeatmapParts), not the screens they are on.
+    ['Peers, top controls only', '/peers/header'],
+    ['Welcome, without an invitation', '/join/welcome'],
+    ['Before you join', '/join/agree'],
   ] as const
 ).map(([name, path]) => ({
   name: `Trial: ${name}`,

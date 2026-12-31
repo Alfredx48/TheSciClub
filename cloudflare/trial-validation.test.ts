@@ -95,8 +95,22 @@ it('accepts only bounded coordinate samples on approved heatmap screens', () => 
     // Heatmaps only: a replay of the same screen is refused.
     expect(validTrialReplay({ ...replay, screen }, now), screen).toBe(false);
   }
+  // Marked parts of Peers and joining: clicks alone, no visit and no replay.
+  const [press] = points.properties.points;
+  for (const screen of ['/peers/header', '/join/welcome', '/join/agree']) {
+    const moved = { ...points.properties, points: [press, { ...press, type: 'mousemove' }] };
+    expect(validTrialBatch({ events: [{ ...points, screen }] }, now), screen).toBe(true);
+    expect(validTrialBatch({ events: [{ ...points, screen, properties: moved }] }, now)).toBe(
+      false,
+    );
+    expect(validTrialBatch({ events: [{ ...view, screen }] }, now), screen).toBe(false);
+    expect(validTrialBatch({ events: [{ ...event, screen }] }, now), screen).toBe(false);
+    expect(validTrialReplay({ ...replay, screen }, now), screen).toBe(false);
+  }
   for (const bad of [
     { ...points, screen: '/peers' },
+    { ...points, screen: '/join' },
+    { ...points, screen: '/join/injury' },
     { ...points, screen: '/me' },
     { ...points, screen: '/notifications' },
     { ...points, screen: '/other' },
@@ -209,6 +223,29 @@ it('groups heatmap points under a canonical screen and links scroll depth to the
   expect(message?.properties).not.toHaveProperty('$current_url');
   expect(message?.properties).not.toHaveProperty('$pathname');
   expect(message?.properties.qa).toBe(true);
+});
+
+it('passes on no depth for Peers, from a page of before or after the rule', () => {
+  const plain = { pageview_id: view.event_id, visible_ms: 1234 };
+  const old = {
+    ...plain,
+    scroll_depth_pct: 75,
+    max_content_px: 600,
+    max_scroll_px: 100,
+    viewport_width: 390,
+    viewport_height: 844,
+  };
+  const leave = { ...view, screen: '/peers', event: '$pageleave' };
+  for (const properties of [plain, old]) {
+    const batch: unknown = { events: [{ ...leave, properties }] };
+    if (!validTrialBatch(batch, now) || !batch.events[0]) throw new Error('Expected a valid batch');
+    const sent = captureEvent(batch.events[0], { scripts: new Set(), qa: true })?.properties ?? {};
+    expect(sent.visible_ms).toBe(1234);
+    expect(Object.keys(sent).filter((k) => /scroll|content|viewport_(w|h)/.test(k))).toEqual([]);
+  }
+  expect(validTrialBatch({ events: [{ ...leave, screen: '/home', properties: plain }] }, now)).toBe(
+    false,
+  );
 });
 
 it('sends parseable JS frames only for deployed files and complete scroll geometry', () => {

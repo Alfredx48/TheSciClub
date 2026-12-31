@@ -1,8 +1,9 @@
-import type { TrialHeatmapScreen, TrialPoint } from '@/lib/trial-contract';
+import type { TrialHeatmapArea, TrialHeatmapPart, TrialPoint } from '@/lib/trial-contract';
 import { findActiveScroller, isEditorTarget } from './replay';
 
 /**
- * Coordinate-only heatmap collector for the screens in trialHeatmapScreens.
+ * Coordinate-only heatmap collector for the screens in trialHeatmapScreens, and,
+ * for clicks alone, the parts in trialHeatmapParts.
  * Never sends DOM text, attributes, or URLs.
  */
 
@@ -81,7 +82,7 @@ function isDeadClickCandidate(target: EventTarget | null): boolean {
 
 interface PendingDeadClick {
   timer: ReturnType<typeof setTimeout>;
-  screen: TrialHeatmapScreen;
+  screen: TrialHeatmapArea;
   href: string;
   target: EventTarget | null;
   x: number;
@@ -91,14 +92,16 @@ interface PendingDeadClick {
 }
 
 export interface HeatmapSnapshot {
-  screen: TrialHeatmapScreen;
+  screen: TrialHeatmapArea;
   points: TrialPoint[];
   width: number;
   height: number;
 }
 
 export class TrialHeatmapCollector {
-  private screen: TrialHeatmapScreen | null = null;
+  private screen: TrialHeatmapArea | null = null;
+  /** Set while only marked parts of the page count: which one a click is in. */
+  private partOf: ((target: EventTarget | null) => TrialHeatmapPart | null) | null = null;
   private points: TrialPoint[] = [];
   private batchWidth = 390;
   private batchHeight = 844;
@@ -117,12 +120,24 @@ export class TrialHeatmapCollector {
     this.paused = isPaused;
   }
 
-  start(screen: TrialHeatmapScreen): void {
+  start(screen: TrialHeatmapArea): void {
     if (this.screen && this.screen !== screen) {
       this.flush();
       this.clearClickState();
     }
+    this.partOf = null;
     this.screen = screen;
+    this.listen();
+  }
+
+  /** Clicks alone, in the parts `partOf` names. Nothing is kept of any other. */
+  startParts(partOf: (target: EventTarget | null) => TrialHeatmapPart | null): void {
+    if (this.partOf === null) this.stop(false);
+    this.partOf = partOf;
+    this.listen();
+  }
+
+  private listen(): void {
     if (!this.listening && typeof document !== 'undefined') {
       document.addEventListener('click', this.handleClick, { capture: true, passive: true });
       document.addEventListener('mousemove', this.handleMove, { capture: true, passive: true });
@@ -141,6 +156,7 @@ export class TrialHeatmapCollector {
       this.flush();
     }
     this.screen = null;
+    this.partOf = null;
     if (this.listening && typeof document !== 'undefined') {
       document.removeEventListener('click', this.handleClick, { capture: true });
       document.removeEventListener('mousemove', this.handleMove, { capture: true });
@@ -260,8 +276,17 @@ export class TrialHeatmapCollector {
   };
 
   private readonly handleClick = (event: MouseEvent): void => {
-    if (!this.screen || this.paused() || isEditorTarget(event.target)) return;
+    if (!this.listening || this.paused() || isEditorTarget(event.target)) return;
     const { target } = event;
+    if (this.partOf) {
+      const part = this.partOf(target);
+      if (part === null) return;
+      if (part !== this.screen) {
+        this.flush();
+        this.clearClickState();
+        this.screen = part;
+      }
+    }
     // Pressing a label sends a second click to its checkbox: one press, one point.
     const label =
       this.lastClickTarget instanceof Element ? this.lastClickTarget.closest('label') : null;
@@ -299,7 +324,7 @@ export class TrialHeatmapCollector {
   };
 
   private readonly handleMove = (event: MouseEvent): void => {
-    if (!this.screen || this.paused() || isEditorTarget(event.target)) return;
+    if (!this.screen || this.partOf || this.paused() || isEditorTarget(event.target)) return;
     const now = Date.now();
     if (now - this.lastMoveAt < MOVE_THROTTLE_MS) return;
     this.lastMoveAt = now;
