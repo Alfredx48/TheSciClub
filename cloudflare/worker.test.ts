@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker, { type Env } from './worker';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 /**
  * The owner, 2026-11-21: the installed app showed Safari's "Response served by service worker
@@ -69,5 +73,35 @@ describe('the site on Cloudflare', () => {
 
     const withoutCf = await worker.fetch(new Request('https://thesciclub.com/near'), env);
     expect(await withoutCf.json()).toEqual({ latitude: null, longitude: null });
+  });
+
+  // Open to anybody, so it must not become a way to fetch or read other addresses.
+  it('opens only Google Maps short links, and passes on only a Google Maps address', async () => {
+    const env: Env = { ASSETS: { fetch: () => Promise.resolve(new Response('unused')) } };
+    let to = 'https://www.google.com/maps/place/Davis';
+    const fetched = vi.fn(() =>
+      Promise.resolve(new Response(null, { status: 302, headers: { location: to } })),
+    );
+    vi.stubGlobal('fetch', fetched);
+    const ask = (link: string) =>
+      worker.fetch(
+        new Request(`https://thesciclub.com/maps-link?url=${encodeURIComponent(link)}`),
+        env,
+      );
+    for (const link of [
+      'http://169.254.169.254/latest',
+      'https://evil.example/abcdef',
+      'https://maps.app.goo.gl.evil.example/abcdef',
+      'https://maps.app.goo.gl@evil.example/abcdef',
+      'https://goo.gl/abcdef',
+      'https://www.google.com/url?q=https://evil.example',
+    ])
+      expect((await ask(link)).status).toBe(400);
+    expect(fetched).not.toHaveBeenCalled();
+
+    const good = await ask('https://maps.app.goo.gl/5WehsTK1H9RUhdc6A?g_st=ic');
+    expect(await good.json()).toEqual({ url: to });
+    to = 'https://evil.example/maps';
+    expect((await ask('https://maps.app.goo.gl/5WehsTK1H9RUhdc6A')).status).toBe(404);
   });
 });

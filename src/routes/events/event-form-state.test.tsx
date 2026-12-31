@@ -156,6 +156,23 @@ describe("an event's state on its form", () => {
     expect(screen.getByLabelText('State')).toHaveValue('Oregon');
   });
 
+  it('fills the same from a pasted Google Maps link, however long, and keeps what is there when it cannot be read', async () => {
+    renderForm();
+    const where = await screen.findByRole('combobox', { name: 'Where' });
+    await userEvent.click(where);
+    const long = 'https://www.google.com/maps/place/Bend+Park,+1+Main+St,+Bend,+OR+97701';
+    await userEvent.paste(`${long}/data=${'!1m1'.repeat(100)}`);
+    expect(await screen.findByText(/Filled in from Google Maps/)).toBeVisible();
+    expect(where).toHaveValue('Bend Park, 1 Main St');
+    expect(screen.getByLabelText('City (optional)')).toHaveValue('Bend');
+    expect(screen.getByLabelText('ZIP code (optional)')).toHaveValue('97701');
+    expect(screen.getByLabelText('State')).toHaveValue('Oregon');
+
+    await userEvent.paste('https://www.google.com/maps/@44.05,-121.3,15z');
+    expect(await screen.findByText(/could not be read/)).toBeVisible();
+    expect(where).toHaveValue('Bend Park, 1 Main St');
+  });
+
   // The owner, 2026-11-28: am and pm are buttons, not typed.
   it('adds the am or pm pressed, and gives an end left without one the start’s afternoon', async () => {
     renderForm();

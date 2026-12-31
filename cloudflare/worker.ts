@@ -13,6 +13,7 @@ import eventPreview from '../netlify/edge-functions/event-preview.ts';
 import topicPreview from '../netlify/edge-functions/topic-preview.ts';
 import youtubeEmbed from '../netlify/edge-functions/youtube-embed.ts';
 import { homeFirst } from './home-first.ts';
+import { mapsLink } from './maps-link.ts';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -44,6 +45,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/near') {
       return near(request);
+    }
+    if (url.pathname === '/maps-link') {
+      return mapsLink(request);
     }
     if (url.pathname === '/rest/v1/rpc/home_first_cards') {
       return homeFirst(request, env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY);

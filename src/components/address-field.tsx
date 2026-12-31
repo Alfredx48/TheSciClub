@@ -9,6 +9,10 @@ import {
   suggestAddresses,
   withTypedNumber,
 } from '@/lib/address-suggestions';
+import { type LinkedPlace, mapsLinkIn, placeFromMapsLink } from '@/lib/maps-link';
+
+/** Longer than a slow connection needs; after it, the link is given up. */
+const LINK_WAIT_MS = 12_000;
 
 /**
  * Scrolls the suggestions up into what the on-screen keyboard leaves visible
@@ -52,8 +56,10 @@ export function AddressField({
   value,
   onChange,
   onPick,
+  onMapsLink,
   className,
   describedBy,
+  hint,
   maxLength,
   placeholder,
   suggest = true,
@@ -63,8 +69,12 @@ export function AddressField({
   value: string;
   onChange: (text: string) => void;
   onPick: (suggestion: AddressSuggestion) => void;
+  /** Takes a pasted Google Maps link's place; left out, a link is plain text. */
+  onMapsLink?: (place: LinkedPlace) => void;
   className: string;
   describedBy?: string;
+  /** Under the box, until a pasted link has something to say there instead. */
+  hint?: string | undefined;
   maxLength?: number;
   placeholder?: string;
   /** False: a plain box, nothing sent (an online event's "On Zoom"). */
@@ -82,6 +92,9 @@ export function AddressField({
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const [said, setSaid] = useState('');
+  const [link, setLink] = useState<{ state: 'reading' | 'read' | 'failed'; words: string } | null>(
+    null,
+  );
 
   const stop = () => {
     clearTimeout(timer.current);
@@ -139,6 +152,44 @@ export function AddressField({
         show(found ?? []);
       });
     }, SUGGEST_DELAY_MS);
+  };
+
+  /** True when it was a Google Maps link, which never goes in the box itself. */
+  const takeLink = (text: string): boolean => {
+    const found = onMapsLink && suggest ? mapsLinkIn(text) : null;
+    if (!found || !onMapsLink) return false;
+    stop();
+    setSuggestions([]);
+    close();
+    setSaid('');
+    setLink({ state: 'reading', words: 'Reading the Google Maps link…' });
+    const controller = new AbortController();
+    asking.current = controller;
+    const giveUp = setTimeout(() => {
+      controller.abort();
+    }, LINK_WAIT_MS);
+    void placeFromMapsLink(found, controller.signal).then((place) => {
+      clearTimeout(giveUp);
+      // Typed over, or another link pasted, meanwhile.
+      if (asking.current !== controller) return;
+      asking.current = null;
+      if (!place) {
+        setLink({
+          state: 'failed',
+          words:
+            'That Google Maps link could not be read, so nothing changed. Try another link, or type the address.',
+        });
+        return;
+      }
+      onMapsLink(place);
+      setLink({
+        state: 'read',
+        words: place.city
+          ? 'Filled in from Google Maps. Check the place, city and state.'
+          : 'Filled in from Google Maps. The link has no city or state, so add those.',
+      });
+    });
+    return true;
   };
 
   const pick = (suggestion: AddressSuggestion) => {
@@ -204,10 +255,17 @@ export function AddressField({
           aria-expanded={expanded}
           aria-controls={expanded ? listId : undefined}
           aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
-          aria-describedby={describedBy}
+          aria-describedby={hint && !link ? `${id}-hint` : describedBy}
           autoComplete="off"
           value={value}
+          onPaste={(event) => {
+            // Before the box cuts a long link short (maxLength).
+            if (takeLink(event.clipboardData.getData('text'))) event.preventDefault();
+          }}
           onChange={(event) => {
+            // Some keyboards put the clipboard in without a paste.
+            if (takeLink(event.target.value)) return;
+            setLink(null);
             onChange(event.target.value);
             ask(event.target.value);
           }}
@@ -275,9 +333,21 @@ export function AddressField({
           </p>
         </div>
       ) : null}
-      <span role="status" className="sr-only">
-        {said}
-      </span>
+      {hint && !link ? (
+        <p id={`${id}-hint`} className="mt-1 text-[0.71875rem] text-grey leading-[1.45]">
+          {hint}
+        </p>
+      ) : null}
+      <p
+        role="status"
+        className={
+          link
+            ? `mt-1 text-[0.8125rem] leading-[1.45] ${link.state === 'failed' ? 'text-destructive' : 'text-ink'}`
+            : 'sr-only'
+        }
+      >
+        {link?.words ?? said}
+      </p>
     </div>
   );
 }
