@@ -37,6 +37,40 @@ run_worker_first = [
   "/assets/*.txt",
 ]
 
+# The same live site while the analytics pilot is on: its Worker also passes
+# /analytics/* to the pilot's own, private one (live-pilot/). site.yml uses this
+# only once that Worker is there and on; otherwise the live site is the settings
+# above, which have none of it. No Durable Object here: a Worker that has had one
+# cannot be deployed without it again.
+[env.live-pilot]
+name = "thesciclub"
+main = "live-pilot/site.ts"
+
+[env.live-pilot.assets]
+directory = "../dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = [
+  "/index.html",
+  "/near",
+  "/maps-link",
+  "/analytics/*",
+  "/rest/v1/rpc/home_first_cards",
+  "/e/*",
+  "/events",
+  "/events/*",
+  "/chat/rooms/*",
+  "/embed/youtube.html",
+  "/embed/youtube",
+  "/assets/*.js",
+  "/assets/*.css",
+  "/assets/*.txt",
+]
+
+[[env.live-pilot.services]]
+binding = "PILOT"
+service = "sciclub-pilot"
+
 [env.tests]
 name = "thesciclub-tests"
 main = "trial-worker.ts"

@@ -31,8 +31,20 @@ permissions:
   contents: write
 
 jobs:
+  # The live analytics pilot's own Worker, before the site that would be bound to it: Cloudflare
+  # refuses a site bound to a Worker that is not there. Off, or failed, and the site goes out
+  # without it.
+  pilot:
+    if: github.repository == 'Alfredx48/TheSciClub' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/live-pilot.yml
+    permissions:
+      contents: read
+    secrets: inherit
+
   deploy:
+    needs: pilot
     if: >-
+      !cancelled() &&
       github.repository == 'Alfredx48/TheSciClub' &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/tests')
     runs-on: ubuntu-latest
@@ -81,6 +93,7 @@ jobs:
           VITE_PHONE_SIGN_IN: ${{ vars.VITE_PHONE_SIGN_IN }}
           TEST_SUPABASE_REF: ${{ vars.TEST_SUPABASE_REF }}
           TRIAL_ENABLED: ${{ steps.trial.outputs.enabled }}
+          LIVE_ANALYTICS: ${{ needs.pilot.outputs.ready }}
         run: |
           set -euo pipefail
           for name in VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY; do
@@ -97,6 +110,9 @@ jobs:
           fi
           if [[ "$GITHUB_REF" == refs/heads/tests && "$TRIAL_ENABLED" == 1 ]]; then
             export VITE_POSTHOG_TRIAL=1
+          fi
+          if [[ "$GITHUB_REF" == refs/heads/main && "$LIVE_ANALYTICS" == 1 ]]; then
+            export VITE_LIVE_ANALYTICS=1
           fi
           pnpm build
           node scripts/cloudflare-site.mjs
@@ -123,6 +139,7 @@ jobs:
           TRIAL_NATIVE: ${{ vars.TRIAL_NATIVE }}
           TRIAL_SURVEY_ID: ${{ vars.TRIAL_SURVEY_ID }}
           TRIAL_QUESTION_ID: ${{ vars.TRIAL_QUESTION_ID }}
+          LIVE_ANALYTICS: ${{ needs.pilot.outputs.ready }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -130,6 +147,9 @@ jobs:
         run: |
           set -euo pipefail
           site=()
+          if [[ "$GITHUB_REF" == refs/heads/main && "$LIVE_ANALYTICS" == 1 ]]; then
+            site=(--env live-pilot)
+          fi
           if [ "$GITHUB_REF" = refs/heads/tests ]; then
             trial=$(mktemp)
             trap 'rm -f "$trial"' EXIT

@@ -48,7 +48,7 @@ const HomeSearchReading = lazy(() =>
 // Only a build with the analytics trial in it has these. The setting is read here, not
 // through src/lib/posthog, or the build keeps their file for everybody.
 const TrialCard =
-  import.meta.env.VITE_POSTHOG_TRIAL === '1'
+  import.meta.env.VITE_POSTHOG_TRIAL === '1' && import.meta.env.VITE_LIVE_ANALYTICS !== '1'
     ? // Blocked or offline, Home goes on without them.
       lazy(() => import('@/routes/home/trial-cards').catch(() => ({ default: () => null })))
     : null;

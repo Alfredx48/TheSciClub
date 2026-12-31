@@ -1,0 +1,109 @@
+# Live analytics pilot: deploys its private Worker (cloudflare/live-pilot/).
+# site.yml runs this before each live release, and gives the site its half only
+# when this says ready. It is off unless the site-live environment has the variable
+# LIVE_ANALYTICS_ENABLED set to 1 and every setting settings.mjs checks:
+#   secrets    LIVE_POSTHOG_TOKEN, LIVE_MEMBER_SECRET, LIVE_RECORDERS, LIVE_TESTERS
+#   variables  LIVE_JWKS (public signing keys), LIVE_REPLAY (1 to allow recording
+#              the members in LIVE_RECORDERS, and nobody else)
+#
+# To stop it at once: set LIVE_ANALYTICS_ENABLED to 0, then run this workflow
+# on main. The app is not rebuilt, so nobody's reloads. Changing the variable
+# alone stops nothing until this runs.
+
+name: Live analytics
+
+on:
+  workflow_dispatch:
+  workflow_call:
+    outputs:
+      ready:
+        description: 1 when the pilot's Worker is deployed and on
+        value: ${{ jobs.deploy.outputs.ready }}
+
+# Its own name: called from site.yml, github.workflow would be that one's.
+concurrency:
+  group: live-pilot
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.repository == 'Alfredx48/TheSciClub' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: site-live
+    outputs:
+      ready: ${{ steps.deploy.outputs.ready }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          check-latest: true
+          cache: pnpm
+
+      # Before the install, so no package runs with the secrets in reach.
+      - name: Check the settings
+        id: pilot
+        env:
+          LIVE_ANALYTICS_ENABLED: ${{ vars.LIVE_ANALYTICS_ENABLED }}
+          LIVE_REPLAY: ${{ vars.LIVE_REPLAY }}
+          LIVE_JWKS: ${{ vars.LIVE_JWKS }}
+          LIVE_POSTHOG_TOKEN: ${{ secrets.LIVE_POSTHOG_TOKEN }}
+          LIVE_MEMBER_SECRET: ${{ secrets.LIVE_MEMBER_SECRET }}
+          LIVE_RECORDERS: ${{ secrets.LIVE_RECORDERS }}
+          LIVE_TESTERS: ${{ secrets.LIVE_TESTERS }}
+          VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+          TEST_SUPABASE_REF: ${{ vars.TEST_SUPABASE_REF }}
+        run: |
+          set -euo pipefail
+          node cloudflare/live-pilot/settings.mjs "$RUNNER_TEMP/pilot.json"
+          # Off and never deployed: leave it so. Off and there: deploy it off, below.
+          status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/sciclub-pilot/settings")
+          case "$status" in
+            200) echo 'exists=1' >> "$GITHUB_OUTPUT" ;;
+            404) ;;
+            *) echo "::error::Cloudflare answered $status when asked whether the pilot is there"; exit 1 ;;
+          esac
+
+      - name: Install
+        if: steps.pilot.outputs.enabled == '1' || steps.pilot.outputs.exists == '1'
+        run: pnpm install --frozen-lockfile
+
+      - name: Deploy
+        id: deploy
+        if: steps.pilot.outputs.enabled == '1' || steps.pilot.outputs.exists == '1'
+        env:
+          ENABLED: ${{ steps.pilot.outputs.enabled }}
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/pilot.json"' EXIT
+          pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \
+            --config cloudflare/live-pilot/wrangler.toml --secrets-file "$RUNNER_TEMP/pilot.json"
+          if [ "$ENABLED" = 1 ]; then
+            echo 'ready=1' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Off: prove it, from outside. An empty body, so nothing could be counted. 404 is the
+          # pilot turned off; 405 is a site with no pilot, whose files take no POST.
+          for _ in 1 2 3 4 5 6; do
+            sleep 5
+            status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 10 -X POST -d '{}' \
+              -H 'Origin: https://thesciclub.com' -H 'Content-Type: application/json' \
+              https://thesciclub.com/analytics/events || true)
+            case "$status" in 404 | 405) echo "Off: answers $status"; exit 0 ;; esac
+          done
+          echo "::error::The pilot should be off, and the site answers $status"
+          exit 1

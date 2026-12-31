@@ -21,6 +21,7 @@ interface ImportMetaEnv {
   readonly VITE_LIVE_UPDATES?: string;
   /** Tests-only PostHog comparison trial (src/lib/posthog/index.ts); off when unset. */
   readonly VITE_POSTHOG_TRIAL?: string;
+  readonly VITE_LIVE_ANALYTICS?: string;
   /** Expected test Supabase URL for native trial builds (no fallback; fail closed when unset). */
   readonly VITE_TRIAL_TEST_URL?: string;
 }

@@ -25,7 +25,9 @@ import {
  */
 export default function PrivacyPage() {
   const byText = phoneSignInEnabled();
+  const liveAnalytics = import.meta.env.VITE_LIVE_ANALYTICS === '1';
   const trial = import.meta.env.VITE_POSTHOG_TRIAL === '1';
+  const analytics = trial !== liveAnalytics;
   return (
     <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
       {byText ? (
@@ -548,19 +550,21 @@ export default function PrivacyPage() {
           app keeps you signed in and remembers settings such as text size, and, if you open a link
           to a post before you are signed in, which post, for 30 days, so it can take you there once
           you are.{' '}
-          {trial
+          {analytics
             ? 'We do not use these settings for advertising.'
             : 'It uses no cookies or outside tools for advertising or analytics.'}
         </P>
-        {trial && (
+        {analytics && (
           <>
             <P>
-              <b>Optional test website analytics.</b> If you agree, we send PostHog in the United
-              States the kinds of screens you visit, time and scrolling, actions such as sending a
-              message, device type, traffic source category, loading times and error codes. On
-              selected screens we count taps and pointer movements to see where people get stuck. We
-              exclude private screens such as chat from these maps. We ask again at sign-in. A coded
-              ID lets us recognize the same test account across devices. This means visits can be
+              <b>Optional {liveAnalytics ? 'website' : 'test website'} analytics.</b> If you agree,
+              we send PostHog in the United States the kinds of screens you visit, time and
+              scrolling, actions such as sending a message, device type, traffic source category,
+              loading times and error codes. On selected screens we use taps and pointer movements
+              to make activity maps that show where people get stuck. We exclude private screens
+              such as chat from these maps. After you sign in, we ask again for permission to
+              collect analytics. A coded ID lets us recognize the same{' '}
+              {liveAnalytics ? 'account' : 'test account'} across devices. This means visits can be
               linked even though we leave out names and email addresses.
             </P>
             <P>
@@ -578,10 +582,12 @@ export default function PrivacyPage() {
         <P>
           We sometimes show members two versions of a screen, notification or email to learn which
           works better.{' '}
-          {trial
+          {analytics && trial
             ? 'For the club’s own experiments, we keep which version you saw and when inside the club. If you allow test analytics, PostHog records which button wording you saw and when in a separate test. The PostHog survey is optional. Its multiple-choice answer is linked to your coded ID.'
             : 'We keep which version you were shown and when, only inside the club, and we never test anything about privacy, safety or your legal rights.'}
-          {trial && ' We never test anything about privacy, safety or your legal rights.'}
+          {analytics &&
+            trial &&
+            ' We never test anything about privacy, safety or your legal rights.'}
         </P>
         {/* Surveys, 20261201130000: awaiting the owner's word, 2026-11-30. */}
         <P>
@@ -1040,10 +1046,10 @@ export default function PrivacyPage() {
             who you are. It uses no cookies, does not recognize you from one visit to the next, and
             is never loaded in the iPhone app;
           </li>
-          {trial && (
+          {analytics && (
             <li>
-              optional test analytics and masked recordings (PostHog, United States), as described
-              above;
+              optional {liveAnalytics ? 'website' : 'test'} analytics and masked recordings
+              (PostHog, United States), as described above;
             </li>
           )}
           <li>device notifications (Apple, Google, or your browser’s maker);</li>

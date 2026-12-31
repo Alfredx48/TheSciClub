@@ -1,10 +1,17 @@
 import {
   TRIAL_MAX_BATCH_BYTES,
   TRIAL_MAX_REPLAY_BYTES,
+  type TrialContext,
   type TrialFlags,
 } from '../src/lib/trial-contract.ts';
 import { type BudgetBinding, reserve } from './trial-budget.ts';
-import { captureEvent, tipsKey, trialHost, variantKey } from './trial-capture.ts';
+import {
+  type AnalyticsSite,
+  captureEvent,
+  testsSite,
+  tipsKey,
+  variantKey,
+} from './trial-capture.ts';
 import { authorizedTrialId, type IdentitySettings, trialIdentity } from './trial-identity.ts';
 import { captureReplay } from './trial-replay.ts';
 import { trialScripts } from './trial-scripts.ts';
@@ -23,7 +30,22 @@ export interface TrialEnv extends IdentitySettings {
   TRIAL_TESTERS?: string;
 }
 
-const webOrigin = `https://${trialHost}`;
+/** One of the two sites, and what its gateway may do. */
+export interface GatewaySite extends AnalyticsSite {
+  /** The gateway's own addresses. Asked for at any other, it answers 404. */
+  addresses: readonly string[];
+  /** The test site's flag, experiment and survey, and its store-app builds. */
+  trialTools: boolean;
+  /** Whether a visit is the club's own testing, from whether its member is listed. */
+  qa(listed: boolean): boolean;
+}
+const tests: GatewaySite = {
+  ...testsSite,
+  addresses: [`https://${testsSite.host}`, 'https://thesciclub-tests.sciclub.workers.dev'],
+  trialTools: true,
+  // Unknown visits, including all pre-login traffic, are QA by default.
+  qa: (listed) => !listed,
+};
 const upstream = 'https://us.i.posthog.com';
 const stopped: TrialFlags = {
   kill_switch: true,
@@ -106,22 +128,27 @@ async function evaluateFlags(token: string, id: string, survey: boolean): Promis
   };
 }
 
-// Handle only the explicit endpoints on the test site and its Pages upstream.
-export async function trialGateway(request: Request, env: TrialEnv): Promise<Response> {
+// Handle only the explicit endpoints, at the site's own addresses.
+export async function trialGateway(
+  request: Request,
+  env: TrialEnv,
+  site: GatewaySite = tests,
+): Promise<Response> {
   const url = new URL(request.url);
   const origin = request.headers.get('Origin');
   const token = env.POSTHOG_PROJECT_TOKEN;
   const headers = new Headers({ 'Cache-Control': 'no-store', Vary: 'Origin' });
   const reply = (status: number) => new Response(null, { status, headers });
   const native =
+    site.trialTools &&
     env.TRIAL_NATIVE === '1' &&
     (origin === 'capacitor://localhost' || origin === 'https://localhost');
   if (
     env.TRIAL_ENABLED !== '1' ||
     !token ||
     !origin ||
-    (!native && origin !== webOrigin) ||
-    (url.origin !== webOrigin && url.origin !== 'https://thesciclub-tests.sciclub.workers.dev') ||
+    (!native && origin !== `https://${site.host}`) ||
+    !site.addresses.includes(url.origin) ||
     url.search ||
     !['/analytics/identity', '/analytics/flags', '/analytics/events', '/analytics/replay'].includes(
       url.pathname,
@@ -132,6 +159,8 @@ export async function trialGateway(request: Request, env: TrialEnv): Promise<Res
   if (request.method === 'OPTIONS') {
     headers.set('Access-Control-Allow-Methods', 'POST');
     headers.set('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Trial-Proof');
+    // Asked once in a while, not before every request: each one counts on the free plan.
+    headers.set('Access-Control-Max-Age', '7200');
     return reply(204);
   }
   if (
@@ -142,6 +171,10 @@ export async function trialGateway(request: Request, env: TrialEnv): Promise<Res
     request.headers.has('Content-Encoding')
   )
     return reply(403);
+  const listed = (id: string) =>
+    id.startsWith('m_') && env.TRIAL_TESTERS?.split(',').includes(id) === true;
+  const fromHere = ({ platform }: TrialContext) =>
+    site.trialTools || platform === 'web' || platform === 'pwa';
   try {
     const key = request.headers.get('CF-Connecting-IP') ?? 'unknown';
     if (!(await env.TRIAL_LIMITER?.limit({ key }))?.success) return reply(429);
@@ -155,7 +188,7 @@ export async function trialGateway(request: Request, env: TrialEnv): Promise<Res
     if (url.pathname === '/analytics/replay') {
       if (env.TRIAL_REPLAY !== '1') return reply(404);
       const replay = await boundedJson(request, TRIAL_MAX_REPLAY_BYTES);
-      if (!validTrialReplay(replay, Date.now())) return reply(400);
+      if (!validTrialReplay(replay, Date.now()) || !fromHere(replay)) return reply(400);
       if (
         !replay.distinct_id.startsWith('m_') ||
         !(await authorizedTrialId(replay.distinct_id, proof, env))
@@ -169,25 +202,25 @@ export async function trialGateway(request: Request, env: TrialEnv): Promise<Res
         }))
       )
         return reply(429);
-      const snapshot = captureReplay(
-        replay,
-        token,
-        !env.TRIAL_TESTERS?.split(',').includes(replay.distinct_id),
-      );
+      const snapshot = captureReplay(replay, token, site.qa(listed(replay.distinct_id)), site);
       const result = await send('/s/', [snapshot]);
       return reply(result.ok ? 204 : 502);
     }
     const data = await boundedJson(request, TRIAL_MAX_BATCH_BYTES);
     const survey =
-      env.TRIAL_SURVEY_ID && env.TRIAL_QUESTION_ID
+      site.trialTools && env.TRIAL_SURVEY_ID && env.TRIAL_QUESTION_ID
         ? { id: env.TRIAL_SURVEY_ID, question: env.TRIAL_QUESTION_ID }
         : undefined;
     if (url.pathname === '/analytics/flags') {
-      if (!validTrialContext(data, Date.now())) return reply(400);
+      if (!validTrialContext(data, Date.now()) || !fromHere(data)) return reply(400);
       if (!(await authorizedTrialId(data.distinct_id, proof, env))) return reply(401);
-      const flags = (await reserve(env.TRIAL_BUDGET, { flags: 1 }))
-        ? await evaluateFlags(token, data.distinct_id, !!survey)
-        : stopped;
+      let flags = stopped;
+      if (await reserve(env.TRIAL_BUDGET, site.trialTools ? { flags: 1 } : {})) {
+        // Live has no flag, experiment or survey, so nothing is asked of PostHog.
+        flags = site.trialTools
+          ? await evaluateFlags(token, data.distinct_id, !!survey)
+          : { ...stopped, kill_switch: false };
+      }
       return Response.json(
         {
           ...flags,
@@ -197,15 +230,19 @@ export async function trialGateway(request: Request, env: TrialEnv): Promise<Res
       );
     }
     if (!validTrialBatch(data, Date.now())) return reply(400);
+    if (
+      !site.trialTools &&
+      data.events.some(
+        (e) => !fromHere(e) || e.event === '$feature_flag_called' || e.event === 'trial_survey',
+      )
+    )
+      return reply(400);
     const first = data.events[0];
     if (!first || !(await authorizedTrialId(first.distinct_id, proof, env))) return reply(401);
-    // Unknown visits, including all pre-login traffic, are QA by default.
-    const qa =
-      !first.distinct_id.startsWith('m_') ||
-      !env.TRIAL_TESTERS?.split(',').includes(first.distinct_id);
+    const qa = site.qa(listed(first.distinct_id));
     const scripts = new Set(trialScripts.split(','));
     const batch = data.events
-      .map((e) => captureEvent(e, { qa, scripts, ...(survey ? { survey } : {}) }))
+      .map((e) => captureEvent(e, { qa, scripts, site, ...(survey ? { survey } : {}) }))
       .filter((e) => e !== null);
     if (!batch.length) return reply(204);
     if (

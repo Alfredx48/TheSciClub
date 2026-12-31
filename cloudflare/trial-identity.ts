@@ -5,7 +5,10 @@ export interface IdentitySettings {
   VITE_SUPABASE_URL?: string;
   TRIAL_TEST_JWKS?: string;
   TRIAL_MEMBER_SECRET?: string;
+  /** Who signs the proof: the live pilot's is never good on the test site, nor the reverse. */
+  PROOF_ISSUER?: string;
 }
+const testsIssuer = 'club-test-analytics';
 
 // This endpoint cannot grant access to the club. It only returns a label for
 // a token already issued by the test project. Never send the token upstream.
@@ -68,7 +71,7 @@ export async function trialIdentity(
     const id: TrialIdentity['id'] = `m_${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
     const proof = await new SignJWT({})
       .setProtectedHeader({ alg: 'HS256', typ: 'trial+jwt' })
-      .setIssuer('club-test-analytics')
+      .setIssuer(settings.PROOF_ISSUER ?? testsIssuer)
       .setAudience('trial-ingestion')
       .setSubject(id)
       .setIssuedAt()
@@ -96,7 +99,7 @@ export async function authorizedTrialId(
     await jwtVerify(proof, new TextEncoder().encode(secret), {
       algorithms: ['HS256'],
       typ: 'trial+jwt',
-      issuer: 'club-test-analytics',
+      issuer: settings.PROOF_ISSUER ?? testsIssuer,
       audience: 'trial-ingestion',
       subject: id,
       requiredClaims: ['iat', 'exp', 'sub'],
