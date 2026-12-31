@@ -350,6 +350,8 @@ export function wrap(
   return { value: next, start: from + marker.length, end: from + marker.length + inner.length };
 }
 
+const LIST_MARK = /^(?:[-*]|\d+\.) /;
+
 /**
  * Start every line the selection touches with a prefix: "## " for a
  * heading, "- " for a bullet, "1. ", "2. " for a numbered list. With an empty
@@ -371,8 +373,12 @@ export function prefixLines(
     const next = `${value.slice(0, lineStart)}${p}${example}${value.slice(lineEnd)}`;
     return { value: next, start: lineStart + p.length, end: lineStart + p.length + example.length };
   }
+  // A bulleted list made numbered, or the other way, changes its marks.
+  const listed = LIST_MARK.test(prefix(1));
   const changed = lines
-    .map((line, i) => (line.trim() ? `${prefix(i + 1)}${line}` : line))
+    .map((line, i) =>
+      line.trim() ? `${prefix(i + 1)}${listed ? line.replace(LIST_MARK, '') : line}` : line,
+    )
     .join('\n');
   const next = `${value.slice(0, lineStart)}${changed}${value.slice(lineEnd)}`;
   return { value: next, start: lineStart, end: lineStart + changed.length };
