@@ -1,5 +1,5 @@
 import type { TrialReplay, TrialReplayFrame } from '../src/lib/trial-contract.ts';
-import { trialHost } from './trial-capture.ts';
+import { type AnalyticsSite, testsSite } from './trial-capture.ts';
 
 // Rebuild rrweb frames using only validated geometry. Never accept a serialized
 // DOM, CSS, text node, resource URL or selector from the browser.
@@ -48,8 +48,13 @@ function render(frame: TrialReplayFrame, href: string) {
   return { type, timestamp, data: { source: 2, type: source === 'tap' ? 7 : 2, id: 5, x, y } };
 }
 
-export function captureReplay(input: TrialReplay, token: string, qa: boolean) {
-  const href = `https://${trialHost}${input.screen}`;
+export function captureReplay(
+  input: TrialReplay,
+  token: string,
+  qa: boolean,
+  { env, host }: AnalyticsSite = testsSite,
+) {
+  const href = `https://${host}${input.screen}`;
   const frames = input.frames.map((frame) => render(frame, href));
   return {
     event: '$snapshot',
@@ -61,13 +66,13 @@ export function captureReplay(input: TrialReplay, token: string, qa: boolean) {
       $session_id: input.session_id,
       $window_id: input.window_id,
       $lib: 'web',
-      $snapshot_host: trialHost,
+      $snapshot_host: host,
       $snapshot_data: frames,
       $snapshot_bytes: new TextEncoder().encode(JSON.stringify(frames)).length,
       $geoip_disable: true,
       $ip: '127.0.0.1',
       $process_person_profile: false,
-      env: 'tests',
+      env,
       qa,
     },
   };

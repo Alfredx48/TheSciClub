@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { useLocation } from 'react-router-dom';
 import { afterFirstContent } from '@/lib/page-speed';
+import { LIVE_ANALYTICS } from '@/lib/posthog';
 import { whenIdle } from '@/lib/when-idle';
 
 interface LoadedTrialRuntime {
@@ -36,7 +37,7 @@ export class TrialErrorBoundary extends Component<{ children: ReactNode }, { fai
 }
 
 const LazyConsentOverlay =
-  import.meta.env.VITE_POSTHOG_TRIAL === '1'
+  (import.meta.env.VITE_POSTHOG_TRIAL === '1') !== (import.meta.env.VITE_LIVE_ANALYTICS === '1')
     ? lazy<ComponentType<{ pathname: string }>>(() =>
         import('@/lib/posthog/consent-ui')
           .then((m) => ({
@@ -50,7 +51,7 @@ const LazyConsentOverlay =
 
 const TrialReady = createContext(false);
 const LazyIndicator =
-  import.meta.env.VITE_POSTHOG_TRIAL === '1'
+  (import.meta.env.VITE_POSTHOG_TRIAL === '1') !== (import.meta.env.VITE_LIVE_ANALYTICS === '1')
     ? lazy(() =>
         import('@/lib/posthog/consent-ui')
           .then((m) => ({ default: m.TrialRecordingIndicator }))
@@ -72,7 +73,7 @@ export function TrialRecordingRow() {
 }
 
 const LazySettingsCard =
-  import.meta.env.VITE_POSTHOG_TRIAL === '1'
+  (import.meta.env.VITE_POSTHOG_TRIAL === '1') !== (import.meta.env.VITE_LIVE_ANALYTICS === '1')
     ? lazy<ComponentType>(() =>
         import('@/lib/posthog/consent-ui')
           .then((m) => ({
@@ -83,7 +84,7 @@ const LazySettingsCard =
                     id="trial-analytics-heading"
                     className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
                   >
-                    Test site trial
+                    {LIVE_ANALYTICS ? 'Privacy choices' : 'Test site trial'}
                   </h2>
                   <m.TrialSettingsCard />
                 </section>
@@ -95,7 +96,7 @@ const LazySettingsCard =
     : null;
 
 /**
- * Deferred tests-only analytics mount. Compiles to null in production builds
+ * Deferred website analytics mount. Compiles to null in disabled builds
  * (inline import.meta.env check lets Vite dead-code-eliminate the dynamic imports).
  * Wrapped in an error boundary + rejected-import fallback so a blocked trial
  * chunk can never disrupt the app.
@@ -105,7 +106,13 @@ export function TrialAnalyticsMount({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (import.meta.env.VITE_POSTHOG_TRIAL !== '1') return;
+    if (
+      !(
+        (import.meta.env.VITE_POSTHOG_TRIAL === '1') !==
+        (import.meta.env.VITE_LIVE_ANALYTICS === '1')
+      )
+    )
+      return;
     let cancelled = false;
     let cancelIdle: (() => void) | null = null;
     void afterFirstContent(1500).then(() => {
@@ -131,7 +138,15 @@ export function TrialAnalyticsMount({ children }: { children: ReactNode }) {
   // Run synchronously before paint so navigating onto a sensitive route stops
   // replay and heatmaps before the new DOM is painted or observed.
   useLayoutEffect(() => {
-    if (import.meta.env.VITE_POSTHOG_TRIAL !== '1' || !ready || !loadedRuntime) return;
+    if (
+      !(
+        (import.meta.env.VITE_POSTHOG_TRIAL === '1') !==
+        (import.meta.env.VITE_LIVE_ANALYTICS === '1')
+      ) ||
+      !ready ||
+      !loadedRuntime
+    )
+      return;
     loadedRuntime.getTrialRuntime().onRouteChange(pathname);
   }, [pathname, ready]);
 
@@ -159,9 +174,16 @@ export function TrialJoinChoice() {
   return useContext(JoinChoice);
 }
 
-/** Lazy Settings section for Me -> Settings. Compiles to null in production. */
+/** Lazy Settings section for Me -> Settings. Compiles to null when disabled. */
 export function TrialSettingsSection() {
-  if (import.meta.env.VITE_POSTHOG_TRIAL !== '1' || !LazySettingsCard) return null;
+  if (
+    !(
+      (import.meta.env.VITE_POSTHOG_TRIAL === '1') !==
+      (import.meta.env.VITE_LIVE_ANALYTICS === '1')
+    ) ||
+    !LazySettingsCard
+  )
+    return null;
   return (
     <TrialErrorBoundary>
       <Suspense fallback={null}>

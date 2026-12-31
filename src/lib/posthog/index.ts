@@ -2,12 +2,13 @@ import { useLayoutEffect, useSyncExternalStore } from 'react';
 import type { TrialAction, TrialErrorCode, TrialSurvey, TrialTools } from '@/lib/trial-contract';
 
 /**
- * Public entry point for the tests-only PostHog comparison trial.
+ * Public entry point for the optional website analytics.
  *
- * Production builds (without VITE_POSTHOG_TRIAL=1) compile every export to a
+ * Builds with neither or both analytics switches compile every export to a
  * synchronous no-op and drop the lazy runtime from the bundle completely.
  */
-export const TRIAL_ENABLED = import.meta.env.VITE_POSTHOG_TRIAL === '1';
+export const LIVE_ANALYTICS = import.meta.env.VITE_LIVE_ANALYTICS === '1';
+export const TRIAL_ENABLED = (import.meta.env.VITE_POSTHOG_TRIAL === '1') !== LIVE_ANALYTICS;
 
 export const DEFAULT_TRIAL_TOOLS: TrialTools = Object.freeze({
   flag: false,

@@ -1,6 +1,12 @@
 import { TRIAL_NO_DEPTH_SCREEN, type TrialEvent } from '../src/lib/trial-contract.ts';
 
 export const trialHost = 'tests.thesciclub.com';
+/** Which site a visit was on. Both report to one project, so every chart must filter by env. */
+export interface AnalyticsSite {
+  env: 'tests' | 'live';
+  host: string;
+}
+export const testsSite: AnalyticsSite = { env: 'tests', host: trialHost };
 export const variantKey = 'trial-events-label';
 export const tipsKey = 'trial-events-tip';
 interface CaptureSettings {
@@ -8,20 +14,22 @@ interface CaptureSettings {
   // Only files from the deployment manifest can appear in an error report.
   scripts: ReadonlySet<string>;
   qa: boolean;
+  site?: AnalyticsSite;
 }
 
 // Only called after validTrialBatch. Build a new capture payload instead of
 // accepting a PostHog payload from the browser.
 export function captureEvent(input: TrialEvent, settings: CaptureSettings) {
   const { screen, distinct_id, session_id, occurred_at, event_id } = input;
-  const url = `https://${trialHost}${screen}`;
+  const { env, host } = settings.site ?? testsSite;
+  const url = `https://${host}${screen}`;
   const member = distinct_id.startsWith('m_');
   const properties: Record<string, unknown> = {
     $session_id: session_id,
     $process_person_profile: member,
     $geoip_disable: true,
     $ip: '127.0.0.1',
-    env: 'tests',
+    env,
     schema_version: 1,
     qa: settings.qa,
     member,
@@ -32,7 +40,7 @@ export function captureEvent(input: TrialEvent, settings: CaptureSettings) {
     app_version: input.app_version,
     $device_type:
       input.device === 'phone' ? 'Mobile' : input.device === 'tablet' ? 'Tablet' : 'Desktop',
-    $host: trialHost,
+    $host: host,
   };
   if (screen !== '/other') {
     properties.$current_url = url;

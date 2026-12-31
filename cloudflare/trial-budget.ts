@@ -1,7 +1,7 @@
 // One test-only Durable Object serializes reservations before any upstream
 // request. Reserve attempts, including retries, even if PostHog times out.
 // No traffic identifiers, paths or event bodies enter storage.
-const limits = {
+const testLimits = {
   events: 600_000,
   flags: 50_000,
   exceptions: 10_000,
@@ -9,10 +9,13 @@ const limits = {
   webReplay: 2_000,
   nativeReplay: 1_000,
 };
-const dailyRequests = 10_000;
-// Reserve at least half the day's capacity for regular events, flags and identity.
-const dailyReplayRequests = 5_000;
-type Meter = keyof typeof limits;
+type Meter = keyof typeof testLimits;
+export interface Limits {
+  /** Over any 32 days. */
+  monthly: Record<Meter, number>;
+  /** Of `requests`, `replay` is the most recordings may use. */
+  daily: { requests: number; replay: number; events: number };
+}
 export type TrialCost = Partial<Record<Meter, number>>;
 interface Usage {
   day: string;
@@ -73,6 +76,11 @@ export class TrialBudget {
   // recording conservatively. Every chunk still costs one daily request.
   private recordings = new Map<string, number>();
   private state: State;
+  // Reserve at least half the day's capacity for regular events, flags and identity.
+  protected limits: Limits = {
+    monthly: testLimits,
+    daily: { requests: 10_000, replay: 5_000, events: testLimits.events },
+  };
   constructor(state: State) {
     this.state = state;
   }
@@ -80,6 +88,7 @@ export class TrialBudget {
     const cost: unknown = await request.json().catch(() => null);
     if (!cost || typeof cost !== 'object' || Array.isArray(cost))
       return new Response(null, { status: 400 });
+    const { monthly, daily } = this.limits;
     const accepted = await this.state.blockConcurrencyWhile(async () => {
       const day = new Date().toISOString().slice(0, 10);
       const previous = await this.state.storage.get('usage');
@@ -95,10 +104,10 @@ export class TrialBudget {
         replayRequests: previous?.day === day ? (previous.replayRequests ?? previous.requests) : 0,
         days: { ...days, [day]: today },
       };
-      if (usage.requests > dailyRequests) return false;
+      if (usage.requests > daily.requests) return false;
       if (Object.hasOwn(cost, 'webReplay') || Object.hasOwn(cost, 'nativeReplay')) {
         usage.replayRequests += 1;
-        if (usage.replayRequests > dailyReplayRequests) return false;
+        if (usage.replayRequests > daily.replay) return false;
       }
       const fingerprint = request.headers.get('X-Recording');
       const now = Date.now();
@@ -109,7 +118,7 @@ export class TrialBudget {
       let recordingKey: string | undefined;
       for (const [key, value] of Object.entries(cost) as [string, unknown][]) {
         if (
-          !Object.hasOwn(limits, key) ||
+          !Object.hasOwn(monthly, key) ||
           typeof value !== 'number' ||
           !Number.isSafeInteger(value) ||
           value < 0
@@ -126,8 +135,9 @@ export class TrialBudget {
           if (this.recordings.has(recordingKey)) continue;
         }
         const used = Object.values(days).reduce((sum, totals) => sum + (totals[meter] ?? 0), 0);
-        if (used + value > limits[meter]) return false;
+        if (used + value > monthly[meter]) return false;
         today[meter] = (today[meter] ?? 0) + value;
+        if (meter === 'events' && today[meter] > daily.events) return false;
       }
       await this.state.storage.put('usage', usage);
       if (recordingKey) {

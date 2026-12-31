@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { RELEASE } from '@/lib/installed-app';
-import { TRIAL_ENABLED } from '@/lib/posthog';
+import { LIVE_ANALYTICS, TRIAL_ENABLED } from '@/lib/posthog';
 import { isNative, isStandalone } from '@/lib/standalone';
 import {
   TRIAL_MAX_BATCH_BYTES,
@@ -35,12 +35,19 @@ export function utf8ByteLength(text: string): number {
 }
 
 /**
- * Determine the transport base URL. Returns null outside approved test builds
- * so live web and live store apps never send trial traffic.
+ * Determine the transport base URL. Returns null outside the corresponding deployment.
+ * The live pilot is web only and never sends a credential to a different host.
  */
 export function resolveTrialApiBase(): string | null {
   if (baseOverride !== undefined) return baseOverride;
   if (!TRIAL_ENABLED) return null;
+  if (LIVE_ANALYTICS) {
+    return !isNative() &&
+      typeof location !== 'undefined' &&
+      location.origin === 'https://thesciclub.com'
+      ? ''
+      : null;
+  }
   if (isNative()) {
     const expected = import.meta.env.VITE_TRIAL_TEST_URL;
     const actual: unknown = import.meta.env.VITE_SUPABASE_URL;
@@ -93,6 +100,20 @@ export function buildTrialContext(
   };
 }
 
+// A removed binding or exhausted budget must not generate a stream of retries.
+let pilotStopped = false;
+async function gatewayFetch(url: string, init: RequestInit): Promise<Response> {
+  if (
+    LIVE_ANALYTICS &&
+    (pilotStopped || !url.startsWith('/analytics/') || resolveTrialApiBase() !== '')
+  ) {
+    return new Response(null, { status: 404 });
+  }
+  const result = await fetch(url, init);
+  if (LIVE_ANALYTICS && [404, 405, 429, 503].includes(result.status)) pilotStopped = true;
+  return result;
+}
+
 async function fetchWithTimeout(
   url: string,
   init: RequestInit,
@@ -111,7 +132,7 @@ async function fetchWithTimeout(
     controller.abort();
   }, timeoutMs);
   try {
-    return await fetch(url, { ...init, redirect: 'error', signal: controller.signal });
+    return await gatewayFetch(url, { ...init, redirect: 'error', signal: controller.signal });
   } finally {
     globalThis.clearTimeout(timer);
     externalSignal?.removeEventListener('abort', onExternalAbort);
@@ -291,9 +312,9 @@ export async function fetchTrialFlags(
       return null;
     }
     return {
-      flag: f.flag,
-      variant: f.variant,
-      survey: f.survey,
+      flag: !LIVE_ANALYTICS && f.flag,
+      variant: LIVE_ANALYTICS ? null : f.variant,
+      survey: !LIVE_ANALYTICS && f.survey,
       kill_switch: f.kill_switch,
       replay_allowed: f.replay_allowed,
     };
@@ -384,7 +405,7 @@ export async function sendTrialBatch(
           : {}),
       };
       const response = keepalive
-        ? await fetch(url, init)
+        ? await gatewayFetch(url, init)
         : await fetchWithTimeout(url, init, 5000, options?.signal);
       if (response.ok) return true;
       if (response.status === 401 && isMember && proof) {
