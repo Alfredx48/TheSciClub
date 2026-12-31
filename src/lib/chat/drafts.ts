@@ -67,6 +67,28 @@ export function writeDraft(
   return null;
 }
 
+/**
+ * Clear the quick box that a full-form post was started from ("Add details or
+ * a photo"), now that its words are posted. Found by the words, since the room
+ * can be changed on the form; a box holding something else is left alone.
+ */
+export function clearAsked(member: string | null | undefined, words: string) {
+  const asked = words.trim();
+  const prefix = memberDraftKey(member, 'ask:');
+  if (!prefix || !asked) return;
+  for (const storage of ['sessionStorage', 'localStorage'] as const) {
+    try {
+      for (const stored of Object.keys(window[storage])) {
+        if (!stored.startsWith(LOCAL_PREFIX + prefix)) continue;
+        const key = stored.slice(LOCAL_PREFIX.length);
+        if (readDraft(key).trim() === asked) writeDraft(key, '');
+      }
+    } catch {
+      // A browser can refuse storage.
+    }
+  }
+}
+
 /** Forget drafts and photo hand-offs on sign-out. */
 export function forgetDrafts() {
   forgetPendingSends();

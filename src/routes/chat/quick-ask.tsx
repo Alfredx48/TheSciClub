@@ -1,5 +1,5 @@
 import { MessageCirclePlus, X } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { memberDraftKey, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
 import { roomsByCategory } from '@/lib/chat/rooms';
@@ -92,6 +92,18 @@ export function QuickAsk({
       document.removeEventListener('pointerdown', away);
     };
   }, [held]);
+
+  // Home stays mounted, hidden, behind the full form, so its box still held the words after they
+  // were posted from there. Effects run again when it is shown: a kept draft that has gone since
+  // was posted (clearAsked), and the box folds up empty.
+  useLayoutEffect(() => {
+    if (!key || !hadDraft.current || readKeptDraft(key)) return;
+    hadDraft.current = false;
+    setText('');
+    setFailure(null);
+    setFocused(false);
+    setHeld(false);
+  }, [key]);
 
   useEffect(() => {
     if (!key || (!text.trim() && !hadDraft.current)) return;
