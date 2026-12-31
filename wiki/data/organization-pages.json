@@ -2488,12 +2488,6 @@
         "cycle": "top-end-force-3"
       },
       {
-        "name": "Top End Force G",
-        "style": "Road",
-        "picture": "/org-photos/top-end-force-g-photo-0e1a.webp",
-        "cycle": "top-end-force-g"
-      },
-      {
         "name": "Scrambler",
         "style": "Gravel",
         "eAssist": "yes",
@@ -2512,6 +2506,20 @@
         "name": "Top End XLT",
         "cycle": "top-end-excelerator-xlt",
         "picture": "/org-photos/top-end-excelerator-xlt.webp"
+      },
+      {
+        "name": "Reactive Adaptations Nuke",
+        "style": "Off-road, two wheels in front",
+        "picture": "/org-photos/reactive-adaptations-nuke-photo-26ff.webp",
+        "cycle": "reactive-adaptations-nuke",
+        "eAssist": "option"
+      },
+      {
+        "name": "Top End Force 3 with quad controls",
+        "style": "Gravel",
+        "picture": "/org-photos/top-end-force-3-photo-5dc8.webp",
+        "quad": true,
+        "cycle": "top-end-force-3"
       }
     ],
     "sports": {
