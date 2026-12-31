@@ -579,7 +579,7 @@ export default function PrivacyPage() {
           We sometimes show members two versions of a screen, notification or email to learn which
           works better.{' '}
           {trial
-            ? 'With test analytics on, PostHog may receive which version you saw and when. The separate PostHog test survey is optional. Its multiple-choice answer is linked to your coded ID.'
+            ? 'For the club’s own experiments, we keep which version you saw and when inside the club. If you allow test analytics, PostHog records which button wording you saw and when in a separate test. The PostHog survey is optional. Its multiple-choice answer is linked to your coded ID.'
             : 'We keep which version you were shown and when, only inside the club, and we never test anything about privacy, safety or your legal rights.'}
           {trial && ' We never test anything about privacy, safety or your legal rights.'}
         </P>
