@@ -56,6 +56,7 @@ import { stateOfPlace } from './scrapers/us-zones.js';
 import { UsaHockeySledScraper } from './scrapers/usahockey-sled.js';
 import { UspsaEventsScraper } from './scrapers/uspsa-events.js';
 import { UstaWheelchairScraper } from './scrapers/usta-wheelchair.js';
+import { WikiCalendarsScraper } from './scrapers/wiki-calendars.js';
 import { seriesAssignments, syncSeries } from './series.js';
 import { placeStaleEvents } from './stale-places.js';
 
@@ -77,6 +78,7 @@ const SCRAPERS = {
   'mycalendar-events': (feed) => new MyCalendarEventsScraper(feed),
   'paracliffhangers-meetups': (feed) => new ParaCliffHangersMeetupsScraper(feed),
   camps: () => new CampsScraper(),
+  'wiki-calendars': () => new WikiCalendarsScraper(),
 };
 
 /** Columns read back for the diff. Never `*`: the browser roles cannot select the coordinates,
@@ -370,21 +372,54 @@ async function syncTags(supabase, eventId, slugs, tagIdsBySlug) {
   }
 }
 
+/** The database answers with 1,000 rows at most, so a longer list is read in parts. */
+const PART = 1000;
+
+async function allRows(query) {
+  const rows = [];
+  for (;;) {
+    const { data, error } = await query()
+      .order('id')
+      .range(rows.length, rows.length + PART - 1);
+    if (error) throw new Error(error.message);
+    rows.push(...data);
+    if (data.length < PART) return rows;
+  }
+}
+
+/**
+ * A reader that `yields`: its events without those another feed has, which are the same host's
+ * at the same moment.
+ */
+export function notInOtherFeeds(events, others) {
+  const keyOf = (event) => `${normalizeName(event.host_name)} ${Date.parse(event.start_time)}`;
+  const known = new Set(others.map(keyOf));
+  return events.filter((event) => !known.has(keyOf(event)));
+}
+
 async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun }) {
   log(`\n${feed.name} (${feed.feed_type})`);
 
   const makeScraper = SCRAPERS[feed.feed_type];
   if (!makeScraper) throw new Error(`No scraper for feed_type "${feed.feed_type}".`);
 
-  const { data: priorRows, error: priorError } = await supabase
-    .from('events')
-    .select(PRIOR_COLUMNS)
-    .eq('feed_id', feed.id);
-  if (priorError) throw new Error(`Could not read existing events: ${priorError.message}`);
+  const priorRows = await allRows(() =>
+    supabase.from('events').select(PRIOR_COLUMNS).eq('feed_id', feed.id),
+  );
   const priorByExternalId = new Map(priorRows.map((row) => [row.external_id, row]));
 
   const scraper = makeScraper(feed);
-  const scraped = await scraper.scrape(feed.id, { priorByExternalId });
+  let scraped = await scraper.scrape(feed.id, { priorByExternalId });
+  if (scraper.yields) {
+    const others = await allRows(() =>
+      supabase
+        .from('events')
+        .select('id, host_name, start_time')
+        .neq('feed_id', feed.id)
+        .gte('start_time', new Date().toISOString()),
+    );
+    scraped = notInOtherFeeds(scraped, others);
+  }
   log(`  scraped ${scraped.length} events`);
 
   // An event with no start time cannot be sorted, cannot be placed on the date
@@ -523,22 +558,27 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
     return { scraped: scraped.length, written: 0, changed };
   }
 
-  const { data: written, error: upsertError } = await supabase
-    .from('events')
-    .upsert(payloads, { onConflict: 'feed_id,external_id' })
-    .select('id, external_id');
-  if (upsertError) throw new Error(`Upsert failed: ${upsertError.message}`);
+  const written = [];
+  for (let i = 0; i < payloads.length; i += PART) {
+    const { data, error: upsertError } = await supabase
+      .from('events')
+      .upsert(payloads.slice(i, i + PART), { onConflict: 'feed_id,external_id' })
+      .select('id, external_id');
+    if (upsertError) throw new Error(`Upsert failed: ${upsertError.message}`);
+    written.push(...data);
+  }
 
   // Grouped after the write and over the feed's whole calendar, not only the
   // rows this run touched: a weekly event whose title drifts once would
   // otherwise start a second series, because this run has seen a single
   // occurrence of it and nothing to match that against. See series.js.
   try {
-    const { data: allForFeed, error: readError } = await supabase
-      .from('events')
-      .select('external_id, title, start_time, series_id')
-      .eq('feed_id', feed.id);
-    if (readError) throw new Error(readError.message);
+    const allForFeed = await allRows(() =>
+      supabase
+        .from('events')
+        .select('id, external_id, title, start_time, series_id')
+        .eq('feed_id', feed.id),
+    );
 
     const idByKey = await syncSeries(supabase, feed.id, allForFeed, log);
     const currentSeries = new Map(allForFeed.map((row) => [row.external_id, row.series_id]));

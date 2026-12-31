@@ -44,6 +44,19 @@ export function asHtml(text, baseUrl) {
   return convertRichText(html, baseUrl).html;
 }
 
+/** Some calendars leave a web page's codes in their plain text: "&amp;", "&nbsp;". */
+const withoutCodes = (text) =>
+  text
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\n[ \n]*\n/g, '\n\n');
+
+/**
+ * "Folsom, CA, 95630, Sacramento Metropolitan Area, United States", as WordPress's Events Manager
+ * writes it, ends at the ZIP: the map finds no place with the region's name after it.
+ */
+const untilZip = (place) => place.replace(/, ([A-Z]{2}), (\d{5}(?:-\d{4})?)(?:,.*)?$/, ', $1 $2');
+
 export function icsEvents(text, { fromDay, untilDay, options = {}, onUnsupported } = {}) {
   const include = patternOption(options, 'include');
   const exclude = patternOption(options, 'exclude');
@@ -52,9 +65,9 @@ export function icsEvents(text, { fromDay, untilDay, options = {}, onUnsupported
   for (const { event, day, start, end } of occurrences) {
     const title = (event.summary ?? '').trim();
     if (!title || (include && !include.test(title)) || exclude?.test(title)) continue;
-    const location = (event.location ?? '').trim();
+    const location = untilZip((event.location ?? '').trim());
     const inPerson = location !== '' && !ONLINE.test(location);
-    const description = options.description ?? event.description ?? '';
+    const description = options.description ?? withoutCodes(event.description ?? '');
     out.push({
       external_id: `ics:${event.uid ?? title}:${day}`,
       title,

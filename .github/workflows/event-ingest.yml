@@ -71,6 +71,8 @@ jobs:
             /pnpm-lock.yaml
             /pnpm-workspace.yaml
             /jobs/event-ingest/
+            /wiki/events/
+            /wiki/data/organizations.json
 
       - uses: pnpm/action-setup@v4
 
