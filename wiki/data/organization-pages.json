@@ -6373,32 +6373,6 @@
             "link": "https://lgsrecreation.org/vasona-boating/"
           }
         ]
-      },
-      "sailing": {
-        "note": "Sailboat rentals at Vasona Lake.",
-        "link": "https://lgsrecreation.org/vasona-boating/",
-        "about": [
-          "Sailboats to rent if you have a sailing certificate. The page does not mention adapted boats."
-        ],
-        "facts": [
-          {
-            "name": "When",
-            "value": "Summer"
-          },
-          {
-            "name": "Where",
-            "value": "Vasona Lake"
-          },
-          {
-            "name": "Cost",
-            "value": "$45 an hour"
-          },
-          {
-            "name": "Sign up",
-            "value": "Online",
-            "link": "https://lgsrecreation.org/vasona-boating/"
-          }
-        ]
       }
     },
     "contact": "https://lgsrecreation.org/about-us/contact-us/"

@@ -10,5 +10,38 @@
         "item": "Top End Force 3 with dual rear motors"
       }
     ]
+  },
+  "ORG-053": {
+    "photos": [
+      {
+        "id": "836bb594",
+        "src": "/sent/aeea0826a3763f91.jpg",
+        "width": 964,
+        "height": 904,
+        "description": "Adaptive kayak dock",
+        "sport": "paddling"
+      },
+      {
+        "id": "00a018a8",
+        "src": "/sent/d57eb0819ff8423a.jpg",
+        "width": 971,
+        "height": 725,
+        "description": "Day on the lake",
+        "sport": "paddling"
+      },
+      {
+        "id": "603e97ed",
+        "src": "/sent/5ee630abbddcc48d.jpg",
+        "width": 558,
+        "height": 432,
+        "description": "Transfer lift and wheelchair access",
+        "sport": "paddling"
+      }
+    ],
+    "bySport": {
+      "paddling": {
+        "equipment": "Tandem kayak, Sit-on-top kayak, Kayak with outriggers for stability"
+      }
+    }
   }
 }
