@@ -1,5 +1,6 @@
 import { createLocalJWKSet, jwtVerify } from 'jose';
 import { homeFirst } from '../home-first.ts';
+import { mapsLink } from '../maps-link.ts';
 import { controlPage } from './controls.js';
 import { deliver, emailLogin } from './email.js';
 import jwks from './keys.json';
@@ -55,6 +56,7 @@ export default {
         return deny();
       return homeFirst(req, env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY);
     }
+    if (url.pathname === '/maps-link') return mapsLink(req);
     // Only the static app is public. Member requests go to the restricted project.
     if (
       !['GET', 'HEAD'].includes(req.method) ||

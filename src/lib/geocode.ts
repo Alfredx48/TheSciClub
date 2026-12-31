@@ -38,6 +38,8 @@ interface NominatimAddress {
   state?: string;
   postcode?: string;
   country_code?: string;
+  house_number?: string;
+  road?: string;
 }
 
 function cityOf(address: NominatimAddress): string {
@@ -97,4 +99,25 @@ export async function geocodeZip(zip: string): Promise<ResolvedPlace | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * The street address at a pin, for a pasted Google Maps link that has no
+ * address of its own (src/lib/maps-link.ts). Only for a place, never for
+ * where somebody is. US only; null when nothing is found.
+ */
+export async function reverseGeocodeStreet(
+  latitude: number,
+  longitude: number,
+  signal: AbortSignal,
+): Promise<(ResolvedPlace & { street: string }) | null> {
+  const res = await fetch(
+    `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&lat=${latitude}&lon=${longitude}`,
+    { signal, headers: { Accept: 'application/json' } },
+  );
+  if (!res.ok) return null;
+  const { address } = (await res.json()) as { address?: NominatimAddress };
+  const place = toPlace(address);
+  if (!place) return null;
+  return { ...place, street: [address?.house_number, address?.road].filter(Boolean).join(' ') };
 }

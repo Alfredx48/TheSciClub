@@ -33,6 +33,9 @@ export const APP_STORE_LOOKUP = 'https://itunes.apple.com/lookup';
 /** Tests-only analytics gateway, included in native CSP only when VITE_POSTHOG_TRIAL=1. */
 export const TRIAL_API_ORIGIN = 'https://tests.thesciclub.com/analytics/';
 
+/** Where a Google Maps short link goes, asked of the website (src/lib/maps-link.ts). */
+export const MAPS_LINK = 'https://thesciclub.com/maps-link';
+
 export function nativeCsp(webPolicy: string, trialOrigin?: string): string {
   return webPolicy
     .split(';')
@@ -41,7 +44,7 @@ export function nativeCsp(webPolicy: string, trialOrigin?: string): string {
     .map(([name, ...sources]) => {
       if (name === 'frame-src') return `${name} ${APP_FRAMES}`;
       if (name === 'connect-src') {
-        sources.push(APP_UPDATE, APP_STORE_LOOKUP);
+        sources.push(APP_UPDATE, APP_STORE_LOOKUP, MAPS_LINK);
         if (trialOrigin) sources.push(trialOrigin);
       }
       const kept = sources.filter(

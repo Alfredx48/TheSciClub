@@ -195,7 +195,7 @@ describe("the store app's Content-Security-Policy", () => {
     }
   });
 
-  it('reaches Supabase, the geocoder, address suggestions, Google photos, the map tiles, the speed log, the update file and the App Store lookup, nothing else of Google', () => {
+  it('reaches Supabase, the geocoder, address suggestions, Google photos, the map tiles, the speed log, the update file, the App Store lookup and the Google Maps link reader, nothing else of Google', () => {
     expect(appDirective('connect-src')).toEqual([
       "'self'",
       'capacitor://localhost',
@@ -210,6 +210,7 @@ describe("the store app's Content-Security-Policy", () => {
       `${VISIT_LOG}/`,
       APP_UPDATE_URL,
       'https://itunes.apple.com/lookup',
+      'https://thesciclub.com/maps-link',
     ]);
     expect(app).not.toContain('google.com');
     expect(app).not.toContain('cloudflareinsights');

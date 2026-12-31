@@ -943,6 +943,18 @@ function EventForm({
             // A picked place's state is a choice: the host no longer moves it.
             chooseState(found.state);
           }}
+          onMapsLink={(place) => {
+            const where = [place.name, place.street].filter(Boolean).join(', ');
+            set('location', where.slice(0, LOCATION_MAX));
+            // What the link does not say stays as it was typed.
+            if (!place.city) return;
+            set('city', place.city.slice(0, CITY_MAX));
+            set('postalCode', place.postalCode);
+            chooseState(place.state);
+          }}
+          hint={
+            draft.format === 'online' ? undefined : 'Type an address, or paste a Google Maps link.'
+          }
           placeholder={draft.format === 'online' ? 'On Zoom' : 'Lakeside Park, 666 Bellevue Ave'}
           className={FIELD}
         />
