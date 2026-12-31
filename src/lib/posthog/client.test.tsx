@@ -1765,15 +1765,15 @@ describe('consent-gated runtime, privacy invariants, and geometry-only replay', 
       // but pagehide while a sensitive overlay is open does NOT sample DOM.
       scrollH = 2000;
       scroller.scrollTop = 0;
-      client.onRouteChange('/peers');
+      client.onRouteChange('/about');
       scroller.scrollTop = 600;
       window.dispatchEvent(new Event('pagehide'));
       await client.flush(false);
-      const peersLeave = eventsSent.find(
+      const aboutLeave = eventsSent.find(
         (e): e is Extract<TrialEvent, { event: '$pageleave' }> =>
-          e.event === '$pageleave' && e.screen === '/peers',
+          e.event === '$pageleave' && e.screen === '/about',
       );
-      expect(peersLeave?.properties).toMatchObject({
+      expect(aboutLeave?.properties).toMatchObject({
         max_scroll_px: 600,
         max_content_px: 1300,
         scroll_depth_pct: 65,
@@ -3171,6 +3171,112 @@ describe('consent-gated runtime, privacy invariants, and geometry-only replay', 
     }
     expect(replays.every((r) => r.screen === '/home')).toBe(true);
     rect.mockRestore();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('maps only clicks in the marked parts of Peers and joining, never replays them, and sends no depth for Peers', async () => {
+    const events: TrialEvent[] = [];
+    let replays = 0;
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      const body: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : null;
+      if (url.endsWith('/analytics/identity'))
+        return Promise.resolve(jsonResponse({ id: MEMBER_ID, proof: MEMBER_PROOF }));
+      if (url.endsWith('/analytics/flags'))
+        return Promise.resolve(
+          jsonResponse({
+            flag: false,
+            variant: null,
+            survey: false,
+            kill_switch: false,
+            replay_allowed: true,
+          }),
+        );
+      if (url.endsWith('/analytics/replay')) replays += 1;
+      if (url.endsWith('/analytics/events')) events.push(...(body as TrialBatch).events);
+      return Promise.resolve(new Response(null, { status: 204 }));
+    });
+    function Page({ map, sheet = false }: { map?: string | undefined; sheet?: boolean }) {
+      return (
+        <main>
+          <header data-trial-map={map}>
+            <button type="button">Marked</button>
+          </header>
+          <button type="button">Member card</button>
+          <label>
+            <input type="radio" /> An injury
+          </label>
+          {sheet ? <div role="dialog">Filters</div> : null}
+          {/* The bar to turn it off stays on every joining screen. */}
+          <TrialConsentBanner pathname={window.location.pathname} />
+        </main>
+      );
+    }
+    const { rerender } = render(<Page />);
+    const marked = screen.getByRole('button', { name: 'Marked' });
+    window.history.replaceState({}, '', '/peers');
+    const client = startTrialClient('/peers');
+    client.setRecordingControlMounted(true);
+    notifyTrialAuth({ userId: 'user-1', accessToken: 'tok-1' });
+    setAnalyticsConsent('granted', 'user-1');
+    setReplayConsent(true, 'user-1');
+    await vi.waitFor(() => {
+      expect(client.getUiStatus().replayServerAllowed).toBe(true);
+    });
+    const go = (path: string) => {
+      window.history.pushState({}, '', path);
+      client.onRouteChange(path);
+    };
+    // Every press but the marked one is at 7,7, which must never be sent.
+    const pressTheRest = () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Member card' }), {
+        clientX: 7,
+        clientY: 7,
+      });
+      fireEvent.click(screen.getByRole('radio'), { clientX: 7, clientY: 7 });
+      const bar = screen.queryByText(/Test analytics is on/);
+      expect(bar !== null).toBe(window.location.pathname === '/join');
+      if (bar) fireEvent.click(bar, { clientX: 7, clientY: 7 });
+      fireEvent.mouseMove(marked, { clientX: 7, clientY: 7 });
+      expect(client.getUiStatus().recordingActive).toBe(false);
+    };
+
+    for (const [path, part] of [
+      ['/peers', '/peers/header'],
+      ['/join', '/join/welcome'],
+      ['/join', '/join/agree'],
+    ] as const) {
+      go(path);
+      rerender(<Page map={part} />);
+      fireEvent.click(marked, { clientX: 50, clientY: 30 });
+      pressTheRest();
+      // Not marked (a filter is on, an invitation, another step), covered, or
+      // naming a part of some other address.
+      rerender(<Page />);
+      fireEvent.click(marked, { clientX: 7, clientY: 7 });
+      rerender(<Page map={part} sheet />);
+      fireEvent.click(marked, { clientX: 7, clientY: 7 });
+      rerender(<Page map={path === '/peers' ? '/join/agree' : '/peers/header'} />);
+      fireEvent.click(marked, { clientX: 7, clientY: 7 });
+      // On its way to a private screen, which has no heatmap whatever it says.
+      rerender(<Page map={part} />);
+      window.history.pushState({}, '', '/chat');
+      fireEvent.click(marked, { clientX: 7, clientY: 7 });
+      client.onRouteChange('/chat');
+      fireEvent.click(marked, { clientX: 7, clientY: 7 });
+      await client.flush(false);
+      const maps = events.filter((e) => e.event === '$$heatmap');
+      expect(maps.at(-1)?.screen).toBe(part);
+      expect(maps.at(-1)?.properties).toMatchObject({
+        points: [{ x: 50, y: 30, type: 'click', target_fixed: false }],
+      });
+    }
+    const maps = events.filter((e) => e.event === '$$heatmap');
+    expect(maps).toHaveLength(3);
+    expect(JSON.stringify(maps)).not.toContain('"x":7');
+    expect(replays).toBe(0);
+    const leave = events.find((e) => e.event === '$pageleave' && e.screen === '/peers');
+    expect(Object.keys(leave?.properties ?? {}).sort()).toEqual(['pageview_id', 'visible_ms']);
     window.history.replaceState({}, '', '/');
   });
 

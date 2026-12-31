@@ -1,4 +1,4 @@
-import type { TrialEvent } from '../src/lib/trial-contract.ts';
+import { TRIAL_NO_DEPTH_SCREEN, type TrialEvent } from '../src/lib/trial-contract.ts';
 
 export const trialHost = 'tests.thesciclub.com';
 export const variantKey = 'trial-events-label';
@@ -51,6 +51,8 @@ export function captureEvent(input: TrialEvent, settings: CaptureSettings) {
       properties.$prev_pageview_pathname = screen;
       properties.$prev_pageview_duration = p.visible_ms / 1000;
       properties.visible_ms = p.visible_ms;
+      // A page still open from before this rule sends Peers' depth: it stops here.
+      if (screen === TRIAL_NO_DEPTH_SCREEN || p.scroll_depth_pct === undefined) break;
       properties.scroll_depth_pct = p.scroll_depth_pct;
       properties.$prev_pageview_max_content_percentage = p.scroll_depth_pct / 100;
       if (p.max_content_px !== undefined) properties.$prev_pageview_max_content = p.max_content_px;

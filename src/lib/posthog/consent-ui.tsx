@@ -37,7 +37,8 @@ export function TrialConsentBanner({ pathname }: { pathname: string }) {
     return (
       <aside
         aria-label="Test site analytics choice"
-        data-trial-sensitive=""
+        // Never counted itself, and always here: it must not pause the page's click map.
+        data-trial-no-capture=""
         className="mx-auto my-3 flex flex-wrap max-w-[460px] items-center justify-between gap-2 rounded-[12px] border border-line bg-paper/95 px-3 py-1.5 shadow-sm backdrop-blur-sm"
       >
         <span className="min-w-0 flex-1 text-[0.78125rem] text-ink2 leading-snug">

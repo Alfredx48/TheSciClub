@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -2950,6 +2950,39 @@ describe('before you join', () => {
     renderJoin();
     expect(await screen.findByText('What is your name?')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Before you join' })).toBeNull();
+  });
+
+  // The test site's click map (trialHeatmapParts): no question, and nobody invited.
+  it('is mapped, as the plain welcome screen is, and no question or invited visit', async () => {
+    const mapped = () =>
+      document.querySelector('[data-trial-map]')?.getAttribute('data-trial-map') ?? null;
+    progress.saved = {
+      step: 'injury',
+      answers: { displayName: 'Dana', username: 'dana', usernameChecked: 'dana' },
+      savedAt: '2026-10-15T20:00:00Z',
+    };
+    calls.user = { ...calls.user, id: 'user-1' } as typeof calls.user;
+    renderJoin();
+    await screen.findByRole('heading', { name: 'Before you join' });
+    expect(mapped()).toBe('/join/agree');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(await screen.findByText(/You are where you left off/)).toBeInTheDocument();
+    expect(mapped()).toBeNull();
+    cleanup();
+
+    calls.status = 'signed-out';
+    for (const [path, part] of [
+      ['/join', '/join/welcome'],
+      ['/join?by=text', null],
+      ['/join?from=code-1', null],
+      ['/join?text=tok-9', null],
+      ['/join?invite=tok-123', null],
+    ] as const) {
+      renderJoin(path);
+      await screen.findByText('Members only.');
+      expect(mapped(), path).toBe(part);
+      cleanup();
+    }
   });
 
   it('goes on to where it was left, after agreeing', async () => {

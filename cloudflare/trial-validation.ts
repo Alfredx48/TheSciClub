@@ -2,6 +2,7 @@
 // transport enforces byte limits before parsing. No caller-defined fields.
 import {
   TRIAL_MAX_BATCH_EVENTS,
+  TRIAL_NO_DEPTH_SCREEN,
   TRIAL_SESSION_MAX_MS,
   type TrialBatch,
   type TrialContext,
@@ -10,6 +11,7 @@ import {
   trialContextActions,
   trialControls,
   trialErrorCodes,
+  trialHeatmapParts,
   trialHeatmapScreens,
   trialReplayScreens,
   trialScreens,
@@ -77,6 +79,7 @@ const position = integer(1_000_000);
 const duration = integer(TRIAL_SESSION_MAX_MS);
 const tracked = oneOf(trialTrackedScreens);
 const heatmapped = oneOf(trialHeatmapScreens);
+const heatmapPart = oneOf(Object.values(trialHeatmapParts).flat());
 const replayed = oneOf(trialReplayScreens);
 const action = oneOf(trialActions);
 const sourceFrame = matches(/^assets\/[a-zA-Z0-9_-]{1,96}\.js:[1-9]\d{0,6}:\d{1,8}$/);
@@ -88,7 +91,11 @@ function point(v: unknown): boolean {
     target_fixed: (x) => typeof x === 'boolean',
   });
 }
-function properties(event: unknown, p: unknown): boolean {
+// A part of Peers or joining: clicks alone, never where a mouse went.
+function clicked(v: unknown): boolean {
+  return point(v) && object(v) && v.type !== 'mousemove';
+}
+function properties(event: unknown, p: unknown, screen: unknown): boolean {
   switch (event) {
     case '$pageview':
       return exact(p, {
@@ -98,6 +105,7 @@ function properties(event: unknown, p: unknown): boolean {
     case '$pageleave': {
       const leave = { pageview_id: v7, visible_ms: duration, scroll_depth_pct: integer(100) };
       return (
+        (screen === TRIAL_NO_DEPTH_SCREEN && exact(p, { pageview_id: v7, visible_ms: duration })) ||
         exact(p, leave) ||
         exact(p, { ...leave, max_content_px: position }) ||
         exact(p, {
@@ -112,7 +120,11 @@ function properties(event: unknown, p: unknown): boolean {
     case '$autocapture':
       return exact(p, { control_id: oneOf(trialControls) });
     case '$$heatmap':
-      return exact(p, { points: list(500, point), width: size, height: size });
+      return exact(p, {
+        points: list(500, heatmapPart(screen) ? clicked : point),
+        width: size,
+        height: size,
+      });
     case 'screen_ready':
       return exact(p, { ms: duration });
     case '$web_vitals':
@@ -148,7 +160,7 @@ function validEvent(v: unknown, now: number): v is TrialBatch['events'][number] 
   const screen = action(v.event)
     ? oneOf(trialScreens)
     : v.event === '$$heatmap'
-      ? heatmapped
+      ? (s: unknown) => heatmapped(s) || heatmapPart(s)
       : tracked;
   return exact(v, {
     ...context,
@@ -156,7 +168,7 @@ function validEvent(v: unknown, now: number): v is TrialBatch['events'][number] 
     event: (e) => typeof e === 'string',
     event_id: v7,
     occurred_at: (t) => t === v.occurred_at,
-    properties: (p) => properties(v.event, p),
+    properties: (p) => properties(v.event, p, v.screen),
   });
 }
 export function validTrialBatch(v: unknown, now: number): v is TrialBatch {

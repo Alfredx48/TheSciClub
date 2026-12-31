@@ -50,7 +50,8 @@ export type TrialReplayScreen = (typeof trialReplayScreens)[number];
 // Screens that read the same for everybody, or list events and organizations.
 // Never /peers (its filters and map are about injury and place), /me (health
 // details, account and privacy switches) or /notifications (private rows):
-// there, where somebody pressed says something about them.
+// there, where somebody pressed says something about them. A few fixed parts of
+// Peers and joining are in trialHeatmapParts instead.
 export const trialHeatmapScreens = [
   ...trialReplayScreens,
   '/about',
@@ -60,6 +61,20 @@ export const trialHeatmapScreens = [
   '/wheelie-points',
 ] as const;
 export type TrialHeatmapScreen = (typeof trialHeatmapScreens)[number];
+/**
+ * Parts of a screen that must never have a heatmap as a whole, by the address
+ * they are on. Only clicks, only inside an element that says so itself
+ * (`data-trial-map`), and never replayed. Everything else on these addresses,
+ * a member's card or a question about an injury, sends nothing.
+ */
+export const trialHeatmapParts = {
+  '/peers': ['/peers/header'],
+  '/join': ['/join/welcome', '/join/agree'],
+} as const;
+export type TrialHeatmapPart = (typeof trialHeatmapParts)[keyof typeof trialHeatmapParts][number];
+export type TrialHeatmapArea = TrialHeatmapScreen | TrialHeatmapPart;
+/** Its list's length says who somebody is shown, so how far it was read is not sent. */
+export const TRIAL_NO_DEPTH_SCREEN = '/peers';
 export const trialTrackedScreens = [
   ...trialHeatmapScreens,
   '/peers',
@@ -152,7 +167,8 @@ interface TrialProperties {
     viewport_width?: number;
     viewport_height?: number;
     visible_ms: number;
-    scroll_depth_pct: number;
+    /** Always there but on TRIAL_NO_DEPTH_SCREEN, which has no depth of any kind. */
+    scroll_depth_pct?: number;
   };
   $autocapture: { control_id: (typeof trialControls)[number] };
   $$heatmap: { points: TrialPoint[]; width: number; height: number };
@@ -170,7 +186,7 @@ export type TrialEvent = TrialContext & {
     | {
         [K in keyof TrialProperties]: {
           event: K;
-          screen: K extends '$$heatmap' ? TrialHeatmapScreen : TrialTrackedScreen;
+          screen: K extends '$$heatmap' ? TrialHeatmapArea : TrialTrackedScreen;
           properties: TrialProperties[K];
         };
       }[keyof TrialProperties]

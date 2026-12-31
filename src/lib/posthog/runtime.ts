@@ -24,6 +24,8 @@ import {
 import {
   classifyReferrer,
   classifyTrialScreen,
+  heatmapPartOf,
+  heatmapPartsAt,
   isHeatmapScreen,
   isReplayScreen,
   isTrackedScreen,
@@ -42,12 +44,13 @@ import {
 } from '@/lib/posthog/transport';
 import {
   TRIAL_MAX_BATCH_EVENTS,
+  TRIAL_NO_DEPTH_SCREEN,
   TRIAL_SESSION_MAX_MS,
   type TrialAction,
   type TrialErrorCode,
   type TrialEvent,
   type TrialFlags,
-  type TrialHeatmapScreen,
+  type TrialHeatmapArea,
   type TrialIdentity,
   type TrialScreen,
   type TrialSurvey,
@@ -101,6 +104,20 @@ export interface TrialUiStatus {
   killSwitch: boolean;
 }
 
+/** How far a page was read, for its $pageleave: nothing at all on Peers. */
+function scrollDepth(view: ActiveView) {
+  if (view.screen === TRIAL_NO_DEPTH_SCREEN) return {};
+  const whole = Math.max(view.maxDocumentHeight, view.maxContentPx);
+  return {
+    scroll_depth_pct:
+      whole > 0 ? Math.max(0, Math.min(100, Math.round((view.maxContentPx / whole) * 100))) : 0,
+    max_content_px: view.maxContentPx,
+    max_scroll_px: view.maxScrollPx,
+    viewport_width: view.viewportWidth,
+    viewport_height: view.viewportHeight,
+  };
+}
+
 class TrialClientRuntime implements TrialRuntime {
   private readonly clock = new TrialSessionClock();
   private readonly heatmap: TrialHeatmapCollector;
@@ -128,6 +145,7 @@ class TrialClientRuntime implements TrialRuntime {
   private base: string | null = null;
   private installedVersion: string | null = null;
   private currentScreen: TrialScreen = '/other';
+  private currentPathname = '';
   private recordingControlMounted = false;
   private lastLocationPathname: string | null = null;
   private lastTrackedScreen: TrialTrackedScreen | null = null;
@@ -218,7 +236,7 @@ class TrialClientRuntime implements TrialRuntime {
         });
       },
       // Until the route change is handled, the page may already show another screen.
-      () => this.liveScreen() !== this.currentScreen || this.isOverlayOrReplayBlocked(),
+      () => this.livePathname() !== this.currentPathname || this.isOverlayOrReplayBlocked(),
     );
 
     this.recorder = new TrialGeometryRecorder({
@@ -300,6 +318,7 @@ class TrialClientRuntime implements TrialRuntime {
     this.started = true;
     this.base = resolveTrialApiBase();
     this.currentScreen = classifyTrialScreen(initialPathname);
+    this.currentPathname = initialPathname;
     this.lastLocationPathname = typeof location !== 'undefined' ? location.pathname : null;
 
     registerTrialRuntime(this);
@@ -428,6 +447,7 @@ class TrialClientRuntime implements TrialRuntime {
     }
 
     this.currentScreen = nextScreen;
+    this.currentPathname = pathname;
     this.lastLocationPathname = typeof location !== 'undefined' ? location.pathname : null;
 
     if (!isReplayScreen(nextScreen)) {
@@ -776,16 +796,24 @@ class TrialClientRuntime implements TrialRuntime {
     );
   }
 
+  private livePathname(): string {
+    return typeof location !== 'undefined' && location.pathname !== this.lastLocationPathname
+      ? location.pathname
+      : this.currentPathname;
+  }
+
   private liveScreen(): TrialScreen {
-    if (typeof location !== 'undefined' && location.pathname !== this.lastLocationPathname) {
-      return classifyTrialScreen(location.pathname);
-    }
-    return this.currentScreen;
+    return classifyTrialScreen(this.livePathname());
+  }
+
+  /** A heatmap of the whole screen, or of the parts of it that ask for one. */
+  private hasHeatmap(pathname: string): boolean {
+    return isHeatmapScreen(classifyTrialScreen(pathname)) || heatmapPartsAt(pathname).length > 0;
   }
 
   private isOverlayOrReplayBlocked(): boolean {
     return (
-      !isHeatmapScreen(this.liveScreen()) || this.pauseTokens.size > 0 || hasSensitiveOverlay()
+      !this.hasHeatmap(this.livePathname()) || this.pauseTokens.size > 0 || hasSensitiveOverlay()
     );
   }
 
@@ -856,7 +884,7 @@ class TrialClientRuntime implements TrialRuntime {
   }
 
   private enqueueTracked<K extends Exclude<TrialEvent['event'], TrialAction>>(
-    screen: K extends '$$heatmap' ? TrialHeatmapScreen : TrialTrackedScreen,
+    screen: K extends '$$heatmap' ? TrialHeatmapArea : TrialTrackedScreen,
     event: K,
     properties: Extract<TrialEvent, { event: K }>['properties'],
   ): void {
@@ -909,6 +937,7 @@ class TrialClientRuntime implements TrialRuntime {
 
   private sampleActiveScroll(view: ActiveView | null = this.activeView): void {
     if (!view) return;
+    if (view.screen === TRIAL_NO_DEPTH_SCREEN) return;
     const live = this.liveScreen();
     if (live !== view.screen || !isTrackedScreen(live)) return;
     const { scrollY, documentHeight, viewportWidth, viewportHeight, visibleHeight } =
@@ -954,9 +983,6 @@ class TrialClientRuntime implements TrialRuntime {
       0,
       Math.min(TRIAL_SESSION_MAX_MS, Math.round(view.visibleAccumulatedMs + runningMs)),
     );
-    const denom = Math.max(view.maxDocumentHeight, view.maxContentPx);
-    const scrollDepthPct =
-      denom > 0 ? Math.max(0, Math.min(100, Math.round((view.maxContentPx / denom) * 100))) : 0;
     const envelope = this.makeEnvelope();
     // Never emit $pageleave if identity or session changed while building the envelope.
     if (envelope.distinct_id !== view.distinctId || envelope.session_id !== view.sessionId) {
@@ -969,11 +995,7 @@ class TrialClientRuntime implements TrialRuntime {
       properties: {
         pageview_id: view.pageviewId,
         visible_ms: visibleMs,
-        scroll_depth_pct: scrollDepthPct,
-        max_content_px: view.maxContentPx,
-        max_scroll_px: view.maxScrollPx,
-        viewport_width: view.viewportWidth,
-        viewport_height: view.viewportHeight,
+        ...scrollDepth(view),
       },
     });
     if (keepalive) void this.flush(true);
@@ -1517,9 +1539,6 @@ class TrialClientRuntime implements TrialRuntime {
       0,
       Math.min(TRIAL_SESSION_MAX_MS, Math.round(view.visibleAccumulatedMs + runningMs)),
     );
-    const denom = Math.max(view.maxDocumentHeight, view.maxContentPx);
-    const scrollDepthPct =
-      denom > 0 ? Math.max(0, Math.min(100, Math.round((view.maxContentPx / denom) * 100))) : 0;
     const { iso, eventId } = this.clock.nextEventTime();
     this.queue.push({
       ...buildTrialContext(distinctId, sessionId, this.installedVersion),
@@ -1530,11 +1549,7 @@ class TrialClientRuntime implements TrialRuntime {
       properties: {
         pageview_id: view.pageviewId,
         visible_ms: visibleMs,
-        scroll_depth_pct: scrollDepthPct,
-        max_content_px: view.maxContentPx,
-        max_scroll_px: view.maxScrollPx,
-        viewport_width: view.viewportWidth,
-        viewport_height: view.viewportHeight,
+        ...scrollDepth(view),
       },
     });
   }
@@ -1549,12 +1564,12 @@ class TrialClientRuntime implements TrialRuntime {
       this.coverObserver !== null ||
       typeof MutationObserver === 'undefined' ||
       !this.canCollect() ||
-      !isHeatmapScreen(this.currentScreen)
+      !this.hasHeatmap(this.currentPathname)
     ) {
       return;
     }
     this.coverObserver = new MutationObserver(() => {
-      if (!this.canCollect() || !isHeatmapScreen(this.currentScreen)) {
+      if (!this.canCollect() || !this.hasHeatmap(this.currentPathname)) {
         this.stopWatchingCover();
       } else if (!this.isOverlayOrReplayBlocked()) {
         this.syncVisualCapture();
@@ -1576,15 +1591,9 @@ class TrialClientRuntime implements TrialRuntime {
   private syncVisualCapture(): void {
     if (this.isOverlayOrReplayBlocked()) this.resumeOnceUncovered();
     else this.stopWatchingCover();
-    if (
-      this.canCollect() &&
-      isHeatmapScreen(this.currentScreen) &&
-      !this.isOverlayOrReplayBlocked()
-    ) {
-      this.heatmap.start(this.currentScreen);
-    } else {
-      this.heatmap.stop(false);
-    }
+    if (!this.canCollect() || this.isOverlayOrReplayBlocked()) this.heatmap.stop(false);
+    else if (isHeatmapScreen(this.currentScreen)) this.heatmap.start(this.currentScreen);
+    else this.heatmap.startParts((target) => heatmapPartOf(target, this.livePathname()));
 
     if (
       !this.replayNeedsActivityToResume &&
@@ -2057,7 +2066,7 @@ class TrialClientRuntime implements TrialRuntime {
     if (typeof location === 'undefined') return;
     const screen = classifyTrialScreen(location.pathname);
     if (!isReplayScreen(screen)) this.recorder.stop(true);
-    if (!isHeatmapScreen(screen)) this.heatmap.stop(false);
+    if (!this.hasHeatmap(location.pathname)) this.heatmap.stop(false);
   };
 
   private readonly handlePageHide = (): void => {

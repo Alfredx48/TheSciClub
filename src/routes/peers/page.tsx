@@ -214,7 +214,16 @@ export default function PeersPage() {
       {/* As Events (the owner, 2026-11-01). Peers is everybody, mentors too;
           Mentors narrows to them. The search reads across name, place, level,
           topics, interests and the bio. */}
-      <header className="flex-none border-line border-b bg-paper px-[18px] pt-2.5">
+      <header
+        // The test site's click map: the top of the plain list alone, never while
+        // it is narrowed, sorted or a map.
+        data-trial-map={
+          view === 'list' && !sheetOpen && filterCount === 0 && filters.search === ''
+            ? '/peers/header'
+            : undefined
+        }
+        className="flex-none border-line border-b bg-paper px-[18px] pt-2.5"
+      >
         <h1 className="sr-only">Peers</h1>
         {/* Wraps rather than cutting List and Map off a small phone at a larger
             text size; they keep to the right (the owner, 2026-11-06). */}
