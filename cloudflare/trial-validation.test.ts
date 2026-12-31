@@ -90,8 +90,16 @@ it('allows fixed actions without carrying chat, profile or search content', () =
 });
 it('accepts only bounded coordinate samples on approved heatmap screens', () => {
   expect(validTrialBatch({ events: [view, points] }, now)).toBe(true);
+  for (const screen of ['/about', '/terms', '/privacy', '/organizations', '/wheelie-points']) {
+    expect(validTrialBatch({ events: [{ ...points, screen }] }, now), screen).toBe(true);
+    // Heatmaps only: a replay of the same screen is refused.
+    expect(validTrialReplay({ ...replay, screen }, now), screen).toBe(false);
+  }
   for (const bad of [
     { ...points, screen: '/peers' },
+    { ...points, screen: '/me' },
+    { ...points, screen: '/notifications' },
+    { ...points, screen: '/other' },
     { ...points, screen: '/chat' },
     {
       ...points,

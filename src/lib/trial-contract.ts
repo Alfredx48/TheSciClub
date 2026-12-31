@@ -43,18 +43,28 @@ export const trialActions = [
   'onboarding_step_completed',
 ] as const;
 export type TrialAction = (typeof trialActions)[number];
-export const trialHeatmapScreens = ['/home', '/events', '/events/:id'] as const;
+// Masked replay and heatmaps have separate lists, so a screen added for
+// heatmaps never starts being recorded.
+export const trialReplayScreens = ['/home', '/events', '/events/:id'] as const;
+export type TrialReplayScreen = (typeof trialReplayScreens)[number];
+// Screens that read the same for everybody, or list events and organizations.
+// Never /peers (its filters and map are about injury and place), /me (health
+// details, account and privacy switches) or /notifications (private rows):
+// there, where somebody pressed says something about them.
+export const trialHeatmapScreens = [
+  ...trialReplayScreens,
+  '/about',
+  '/terms',
+  '/privacy',
+  '/organizations',
+  '/wheelie-points',
+] as const;
 export type TrialHeatmapScreen = (typeof trialHeatmapScreens)[number];
 export const trialTrackedScreens = [
   ...trialHeatmapScreens,
   '/peers',
   '/notifications',
   '/me',
-  '/about',
-  '/terms',
-  '/privacy',
-  '/organizations',
-  '/wheelie-points',
 ] as const;
 export type TrialTrackedScreen = (typeof trialTrackedScreens)[number];
 export const trialScreens = [...trialTrackedScreens, '/other'] as const;
@@ -195,7 +205,7 @@ export type TrialReplayFrame = { timestamp: number } & (
   | { type: 3; data: { source: 'move' | 'click' | 'scroll' | 'tap'; x: number; y: number } }
 );
 export interface TrialReplay extends TrialContext {
-  screen: TrialHeatmapScreen;
+  screen: TrialReplayScreen;
   window_id: string;
   frames: TrialReplayFrame[];
 }

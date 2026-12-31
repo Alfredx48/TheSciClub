@@ -183,6 +183,8 @@ export default function OrganizationDetailPage() {
             <div className="flex flex-none items-center">
               {seesMembers ? (
                 <Link
+                  // Whoever runs the organization: nothing on their page is captured.
+                  data-trial-sensitive=""
                   to={`/events/organizations/${organization.id}/edit`}
                   aria-label={`Edit ${organization.name}`}
                   className="-mt-2.5 inline-flex min-h-11 flex-none items-center gap-1.5 rounded-full px-3 text-[#B9CADF] text-[0.8125rem] hover:bg-white/10"
@@ -365,7 +367,11 @@ export default function OrganizationDetailPage() {
         ) : null}
 
         {denial !== null ? (
-          <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-3.5">
+          <div
+            data-trial-no-capture="true"
+            role="status"
+            className="mt-4 rounded-[14px] border border-line bg-paper p-3.5"
+          >
             <p className="font-bold text-[0.9375rem] text-ink">
               {organization.name} declined your membership
             </p>
@@ -415,7 +421,10 @@ export default function OrganizationDetailPage() {
             <h2 className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
               Members
             </h2>
-            <ul className="rounded-[14px] border border-line bg-paper px-3.5">
+            <ul
+              data-trial-no-capture="true"
+              className="rounded-[14px] border border-line bg-paper px-3.5"
+            >
               {roster.map((member) => (
                 <li key={member.id} className="border-line border-b last:border-b-0">
                   <Link

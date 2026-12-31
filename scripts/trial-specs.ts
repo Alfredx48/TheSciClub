@@ -1324,20 +1324,26 @@ const experiment = {
 };
 
 /**
- * One for each screen with a heatmap. `recording`, because PostHog's own
- * browser is signed out and would photograph the sign-in screen.
+ * Use data views without a server screenshot. The signed-out renderer cannot
+ * see member pages and must not capture personal details from public pages.
+ * Only Home, Events and grouped events can have a masked replay background.
  */
 const heatmaps = (
   [
     ['Home', '/home'],
     ['Events', '/events'],
     ['One event, all together', '/events/:id'],
+    ['About, excluding member cards', '/about'],
+    ['Privacy policy', '/privacy'],
+    ['Terms', '/terms'],
+    ['Organization pages, grouped', '/organizations'],
+    ['Wheelie points guide', '/wheelie-points'],
   ] as const
 ).map(([name, path]) => ({
   name: `Trial: ${name}`,
   url: `${SITE}${path}`,
   type: 'recording',
-  widths: [390, 1440],
+  widths: [390, 1280, 1440],
 }));
 
 export interface Call {
@@ -1500,9 +1506,9 @@ export const byHand = [
     },
   },
   {
-    where: 'Heatmaps › each saved heatmap',
+    where: 'Heatmaps › Home, Events and grouped event details',
     when: 'A masked recording of that screen exists',
-    set: 'Choose that recording as the background. Look at phone widths (320 to 480) and desktop apart. The points include our own test visits, and cannot be told apart from testers there.',
+    set: 'Choose that recording as the background. Look at phone widths (under 704) and desktop (1024 and up) apart. The points include our own test visits, and cannot be told apart from testers there.',
   },
 ];
 

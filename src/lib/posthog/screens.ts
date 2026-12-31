@@ -1,13 +1,16 @@
 import {
   type TrialHeatmapScreen,
+  type TrialReplayScreen,
   type TrialScreen,
   type TrialTrackedScreen,
   trialHeatmapScreens,
+  trialReplayScreens,
   trialTrackedScreens,
 } from '@/lib/trial-contract';
 
 const TRACKED_SET: ReadonlySet<string> = new Set(trialTrackedScreens);
 const HEATMAP_SET: ReadonlySet<string> = new Set(trialHeatmapScreens);
+const REPLAY_SET: ReadonlySet<string> = new Set(trialReplayScreens);
 const SOURCE_FRAME_RE = /^assets\/[a-zA-Z0-9_-]{1,96}\.js:[1-9]\d{0,6}:\d{1,8}$/;
 
 /**
@@ -53,6 +56,11 @@ export function isTrackedScreen(screen: TrialScreen): screen is TrialTrackedScre
 
 export function isHeatmapScreen(screen: TrialScreen): screen is TrialHeatmapScreen {
   return HEATMAP_SET.has(screen);
+}
+
+/** Masked replay's own, shorter list: a heatmap screen is not a replay screen. */
+export function isReplayScreen(screen: TrialScreen): screen is TrialReplayScreen {
+  return REPLAY_SET.has(screen);
 }
 
 /** Screens where the voluntary pre-login or signed-in consent notice may show. */

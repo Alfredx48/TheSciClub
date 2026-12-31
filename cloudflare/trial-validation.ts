@@ -11,6 +11,7 @@ import {
   trialControls,
   trialErrorCodes,
   trialHeatmapScreens,
+  trialReplayScreens,
   trialScreens,
   trialTrackedScreens,
 } from '../src/lib/trial-contract.ts';
@@ -75,7 +76,8 @@ const size = integer(16384, 1);
 const position = integer(1_000_000);
 const duration = integer(TRIAL_SESSION_MAX_MS);
 const tracked = oneOf(trialTrackedScreens);
-const visual = oneOf(trialHeatmapScreens);
+const heatmapped = oneOf(trialHeatmapScreens);
+const replayed = oneOf(trialReplayScreens);
 const action = oneOf(trialActions);
 const sourceFrame = matches(/^assets\/[a-zA-Z0-9_-]{1,96}\.js:[1-9]\d{0,6}:\d{1,8}$/);
 function point(v: unknown): boolean {
@@ -143,7 +145,11 @@ function validEvent(v: unknown, now: number): v is TrialBatch['events'][number] 
     return false;
   if (action(v.event) && !oneOf(trialContextActions)(v.event) && v.screen !== '/other')
     return false;
-  const screen = action(v.event) ? oneOf(trialScreens) : v.event === '$$heatmap' ? visual : tracked;
+  const screen = action(v.event)
+    ? oneOf(trialScreens)
+    : v.event === '$$heatmap'
+      ? heatmapped
+      : tracked;
   return exact(v, {
     ...context,
     screen,
@@ -225,7 +231,7 @@ export function validTrialReplay(v: unknown, now: number): v is TrialReplay {
   }
   return exact(v, {
     ...context,
-    screen: visual,
+    screen: replayed,
     window_id: (id) => v4(id) || v7(id),
     frames: list(2000, frame),
   });

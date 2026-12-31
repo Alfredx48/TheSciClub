@@ -25,6 +25,7 @@ import {
   classifyReferrer,
   classifyTrialScreen,
   isHeatmapScreen,
+  isReplayScreen,
   isTrackedScreen,
   sanitizeSourceFrame,
 } from '@/lib/posthog/screens';
@@ -216,7 +217,8 @@ class TrialClientRuntime implements TrialRuntime {
           height: snapshot.height,
         });
       },
-      () => this.isOverlayOrReplayBlocked(),
+      // Until the route change is handled, the page may already show another screen.
+      () => this.liveScreen() !== this.currentScreen || this.isOverlayOrReplayBlocked(),
     );
 
     this.recorder = new TrialGeometryRecorder({
@@ -428,18 +430,17 @@ class TrialClientRuntime implements TrialRuntime {
     this.currentScreen = nextScreen;
     this.lastLocationPathname = typeof location !== 'undefined' ? location.pathname : null;
 
-    if (!isHeatmapScreen(nextScreen)) {
-      // Stop replay and heatmap immediately before leaving eligible screens,
-      // discarding buffered replay frames so no sensitive transition leaks.
+    if (!isReplayScreen(nextScreen)) {
+      // Stop replay immediately before leaving its screens, discarding buffered
+      // frames so no transition leaks, onto a heatmap-only screen too.
       this.abortReplayTransport();
       this.recorder.stop(true);
-      this.heatmap.stop(false);
     } else if (!sameScreen) {
       // Flush any previously captured frames from the old screen without sampling
       // the newly mounted screen's DOM.
       this.recorder.stop(false);
-      this.heatmap.stop(false);
     }
+    if (!sameScreen || !isHeatmapScreen(nextScreen)) this.heatmap.stop(false);
 
     if (this.activeView && !sameScreen) {
       // Never read the new screen's DOM during route transitions; emit only
@@ -455,7 +456,7 @@ class TrialClientRuntime implements TrialRuntime {
       this.handleSessionRotation();
     }
     if (
-      isHeatmapScreen(nextScreen) &&
+      isReplayScreen(nextScreen) &&
       (typeof document === 'undefined' || document.visibilityState === 'visible')
     ) {
       this.replayNeedsActivityToResume = false;
@@ -796,7 +797,7 @@ class TrialClientRuntime implements TrialRuntime {
       getTrialConsent().replayAllowed &&
       this.flags?.replay_allowed === true &&
       this.hasValidMemberProof() &&
-      isHeatmapScreen(this.liveScreen()) &&
+      isReplayScreen(this.liveScreen()) &&
       !this.isOverlayOrReplayBlocked()
     );
   }
@@ -1588,7 +1589,7 @@ class TrialClientRuntime implements TrialRuntime {
     if (
       !this.replayNeedsActivityToResume &&
       this.canRecordReplay() &&
-      isHeatmapScreen(this.currentScreen)
+      isReplayScreen(this.currentScreen)
     ) {
       this.recorder.start(this.currentScreen);
     } else if (!this.canRecordReplay()) {
@@ -1963,7 +1964,7 @@ class TrialClientRuntime implements TrialRuntime {
     if (
       this.replayNeedsActivityToResume &&
       this.canRecordReplay() &&
-      isHeatmapScreen(this.currentScreen)
+      isReplayScreen(this.currentScreen)
     ) {
       this.replayNeedsActivityToResume = false;
       this.recorder.start(this.currentScreen);
@@ -2055,10 +2056,8 @@ class TrialClientRuntime implements TrialRuntime {
   private readonly handlePopState = (): void => {
     if (typeof location === 'undefined') return;
     const screen = classifyTrialScreen(location.pathname);
-    if (!isHeatmapScreen(screen)) {
-      this.recorder.stop(true);
-      this.heatmap.stop(false);
-    }
+    if (!isReplayScreen(screen)) this.recorder.stop(true);
+    if (!isHeatmapScreen(screen)) this.heatmap.stop(false);
   };
 
   private readonly handlePageHide = (): void => {
