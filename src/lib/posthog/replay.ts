@@ -1,4 +1,4 @@
-import type { TrialBlock, TrialHeatmapScreen, TrialReplayFrame } from '@/lib/trial-contract';
+import type { TrialBlock, TrialReplayFrame, TrialReplayScreen } from '@/lib/trial-contract';
 
 /**
  * Geometry-only masked replay adapter.
@@ -207,7 +207,7 @@ export function hasSensitiveOverlay(): boolean {
 }
 
 /** Pick the visible primary scroll container belonging to the currently shown screen. */
-function findActiveScroller(): HTMLElement | null {
+export function findActiveScroller(): HTMLElement | null {
   if (typeof document === 'undefined') return null;
   const candidates = document.querySelectorAll<HTMLElement>('main .overflow-y-auto');
   const visibilityCache = new WeakMap<Element, boolean>();
@@ -403,9 +403,9 @@ function snapshotSignature(
 
 export interface ReplayCallbacks {
   getTimestamp(): number;
-  isAllowed(screen: TrialHeatmapScreen): boolean;
+  isAllowed(screen: TrialReplayScreen): boolean;
   canFlush?(): boolean;
-  onFlush(screen: TrialHeatmapScreen, frames: TrialReplayFrame[]): Promise<boolean> | boolean;
+  onFlush(screen: TrialReplayScreen, frames: TrialReplayFrame[]): Promise<boolean> | boolean;
   onActiveChange(active: boolean): void;
   onIdlePause?(): void;
   onSensitivePause?(): void;
@@ -413,7 +413,7 @@ export interface ReplayCallbacks {
 }
 
 export class TrialGeometryRecorder {
-  private screen: TrialHeatmapScreen | null = null;
+  private screen: TrialReplayScreen | null = null;
   private frames: TrialReplayFrame[] = [];
   private lastTimestamp = 0;
   private lastPointerAt = 0;
@@ -440,7 +440,7 @@ export class TrialGeometryRecorder {
     return this.active;
   }
 
-  start(screen: TrialHeatmapScreen): void {
+  start(screen: TrialReplayScreen): void {
     if (
       (typeof document !== 'undefined' && document.visibilityState !== 'visible') ||
       !this.callbacks.isAllowed(screen) ||

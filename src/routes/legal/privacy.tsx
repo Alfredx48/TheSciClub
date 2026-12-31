@@ -25,6 +25,7 @@ import {
  */
 export default function PrivacyPage() {
   const byText = phoneSignInEnabled();
+  const trial = import.meta.env.VITE_POSTHOG_TRIAL === '1';
   return (
     <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
       {byText ? (
@@ -546,13 +547,41 @@ export default function PrivacyPage() {
           signed-in session and in a log of sign-ins, to keep accounts secure. On your device, the
           app keeps you signed in and remembers settings such as text size, and, if you open a link
           to a post before you are signed in, which post, for 30 days, so it can take you there once
-          you are. It uses no cookies or outside tools for advertising or analytics.
+          you are.{' '}
+          {trial
+            ? 'We do not use these settings for advertising.'
+            : 'It uses no cookies or outside tools for advertising or analytics.'}
         </P>
+        {trial && (
+          <>
+            <P>
+              <b>Optional test website analytics.</b> If you agree, we send PostHog in the United
+              States the kinds of screens you visit, time and scrolling, actions such as sending a
+              message, device type, traffic source category, loading times and error codes. On
+              selected screens we count taps and pointer movements to see where people get stuck. We
+              exclude private screens such as chat from these maps. We ask again at sign-in. A coded
+              ID lets us recognize the same test account across devices. This means visits can be
+              linked even though we leave out names and email addresses.
+            </P>
+            <P>
+              With separate permission, approved testers can also share a recording of layout and
+              interactions on selected screens. We mask text and images and exclude forms, messages
+              and health information. Your actions may still be recognizable. Use Stop while
+              recording or turn off sharing in Me → Settings. Saying no does not limit your access.
+              Your analytics choice lasts up to 30 days on this device. Turning it off stops new
+              collection but does not erase earlier activity. To ask about access, retention or
+              deletion, contact <ContactEmail />.
+            </P>
+          </>
+        )}
         {/* Experiments, 20261201100000: the owner's wording, 2026-11-30. */}
         <P>
           We sometimes show members two versions of a screen, notification or email to learn which
-          works better. We keep which version you were shown and when, only inside the club, and we
-          never test anything about privacy, safety or your legal rights.
+          works better.{' '}
+          {trial
+            ? 'With test analytics on, PostHog may receive which version you saw and when. The separate PostHog test survey is optional. Its multiple-choice answer is linked to your coded ID.'
+            : 'We keep which version you were shown and when, only inside the club, and we never test anything about privacy, safety or your legal rights.'}
+          {trial && ' We never test anything about privacy, safety or your legal rights.'}
         </P>
         {/* Surveys, 20261201130000: awaiting the owner's word, 2026-11-30. */}
         <P>
@@ -1011,6 +1040,12 @@ export default function PrivacyPage() {
             who you are. It uses no cookies, does not recognize you from one visit to the next, and
             is never loaded in the iPhone app;
           </li>
+          {trial && (
+            <li>
+              optional test analytics and masked recordings (PostHog, United States), as described
+              above;
+            </li>
+          )}
           <li>device notifications (Apple, Google, or your browser’s maker);</li>
           <li>Google or Apple, if you sign in with them.</li>
         </List>

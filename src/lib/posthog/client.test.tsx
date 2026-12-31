@@ -34,11 +34,13 @@ import {
   classifyReferrer,
   classifyTrialScreen,
   isHeatmapScreen,
+  isReplayScreen,
   isTrackedScreen,
   sanitizeSourceFrame,
 } from '@/lib/posthog/screens';
 import { TrialSessionClock, uuidv4, uuidv7 } from '@/lib/posthog/session';
 import {
+  buildTrialContext,
   sendTrialBatch,
   sendTrialReplay,
   setTrialBaseOverride,
@@ -53,7 +55,9 @@ import {
   TRIAL_SESSION_MAX_MS,
   type TrialBatch,
   type TrialEvent,
+  type TrialPoint,
   type TrialReplay,
+  trialScreens,
 } from '@/lib/trial-contract';
 
 const MEMBER_ID = `m_${'a'.repeat(64)}` as const;
@@ -111,11 +115,21 @@ describe('trial screen classification and sanitization', () => {
       expect(isTrackedScreen(classifyTrialScreen(sensitive))).toBe(false);
     }
 
-    expect(isHeatmapScreen('/home')).toBe(true);
-    expect(isHeatmapScreen('/events')).toBe(true);
-    expect(isHeatmapScreen('/events/:id')).toBe(true);
-    expect(isHeatmapScreen('/peers')).toBe(false);
-    expect(isHeatmapScreen('/other')).toBe(false);
+    // Written out, so a screen added to either list has to be decided here too.
+    const replayed = ['/home', '/events', '/events/:id'];
+    const heatmapped = [
+      ...replayed,
+      '/about',
+      '/terms',
+      '/privacy',
+      '/organizations',
+      '/wheelie-points',
+    ];
+    expect(trialScreens.filter(isReplayScreen)).toEqual(replayed);
+    expect(trialScreens.filter(isHeatmapScreen)).toEqual(heatmapped);
+    for (const path of ['/about/member-1', '/wheelie-points/leaderboard', '/child-safety']) {
+      expect(classifyTrialScreen(path), path).toBe('/other');
+    }
   });
 
   it('classifies referrers broadly and strips non-bundle error frames', () => {
@@ -3083,5 +3097,216 @@ describe('consent-gated runtime, privacy invariants, and geometry-only replay', 
     await settle();
     expect(recording()).toBe(false);
     expect(replays).toBe(sent);
+  });
+
+  it('never records or uploads replay on a heatmap-only screen, and drops what was waiting on the way there', async () => {
+    const events: TrialEvent[] = [];
+    const replays: TrialReplay[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      const body: unknown = typeof init?.body === 'string' ? JSON.parse(init.body) : null;
+      if (url.endsWith('/analytics/identity'))
+        return Promise.resolve(jsonResponse({ id: MEMBER_ID, proof: MEMBER_PROOF }));
+      if (url.endsWith('/analytics/flags'))
+        return Promise.resolve(
+          jsonResponse({
+            flag: false,
+            variant: null,
+            survey: false,
+            kill_switch: false,
+            replay_allowed: true,
+          }),
+        );
+      if (url.endsWith('/analytics/replay')) replays.push(body as TrialReplay);
+      if (url.endsWith('/analytics/events')) events.push(...(body as TrialBatch).events);
+      return Promise.resolve(new Response(null, { status: 204 }));
+    });
+    render(
+      <main>
+        <button type="button">Card</button>
+      </main>,
+    );
+    const card = screen.getByRole('button', { name: 'Card' });
+    const rect = vi.spyOn(Element.prototype, 'getBoundingClientRect');
+    rect.mockReturnValue(new DOMRect(10, 20, 100, 40));
+    window.history.replaceState({}, '', '/home');
+    const client = startTrialClient('/home');
+    client.setRecordingControlMounted(true);
+    notifyTrialAuth({ userId: 'user-1', accessToken: 'tok-1' });
+    setAnalyticsConsent('granted', 'user-1');
+    setReplayConsent(true, 'user-1');
+    const recording = () => client.getUiStatus().recordingActive;
+
+    for (const [path, name] of [
+      ['/about', '/about'],
+      ['/terms', '/terms'],
+      ['/privacy', '/privacy'],
+      ['/wheelie-points', '/wheelie-points'],
+      ['/events/organizations/org-1', '/organizations'],
+    ] as const) {
+      window.history.pushState({}, '', '/home');
+      client.onRouteChange('/home');
+      await vi.waitFor(() => {
+        expect(recording()).toBe(true);
+      });
+      const before = replays.length;
+      window.history.pushState({}, '', path);
+      // The page has moved on and the route change is not handled yet: this press
+      // belongs to neither screen.
+      fireEvent.click(card, { clientX: 7, clientY: 7 });
+      client.onRouteChange(path);
+      expect(recording(), path).toBe(false);
+      fireEvent.pointerDown(card);
+      fireEvent.click(card, { clientX: 50, clientY: 30 });
+      expect(recording(), path).toBe(false);
+      window.dispatchEvent(new Event('pagehide'));
+      await client.flush(false);
+      expect(replays.length, path).toBe(before);
+      const maps = events.filter((e) => e.event === '$$heatmap');
+      expect(maps.at(-1)).toMatchObject({
+        screen: name,
+        properties: { points: [{ x: 50, y: 30, type: 'click', target_fixed: false }] },
+      });
+      expect(JSON.stringify(maps)).not.toContain('"x":7');
+    }
+    expect(replays.every((r) => r.screen === '/home')).toBe(true);
+    rect.mockRestore();
+    window.history.replaceState({}, '', '/');
+  });
+
+  it('places heatmap points on the page, and reports one rage click a burst and only unanswered clicks as dead', async () => {
+    vi.useFakeTimers();
+    const batches: TrialPoint[][] = [];
+    const collector = new TrialHeatmapCollector(
+      (snap) => batches.push(snap.points),
+      () => false,
+    );
+    const taken = () => {
+      collector.flush();
+      return batches.splice(0).flat();
+    };
+    const kinds = () => taken().map((p) => p.type);
+    render(
+      <>
+        <main>
+          <div className="flex-1 overflow-y-auto" data-testid="page">
+            <div data-testid="carousel">
+              <button type="button">Photo</button>
+            </div>
+            <div data-testid="words">Words</div>
+            <label>
+              Remind me <input type="checkbox" />
+            </label>
+            <a href="https://example.org" target="_blank" rel="noreferrer">
+              Their site
+            </a>
+          </div>
+        </main>
+        <nav>
+          <button type="button">Tab</button>
+        </nav>
+      </>,
+    );
+    const page = screen.getByTestId('page');
+    const carousel = screen.getByTestId('carousel');
+    const words = screen.getByTestId('words');
+    const photo = screen.getByRole('button', { name: 'Photo' });
+    Object.defineProperty(page, 'clientHeight', { value: 700 });
+    Object.defineProperty(page, 'scrollHeight', { value: 3000 });
+    page.scrollTop = 400;
+    carousel.scrollLeft = 900;
+    carousel.scrollTop = 50;
+    const wait = (ms = 1050) => vi.advanceTimersByTimeAsync(ms);
+    try {
+      collector.start('/home');
+
+      // A sideways carousel does not push a point off the page, nor does the page
+      // move the tab bar beside it.
+      fireEvent.click(photo, { clientX: 100, clientY: 200 });
+      fireEvent.click(screen.getByRole('button', { name: 'Tab' }), { clientX: 40, clientY: 800 });
+      photo.setAttribute('data-answer', '1');
+      await wait();
+      expect(taken()).toEqual([
+        { x: 100, y: 600, type: 'click', target_fixed: false },
+        { x: 40, y: 800, type: 'click', target_fixed: true },
+      ]);
+
+      // Pressed from the keyboard: the control's middle, not the page's corner.
+      photo.getBoundingClientRect = () => new DOMRect(10, 20, 100, 40);
+      photo.click();
+      photo.setAttribute('data-answer', '2');
+      await wait();
+      expect(taken()).toEqual([{ x: 60, y: 440, type: 'click', target_fixed: false }]);
+
+      // A label and the checkbox it presses are one click, so two presses are not rage.
+      const label = screen.getByText('Remind me');
+      fireEvent.click(label, { clientX: 30, clientY: 90 });
+      fireEvent.click(label, { clientX: 30, clientY: 90 });
+      await wait();
+      expect(kinds()).toEqual(['click', 'click']);
+
+      // Five quick presses on something dead: one rage click and one dead click;
+      // a second burst later is reported again.
+      for (let burst = 0; burst < 2; burst += 1) {
+        for (let i = 0; i < 5; i += 1) {
+          fireEvent.click(words, { clientX: 20, clientY: 60 });
+          await wait(150);
+        }
+        await wait(1500);
+        const seen = kinds();
+        expect(seen.filter((k) => k === 'click')).toHaveLength(5);
+        expect(seen.filter((k) => k === 'rageclick')).toHaveLength(1);
+        expect(seen.filter((k) => k === 'deadclick')).toHaveLength(1);
+      }
+
+      // Answered by new words alone, by a scroll, by another window, or outside the page.
+      const text = words.firstChild;
+      for (const answer of [
+        () => {
+          if (text) text.nodeValue = 'Saved';
+        },
+        () => page.dispatchEvent(new Event('scroll')),
+        () => window.dispatchEvent(new Event('blur')),
+      ]) {
+        fireEvent.click(words, { clientX: 20, clientY: 60 });
+        answer();
+        await wait();
+        expect(kinds()).toEqual(['click']);
+      }
+      fireEvent.click(screen.getByRole('link'), { clientX: 20, clientY: 300 });
+      await wait();
+      expect(kinds()).toEqual(['click']);
+    } finally {
+      collector.stop(true);
+      vi.useRealTimers();
+    }
+  });
+
+  it('keeps the largest heatmap batch under the size a batch may be, so none is dropped whole', () => {
+    const snapshots: HeatmapSnapshot[] = [];
+    const collector = new TrialHeatmapCollector(
+      (snap) => snapshots.push(snap),
+      () => false,
+    );
+    render(<button type="button">Far down</button>);
+    const button = screen.getByRole('button');
+    collector.start('/home');
+    for (let i = 0; i < 500; i += 1) {
+      fireEvent.click(button, { clientX: 1_000_000 - (i % 2) * 100, clientY: 1_000_000 });
+    }
+    collector.stop(true);
+    const [first] = snapshots;
+    expect(first).toBeDefined();
+    if (!first) return;
+    const longest = first.points.map((p) => ({ ...p, type: 'rageclick' as const }));
+    const event: TrialEvent = {
+      ...buildTrialContext(MEMBER_ID, uuidv7(), null),
+      event_id: uuidv7(),
+      occurred_at: new Date().toISOString(),
+      screen: '/events/:id',
+      event: '$$heatmap',
+      properties: { points: longest, width: 16_384, height: 16_384 },
+    };
+    expect(splitTrialBatches([event])).toHaveLength(1);
   });
 });

@@ -2,7 +2,10 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
+import type * as Account from '@/lib/account';
 import type * as Grants from '@/lib/grants';
+import type * as Members from '@/lib/organization-members';
+import { hasSensitiveOverlay, isEditorTarget } from '@/lib/posthog/replay';
 import { makeEvent, makeOrganization } from '@/test/factory';
 
 const organization = makeOrganization({
@@ -30,7 +33,10 @@ vi.mock('@/lib/organizations', () => ({
     loading: false,
   }),
 }));
-vi.mock('@/routes/reviews/reviews-section', () => ({ ReviewsSection: () => null }));
+vi.mock('@/routes/reviews/reviews-section', () => ({
+  ReviewsSection: () => null,
+  ReviewsList: () => null,
+}));
 vi.mock('@/lib/organization-follows', () => ({
   useOrganizationFollows: () => ({
     following: new Set(),
@@ -49,6 +55,31 @@ const grants = vi.hoisted(() => ({ list: [] as Grants.Grant[] }));
 vi.mock('@/lib/grants', async (importOriginal) => ({
   ...(await importOriginal<typeof Grants>()),
   useOrganizationGrants: () => ({ grants: grants.list, loading: false, error: null }),
+}));
+
+const viewer = vi.hoisted(() => ({ admin: null as boolean | null }));
+vi.mock('@/lib/account', async (importOriginal) => {
+  const actual = await importOriginal<typeof Account>();
+  return {
+    ...actual,
+    useAccount: () => {
+      const account = actual.useAccount();
+      return viewer.admin === null
+        ? account
+        : { status: 'member', userId: 'me', isAdmin: viewer.admin };
+    },
+  };
+});
+vi.mock('@/lib/organization-members', async (importOriginal) => ({
+  ...(await importOriginal<typeof Members>()),
+  fetchOrganizationMembers: () =>
+    Promise.resolve({
+      ok: true,
+      value:
+        viewer.admin === null
+          ? []
+          : [{ id: 'm1', displayName: 'Made-up Member', photoPath: null, joinedVia: null }],
+    }),
 }));
 
 const { default: OrganizationDetailPage } = await import('@/routes/events/organization-detail');
@@ -232,5 +263,26 @@ describe('its page', () => {
     expect(screen.queryByRole('region', { name: 'Golf' })).toBeNull();
     expect(screen.queryByRole('link', { name: /Their website/ })).toBeNull();
     fetched.mockRestore();
+  });
+});
+
+describe('what the test site’s heatmap may see', () => {
+  it('skips the member list, and the whole page for whoever runs the organization', async () => {
+    try {
+      viewer.admin = false;
+      const { unmount } = renderOrganization();
+      const row = await screen.findByRole('link', { name: /Made-up Member/ });
+      expect(isEditorTarget(row)).toBe(true);
+      expect(isEditorTarget(screen.getByText('NatureTrack'))).toBe(false);
+      expect(hasSensitiveOverlay()).toBe(false);
+      unmount();
+
+      viewer.admin = true;
+      renderOrganization();
+      await screen.findByRole('link', { name: 'Edit NatureTrack' });
+      expect(hasSensitiveOverlay()).toBe(true);
+    } finally {
+      viewer.admin = null;
+    }
   });
 });

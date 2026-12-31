@@ -48,7 +48,10 @@ export default function AboutPage() {
               The team could not be loaded. Try again in a moment.
             </p>
           ) : team ? (
-            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
+            <div
+              data-trial-no-capture="true"
+              className="grid grid-cols-1 gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]"
+            >
               {team.map(({ member, lastNameHidden }, index) => (
                 <MemberCard
                   key={member.id}
