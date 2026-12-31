@@ -953,9 +953,11 @@ function EventForm({
             chooseState(place.state);
           }}
           hint={
-            draft.format === 'online' ? undefined : 'Type an address, or paste a Google Maps link.'
+            draft.format === 'online'
+              ? undefined
+              : 'Paste a Google Maps link to fill in the city, ZIP code and state too.'
           }
-          placeholder={draft.format === 'online' ? 'On Zoom' : 'Lakeside Park, 666 Bellevue Ave'}
+          placeholder={draft.format === 'online' ? 'On Zoom' : 'Address or Google Maps link'}
           className={FIELD}
         />
 

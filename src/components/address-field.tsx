@@ -185,7 +185,7 @@ export function AddressField({
       setLink({
         state: 'read',
         words: place.city
-          ? 'Filled in from Google Maps. Check the place, city and state.'
+          ? 'Filled in from Google Maps. Check that it is all right.'
           : 'Filled in from Google Maps. The link has no city or state, so add those.',
       });
     });
@@ -334,7 +334,7 @@ export function AddressField({
         </div>
       ) : null}
       {hint && !link ? (
-        <p id={`${id}-hint`} className="mt-1 text-[0.71875rem] text-grey leading-[1.45]">
+        <p id={`${id}-hint`} className="mt-1 text-[0.8125rem] text-ink leading-[1.45]">
           {hint}
         </p>
       ) : null}
