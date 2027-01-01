@@ -247,7 +247,7 @@ describe('the photographs on a message', () => {
 });
 
 // Home's cards are a fixed width, so a single photograph there fills the card
-// at one shape. The three Chat callers — a message, a post, a report — must
+// at its own shape. The three Chat callers — a message, a post, a report — must
 // keep the bubble's sizing, which is why `fill` is off unless asked for.
 describe('filling a card', () => {
   const tile = () => screen.getByRole('button', { name: /Open it/ });
@@ -264,12 +264,12 @@ describe('filling a card', () => {
     expect(picture().className).toBe('block h-auto max-h-[20rem] w-auto max-w-full');
   });
 
-  it('draws a single photograph the full width at a fixed shape with fill', () => {
+  it('draws a single photograph the full width at its own shape with fill', () => {
     render(<AttachmentGrid paths={['threads/t/a.webp']} from="Bo" fill />);
     expect(tile().className).toContain('w-full');
-    expect(tile().className).toContain('aspect-[400/260]');
+    expect(tile().className).not.toContain('aspect-');
     expect(tile().className).not.toMatch(/w-fit|bg-/);
-    expect(picture().className).toContain('object-cover');
+    expect(picture()).toHaveClass('w-full', 'h-auto');
     expect(picture().className).not.toContain('max-h-');
   });
 

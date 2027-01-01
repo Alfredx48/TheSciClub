@@ -111,7 +111,7 @@ describe('a photograph on Home', () => {
       name: 'Photograph 1 of 1 from Jan. Open the topic.',
     });
     expect(tile.className).toContain('w-full');
-    expect(tile.className).toContain('aspect-[400/260]');
+    expect(tile.className).not.toContain('aspect-');
   });
 
   it('draws no likes until it is handed them', () => {
