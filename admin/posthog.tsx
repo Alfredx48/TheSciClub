@@ -1,10 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import type { ReadStats } from '@/routes/admin/read-stats';
+import { AppSpeed } from './app-speed';
 import { Reports } from './posthog-reports';
 import { getSupabase } from './supabase';
 
 const sections = [
   ['live', 'Live activity'],
+  ['speed', 'App speed'],
   ['engagement', 'Engagement'],
   ['journeys', 'Journeys'],
   ['heatmaps', 'Heatmaps'],
@@ -13,6 +16,7 @@ const sections = [
   ['insights', 'Insights'],
 ] as const;
 const descriptions = {
+  speed: 'Screen load times from the test site only.',
   live: 'A person counts as active if PostHog recorded at least one action or screen view in that time.',
   engagement:
     'A visit groups activity in one session. Visit length runs from the first recorded action to the last.',
@@ -45,6 +49,64 @@ interface Payload {
   friction?: { type: string; total: number; partial: boolean }[];
 }
 const field = 'min-h-11 rounded-xl border border-line bg-paper px-3 text-sm font-semibold text-ink';
+async function fetchReport(query: string, signal?: AbortSignal) {
+  const { data } = await getSupabase().auth.getSession();
+  if (!data.session) throw Error('Sign in again to load reports.');
+  const r = await fetch(`/posthog-report?${query}`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${data.session.access_token}` },
+    credentials: 'omit',
+    referrerPolicy: 'origin',
+    redirect: 'error',
+    signal: signal ?? null,
+  });
+  if (!r.ok)
+    throw Error(
+      r.status === 503
+        ? 'PostHog read access needs setup.'
+        : r.status === 403
+          ? 'Active administrator access required.'
+          : r.status === 429
+            ? 'Too many requests. Try again in a minute.'
+            : 'PostHog could not load this report. Try again shortly.',
+    );
+  return r;
+}
+function PosthogSpeed({ audience }: { audience: string }) {
+  const read = useCallback<ReadStats>(
+    async (_, args) => {
+      const params = new URLSearchParams({ section: 'speed', audience });
+      for (const [field, key] of [
+        ['p_span', 'range'],
+        ['p_area', 'area'],
+        ['p_device', 'device'],
+        ['p_version', 'version'],
+      ] as const) {
+        const value = args[field];
+        if (typeof value === 'string') params.set(key, value);
+      }
+      try {
+        const response = await fetchReport(params.toString());
+        const result = (await response.json()) as { speed?: unknown };
+        if (!result.speed) throw Error('No report received.');
+        return { data: result.speed, error: null };
+      } catch (e) {
+        return {
+          data: null,
+          error: {
+            message:
+              e instanceof Error && !(e instanceof TypeError)
+                ? e.message
+                : 'Unable to reach PostHog.',
+            code: 'POSTHOG',
+          },
+        };
+      }
+    },
+    [audience],
+  );
+  return <AppSpeed read={read} atPosthog />;
+}
 function useReport(query: string, auto: boolean, revision: number) {
   const [reply, setReply] = useState<{ query: string; data?: Payload; error?: string }>();
   const [busy, setBusy] = useState(false);
@@ -57,26 +119,7 @@ function useReport(query: string, auto: boolean, revision: number) {
       if (stopped()) return;
       setBusy(true);
       try {
-        const { data } = await getSupabase().auth.getSession();
-        if (!data.session) throw Error('Sign in again to load reports.');
-        const r = await fetch(`/posthog-report?${query}`, {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${data.session.access_token}` },
-          credentials: 'omit',
-          referrerPolicy: 'origin',
-          redirect: 'error',
-          signal: controller.signal,
-        });
-        if (!r.ok)
-          throw Error(
-            r.status === 503
-              ? 'PostHog read access needs setup.'
-              : r.status === 403
-                ? 'Active administrator access required.'
-                : r.status === 429
-                  ? 'Too many requests. Try again in a minute.'
-                  : 'PostHog could not load this report. Try again shortly.',
-          );
+        const r = await fetchReport(query, controller.signal);
         const payload = (await r.json()) as Payload;
         if (!Array.isArray(payload.rows) && !Array.isArray(payload.friction))
           throw Error('No report received.');
@@ -200,15 +243,17 @@ export default function Posthog() {
     range: live ? '30m' : range,
     ...(!live && range === 'custom' ? { from, to } : {}),
   }).toString();
-  const query = invalid
-    ? ''
-    : `${filters}&section=${section}&compare=${Number(compare).toString()}`;
+  const query =
+    section === 'speed' || invalid
+      ? ''
+      : `${filters}&section=${section}&compare=${Number(compare).toString()}`;
   const { data, error, busy } = useReport(query, auto, revision);
   return (
     <div className="min-w-0 pb-10 text-ink">
       <h2 className="mb-1 font-extrabold text-2xl">PostHog Analytics</h2>
       <p className="text-ink2 text-sm">
-        Test site data only · Consenting accounts · UTC (world time) · QA means quality testing
+        Test site data only · Consenting accounts ·{' '}
+        {section === 'speed' ? 'Pacific time' : 'UTC (world time)'} · QA means quality testing
       </p>
       <nav className="my-4 flex flex-wrap gap-1.5" aria-label="PostHog reports">
         {sections.map(([id, label]) => (
@@ -249,86 +294,92 @@ export default function Posthog() {
           <option value="members">Listed members</option>
           <option value="qa">Other accounts (QA)</option>
         </select>
-        {live ? (
-          <strong>Last 30 minutes</strong>
-        ) : (
-          <select
-            className={field}
-            aria-label="Period"
-            value={range}
-            onChange={(e) => {
-              setRange(e.target.value);
-            }}
-          >
-            <option value="today">Today</option>
-            <option value="24h">Last 24 hours</option>
-            <option value="7d">Last 7 days</option>
-            <option value="30d">Last 30 days</option>
-            <option value="custom">Custom dates</option>
-          </select>
-        )}
-        {!live && range === 'custom' && (
+        {section !== 'speed' && (
           <>
-            <label>
-              From{' '}
-              <input
+            {live ? (
+              <strong>Last 30 minutes</strong>
+            ) : (
+              <select
                 className={field}
-                type="date"
-                value={from}
-                max={to}
+                aria-label="Period"
+                value={range}
                 onChange={(e) => {
-                  setFrom(e.target.value);
+                  setRange(e.target.value);
+                }}
+              >
+                <option value="today">Today</option>
+                <option value="24h">Last 24 hours</option>
+                <option value="7d">Last 7 days</option>
+                <option value="30d">Last 30 days</option>
+                <option value="custom">Custom dates</option>
+              </select>
+            )}
+            {!live && range === 'custom' && (
+              <>
+                <label>
+                  From{' '}
+                  <input
+                    className={field}
+                    type="date"
+                    value={from}
+                    max={to}
+                    onChange={(e) => {
+                      setFrom(e.target.value);
+                    }}
+                  />
+                </label>
+                <label>
+                  To{' '}
+                  <input
+                    className={field}
+                    type="date"
+                    value={to}
+                    max={iso(Date.now())}
+                    onChange={(e) => {
+                      setTo(e.target.value);
+                    }}
+                  />
+                </label>
+              </>
+            )}
+            {!live && section !== 'insights' && (
+              <label className="flex min-h-10 items-center gap-2 px-1">
+                <input
+                  type="checkbox"
+                  checked={compare}
+                  onChange={(e) => {
+                    setComparison(e.target.checked);
+                  }}
+                />
+                Compare with the preceding period of equal length
+              </label>
+            )}
+            <label className="flex min-h-10 items-center gap-2 px-1">
+              <input
+                type="checkbox"
+                checked={auto}
+                onChange={(e) => {
+                  setAuto(e.target.checked);
                 }}
               />
+              Refresh every {live ? 'minute' : '3 minutes'}
             </label>
-            <label>
-              To{' '}
-              <input
-                className={field}
-                type="date"
-                value={to}
-                max={iso(Date.now())}
-                onChange={(e) => {
-                  setTo(e.target.value);
-                }}
-              />
-            </label>
+            <button
+              className={field}
+              type="button"
+              disabled={invalid || busy}
+              onClick={() => {
+                setRevision((v) => v + 1);
+              }}
+            >
+              Refresh
+            </button>
           </>
         )}
-        {!live && section !== 'insights' && (
-          <label className="flex min-h-10 items-center gap-2 px-1">
-            <input
-              type="checkbox"
-              checked={compare}
-              onChange={(e) => {
-                setComparison(e.target.checked);
-              }}
-            />
-            Compare with the preceding period of equal length
-          </label>
-        )}
-        <label className="flex min-h-10 items-center gap-2 px-1">
-          <input
-            type="checkbox"
-            checked={auto}
-            onChange={(e) => {
-              setAuto(e.target.checked);
-            }}
-          />
-          Refresh every {live ? 'minute' : '3 minutes'}
-        </label>
-        <button
-          className={field}
-          type="button"
-          disabled={invalid || busy}
-          onClick={() => {
-            setRevision((v) => v + 1);
-          }}
-        >
-          Refresh
-        </button>
       </div>
-      {invalid ? (
+      {section === 'speed' ? (
+        <PosthogSpeed key={audience} audience={audience} />
+      ) : invalid ? (
         <p role="alert">Choose up to 90 days ending today or earlier.</p>
       ) : (
         <>

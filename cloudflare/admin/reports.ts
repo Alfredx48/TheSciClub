@@ -2,6 +2,7 @@
 // and a period. Neither SQL nor a destination URL comes from the browser.
 
 import { reportQuery } from './posthog-query.ts';
+import { speedData, speedPlan } from './posthog-speed.ts';
 import { trialHeatmapScreens } from './report-fields.ts';
 import site from './worker.ts';
 
@@ -16,6 +17,7 @@ type Env = Parameters<typeof site.fetch>[1] & {
 const origin = 'https://admin.thesciclub.com';
 const tests = 'https://tests.thesciclub.com';
 const sections = [
+  'speed',
   'live',
   'engagement',
   'journeys',
@@ -97,7 +99,7 @@ async function query(env: Env, sql: string) {
   );
   if (!upstream.ok) throw Error(String(upstream.status));
   const data = (await upstream.json()) as { results?: unknown };
-  return safeRows(data.results);
+  return data.results;
 }
 
 // Heatmap points have no cohort property. Keep the site-wide counts separate.
@@ -142,7 +144,12 @@ async function report(request: Request, env: Env, url: URL) {
   const section = p.get('section') ?? '';
   const audience = p.get('audience');
   const screen = p.get('screen') ?? '';
-  const period = windowFor(p, Math.floor(Date.now() / 1000));
+  const now = Math.floor(Date.now() / 1000);
+  const speed = section === 'speed' ? speedPlan(p, now) : null;
+  const period =
+    section === 'speed'
+      ? speed && { start: Date.parse(speed.from) / 1000, end: now }
+      : windowFor(p, now);
   if (
     !period ||
     (!sections.includes(section) && section !== 'friction') ||
@@ -186,9 +193,10 @@ async function report(request: Request, env: Env, url: URL) {
       section === 'insights' ||
       (section !== 'live' && section !== 'friction' && p.get('compare') === '1');
     const { start, end } = period;
-    const ttl = section === 'live' ? 30000 : 180000;
+    const ttl = section === 'live' || speed ? 30000 : 180000;
     const id = JSON.stringify([
       env.TRIAL_MAP_PROJECT,
+      speed && [speed.area, speed.device, speed.version, speed.from],
       section,
       audience,
       compare,
@@ -202,15 +210,21 @@ async function report(request: Request, env: Env, url: URL) {
     const payload: {
       start: number;
       end: number;
+      speed?: unknown;
       rows?: unknown;
       friction?: unknown;
       updated: number;
     } = { start, end, updated: Date.now() };
-    if (section === 'friction') payload.friction = await friction(env, screen, start, end);
+    if (speed) {
+      const [rows, builds] = await Promise.all([query(env, speed.sql), query(env, speed.versions)]);
+      payload.speed = speedData(speed, rows, builds);
+    } else if (section === 'friction') payload.friction = await friction(env, screen, start, end);
     else {
       const delta = end - start;
       const run = (shift: number) =>
-        query(env, reportQuery(section, audience === 'qa', start - shift, end - shift));
+        query(env, reportQuery(section, audience === 'qa', start - shift, end - shift)).then(
+          safeRows,
+        );
       const [current, previous] = await Promise.all([
         run(0),
         compare ? run(delta) : Promise.resolve([]),

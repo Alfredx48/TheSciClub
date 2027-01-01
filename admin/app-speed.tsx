@@ -32,10 +32,19 @@ import { DEVICE_NAMES, releaseTime } from './watch';
  */
 
 type Span = 'hour' | '48h' | '7d' | '30d';
-type Kind = 'iphone' | 'android' | 'computer';
+type Kind = 'phone' | 'tablet' | 'desktop' | 'iphone' | 'android' | 'computer';
 /** Every device, all of a kind, or one app (a DEVICE_NAMES key). */
 type Device = 'all' | `kind:${Kind}` | `app:${string}`;
-type Section = 'all' | 'home' | 'peers' | 'chats' | 'events' | 'me' | 'notifications' | 'wheelies';
+type Section =
+  | 'organizations'
+  | 'all'
+  | 'home'
+  | 'peers'
+  | 'chats'
+  | 'events'
+  | 'me'
+  | 'notifications'
+  | 'wheelies';
 
 const SPANS: readonly (readonly [Span, string])[] = [
   ['hour', 'Last hour'],
@@ -54,6 +63,15 @@ const SECTIONS: readonly (readonly [Section, string])[] = [
   ['wheelies', 'Wheelie points'],
 ];
 
+const POSTHOG_SECTIONS: typeof SECTIONS = [
+  ...SECTIONS.filter(([id]) => id !== 'chats'),
+  ['organizations', 'Organizations'],
+];
+const POSTHOG_DEVICES: typeof KINDS = [
+  ['phone', 'Phone'],
+  ['tablet', 'Tablet'],
+  ['desktop', 'Computer'],
+];
 const KINDS: readonly (readonly [Kind, string])[] = [
   ['iphone', 'iPhone and iPad'],
   ['android', 'Android'],
@@ -70,7 +88,7 @@ interface AppVersion {
 }
 const versionOf = (v: AppVersion) => v.version ?? v.release;
 
-/** [actions, rpcs per action, median ms, average ms, p90 ms, worst ms, sessions], or none. */
+/** [actions, rpcs per action (PostHog counts loads of 2s or more here), median ms, average ms, p90 ms, worst ms, sessions], or none. */
 type Point = [number, number, number, number, number, number, number] | null;
 
 interface Speed {
@@ -81,8 +99,8 @@ interface Speed {
   /** 30 days only: where the kept days begin. */
   since?: string | null;
   buckets: number;
-  sections: Record<Section, Point[]>;
-  /** From Cloudflare only: what there is to choose from. */
+  sections: Partial<Record<Section, Point[]>>;
+  /** Available builds from Cloudflare or PostHog. */
   versions?: AppVersion[];
 }
 
@@ -97,9 +115,9 @@ const tenth = (n: number) => (Math.round(n * 10) / 10).toLocaleString('en-US');
 const HEADING = 'font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]';
 const CARD = 'rounded-[14px] border border-line bg-paper p-3';
 
-function useAppSpeed(span: Span, device: Device, version: string, read: ReadStats) {
+function useAppSpeed(span: Span, device: Device, version: string, read: ReadStats, area?: Section) {
   const [answer, setAnswer] = useState<{ key: string; speed: Speed } | null>(null);
-  const key = [span, device, version].join('|');
+  const key = [span, device, version, area].join('|');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   // Only the newest read lands: a slow read for another span, or an older Refresh, is dropped.
@@ -110,6 +128,7 @@ function useAppSpeed(span: Span, device: Device, version: string, read: ReadStat
     const [by, which] = device.split(':');
     const reply = await read('admin_app_speed', {
       p_span: span,
+      ...(area ? { p_area: area } : {}),
       ...(by === 'kind' ? { p_device: which } : by === 'app' ? { p_app: which } : {}),
       ...(version === 'all' ? {} : { p_version: version }),
     });
@@ -122,7 +141,7 @@ function useAppSpeed(span: Span, device: Device, version: string, read: ReadStat
     }
     setError(null);
     setAnswer({ key, speed: reply.data as Speed });
-  }, [key, span, device, version, read]);
+  }, [key, span, device, version, read, area]);
   useEffect(() => {
     void load();
   }, [load]);
@@ -139,7 +158,7 @@ function useAppSpeed(span: Span, device: Device, version: string, read: ReadStat
 const nameOf = (device: Device) => {
   const [by, which = ''] = device.split(':');
   if (by === 'app') return DEVICE_NAMES[which] ?? which;
-  return KINDS.find(([kind]) => kind === which)?.[1] ?? 'All devices';
+  return [...KINDS, ...POSTHOG_DEVICES].find(([kind]) => kind === which)?.[1] ?? 'All devices';
 };
 const isOf = (device: Device, app: string) =>
   device === 'all' || device === `app:${app}` || device === `kind:${kindOf(app)}`;
@@ -148,11 +167,13 @@ const versionName = (version: string) =>
 
 /** Each kind of device, and the apps on it that sent something in the time shown. */
 function DeviceChoice({
+  kinds = KINDS,
   device,
   apps,
   onChange,
 }: {
   device: Device;
+  kinds?: typeof KINDS;
   apps: readonly string[];
   onChange: (next: Device) => void;
 }) {
@@ -171,7 +192,7 @@ function DeviceChoice({
         }}
       >
         <option value="all">All devices</option>
-        {KINDS.map(([kind, name]) => (
+        {kinds.map(([kind, name]) => (
           <option key={kind} value={`kind:${kind}`}>
             {name}
           </option>
@@ -231,15 +252,26 @@ function VersionChoice({
 export function AppSpeed({
   read = readDatabase,
   atCloudflare = false,
+  atPosthog = false,
 }: {
   read?: ReadStats;
   atCloudflare?: boolean;
+  atPosthog?: boolean;
 }) {
   const [span, setSpan] = useState<Span>('hour');
   const [section, setSection] = useState<Section>('all');
   const [device, setDevice] = useState<Device>('all');
   const [version, setVersion] = useState('all');
-  const { speed, versions, error, loading, reload } = useAppSpeed(span, device, version, read);
+  const { speed, versions, error, loading, reload } = useAppSpeed(
+    span,
+    device,
+    version,
+    read,
+    atPosthog ? section : undefined,
+  );
+  const sections = atPosthog ? POSTHOG_SECTIONS : SECTIONS;
+  const visits = atPosthog || atCloudflare;
+  const loads = atPosthog ? 'Screen loads' : 'Page loads';
 
   const buckets = useMemo(() => {
     if (!speed) return [];
@@ -296,9 +328,9 @@ export function AppSpeed({
       })
     : null;
   // A sign-in session under Stats; at Cloudflare, one opening of the app: nothing says who.
-  const users = atCloudflare ? 'Visits' : 'Users';
+  const users = visits ? 'Visits' : 'Users';
   const label = [
-    SECTIONS.find(([value]) => value === section)?.[1] ?? 'Whole app',
+    sections.find(([value]) => value === section)?.[1] ?? 'Whole app',
     ...(device === 'all' ? [] : [nameOf(device)]),
     ...(version === 'all' ? [] : [versionName(version)]),
   ].join(' · ');
@@ -318,36 +350,59 @@ export function AppSpeed({
           {loading ? 'Loading…' : 'Refresh'}
         </SmallButton>
       </div>
-      <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
-        {atCloudflare
-          ? 'From members’ phones and computers, which send what they measured when the app is put away'
-          : 'From the server’s request logs, copied every 8 hours'}
-        {through ? ` (newest: ${through})` : ''}. Last hour is the hour up to the newest{' '}
-        {atCloudflare ? 'entry' : 'copy'}. A page load is any page opening or tap, with the requests
-        it sets off. Delay is{' '}
-        {atCloudflare
-          ? 'what the phone or computer waited, from the first request to the last answer, the member’s connection included, so it is longer than under Stats.'
-          : 'the server’s part, from the first request to the last answer; members also wait for their connection and for the screen to draw.'}{' '}
-        A break in a line is a time with nothing to measure, and the last minute or hour may still
-        be filling. 7 days and 30 days are whole days and end with yesterday, so a day still filling
-        does not skew the numbers.
-        {atCloudflare
-          ? ''
-          : ' The logs go back 7 days, so the 30 days view is drawn from each day’s numbers, saved when the day ends.'}
-      </p>
-
+      {atPosthog ? (
+        <div className="mt-1 space-y-1 text-[0.8125rem] text-ink2 leading-[1.5]">
+          <p>
+            PostHog measures from opening a screen until its content appears. Each timed opening
+            counts as one load. A visit groups activity in one session. Chats have no screen
+            timings.
+          </p>
+          <p>
+            Times are Pacific{through ? `, with the newest measurement at ${through}` : ''}. The
+            last hour and 48 hours include the current interval. Daily charts end yesterday. Gaps
+            mean no timings were recorded. Results can be reused for 30 seconds.
+          </p>
+          <details>
+            <summary className="cursor-pointer font-semibold">What do the lines mean?</summary>
+            <p>
+              The dashed traffic line counts loads that took at least two seconds. The median is the
+              middle load time. The 90th percentile is the time within which 9 in 10 loads finished.
+              Worst is the longest wait.
+            </p>
+          </details>
+        </div>
+      ) : (
+        <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
+          {atCloudflare
+            ? 'From members’ phones and computers, which send what they measured when the app is put away'
+            : 'From the server’s request logs, copied every 8 hours'}
+          {through ? ` (newest: ${through})` : ''}. Last hour is the hour up to the newest{' '}
+          {atCloudflare ? 'entry' : 'copy'}. A page load is any page opening or tap, with the
+          requests it sets off. Delay is{' '}
+          {atCloudflare
+            ? 'what the phone or computer waited, from the first request to the last answer, the member’s connection included, so it is longer than under Stats.'
+            : 'the server’s part, from the first request to the last answer; members also wait for their connection and for the screen to draw.'}{' '}
+          A break in a line is a time with nothing to measure, and the last minute or hour may still
+          be filling. 7 days and 30 days are whole days and end with yesterday, so a day still
+          filling does not skew the numbers.
+          {atCloudflare
+            ? ''
+            : ' The logs go back 7 days, so the 30 days view is drawn from each day’s numbers, saved when the day ends.'}
+        </p>
+      )}
       <div className="mt-2">
         <p className="font-bold text-[0.75rem] text-ink">Time</p>
         <SegmentPills segments={SPANS} value={span} onChange={setSpan} className="py-[7px]" />
         <p className="mt-1 font-bold text-[0.75rem] text-ink">Section</p>
         <SegmentPills
-          segments={SECTIONS}
+          segments={sections}
           value={section}
           onChange={setSection}
           className="py-[7px]"
         />
         <div className="mt-1 grid gap-3 sm:grid-cols-2">
           <DeviceChoice
+            kinds={atPosthog ? POSTHOG_DEVICES : KINDS}
             device={device}
             apps={atCloudflare ? versions.map((v) => v.app) : []}
             onChange={(next) => {
@@ -356,10 +411,10 @@ export function AppSpeed({
               setVersion('all');
             }}
           />
-          {atCloudflare ? (
+          {visits ? (
             <VersionChoice
               version={version}
-              versions={versions.filter((v) => isOf(device, v.app))}
+              versions={atPosthog ? versions : versions.filter((v) => isOf(device, v.app))}
               onChange={setVersion}
             />
           ) : null}
@@ -371,7 +426,8 @@ export function AppSpeed({
           role="alert"
           className="mt-3 rounded-[11px] border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-[0.8125rem] text-destructive leading-[1.45]"
         >
-          Could not read the logs: {error}
+          {atPosthog ? 'Could not load PostHog data. ' : 'Could not read the logs: '}
+          {error}
         </p>
       ) : null}
 
@@ -387,16 +443,17 @@ export function AppSpeed({
         </p>
       ) : null}
 
-      {speed && !atCloudflare && device !== 'all' && unit === 'day' ? (
+      {speed && !visits && device !== 'all' && unit === 'day' ? (
         <p className="mt-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
           <b className="font-bold text-ink">One kind of device can be shown for 7 days at most.</b>{' '}
           The daily numbers saved before that put all devices together.
         </p>
       ) : null}
 
-      {speed?.sections[section].every((p) => p === null) ? (
+      {speed?.sections[section]?.every((p) => p === null) ? (
         <p className="mt-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-          <b className="font-bold text-ink">{label}:</b> no page loads in this time.
+          <b className="font-bold text-ink">{label}:</b>{' '}
+          {atPosthog ? 'no timed screen loads for these filters.' : 'no page loads in this time.'}
         </p>
       ) : null}
 
@@ -408,22 +465,22 @@ export function AppSpeed({
               buckets={buckets}
               unit={unit}
               leftFormat={whole}
-              rightFormat={tenth}
+              rightFormat={atPosthog ? whole : tenth}
               series={[
                 {
-                  name: `Page loads per ${per}`,
+                  name: `${loads} per ${per}`,
                   side: 'left',
                   color: 'var(--chart-1)',
                   values: count(0),
                   format: whole,
                 },
                 {
-                  name: 'RPCs per page load',
+                  name: atPosthog ? 'Loads taking 2 seconds or more' : 'RPCs per page load',
                   side: 'right',
                   color: 'var(--chart-2)',
                   dash: '5 4',
                   values: at(1),
-                  format: tenth,
+                  format: atPosthog ? whole : tenth,
                 },
               ]}
             />
@@ -480,14 +537,14 @@ export function AppSpeed({
               rightFormat={tenth}
               series={[
                 {
-                  name: atCloudflare ? 'Visits' : 'Active users',
+                  name: visits ? 'Visits' : 'Active users',
                   side: 'left',
                   color: 'var(--chart-1)',
                   values: count(6),
                   format: whole,
                 },
                 {
-                  name: `Page loads per ${atCloudflare ? 'visit' : 'user'}`,
+                  name: `${loads} per ${visits ? 'visit' : 'user'}`,
                   side: 'right',
                   color: 'var(--chart-2)',
                   dash: '5 4',
@@ -506,8 +563,10 @@ export function AppSpeed({
                 <thead className="text-grey">
                   <tr>
                     <th className="py-1 pr-3 font-semibold">{unit === 'day' ? 'Day' : 'Time'}</th>
-                    <th className="py-1 pr-3 font-semibold">Page loads</th>
-                    <th className="py-1 pr-3 font-semibold">RPCs each</th>
+                    <th className="py-1 pr-3 font-semibold">{loads}</th>
+                    <th className="py-1 pr-3 font-semibold">
+                      {atPosthog ? '2s or more' : 'RPCs each'}
+                    </th>
                     <th className="py-1 pr-3 font-semibold">Median</th>
                     <th className="py-1 pr-3 font-semibold">Average</th>
                     <th className="py-1 pr-3 font-semibold">90th pct</th>
@@ -521,7 +580,7 @@ export function AppSpeed({
                       <tr key={buckets[i]} className="border-line border-t">
                         <td className="py-1 pr-3">{bucketLabel(buckets[i] ?? '', unit, true)}</td>
                         <td className="py-1 pr-3">{whole(p[0])}</td>
-                        <td className="py-1 pr-3">{tenth(p[1])}</td>
+                        <td className="py-1 pr-3">{atPosthog ? whole(p[1]) : tenth(p[1])}</td>
                         <td className="py-1 pr-3">{seconds(p[2])}</td>
                         <td className="py-1 pr-3">{seconds(p[3])}</td>
                         <td className="py-1 pr-3">{seconds(p[4])}</td>
@@ -536,7 +595,9 @@ export function AppSpeed({
           </details>
         </div>
       ) : loading ? (
-        <p className="py-10 text-center text-[0.875rem] text-grey">Reading the logs…</p>
+        <p className="py-10 text-center text-[0.875rem] text-grey">
+          {atPosthog ? 'Reading PostHog…' : 'Reading the logs…'}
+        </p>
       ) : null}
     </section>
   );

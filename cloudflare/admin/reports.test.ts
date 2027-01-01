@@ -1,5 +1,7 @@
 // @vitest-environment node
+
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { speedPlan } from './posthog-speed';
 import worker, { windowFor } from './reports';
 
 const origin = 'https://admin.thesciclub.com';
@@ -93,5 +95,62 @@ describe('PostHog reports on the admin site', () => {
     vi.stubGlobal('fetch', fetch);
     const res = await run('section=performance&range=7d&compare=1&audience=qa');
     expect(await res.json()).toMatchObject({ rows: [['failure', 'rsvp_failed', 0, 3]] });
+  });
+});
+
+describe('PostHog screen timings', () => {
+  it('uses complete Pacific days and rejects unknown filters', () => {
+    const plan = (query: string) =>
+      speedPlan(new URLSearchParams(query), Date.parse('2026-03-10T06:30:00Z') / 1000);
+    expect(plan('range=7d')).toMatchObject({
+      from: '2026-03-02T00:00:00.000Z',
+      buckets: 7,
+      unit: 'day',
+    });
+    expect(plan('range=30d')?.buckets).toBe(30);
+    expect(plan('range=48h')?.buckets).toBe(48);
+    for (const bad of [
+      'range=1y',
+      'range=hour&area=chats',
+      'range=hour&device=android',
+      "range=hour&version=' OR 1=1",
+    ])
+      expect(plan(bad)).toBeNull();
+  });
+  it('keeps gaps, filters on the server and returns only aggregate timing rows and valid builds', async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(Response.json('read'))
+      .mockResolvedValueOnce(
+        Response.json({ results: [[1, 9, 2, 420, 850, 2300, 2560, 4, 1798750000]] }),
+      )
+      .mockResolvedValueOnce(Response.json({ results: [['2026-12-31T18:30'], ['private']] }));
+    vi.stubGlobal('fetch', fetch);
+    const res = await run(
+      'section=speed&range=hour&audience=qa&area=events&device=phone&version=1.0.1',
+    );
+    const report = (await res.json()) as {
+      speed: { sections: { events: unknown[] }; versions: unknown[] };
+    };
+    expect(report.speed.sections.events).toHaveLength(60);
+    expect(report.speed.sections.events.slice(0, 3)).toEqual([
+      null,
+      [9, 2, 420, 850, 2300, 2560, 4],
+      null,
+    ]);
+    expect(report.speed.versions).toEqual([
+      { app: 'phone', version: '2026-12-31T18:30', release: null },
+    ]);
+    const sql = JSON.stringify(fetch.mock.calls[1]);
+    for (const token of [
+      "properties.env='tests'",
+      'properties.qa=true',
+      "'screen_ready'",
+      "'/events/:id'",
+      "device='phone'",
+      "'1.0.1'",
+    ])
+      expect(sql).toContain(token);
+    expect(JSON.stringify(fetch.mock.calls[2])).not.toContain("'1.0.1'");
   });
 });
