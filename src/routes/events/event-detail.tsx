@@ -320,7 +320,10 @@ export default function EventDetailPage() {
             </div>
 
             {event.cancelled ? <CancelledChip className="mt-2 inline-block" /> : null}
-            <h1 className="mt-2 font-extrabold font-display text-[1.4375rem] leading-[1.28] tracking-[-0.01em]">
+            <h1
+              data-replay-label="event_detail"
+              className="mt-2 font-extrabold font-display text-[1.4375rem] leading-[1.28] tracking-[-0.01em]"
+            >
               {event.title}
             </h1>
 

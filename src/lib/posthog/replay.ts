@@ -1,11 +1,18 @@
-import type { TrialBlock, TrialReplayFrame, TrialReplayScreen } from '@/lib/trial-contract';
+import { LIVE_ANALYTICS } from '@/lib/posthog';
+import {
+  type ReplayLabel,
+  replayLabels,
+  type TrialBlock,
+  type TrialReplayFrame,
+  type TrialReplayScreen,
+} from '@/lib/trial-contract';
 
 /**
- * Geometry-only masked replay adapter.
+ * Masked layout and fixed interface labels.
  *
- * Captures ONLY layout rectangles (id, kind, x, y, width, height) and pointer /
- * scroll coordinates on the 3 approved screens (/home, /events, /events/:id).
- * Never reads DOM text, input values, attributes, CSS background URLs, or images.
+ * Captures layout rectangles, fixed label codes and pointer /
+ * scroll coordinates on approved screens.
+ * Never reads DOM text, input values, free-form labels, CSS background URLs, or images.
  * Immediately stops and discards buffered frames on any sensitive overlay,
  * ineligible route, consent revocation, or account boundary.
  */
@@ -70,6 +77,17 @@ function clampPos(n: number): number {
 function clampSize(n: number): number {
   if (!Number.isFinite(n)) return 1;
   return Math.max(1, Math.min(16384, Math.round(n)));
+}
+
+function replayLabel(el: Element): ReplayLabel | undefined {
+  if (LIVE_ANALYTICS) return;
+  const code =
+    el.getAttribute('data-trial-control') ??
+    el.getAttribute('data-replay-label') ??
+    (el.tagName === 'H2' ? el.id : '');
+  if (Object.hasOwn(replayLabels, code)) return code as ReplayLabel;
+  if (el.tagName === 'H1' && /^\/events\/organizations\/[^/]+\/?$/.test(location.pathname))
+    return 'organization';
 }
 
 function classifyElementKind(el: Element): TrialBlock['kind'] | null {
@@ -281,10 +299,10 @@ export function scrollMetrics(): {
 }
 
 /**
- * Extract geometry-only TrialBlock rectangles from the rendered page,
+ * Extract masked TrialBlock rectangles from the rendered page,
  * prioritizing currently visible and near-viewport geometry (including inside
  * nested scroll containers) before truncating to MAX_BLOCKS / MAX_SNAPSHOT_BYTES.
- * Strictly ignores text content, attributes, image sources, hidden subtrees,
+ * Strictly ignores text content, image sources, hidden subtrees,
  * and editor/no-capture regions. Returns an empty list if nothing visible is
  * laid out so callers skip empty frames.
  */
@@ -312,6 +330,7 @@ export function captureGeometryBlocks(
   }
 
   interface CandidateBlock {
+    label?: ReplayLabel;
     kind: TrialBlock['kind'];
     x: number;
     y: number;
@@ -323,7 +342,12 @@ export function captureGeometryBlocks(
   }
 
   const candidates: CandidateBlock[] = [];
-  const elements = root.querySelectorAll('*');
+  // AppNav sits outside main. Include just the tab boxes, never badges,
+  // point balances or other personalized children.
+  const elements =
+    !LIVE_ANALYTICS && root === document.querySelector('main')
+      ? document.querySelectorAll('main *, nav[aria-label="Main"] a[data-trial-control]')
+      : root.querySelectorAll('*');
   const visibilityCache = new WeakMap<Element, boolean>();
   let order = 0;
 
@@ -358,7 +382,18 @@ export function captureGeometryBlocks(
       y + height < bandTop ? bandTop - (y + height) : y > bandBottom ? y - bandBottom : 0;
     const hGap = x + width < 0 ? -(x + width) : x > viewportWidth ? x - viewportWidth : 0;
     const tier = vGap === 0 && hGap === 0 ? 0 : 1;
-    candidates.push({ kind, x, y, width, height, tier, dist: vGap + hGap, order });
+    const label = replayLabel(el);
+    candidates.push({
+      ...(label ? { label } : {}),
+      kind,
+      x,
+      y,
+      width,
+      height,
+      tier,
+      dist: vGap + hGap,
+      order,
+    });
     order += 1;
   }
 
@@ -373,6 +408,7 @@ export function captureGeometryBlocks(
     if (blocks.length >= MAX_BLOCKS) break;
     const block: TrialBlock = {
       id: nextId,
+      ...(c.label ? { label: c.label } : {}),
       kind: c.kind,
       x: c.x,
       y: c.y,
@@ -396,7 +432,7 @@ function snapshotSignature(
 ): string {
   const parts: string[] = [`${scrollY}|${documentHeight}`];
   for (const b of blocks) {
-    parts.push(`${b.kind}:${b.x},${b.y},${b.width},${b.height}`);
+    parts.push(`${b.kind}:${b.label ?? ''}:${b.x},${b.y},${b.width},${b.height}`);
   }
   return parts.join(';');
 }

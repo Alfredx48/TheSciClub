@@ -245,6 +245,12 @@ export async function trialGateway(
         !(await authorizedTrialId(replay.distinct_id, proof, env))
       )
         return reply(401);
+      if (
+        site.env !== 'tests' &&
+        (replay.screen === '/organizations' ||
+          replay.frames.some((f) => f.type === 2 && f.data.blocks.some((b) => b.label)))
+      )
+        return reply(400);
       if (!recorderAllowed(env, replay.distinct_id)) return reply(403);
       if (
         !(await reserve(env.TRIAL_BUDGET, native ? { nativeReplay: 1 } : { webReplay: 1 }, {
@@ -254,7 +260,14 @@ export async function trialGateway(
       )
         return reply(429);
       if (!(await allowed(replay.distinct_id))) return reply(403);
-      const snapshot = captureReplay(replay, token, site.qa(listed(replay.distinct_id)), site);
+      if (!env.TRIAL_MEMBER_SECRET) return reply(403);
+      const snapshot = await captureReplay(
+        replay,
+        token,
+        site.qa(listed(replay.distinct_id)),
+        env.TRIAL_MEMBER_SECRET,
+        site,
+      );
       const result = await send('/s/', [snapshot]);
       return reply(result.ok ? 204 : 502);
     }

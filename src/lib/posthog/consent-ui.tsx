@@ -249,12 +249,14 @@ export function TrialSettingsCard() {
                 {consent.privacySignal
                   ? 'Off while Do Not Track or Global Privacy Control is enabled.'
                   : !consent.analyticsAllowed
-                    ? 'Requires analytics above. Sends masked layout boxes only on Home and Events, never Chat or private screens.'
+                    ? 'Requires analytics above. Private screens stay hidden.'
                     : consent.replayAllowed
                       ? status.replayServerAllowed
-                        ? 'On for this session on Home and Events. Text and images are hidden. Recording stops on private screens and resets on sign-out.'
+                        ? 'On for this session. Private screens, member text and images stay hidden. Recording resets on sign-out.'
                         : 'You opted in for this session. Recording is currently paused.'
-                      : 'Off. Record layout and interactions on Home and Events for this session. Text and images stay hidden. Tap Stop at any time.'}
+                      : LIVE_ANALYTICS
+                        ? 'Off. Record layout and interactions on Home and Events for this session. Text and images stay hidden. Tap Stop at any time.'
+                        : 'Off. Share layout, button labels and interactions on Home, Events and organization pages this session. Member text and images stay hidden. Tap Stop at any time.'}
               </p>
             </div>
             <button

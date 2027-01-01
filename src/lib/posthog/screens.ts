@@ -1,4 +1,6 @@
+import { LIVE_ANALYTICS } from '@/lib/posthog';
 import {
+  originalReplayScreens,
   type TrialHeatmapPart,
   type TrialHeatmapScreen,
   type TrialReplayScreen,
@@ -12,7 +14,9 @@ import {
 
 const TRACKED_SET: ReadonlySet<string> = new Set(trialTrackedScreens);
 const HEATMAP_SET: ReadonlySet<string> = new Set(trialHeatmapScreens);
-const REPLAY_SET: ReadonlySet<string> = new Set(trialReplayScreens);
+const REPLAY_SET: ReadonlySet<string> = new Set(
+  LIVE_ANALYTICS ? originalReplayScreens : trialReplayScreens,
+);
 const SOURCE_FRAME_RE = /^assets\/[a-zA-Z0-9_-]{1,96}\.js:[1-9]\d{0,6}:\d{1,8}$/;
 
 /**

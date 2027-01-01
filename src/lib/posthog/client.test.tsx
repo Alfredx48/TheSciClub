@@ -125,7 +125,7 @@ describe('trial screen classification and sanitization', () => {
       '/organizations',
       '/wheelie-points',
     ];
-    expect(trialScreens.filter(isReplayScreen)).toEqual(replayed);
+    expect(trialScreens.filter(isReplayScreen)).toEqual([...replayed, '/organizations']);
     expect(trialScreens.filter(isHeatmapScreen)).toEqual(heatmapped);
     for (const path of ['/about/member-1', '/wheelie-points/leaderboard', '/child-safety']) {
       expect(classifyTrialScreen(path), path).toBe('/other');
@@ -838,19 +838,26 @@ describe('consent-gated runtime, privacy invariants, and geometry-only replay', 
     expect(joinCompleted?.distinct_id).not.toBe(MEMBER_ID);
   });
 
-  it('captures geometry-only replay blocks without any canary DOM text, URLs, or attributes and stops on sensitive overlay', () => {
+  it('only captures fixed labels and geometry, excluding private text, badges and URLs, and stops on sensitive overlay', () => {
     const { container } = render(
-      <main>
-        <article>
-          <h1>CANARY_MEMBER_NAME</h1>
-          <p>CANARY_PRIVATE_MESSAGE</p>
-          <button type="button" aria-label="CANARY_ARIA">
-            CANARY_BUTTON
-          </button>
-          <img alt="CANARY_ALT" src="https://supabase.co/storage/CANARY_PHOTO.jpg" />
-          <a href="https://tests.thesciclub.com/chat/t/CANARY_THREAD">CANARY_LINK</a>
-        </article>
-      </main>,
+      <>
+        <nav aria-label="Main">
+          <a href="/me" data-trial-control="me">
+            <span>CANARY_BADGE</span>
+          </a>
+        </nav>
+        <main>
+          <article>
+            <h1>CANARY_MEMBER_NAME</h1>
+            <p>CANARY_PRIVATE_MESSAGE</p>
+            <button type="button" data-trial-control="open_post" aria-label="CANARY_ARIA">
+              CANARY_BUTTON
+            </button>
+            <img alt="CANARY_ALT" src="https://supabase.co/storage/CANARY_PHOTO.jpg" />
+            <a href="https://tests.thesciclub.com/chat/t/CANARY_THREAD">CANARY_LINK</a>
+          </article>
+        </main>
+      </>,
     );
     // Give elements deterministic boxes in jsdom.
     for (const el of container.querySelectorAll('*')) {
@@ -869,8 +876,12 @@ describe('consent-gated runtime, privacy invariants, and geometry-only replay', 
 
     const blocks = captureGeometryBlocks(container.querySelector('main'));
     expect(blocks.length).toBeGreaterThan(0);
+    expect(blocks.some((b) => b.label === 'open_post')).toBe(true);
+    expect(blocks.filter((b) => b.label === 'me')).toHaveLength(1);
+    expect(blocks).toHaveLength(7);
     const serialized = JSON.stringify(blocks);
     for (const canary of [
+      'CANARY_BADGE',
       'CANARY_MEMBER_NAME',
       'CANARY_ARIA',
       'CANARY_PRIVATE_MESSAGE',
@@ -3142,7 +3153,6 @@ describe('consent-gated runtime, privacy invariants, and geometry-only replay', 
       ['/terms', '/terms'],
       ['/privacy', '/privacy'],
       ['/wheelie-points', '/wheelie-points'],
-      ['/events/organizations/org-1', '/organizations'],
     ] as const) {
       window.history.pushState({}, '', '/home');
       client.onRouteChange('/home');

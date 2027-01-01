@@ -211,6 +211,36 @@ it('keeps replay off by default and accepts only signed, masked test geometry', 
   expect(sent).not.toContain(proof);
   expect(sent).not.toMatch(/private|Cookie|Referer|Authorization|<img|textContent/);
   expect(sent).toContain('top:125px');
+  expect(sent).not.toContain(member);
+  const labeled = (label: string) =>
+    replay({
+      ...body,
+      screen: '/organizations',
+      frames: [
+        {
+          type: 2,
+          timestamp,
+          data: { scrollY: 0, documentHeight: 200, blocks: [{ ...block, label }] },
+        },
+      ],
+    });
+  expect((await trialGateway(labeled('private'), settings)).status).toBe(400);
+  expect((await trialGateway(labeled('reply'), settings)).status).toBe(204);
+  const next = post.mock.calls[1]?.[1]?.body;
+  if (typeof next !== 'string') throw new Error('Expected second batch');
+  expect(next).toContain('"textContent":"Reply"');
+  const identifiers = (s: string) => {
+    const batch = JSON.parse(s) as [
+      { properties: { distinct_id: string; $session_id: string; $window_id: string } },
+    ];
+    const { distinct_id, $session_id, $window_id } = batch[0].properties;
+    return { distinct_id, $session_id, $window_id };
+  };
+  const ids = identifiers(sent);
+  expect(ids.distinct_id).toMatch(/^replay_/);
+  expect(ids.$session_id).not.toBe(session_id);
+  expect(ids.$window_id).not.toBe(body.window_id);
+  expect(identifiers(next)).toEqual(ids);
   const context = {
     session_id,
     platform,
@@ -236,7 +266,7 @@ it('keeps replay off by default and accepts only signed, masked test geometry', 
   expect(JSON.parse(sent)).toMatchObject([
     {
       event: '$snapshot',
-      properties: { qa: true, $session_id: session_id, $window_id: body.window_id },
+      properties: { qa: true },
     },
   ]);
 });

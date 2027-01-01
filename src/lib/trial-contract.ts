@@ -45,7 +45,8 @@ export const trialActions = [
 export type TrialAction = (typeof trialActions)[number];
 // Masked replay and heatmaps have separate lists, so a screen added for
 // heatmaps never starts being recorded.
-export const trialReplayScreens = ['/home', '/events', '/events/:id'] as const;
+export const originalReplayScreens = ['/home', '/events', '/events/:id'] as const;
+export const trialReplayScreens = [...originalReplayScreens, '/organizations'] as const;
 export type TrialReplayScreen = (typeof trialReplayScreens)[number];
 // Screens that read the same for everybody, or list events and organizations.
 // Never /peers (its filters and map are about injury and place), /me (health
@@ -53,7 +54,7 @@ export type TrialReplayScreen = (typeof trialReplayScreens)[number];
 // there, where somebody pressed says something about them. A few fixed parts of
 // Peers and joining are in trialHeatmapParts instead.
 export const trialHeatmapScreens = [
-  ...trialReplayScreens,
+  ...originalReplayScreens,
   '/about',
   '/terms',
   '/privacy',
@@ -208,9 +209,43 @@ export interface TrialIdentity {
   id: `m_${string}`;
 }
 
-// Send layout geometry only. The gateway builds masked replay nodes from
+// Only the gateway supplies the words. No member content or DOM text crosses this boundary.
+export const replayLabels = {
+  home: 'Home',
+  events: 'Events',
+  peers: 'Peers',
+  notifications: 'Alerts',
+  me: 'Me',
+  event_detail: 'Event',
+  open_post: 'Post',
+  new_post: 'New post',
+  reply: 'Reply',
+  react: 'React',
+  events_shortcut: 'Events',
+  back: 'Back',
+  filter: 'Filter',
+  search: 'Search',
+  share: 'Share',
+  rsvp: 'RSVP',
+  map: 'Map',
+  calendar: 'Calendar',
+  next: 'Next',
+  previous: 'Previous',
+  menu: 'Menu',
+  save: 'Save',
+  cancel: 'Cancel',
+  close: 'Close',
+  organization: 'Organization',
+  'org-about-heading': 'About',
+  'org-upcoming-heading': 'Upcoming events',
+  'org-past-heading': 'Past events',
+  'org-locations-heading': 'Locations',
+} as const;
+export type ReplayLabel = keyof typeof replayLabels;
+// Send layout geometry and optional fixed label codes. The gateway builds masked replay nodes from
 // these rectangles, never from the original DOM, CSS, attributes or URLs.
 export interface TrialBlock {
+  label?: ReplayLabel;
   id: number;
   kind: 'text' | 'image' | 'control' | 'panel';
   x: number;

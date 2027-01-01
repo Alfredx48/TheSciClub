@@ -379,7 +379,10 @@ function QuotedReply({
           </span>
         </span>
       </p>
-      <p className="mt-1.5 line-clamp-2 whitespace-pre-line text-[0.875rem] text-ink2 leading-[1.52] [&_a]:relative [&_a]:z-[1]">
+      <p
+        data-replay-label="reply"
+        className="mt-1.5 line-clamp-2 whitespace-pre-line text-[0.875rem] text-ink2 leading-[1.52] [&_a]:relative [&_a]:z-[1]"
+      >
         {reply.post.body ? (
           <LinkedText text={markdownToPlain(reply.post.body)} />
         ) : (

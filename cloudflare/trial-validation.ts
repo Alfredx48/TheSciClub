@@ -1,6 +1,7 @@
 // Accept only the closed JSON shapes shared with the trial client. The
 // transport enforces byte limits before parsing. No caller-defined fields.
 import {
+  replayLabels,
   TRIAL_MAX_BATCH_EVENTS,
   TRIAL_NO_DEPTH_SCREEN,
   TRIAL_SESSION_MAX_MS,
@@ -190,8 +191,10 @@ export function validTrialBatch(v: unknown, now: number): v is TrialBatch {
   return exact(v, { events: list(TRIAL_MAX_BATCH_EVENTS, accept) });
 }
 
+const validLabel = oneOf(Object.keys(replayLabels));
 function block(v: unknown): boolean {
   return exact(v, {
+    ...(object(v) && Object.hasOwn(v, 'label') ? { label: validLabel } : {}),
     id: integer(1_000_000, 1),
     kind: oneOf(['text', 'image', 'control', 'panel']),
     x: integer(1_000_000, -1_000_000),
