@@ -613,7 +613,7 @@ function Views({ name }: { name: string | null }) {
         }}
       />
       <div ref={above} aria-hidden="true" />
-      <div className="sticky top-0 z-20 bg-canvas">
+      <div className="admin-navigation sticky top-0 z-20 bg-canvas">
         <PageTabs
           id="admin-area"
           label="Areas of the admin site"
