@@ -137,7 +137,12 @@ async function run(config) {
           email: config.email,
           password: config.password,
         });
-        if (!response.ok) throw new Error('Password sign-in failed.');
+        if (!response.ok) {
+          // The server's own code for it, a fixed word such as invalid_credentials.
+          const { error_code: code } = await response.json().catch(() => ({}));
+          checkpoint = `Sign in (HTTP ${response.status}${/^[a-z_]{1,40}$/.test(code) ? `, ${code}` : ''})`;
+          throw new Error('Password sign-in failed.');
+        }
         const session = await response.json();
         if (!session.access_token) throw new Error('No session returned.');
         await page.addInitScript(
