@@ -334,7 +334,11 @@ export default function Viewer() {
             More taps
           </div>
           <p className="px-1 text-xs leading-5">
-            Numbers show taps grouped by location.{' '}
+            {type === 'rageclick'
+              ? 'A rage click is a burst of 3 or more taps near the same spot in one second. '
+              : type === 'deadclick'
+                ? 'A dead click is a tap with no detected page response within one second. '
+                : 'Numbers show taps grouped by location. '}
             {width ? 'Positions may shift across layouts. ' : 'Positions are approximate. '}
             {header
               ? 'Only the unfiltered list header is mapped.'

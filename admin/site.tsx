@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
-import { useEffect, useState } from 'react';
-import { Route, Routes, useParams } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { Link, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { getSupabase } from './supabase';
 
@@ -257,7 +257,13 @@ function SignIn({ refused }: { refused: boolean }) {
   );
 }
 
+const Analytics =
+  import.meta.env.VITE_APP_ORIGIN === 'https://tests.thesciclub.com'
+    ? lazy(() => import('./posthog'))
+    : null;
+
 function Dashboard({ name }: { name: string | null }) {
+  const reports = useLocation().pathname === '/posthog';
   return (
     <div className="min-h-dvh bg-canvas pb-[max(env(safe-area-inset-bottom),16px)]">
       <header className="sticky top-0 z-10 border-line border-b bg-paper pt-[env(safe-area-inset-top)]">
@@ -278,8 +284,34 @@ function Dashboard({ name }: { name: string | null }) {
         </div>
       </header>
       <main className="mx-auto w-full max-w-[960px] px-4 pt-3">
-        <AppCheck />
-        <StatsSection />
+        {Analytics && (
+          <nav className="mb-4 flex gap-2 border-line border-b" aria-label="Admin areas">
+            <Link
+              className="px-3 py-3 font-bold text-sm aria-[current=page]:border-b-2"
+              aria-current={!reports ? 'page' : undefined}
+              to="/"
+            >
+              Club stats
+            </Link>
+            <Link
+              className="px-3 py-3 font-bold text-sm aria-[current=page]:border-b-2"
+              aria-current={reports ? 'page' : undefined}
+              to="/posthog"
+            >
+              PostHog Analytics
+            </Link>
+          </nav>
+        )}
+        {Analytics && reports ? (
+          <Suspense fallback={<p>Opening reports…</p>}>
+            <Analytics />
+          </Suspense>
+        ) : (
+          <>
+            <AppCheck />
+            <StatsSection />
+          </>
+        )}
       </main>
     </div>
   );
