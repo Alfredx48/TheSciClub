@@ -13,7 +13,7 @@ const PhotoViewer = lazy(() =>
 /**
  * The photographs on a message or a post, opened in PhotoViewer (src/components/photo-viewer.tsx).
  *
- * One photo at its own shape (max 20rem tall); two to four as squares. More than four (the owner,
+ * One photo at its own shape (max 20rem tall outside Home); two to four as squares. More than four (the owner,
  * 2026-11-22, who took the limit of four away): the first four tiles, the last saying how many more,
  * and the viewer steps through them all. The viewer shows the stored
  * 1,600px copy, enough to read a label or see a wound. Only Home passes `fill` (fixed-width cards);
@@ -38,7 +38,7 @@ export function AttachmentGrid({
 }: {
   paths: readonly string[];
   from: string;
-  /** A single photograph fills the width, cropped. Home's cards only. */
+  /** A single photograph fills the width at its original aspect ratio. Home's cards only. */
   fill?: boolean;
   /** Home opens the containing topic; Chat keeps the full-picture viewer. */
   onOpen?: (() => void) | undefined;
@@ -116,7 +116,13 @@ export function AttachmentGrid({
               more > 0 && index === tiles.length - 1 ? `, and ${more} more` : ''
             }. ${openLabel ?? (isVideoPath(path) ? (stillNow(paused.has(path)) ? 'Play it.' : 'Pause it.') : 'Open it.')}`}
             className={`${more > 0 && index === tiles.length - 1 ? 'relative ' : ''}block overflow-hidden rounded-[10px] ${
-              filled ? 'aspect-[400/260] w-full' : single ? 'w-fit max-w-full' : 'aspect-square'
+              filled
+                ? isVideoPath(path)
+                  ? 'aspect-[400/260] w-full'
+                  : 'w-full'
+                : single
+                  ? 'w-fit max-w-full'
+                  : 'aspect-square'
             }`}
           >
             {isVideoPath(path) ? (
@@ -142,9 +148,11 @@ export function AttachmentGrid({
                 loading={loadNow ? 'eager' : 'lazy'}
                 fetchPriority={eager === 'first' ? 'high' : eager === 'near' ? 'low' : undefined}
                 className={
-                  single && !filled
-                    ? 'block h-auto max-h-[20rem] w-auto max-w-full'
-                    : 'block h-full w-full object-cover'
+                  filled
+                    ? 'block h-auto w-full'
+                    : single
+                      ? 'block h-auto max-h-[20rem] w-auto max-w-full'
+                      : 'block h-full w-full object-cover'
                 }
               />
             )}
