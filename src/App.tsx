@@ -599,8 +599,40 @@ function ShellContent() {
       <UpdateNudge />
       {/* An administrator's request times, when they turned them on in Me. */}
       <DebugPanel />
+      {MapViewer && !isNative() && <MapRequest />}
     </BackLineProvider>
   );
+}
+
+const MapViewer =
+  import.meta.env.VITE_POSTHOG_TRIAL === '1' && import.meta.env.VITE_LIVE_ANALYTICS !== '1'
+    ? lazy(() => import('@/routes/admin/trial-analytics-viewer'))
+    : null;
+
+function MapAccess() {
+  const account = useAccount();
+  if (!MapViewer || account.status !== 'member' || !account.isAdmin) return null;
+  return (
+    <Suspense fallback={null}>
+      <MapViewer key={account.userId} />
+    </Suspense>
+  );
+}
+
+function MapRequest() {
+  const { search, pathname, state } = useLocation() as {
+    search: string;
+    pathname: string;
+    state: { closeMap?: boolean } | null;
+  };
+  const requested = new URLSearchParams(search).get('heatmap') === '1';
+  // Keep the overlay when opening a card from the Events list.
+  const [events, setEvents] = useState(false);
+  const detail = /^\/events\/(?:organizations\/)?[a-f0-9-]{36}\/?$/i.test(pathname);
+  useEffect(() => {
+    if (!detail) setEvents(requested && pathname === '/events');
+  }, [detail, pathname, requested]);
+  return requested || (events && detail && !state?.closeMap) ? <MapAccess /> : null;
 }
 
 export default function App() {
@@ -872,6 +904,7 @@ function AppRoutes() {
           element={
             <InLight>
               <AboutPage />
+              {MapViewer && !isNative() && <MapRequest />}
             </InLight>
           }
         />
@@ -883,8 +916,24 @@ function AppRoutes() {
             </InLight>
           }
         />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/terms" element={<TermsPage />} />
+        <Route
+          path="/privacy"
+          element={
+            <>
+              <PrivacyPage />
+              {MapViewer && !isNative() && <MapRequest />}
+            </>
+          }
+        />
+        <Route
+          path="/terms"
+          element={
+            <>
+              <TermsPage />
+              {MapViewer && !isNative() && <MapRequest />}
+            </>
+          }
+        />
         <Route path="/delete-account" element={<DeleteAccountPage />} />
         <Route path="/child-safety" element={<ChildSafetyPage />} />
         <Route path="/text-messages" element={<TextMessagesPage />} />

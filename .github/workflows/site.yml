@@ -133,6 +133,8 @@ jobs:
           TRIAL_MEMBER_SECRET: ${{ secrets.TRIAL_MEMBER_SECRET }}
           TRIAL_TEST_JWKS: ${{ vars.TRIAL_TEST_JWKS }}
           TRIAL_RECORDERS: ${{ secrets.TRIAL_RECORDERS }}
+          TRIAL_MAP_KEY: ${{ secrets.TRIAL_MAP_KEY }}
+          TRIAL_MAP_PROJECT: ${{ vars.TRIAL_MAP_PROJECT }}
           TRIAL_TESTERS: ${{ secrets.TRIAL_TESTERS }}
           TRIAL_ENABLED: ${{ steps.trial.outputs.enabled }}
           TRIAL_REPLAY: ${{ vars.TRIAL_REPLAY }}
@@ -157,7 +159,7 @@ jobs:
           import { readdirSync, writeFileSync } from 'node:fs';
           // Wrangler retains omitted secrets. Overwrite missing values so a removed
           // tester list or credential cannot survive the next deployment.
-          const keys = ['POSTHOG_PROJECT_TOKEN', 'TRIAL_MEMBER_SECRET', 'TRIAL_TEST_JWKS', 'TRIAL_TESTERS', 'TRIAL_RECORDERS'];
+          const keys = ['POSTHOG_PROJECT_TOKEN', 'TRIAL_MEMBER_SECRET', 'TRIAL_TEST_JWKS', 'TRIAL_TESTERS', 'TRIAL_RECORDERS', 'TRIAL_MAP_KEY', 'TRIAL_MAP_PROJECT'];
           const settings = Object.fromEntries(keys.map(key => [key, process.env[key] || 'disabled']));
           writeFileSync(process.argv[2], JSON.stringify(settings));
           const scripts = readdirSync('dist/assets').filter(file => /^[a-zA-Z0-9_-]{1,96}\.js$/.test(file))
