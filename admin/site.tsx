@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { type PageTab, PageTabs, TabPanel } from '@/components/page-tabs';
 import { CanChange } from '@/routes/admin/can-change';
@@ -416,7 +416,10 @@ function Dashboard({ name, readOnly }: { name: string | null; readOnly: boolean 
   );
 }
 
+const Posthog = lazy(() => import('./posthog'));
+
 type View =
+  | 'posthog'
   | CloudflarePart
   | 'app-speed'
   | 'health'
@@ -435,6 +438,7 @@ type View =
   | 'load'
   | 'discussion';
 const VIEWS: readonly View[] = [
+  'posthog',
   ...CLOUDFLARE_TABS.map((tab) => tab.value),
   'app-speed',
   'health',
@@ -467,7 +471,7 @@ const VIEWS: readonly View[] = [
  * not a row of their own under a "Usage" tab (the owner, 2026-12-06: "pop up all the tabs under
  * stats->usage to just the stats tab"). The address is as it was, ?view=stats&part=devices.
  */
-type Area = 'stats' | 'cloudflare' | 'health' | 'members' | 'building';
+type Area = 'posthog' | 'stats' | 'cloudflare' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
   { value: 'stats', label: 'Stats', views: ['app-speed', 'stats', 'app-versions'] },
   // The same screens from the club's own log at Cloudflare, to compare with Stats before its
@@ -477,6 +481,7 @@ const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] =
     label: 'Cloudflare stats',
     views: CLOUDFLARE_TABS.map((tab) => tab.value),
   },
+  { value: 'posthog', label: 'PostHog', views: ['posthog'] },
   { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
   {
     value: 'members',
@@ -543,6 +548,7 @@ function useWhere() {
       setWhere((was) => ({ view, part: part ?? was.part }));
       setParams(
         (current) => {
+          if (view !== 'posthog') current.delete('report');
           if (view === 'app-speed') current.delete('view');
           else current.set('view', view);
           if (part === 'overview') current.delete('part');
@@ -629,89 +635,99 @@ function Views({ name }: { name: string | null }) {
                 : {}),
           }))}
         />
-        <TabPanel id="admin-area" value={area} className="pt-2">
-          <PageTabs
-            id="admin-site"
-            label={`Parts of ${AREAS.find((a) => a.value === area)?.label ?? 'the admin site'}`}
-            nested
-            value={tabOf(view, part)}
-            onChange={(next: Tab) => {
-              if (next.startsWith('stats:')) open('stats', next.slice(6) as StatsPart);
-              else open(next as View);
-            }}
-            tabs={PARTS.filter((each) => areaOf(each.value) === area).flatMap(
-              (each): PageTab<Tab>[] =>
-                each.value === 'stats'
-                  ? STATS_TABS.map((tab) => ({
-                      value: `stats:${tab.value}` as const,
-                      label: tab.label,
-                    }))
-                  : [
-                      {
-                        value: each.value,
-                        label: each.label,
-                        ...(each.value === 'keys'
-                          ? { count: toRenew, countLabel: 'to renew' }
-                          : each.value === 'discussion'
-                            ? { count: toAnswer, countLabel: 'to answer' }
-                            : {}),
-                      },
-                    ],
-            )}
-          />
-        </TabPanel>
-      </div>
-      <TabPanel id="admin-site" value={tabOf(view, part)} className="pt-1 pb-6">
-        {view === 'app-speed' ? (
-          <AppSpeed />
-        ) : view === 'health' ? (
-          <Health />
-        ) : view === 'stats' ? (
-          <div className="pt-3">
-            <StatsSection part={part} />
-          </div>
-        ) : view === 'feedback' ? (
-          <AppFeedbackSection />
-        ) : view === 'invites' ? (
-          <>
-            <ShareBoardSection />
-            <InviteResults />
-            <InviteLogSection />
-          </>
-        ) : view === 'onboarding' ? (
-          <OnboardingFlowSection />
-        ) : view === 'keys' ? (
-          <div className="pt-3">
-            <SignInSection health={apple.health} renewals={renewals} onRenewed={onRenewed} />
-          </div>
-        ) : view === 'crashes' ? (
-          <Crashes />
-        ) : view === 'bugs' ? (
-          <Bugs />
-        ) : view === 'sent' ? (
-          <Sent />
-        ) : view === 'notifications' ? (
-          <NotificationSettingsSection />
-        ) : view === 'app-versions' ? (
-          <AppVersionsSection />
-        ) : view === 'releases' ? (
-          <Releases />
-        ) : isCloudflare(view) ? (
-          <CloudflareStats part={view} />
-        ) : view === 'load' ? (
-          <LoadTests />
-        ) : view === 'changes' ? (
-          <ChangeLog shared={comments} />
-        ) : (
-          <Discussion
-            comments={comments}
-            known={known}
-            reader={name}
-            filter={talk}
-            onFilter={setTalk}
-          />
+        {area !== 'posthog' && (
+          <TabPanel id="admin-area" value={area} className="pt-2">
+            <PageTabs
+              id="admin-site"
+              label={`Parts of ${AREAS.find((a) => a.value === area)?.label ?? 'the admin site'}`}
+              nested
+              value={tabOf(view, part)}
+              onChange={(next: Tab) => {
+                if (next.startsWith('stats:')) open('stats', next.slice(6) as StatsPart);
+                else open(next as View);
+              }}
+              tabs={PARTS.filter((each) => areaOf(each.value) === area).flatMap(
+                (each): PageTab<Tab>[] =>
+                  each.value === 'stats'
+                    ? STATS_TABS.map((tab) => ({
+                        value: `stats:${tab.value}` as const,
+                        label: tab.label,
+                      }))
+                    : [
+                        {
+                          value: each.value,
+                          label: each.label,
+                          ...(each.value === 'keys'
+                            ? { count: toRenew, countLabel: 'to renew' }
+                            : each.value === 'discussion'
+                              ? { count: toAnswer, countLabel: 'to answer' }
+                              : {}),
+                        },
+                      ],
+              )}
+            />
+          </TabPanel>
         )}
-      </TabPanel>
+      </div>
+      {view === 'posthog' ? (
+        <TabPanel id="admin-area" value="posthog" className="pt-3">
+          <Suspense fallback={<p>Opening reports…</p>}>
+            <Posthog />
+          </Suspense>
+        </TabPanel>
+      ) : (
+        <TabPanel id="admin-site" value={tabOf(view, part)} className="pt-1 pb-6">
+          {view === 'app-speed' ? (
+            <AppSpeed />
+          ) : view === 'health' ? (
+            <Health />
+          ) : view === 'stats' ? (
+            <div className="pt-3">
+              <StatsSection part={part} />
+            </div>
+          ) : view === 'feedback' ? (
+            <AppFeedbackSection />
+          ) : view === 'invites' ? (
+            <>
+              <ShareBoardSection />
+              <InviteResults />
+              <InviteLogSection />
+            </>
+          ) : view === 'onboarding' ? (
+            <OnboardingFlowSection />
+          ) : view === 'keys' ? (
+            <div className="pt-3">
+              <SignInSection health={apple.health} renewals={renewals} onRenewed={onRenewed} />
+            </div>
+          ) : view === 'crashes' ? (
+            <Crashes />
+          ) : view === 'bugs' ? (
+            <Bugs />
+          ) : view === 'sent' ? (
+            <Sent />
+          ) : view === 'notifications' ? (
+            <NotificationSettingsSection />
+          ) : view === 'app-versions' ? (
+            <AppVersionsSection />
+          ) : view === 'releases' ? (
+            <Releases />
+          ) : isCloudflare(view) ? (
+            <CloudflareStats part={view} />
+          ) : view === 'load' ? (
+            <LoadTests />
+          ) : view === 'changes' ? (
+            <ChangeLog shared={comments} />
+          ) : (
+            <Discussion
+              comments={comments}
+              known={known}
+              reader={name}
+              filter={talk}
+              onFilter={setTalk}
+            />
+          )}
+        </TabPanel>
+      )}
     </>
   );
 }
