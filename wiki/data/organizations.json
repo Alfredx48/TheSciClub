@@ -1221,7 +1221,7 @@
         "country": "USA",
         "latitude": 37.2266,
         "longitude": -121.9747,
-        "sports": ["paddling", "sailing"]
+        "sports": ["paddling"]
       }
     ]
   },
@@ -19021,8 +19021,8 @@
         "city": "Southbury",
         "region": "CT",
         "country": "USA",
-        "latitude": 41.58,
-        "longitude": -72.89,
+        "latitude": 41.47599,
+        "longitude": -73.22969,
         "sports": ["surf", "snow"]
       }
     ]
@@ -19288,8 +19288,8 @@
         "city": "Longwood",
         "region": "FL",
         "country": "USA",
-        "latitude": 28.8,
-        "longitude": -81.27,
+        "latitude": 28.70004,
+        "longitude": -81.34858,
         "sports": ["cycling", "court", "fishing", "running", "shooting"]
       }
     ]
@@ -20600,8 +20600,8 @@
         "city": "Clearwater",
         "region": "FL",
         "country": "USA",
-        "latitude": 27.95,
-        "longitude": -82.46,
+        "latitude": 27.89931,
+        "longitude": -82.71558,
         "sports": ["ice"]
       }
     ]
@@ -21598,8 +21598,8 @@
         "city": "Peoria",
         "region": "IL",
         "country": "USA",
-        "latitude": 40.88,
-        "longitude": -89.36,
+        "latitude": 40.75164,
+        "longitude": -89.6172,
         "sports": ["ice", "court", "cycling", "climbing", "paddling", "fitness", "running"]
       }
     ]
@@ -22479,8 +22479,8 @@
         "city": "Kenner",
         "region": "LA",
         "country": "USA",
-        "latitude": 29.95,
-        "longitude": -90.07,
+        "latitude": 30.01023,
+        "longitude": -90.25482,
         "sports": ["court"]
       }
     ]
@@ -22513,8 +22513,8 @@
         "city": "Shreveport",
         "region": "LA",
         "country": "USA",
-        "latitude": 32.44,
-        "longitude": -93.97,
+        "latitude": 32.49808,
+        "longitude": -93.73642,
         "sports": ["horses"]
       }
     ]
@@ -23147,8 +23147,8 @@
         "city": "Newton",
         "region": "MA",
         "country": "USA",
-        "latitude": 42.08,
-        "longitude": -71.4,
+        "latitude": 42.33177,
+        "longitude": -71.2084,
         "sports": ["court"]
       }
     ]
@@ -25524,8 +25524,8 @@
         "city": "Grand Forks",
         "region": "ND",
         "country": "USA",
-        "latitude": 47.12,
-        "longitude": -101.3,
+        "latitude": 47.9196,
+        "longitude": -97.08733,
         "sports": ["surf"]
       }
     ]
@@ -26795,8 +26795,8 @@
         "city": "Mineola",
         "region": "NY",
         "country": "USA",
-        "latitude": 40.74,
-        "longitude": -73.48,
+        "latitude": 40.74703,
+        "longitude": -73.63936,
         "sports": ["ice"]
       }
     ]
@@ -27552,8 +27552,8 @@
         "city": "Drexel Hill",
         "region": "PA",
         "country": "USA",
-        "latitude": 39.87,
-        "longitude": -75.43,
+        "latitude": 39.9495,
+        "longitude": -75.30388,
         "sports": ["court"]
       }
     ]
@@ -27848,8 +27848,8 @@
         "city": "North Charleston",
         "region": "SC",
         "country": "USA",
-        "latitude": 32.776,
-        "longitude": -79.931,
+        "latitude": 32.93971,
+        "longitude": -80.0464,
         "sports": ["ice"]
       }
     ]
@@ -29015,8 +29015,8 @@
         "city": "Farmers Branch",
         "region": "TX",
         "country": "USA",
-        "latitude": 32.76,
-        "longitude": -97.33,
+        "latitude": 32.92779,
+        "longitude": -96.87854,
         "sports": ["running", "court", "ice"]
       }
     ]
@@ -29066,8 +29066,8 @@
         "city": "San Marcos",
         "region": "TX",
         "country": "USA",
-        "latitude": 30,
-        "longitude": -98.1,
+        "latitude": 29.87361,
+        "longitude": -97.93672,
         "sports": ["running", "swimming", "shooting", "court"]
       }
     ]
@@ -29613,8 +29613,8 @@
         "city": "Arlington",
         "region": "TX",
         "country": "USA",
-        "latitude": 32.78,
-        "longitude": -96.8,
+        "latitude": 32.72833,
+        "longitude": -97.11232,
         "sports": ["court", "running", "climbing"]
       }
     ]
@@ -29881,8 +29881,8 @@
         "city": "Falls Church",
         "region": "VA",
         "country": "USA",
-        "latitude": 38.85,
-        "longitude": -77.31,
+        "latitude": 38.88472,
+        "longitude": -77.1756,
         "sports": ["court"]
       }
     ]
@@ -30222,8 +30222,8 @@
         "city": "Cedarburg",
         "region": "WI",
         "country": "USA",
-        "latitude": 43.04,
-        "longitude": -87.91,
+        "latitude": 43.30759,
+        "longitude": -87.99403,
         "sports": ["ice"]
       }
     ]
@@ -30342,8 +30342,8 @@
         "city": "Brookfield",
         "region": "WI",
         "country": "USA",
-        "latitude": 43.22,
-        "longitude": -87.98,
+        "latitude": 43.06432,
+        "longitude": -88.11779,
         "sports": ["ice", "court"]
       }
     ]
@@ -78522,8 +78522,8 @@
         "city": "Burbank",
         "region": "CA",
         "country": "USA",
-        "latitude": 37.3211,
-        "longitude": -121.9306,
+        "latitude": 34.19008,
+        "longitude": -118.32641,
         "sports": ["court"]
       }
     ]
@@ -78539,8 +78539,8 @@
         "city": "Burbank",
         "region": "CA",
         "country": "USA",
-        "latitude": 37.3211,
-        "longitude": -121.9306,
+        "latitude": 34.19008,
+        "longitude": -118.32641,
         "sports": ["court"]
       }
     ]
@@ -79165,12 +79165,13 @@
     "places": [
       {
         "id": "ORG-6088",
-        "city": "Sacramento",
+        "city": "Folsom",
         "region": "CA",
         "country": "USA",
-        "latitude": 38.5677,
-        "longitude": -121.4682,
-        "sports": ["court"]
+        "latitude": 38.6546,
+        "longitude": -121.1299,
+        "sports": ["court"],
+        "name": "Andy Morin Sports Complex"
       }
     ]
   },
@@ -79585,7 +79586,7 @@
     "id": "ORG-6113",
     "slug": "horseplay-therapeutic-riding-center",
     "name": "Horseplay Therapeutic Riding Center",
-    "website": "https://horseplayriding. org",
+    "website": "https://horseplayriding.org",
     "places": [
       {
         "id": "ORG-6113",
@@ -79602,7 +79603,7 @@
     "id": "ORG-6114",
     "slug": "spirithorse-therapeutic-riding-center",
     "name": "Spirithorse Therapeutic Riding Center",
-    "website": "https://www.spirithorsebayarea. org",
+    "website": "https://www.spirithorsebayarea.org",
     "places": [
       {
         "id": "ORG-6114",
@@ -80282,7 +80283,7 @@
     "id": "ORG-6156",
     "slug": "ability-to-include",
     "name": "Ability to Include",
-    "website": "https://abilitytoinclude. org",
+    "website": "https://abilitytoinclude.org",
     "places": [
       {
         "id": "ORG-6156",
@@ -83302,7 +83303,7 @@
     "id": "ORG-6360",
     "slug": "webster-waterski-collective",
     "name": "Webster Waterski Collective",
-    "website": "https://websterwaterski. org",
+    "website": "https://websterwaterski.org",
     "places": [
       {
         "id": "ORG-6360",
@@ -87288,8 +87289,8 @@
         "city": "Hamilton",
         "region": "NJ",
         "country": "USA",
-        "latitude": 39.4816,
-        "longitude": -74.7374,
+        "latitude": 40.20627,
+        "longitude": -74.67527,
         "sports": ["court"]
       }
     ]
@@ -91097,7 +91098,7 @@
     "id": "ORG-6778",
     "slug": "miracle-league-of-southlake",
     "name": "Miracle League of Southlake",
-    "website": "https://www. miracleleagueofsouthlake.com",
+    "website": "https://www.miracleleagueofsouthlake.com",
     "places": [
       {
         "id": "ORG-6778",

@@ -9,19 +9,14 @@ import { Fact } from './facts';
 import { GrantBrief } from './grant-cards';
 import { funderBehind } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
+import { detailsOf } from './known';
 import { LatestNews } from './latest-news';
 import { WikiMap } from './lazy-map';
 import { MapCredit } from './map-credit';
 import { postsOf } from './news';
 import { together } from './order';
-import {
-  type Details,
-  detailsOf,
-  type Equipment,
-  isForCycling,
-  withExample,
-} from './organization-pages';
-import { isPlaced, type Organization, type Place, townOf } from './organizations';
+import { isPlaced, type Organization, type Place, townOf } from './organization';
+import { type Details, type Equipment, isForCycling, withExample } from './organization-pages';
 import { type Photo, Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
 import { PlaceSheet } from './place-sheet';
@@ -156,9 +151,10 @@ function PlaceList({
 
 /** What they have, also what only a photo sent of it tells. */
 function withSent(equipment: readonly Equipment[], photos: readonly SentPhoto[]): Equipment[] {
-  const others = [...new Set(photos.flatMap(({ item }) => item ?? []))].filter(
-    (item) => !equipment.some(({ name }) => name === item),
-  );
+  // Of another sport's, the photo is shown with that sport.
+  const others = [
+    ...new Set(photos.flatMap(({ item, sport }) => (item && !sport ? item : []))),
+  ].filter((item) => !equipment.some(({ name }) => name === item));
   return [
     ...equipment,
     ...others.map((name): Equipment => {
@@ -257,7 +253,9 @@ export function OrganizationPage({ organization, day }: PageProps) {
   const photoOf = (item: Equipment) => sentPhotos.find((one) => one.item === item.name);
   const { lead, more } = introOf(details.about ?? []);
   // Written over what was here, so it often begins with the words that lead the page.
-  const about = sent.about?.replace(lead ?? '', '').trim() ?? '';
+  const about = (
+    lead && sent.about?.startsWith(lead) ? sent.about.slice(lead.length) : (sent.about ?? '')
+  ).trim();
   // "Lessons" beside "Handcycling lessons" says it twice.
   const offers = (details.offers ?? []).filter(
     (offer, _, all) => !all.includes(SAYS_MORE[offer] ?? ''),
@@ -446,6 +444,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
                   sport={sport}
                   details={details.sports?.[sport]}
                   sent={bySport[sport]}
+                  sentPhotos={sentPhotos}
                   photos={photosOf(sport)}
                   besides={photo?.src}
                   add={photosIn(`${form}&sport=${sport}`)}
@@ -658,8 +657,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
             address={address}
             social={social}
           />
-          <LatestNews posts={postsOf(organization, details)} name={name} />
           <FillIn missing={missing} href={form} />
+          <LatestNews posts={postsOf(organization, details)} name={name} />
         </aside>
       </div>
       <Join />

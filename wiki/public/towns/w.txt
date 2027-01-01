@@ -1,0 +1,4118 @@
+w la di wx s txkh|Vladivostok||RU|43.11|131.87|604901
+w rxtswaf|Wrocław||PL|51.10|17.03|672545
+w wa|Warsaw||PL|52.23|21.01|1702139
+wa|Wa||GH|10.06|-2.50|78107
+wa duo da la|Vadodara||IN|22.30|73.21|1822221
+wa he lan|Oran||DZ|35.70|-0.64|803329
+wa jia du gu|Ouagadougou||BF|12.37|-1.53|2415266
+wa ka du ku|Ouagadougou||BF|12.37|-1.53|2415266
+wa la na xi|Varanasi||IN|25.32|83.01|1164404
+wa lang jia er|Warangal||IN|18.00|79.58|704570
+wa li|Warri||NG|5.52|5.75|910000
+wa lun xi ya|Valencia||ES|39.47|-0.38|824340
+waaduu|Ouagadougou||BF|12.37|-1.53|2415266
+waajid|Waajid||SO|3.81|43.25|6666
+waakirchen|Waakirchen||DE|47.77|11.67|5464
+waal|Waal||ET|6.89|46.22|24000
+waalre|Waalre||NL|51.39|5.44|6445
+waalwijk|Waalwijk||NL|51.68|5.07|45610
+waarschoot|Waarschoot||BE|51.15|3.60|7762
+waasmunster|Waasmunster||BE|51.11|4.09|10460
+wabag|Wabag||PG|-5.49|143.72|3958
+waban|Waban|MA|US|42.33|-71.23|
+wabash|Wabash|AR|US|34.39|-90.83|
+wabash|Wabash|IN|US|40.80|-85.82|10381
+wabash county|Wabash County|IL|US|38.45|-87.84|11947
+wabash county|Wabash County|IN|US|40.85|-85.79|31280
+wabasha|Wabasha|MN|US|44.38|-92.03|2451
+wabasha county|Wabasha County|MN|US|44.28|-92.23|21509
+wabasso|Wabasso|FL|US|27.75|-80.44|609
+wabasso|Wabasso|MN|US|44.40|-95.26|670
+wabasso beach|Wabasso Beach|FL|US|27.76|-80.40|1853
+wabaunsee county|Wabaunsee County|KS|US|38.95|-96.20|6877
+wabbaseka|Wabbaseka|AR|US|34.36|-91.80|234
+wabeno|Wabeno|WI|US|45.44|-88.66|575
+wabern|Wabern||DE|51.10|9.35|7708
+wabrzezno|Wąbrzeźno||PL|53.28|18.95|13911
+wabu|Wabu||KR|37.59|127.22|96775
+waccabuc|Waccabuc|NY|US|41.29|-73.60|
+wacha|Wacha||ET|7.15|35.82|28300
+wachapreague|Wachapreague|VA|US|37.60|-75.69|230
+wacheng neighborhood|Wacheng Neighborhood||CN|33.78|114.52|66848
+wachtberg|Wachtberg||DE|50.63|7.10|20032
+wachtebeke|Wachtebeke||BE|51.17|3.87|6911
+wachtendonk|Wachtendonk||DE|51.41|6.34|7823
+wachtersbach|Wächtersbach||DE|50.26|9.30|12464
+wacissa|Wacissa|FL|US|30.36|-83.99|386
+waco|Waco|GA|US|33.70|-85.18|518
+waco|Waco|KY|US|37.74|-84.14|
+waco|Waco|MO|US|37.25|-94.60|86
+waco|Waco|NC|US|35.36|-81.43|318
+waco|Waco|TX|US|31.55|-97.15|132356
+waco|Waco|NE|US|40.90|-97.46|244
+waconia|Waconia|MN|US|44.85|-93.79|11968
+wacousta|Wacousta|MI|US|42.83|-84.70|1440
+wad az zaki|Wad az Zāki||SD|14.46|32.21|9271
+wad medani|Wad Medani||SD|14.40|33.52|332714
+wad rawah|Wad Rāwah||SD|15.16|33.14|10348
+wada|Wada||JP|35.04|140.02|7717
+wadayama|Wadayama||JP|35.32|134.87|28989
+waddan|Waddān||LY|29.16|16.14|10150
+waddell|Waddell|AZ|US|33.61|-112.43|
+waddington|Waddington|NY|US|44.86|-75.20|968
+waddinxveen|Waddinxveen||NL|52.05|4.65|25338
+waddy|Waddy|KY|US|38.14|-85.07|
+wade|Wade|MS|US|30.64|-88.57|1074
+wade|Wade|NC|US|35.16|-78.74|560
+wade hampton|Wade Hampton|SC|US|34.90|-82.33|20622
+wadebridge|Wadebridge||GB|50.52|-4.84|6599
+wadena|Wadena|IA|US|42.84|-91.66|253
+wadena|Wadena|MN|US|46.44|-95.14|4176
+wadena county|Wadena County|MN|US|46.59|-94.97|14177
+wadenswil|Wädenswil||CH|47.23|8.67|13269
+wadern|Wadern||DE|49.54|6.89|16453
+wadersloh|Wadersloh||DE|51.73|8.25|5130
+wadesboro|Wadesboro|NC|US|34.97|-80.08|5584
+wadesville|Wadesville|IN|US|38.10|-87.79|
+wadgaon|Wadgaon||IN|18.74|73.64|14595
+wadgaon|Wadgaon||IN|16.84|74.31|25651
+wadgaon kolhati|Wadgaon Kolhati||IN|19.84|75.24|65620
+wadgassen|Wadgassen||DE|49.27|6.78|18464
+wadhraf|Wadhraf||TN|33.98|9.97|9932
+wadi|Wādi||IN|17.05|76.99|37988
+wadi al joz|Wadi al-Joz||PS|31.79|35.24|13000
+wadi as sir|Wādī as Sīr||JO|31.95|35.82|181212
+wadi halfa|Wadi Halfa||SD|21.80|31.37|15725
+wadi musa|Wādī Mūsá||JO|30.32|35.48|14000
+wadi utbah|Wādī 'Utbah||LY|26.10|13.56|16746
+wading river|Wading River|NY|US|40.95|-72.84|7719
+wadley|Wadley|AL|US|33.12|-85.57|738
+wadley|Wadley|GA|US|32.87|-82.40|2031
+wadmalaw island|Wadmalaw Island|SC|US|32.67|-80.23|
+wadomari|Wadomari||JP|27.38|128.65|6929
+wadowice|Wadowice||PL|49.88|19.49|19238
+wadrupnagar|Wādrupnagar||IN|23.77|83.21|6048
+wadsworth|Wadsworth|TX|US|28.83|-95.93|
+wadsworth|Wadsworth|IL|US|42.43|-87.92|3739
+wadsworth|Wadsworth|NY|US|42.82|-77.90|190
+wadsworth|Wadsworth|OH|US|41.03|-81.73|21860
+wadsworth|Wadsworth|NV|US|39.63|-119.29|834
+wadwdara|Vadodara||IN|22.30|73.21|1822221
+wadzda|Oujda||MA|34.68|-1.91|539711
+waechtersbach|Wächtersbach||DE|50.26|9.30|12464
+waedenswil|Wädenswil||CH|47.23|8.67|13269
+waegwan|Waegwan||KR|35.99|128.40|29691
+waehring|Währing||AT|48.23|16.34|51402
+waelder|Waelder|TX|US|29.70|-97.30|997
+waeng|Waeng||TH|16.30|103.98|13317
+wafangdian|Wafangdian||CN|39.62|122.01|454338
+wagadougu|Ouagadougou||BF|12.37|-1.53|2415266
+wagadugu|Ouagadougou||BF|12.37|-1.53|2415266
+wagadwgw|Ouagadougou||BF|12.37|-1.53|2415266
+wagadwwgww|Ouagadougou||BF|12.37|-1.53|2415266
+wagana|Wagana||CI|5.58|-5.37|9753
+wagar|Wagar||SD|16.15|36.20|11950
+wagarville|Wagarville|AL|US|31.44|-88.03|
+wagener|Wagener|SC|US|33.65|-81.36|822
+wagenfeld|Wagenfeld||DE|52.55|8.59|7132
+wageningen|Wageningen||NL|51.97|5.67|35433
+waggaman|Waggaman|LA|US|29.92|-90.21|10015
+waggoner|Waggoner|IL|US|39.38|-89.65|258
+waghadwghw|Ouagadougou||BF|12.37|-1.53|2415266
+waghai|Waghāi||IN|20.77|73.50|6715
+waghausel|Waghäusel||DE|49.25|8.51|20178
+waghoda|Wāghoda||IN|21.37|78.93|7628
+waging am see|Waging am See||DE|47.93|12.73|6291
+wagini|Wagini||NG|12.69|7.20|9986
+wagner|Wagner|PA|US|40.68|-77.39|128
+wagner|Wagner|SD|US|43.08|-98.29|1589
+wagner|Wagner||BR|-12.29|-41.17|9503
+wagon mound|Wagon Mound|NM|US|36.01|-104.71|297
+wagoner|Wagoner|OK|US|35.96|-95.37|8713
+wagoner county|Wagoner County|OK|US|35.96|-95.52|81289
+wagontown|Wagontown|PA|US|40.01|-75.84|
+wagram|Wagram|NC|US|34.89|-79.37|807
+wagrowiec|Wągrowiec||PL|52.81|17.20|25648
+wah cantt|Wah Cantt||PK|33.77|72.75|400733
+wah fu|Wah Fu||HK|22.25|114.14|26275
+wah kwai|Wah Kwai||HK|22.25|114.14|13309
+wah kwai estate|Wah Kwai Estate||HK|22.25|114.14|9321
+waha|Wuhu||CN|31.35|118.43|1598165
+wahak hotrontk|Wahak Hotrontk|AZ|US|32.18|-112.37|114
+wahiawa|Wahiawā|HI|US|21.50|-158.02|17821
+wahiawa whitmore|Wahiawā-Whitmore|HI|US|21.51|-158.03|22448
+wahkiacus|Wahkiacus|WA|US|45.83|-121.10|
+wahkiakum county|Wahkiakum County|WA|US|46.29|-123.43|3978
+wahkon|Wahkon|MN|US|46.12|-93.52|209
+wahlstedt|Wahlstedt||DE|53.95|10.21|9553
+wahn heide|Wahn-Heide||DE|50.86|7.11|7692
+wahneta|Wahneta|FL|US|27.95|-81.73|5091
+wahoo|Wahoo|NE|US|41.21|-96.62|4511
+wahpeton|Wahpeton|IA|US|43.37|-95.17|343
+wahpeton|Wahpeton|ND|US|46.27|-96.61|7899
+wahran|Oran||DZ|35.70|-0.64|803329
+wahring|Währing||AT|48.23|16.34|51402
+wai|Wai||IN|17.95|73.89|36025
+wai ohinu|Wai‘ōhinu|HI|US|19.07|-155.61|198
+waialua|Waialua|HI|US|21.58|-158.13|3860
+waianae|Waianae|HI|US|21.44|-158.19|13177
+waiau pacific palisades|Waiau-Pacific Palisades|HI|US|21.40|-157.95|47591
+waiawa|Waiawa|HI|US|21.42|-157.98|250
+waiblingen|Waiblingen||DE|48.83|9.32|52945
+waibstadt|Waibstadt||DE|49.30|8.92|5762
+waichow|Huizhou||CN|23.11|114.42|2900113
+waichowfu|Huizhou||CN|23.11|114.42|2900113
+waihee waiehu|Waihee-Waiehu|HI|US|20.93|-156.50|8841
+waikanae|Waikanae||NZ|-40.88|175.07|13600
+waikane|Waikane|HI|US|21.50|-157.85|778
+waikapu|Waikapū|HI|US|20.86|-156.51|2965
+waikiki|Waikīkī|HI|US|21.29|-157.84|19862
+waikoloa|Waikoloa|HI|US|19.94|-155.79|4806
+waikowhai|Waikowhai||NZ|-43.45|169.88|5550
+wail|Wail||IN|34.27|74.80|8335
+wailea|Wailea|HI|US|20.69|-156.44|5938
+wailea makena|Wailea-Makena|HI|US|20.66|-156.43|5671
+wailua|Wailua|HI|US|22.05|-159.34|2254
+wailua homesteads|Wailua Homesteads|HI|US|22.07|-159.38|5188
+wailuku|Wailuku|HI|US|20.89|-156.51|15313
+wailupe|Wailupe|HI|US|21.28|-157.76|2702
+waimalu|Waimalu|HI|US|21.39|-157.94|13730
+waimanalo|Waimanalo|HI|US|21.35|-157.72|5451
+waimanalo beach|Waimānalo Beach|HI|US|21.33|-157.70|4481
+waimea|Waimea|HI|US|20.02|-155.67|9212
+waimes|Waimes||BE|50.41|6.11|6661
+waina|Waina||CN|33.21|105.05|19394
+wainaku|Wainaku|HI|US|19.74|-155.09|1224
+waingapu|Waingapu||ID|-9.66|120.26|35932
+wainiha|Wainiha|HI|US|22.21|-159.54|318
+wainscott|Wainscott|NY|US|40.94|-72.24|650
+wainuiomata|Wainuiomata||NZ|-41.27|174.95|20450
+wainwright|Wainwright|OK|US|35.61|-95.56|162
+wainwright|Wainwright|AK|US|70.64|-160.04|580
+wainwright|Wainwright|AB|CA|52.83|-110.85|6270
+waipahu|Waipahu|HI|US|21.39|-158.01|38216
+waipi o acres|Waipi‘o Acres|HI|US|21.46|-158.01|5531
+waipio|Waipio|HI|US|21.42|-158.00|11674
+waipio acres|Waipi‘o Acres|HI|US|21.46|-158.01|5531
+waisai|Waisai||ID|-0.24|130.51|22541
+waitangi|Waitangi||NZ|-43.95|-176.56|140
+waitara|Waitara||NZ|-39.00|174.24|7730
+waite|Waite|ME|US|45.33|-67.69|109
+waite hill|Waite Hill|OH|US|41.62|-81.38|465
+waite park|Waite Park|MN|US|45.56|-94.22|7517
+waiteville|Waiteville|WV|US|37.47|-80.42|
+waitsburg|Waitsburg|WA|US|46.27|-118.15|1191
+waitsfield|Waitsfield|VT|US|44.19|-72.82|164
+waiuku|Waiuku||NZ|-37.25|174.73|9860
+waiyeung|Huizhou||CN|23.11|114.42|2900113
+wajegaon|Wājegaon||IN|19.14|77.35|9772
+wajima|Wajima||JP|37.40|136.90|24608
+wajir|Wajir||KE|1.75|40.06|90116
+waka|Waka|TX|US|36.28|-101.05|
+waka|Waka||ET|7.07|37.17|26500
+wakaf baharu|Wakaf Baharu||MY|6.12|102.20|17033
+wakarusa|Wakarusa|KS|US|38.89|-95.70|260
+wakarusa|Wakarusa|IN|US|41.54|-86.02|1814
+wakasu|Wakasu||JP|32.60|130.64|11094
+wakasugi|Wakasugi||JP|33.61|130.53|48190
+wakayama|Wakayama||JP|34.23|135.17|356729
+wake|Wake|VA|US|37.57|-76.43|
+wake|Wake||JP|34.81|134.14|14191
+wake county|Wake County|NC|US|35.79|-78.65|900993
+wake forest|Wake Forest|NC|US|35.98|-78.51|38199
+wake village|Wake Village|TX|US|33.43|-94.11|5471
+wakeeney|WaKeeney|KS|US|39.03|-99.88|1811
+wakefield|Wakefield|OH|US|38.97|-83.02|
+wakefield|Wakefield|KS|US|39.21|-97.01|980
+wakefield|Wakefield|LA|US|30.89|-91.35|
+wakefield|Wakefield|MD|US|39.31|-76.70|1710
+wakefield|Wakefield|PA|US|39.77|-76.18|609
+wakefield|Wakefield|VA|US|36.97|-76.99|884
+wakefield|Wakefield|MA|US|42.51|-71.07|24932
+wakefield|Wakefield|MI|US|46.48|-89.94|1725
+wakefield|Wakefield|NE|US|42.27|-96.87|1403
+wakefield|Wakefield|NH|US|43.57|-71.03|4705
+wakefield|Wakefield|NY|US|40.90|-73.85|52201
+wakefield|Wakefield|RI|US|41.44|-71.50|
+wakefield|Wakefield||GB|53.68|-1.50|109766
+wakefield peacedale|Wakefield-Peacedale|RI|US|41.45|-71.50|8487
+wakema|Wakema||MM|16.60|95.18|42705
+wakeman|Wakeman|OH|US|41.25|-82.40|1032
+wakenda|Wakenda|MO|US|39.31|-93.38|90
+waki|Waki||JP|34.20|132.22|6034
+wakimachi|Wakimachi||JP|34.07|134.15|17659
+wakiso|Wakiso||UG|0.40|32.46|87900
+wakita|Wakita|OK|US|36.88|-97.92|344
+wakka pilatka|Jacksonville|FL|US|30.33|-81.66|1009833
+wakkanai|Wakkanai||JP|45.41|141.67|33869
+wakkerstroom|Wakkerstroom||ZA|-27.35|30.14|8209
+wako|Wako||JP|35.79|139.62|83989
+wakonda|Wakonda|SD|US|43.01|-97.11|312
+wakpala|Wakpala|SD|US|45.66|-100.54|
+waku kungo|Waku Kungo||AO|-11.36|15.12|10970
+wakulla|Wakulla|NC|US|34.79|-79.26|105
+wakulla county|Wakulla County|FL|US|30.15|-84.38|30776
+wakuya|Wakuya||JP|38.54|141.13|15763
+walajabad|Wālājābād||IN|12.79|79.82|14684
+walajapet|Walajapet||IN|12.93|79.37|47498
+walang gal|Warangal||IN|18.00|79.58|704570
+walbridge|Walbridge|OH|US|41.59|-83.49|3109
+walbrook|Walbrook|MD|US|39.31|-76.67|2244
+walbrzych|Wałbrzych||PL|50.77|16.28|127431
+walburg|Walburg|TX|US|30.74|-97.58|
+walcott|Walcott|AR|US|36.04|-90.67|
+walcott|Walcott|IA|US|41.58|-90.77|1636
+walcott|Walcott|ND|US|46.55|-96.94|234
+walcott|Walcott|WY|US|41.76|-106.85|
+walcourt|Walcourt||BE|50.25|4.44|17501
+walcz|Wałcz||PL|53.28|16.47|25971
+wald michelbach|Wald-Michelbach||DE|49.57|8.83|11720
+waldbroel|Waldbröl||DE|50.88|7.62|19533
+waldbrol|Waldbröl||DE|50.88|7.62|19533
+waldbrunn|Waldbrunn||DE|50.52|8.11|5847
+waldbuttelbrunn|Waldbüttelbrunn||DE|49.79|9.85|5099
+waldeck|Waldeck||DE|51.21|9.06|7785
+waldems|Waldems||DE|50.25|8.33|5782
+walden|Walden|TN|US|35.16|-85.30|2063
+walden|Walden|NY|US|41.56|-74.19|6839
+walden|Walden|CO|US|40.73|-106.28|584
+waldenbuch|Waldenbuch||DE|48.64|9.13|8803
+waldenburg|Waldenburg|AR|US|35.57|-90.93|60
+waldfeucht|Waldfeucht||DE|51.07|5.99|9305
+waldfischbach burgalben|Waldfischbach-Burgalben||DE|49.28|7.67|5111
+waldheim|Waldheim||DE|51.07|13.02|9001
+waldkappel|Waldkappel||DE|51.14|9.88|5022
+waldkirch|Waldkirch||DE|48.10|7.96|20155
+waldkirchen|Waldkirchen||DE|48.73|13.60|10757
+waldkraiburg|Waldkraiburg||DE|48.21|12.40|24676
+waldmohr|Waldmohr||DE|49.38|7.33|5426
+waldmunchen|Waldmünchen||DE|49.38|12.71|7392
+waldo|Waldo|AL|US|33.38|-86.03|278
+waldo|Waldo|AR|US|33.35|-93.30|1301
+waldo|Waldo|FL|US|29.79|-82.17|1030
+waldo|Waldo|KS|US|39.12|-98.80|31
+waldo|Waldo|ME|US|44.51|-69.08|762
+waldo|Waldo|OH|US|40.46|-83.08|325
+waldo|Waldo|WI|US|43.67|-87.95|496
+waldo county|Waldo County|ME|US|44.49|-69.12|39607
+waldoboro|Waldoboro|ME|US|44.10|-69.38|1233
+waldon|Waldon|CA|US|37.93|-122.06|5364
+waldorf|Waldorf|MD|US|38.62|-76.94|67752
+waldorf|Waldorf|MN|US|43.93|-93.70|227
+waldport|Waldport|OR|US|44.43|-124.07|2130
+waldron|Waldron|AR|US|34.90|-94.09|3442
+waldron|Waldron|IN|US|39.45|-85.67|804
+waldron|Waldron|KS|US|37.00|-98.18|10
+waldron|Waldron|MO|US|39.22|-94.79|
+waldron|Waldron|MI|US|41.73|-84.42|532
+waldron|Waldron|WA|US|48.69|-123.04|
+waldsassen|Waldsassen||DE|50.00|12.30|7505
+waldsee|Waldsee||DE|49.40|8.44|5384
+waldshut tiengen|Waldshut-Tiengen||DE|47.62|8.22|22404
+waldstetten|Waldstetten||DE|48.77|9.82|7316
+waldwick|Waldwick|NJ|US|41.01|-74.12|10095
+walebo|Walébo||CI|5.58|-6.83|13865
+walencja|Valencia||ES|39.47|-0.38|824340
+walensiye|Valencia||ES|39.47|-0.38|824340
+wales|Wales|MA|US|42.07|-72.22|1767
+wales|Wales|ND|US|48.90|-98.60|29
+wales|Wales|WI|US|43.00|-88.38|2573
+wales|Wales|UT|US|39.49|-111.64|348
+wales|Wales|AK|US|65.61|-168.09|149
+wales|Wales||GB|53.34|-1.28|5956
+wales center|Wales Center|NY|US|42.77|-78.53|
+waleska|Waleska|GA|US|34.32|-84.55|802
+walferdange|Walferdange||LU|49.66|6.13|7819
+walford|Walford|IA|US|41.88|-91.83|1459
+walhain saint paul|Walhain-Saint-Paul||BE|50.63|4.70|5992
+walhalla|Walhalla|SC|US|34.76|-83.06|4251
+walhalla|Walhalla|MI|US|43.95|-86.11|
+walhalla|Walhalla|ND|US|48.92|-97.92|951
+walheim hahn|Walheim - Hahn||DE|50.71|6.18|5280
+walhonding|Walhonding|OH|US|39.90|-81.50|
+wali|Warri||NG|5.52|5.75|910000
+wali djantang|Wali Djantang||MR|15.33|-12.87|7716
+walin|Wāliṅ||NP|27.98|83.76|21867
+waliso|Waliso||ET|8.53|37.97|78600
+walkden|Walkden||GB|53.52|-2.40|35616
+walker|Walker|KS|US|38.87|-99.08|
+walker|Walker|KY|US|36.88|-83.71|
+walker|Walker|LA|US|30.49|-90.86|6318
+walker|Walker|MO|US|37.90|-94.23|268
+walker|Walker|WV|US|39.18|-81.38|
+walker|Walker|IA|US|42.29|-91.78|792
+walker|Walker|MI|US|43.00|-85.77|24647
+walker|Walker|MN|US|47.10|-94.59|928
+walker|Walker|CA|US|38.51|-119.48|721
+walker|Walker|SD|US|45.91|-101.09|
+walker county|Walker County|AL|US|33.80|-87.30|64818
+walker county|Walker County|GA|US|34.74|-85.30|69410
+walker county|Walker County|TX|US|30.74|-95.57|76400
+walker lake|Walker Lake|NV|US|38.65|-118.76|275
+walker mill|Walker Mill|MD|US|38.88|-76.89|11302
+walker valley|Walker Valley|NY|US|41.63|-74.38|853
+walkersville|Walkersville|MD|US|39.49|-77.35|5993
+walkersville|Walkersville|WV|US|38.87|-80.46|
+walkerton|Walkerton|VA|US|37.73|-77.02|
+walkerton|Walkerton|IN|US|41.47|-86.48|2264
+walkertown|Walkertown|NC|US|36.18|-80.15|4969
+walkerville|Walkerville|MI|US|43.71|-86.12|242
+walkerville|Walkerville|MT|US|46.03|-112.54|700
+walkerville|Walkerville||ZA|-26.42|27.95|7981
+walkinstown|Walkinstown||IE|53.33|-6.34|6819
+wall|Wall|PA|US|40.39|-79.79|571
+wall|Wall|TX|US|31.37|-100.31|
+wall|Wall|SD|US|43.99|-102.24|877
+wall lake|Wall Lake|IA|US|42.27|-95.09|795
+wall lane|Wall Lane|AZ|US|32.66|-114.71|415
+walla walla|Walla Walla|WA|US|46.06|-118.34|32237
+walla walla county|Walla Walla County|WA|US|46.23|-118.48|58781
+walla walla east|Walla Walla East|WA|US|46.05|-118.30|1672
+wallace|Wallace|FL|US|30.68|-87.18|1785
+wallace|Wallace|IN|US|39.99|-87.15|99
+wallace|Wallace|LA|US|30.04|-90.67|671
+wallace|Wallace|NC|US|34.74|-78.00|3964
+wallace|Wallace|SC|US|34.72|-79.84|892
+wallace|Wallace|WV|US|39.41|-80.49|
+wallace|Wallace|MI|US|44.53|-83.67|
+wallace|Wallace|SD|US|45.09|-97.48|84
+wallace|Wallace|CA|US|38.19|-120.98|403
+wallace|Wallace|KS|US|38.91|-101.59|58
+wallace|Wallace|ID|US|47.47|-115.93|761
+wallace|Wallace|NE|US|40.84|-101.16|359
+wallace county|Wallace County|KS|US|38.92|-101.76|1512
+wallace ridge|Wallace Ridge|LA|US|31.71|-91.83|710
+wallaceburg|Wallaceburg|ON|CA|42.59|-82.39|10323
+wallaceton|Wallaceton|PA|US|40.96|-78.29|313
+wallagrass|Wallagrass|ME|US|47.13|-68.60|583
+wallan|Wallan||AU|-37.42|144.98|15004
+walland|Walland|TN|US|35.73|-83.81|259
+wallasey|Wallasey||GB|53.42|-3.06|58794
+wallback|Wallback|WV|US|38.57|-81.13|
+wallburg|Wallburg|NC|US|36.01|-80.14|3078
+walldorf|Walldorf||DE|49.31|8.64|14842
+walldurn|Walldürn||DE|49.58|9.37|12113
+walled lake|Walled Lake|MI|US|42.54|-83.48|7110
+wallenhorst|Wallenhorst||DE|52.35|8.02|24201
+wallenpaupack lake estates|Wallenpaupack Lake Estates|PA|US|41.40|-75.27|1279
+waller|Waller|TX|US|30.06|-95.93|2522
+waller|Waller|PA|US|41.23|-76.42|48
+waller|Waller|WA|US|47.20|-122.37|7922
+waller county|Waller County|TX|US|30.01|-95.99|56794
+wallerfangen|Wallerfangen||DE|49.33|6.71|9733
+wallers|Wallers||FR|50.37|3.39|5546
+wallersdorf|Wallersdorf||DE|48.74|12.75|6702
+walling|Walling|TN|US|35.81|-85.60|
+wallingford|Wallingford|KY|US|38.41|-83.61|
+wallingford|Wallingford|PA|US|39.89|-75.36|
+wallingford|Wallingford|CT|US|41.46|-72.82|17712
+wallingford|Wallingford|IA|US|43.32|-94.79|187
+wallingford|Wallingford|VT|US|43.47|-72.98|830
+wallingford|Wallingford||GB|51.60|-1.12|11600
+wallingford center|Wallingford Center|CT|US|41.45|-72.82|18209
+wallington|Wallington|NJ|US|40.85|-74.11|11716
+wallington|Wallington||GB|51.36|-0.15|20850
+wallins creek|Wallins Creek|KY|US|36.83|-83.42|149
+wallis|Wallis|TX|US|29.63|-96.07|1294
+wallisellen|Wallisellen||CH|47.41|8.60|11705
+wallisville|Wallisville|TX|US|29.84|-94.74|
+wallkill|Wallkill|NY|US|41.61|-74.18|2288
+walloon lake|Walloon Lake|MI|US|45.27|-84.93|290
+wallowa|Wallowa|OR|US|45.57|-117.53|795
+wallowa county|Wallowa County|OR|US|45.58|-117.18|7545
+wallpack center|Wallpack Center|NJ|US|41.16|-74.88|
+walls|Walls|MS|US|34.96|-90.15|1268
+wallsburg|Wallsburg|UT|US|40.39|-111.42|325
+wallsend|Wallsend||GB|54.99|-1.53|42739
+walluf|Walluf||DE|50.04|8.16|5698
+wallula|Wallula|WA|US|46.09|-118.91|179
+walni|Walni||IN|21.32|79.09|9393
+walnsya|Valencia||ES|39.47|-0.38|824340
+walnsya|Valencia||VE|10.16|-68.00|1619470
+walnsya wnzwyla|Valencia||VE|10.16|-68.00|1619470
+walnut|Walnut|KS|US|37.60|-95.08|218
+walnut|Walnut|MS|US|34.95|-88.90|764
+walnut|Walnut|IA|US|41.48|-95.22|776
+walnut|Walnut|IL|US|41.56|-89.59|1350
+walnut|Walnut|CA|US|34.02|-117.87|30237
+walnut bottom|Walnut Bottom|PA|US|40.09|-77.40|
+walnut cove|Walnut Cove|NC|US|36.30|-80.14|1402
+walnut creek|Walnut Creek|NC|US|35.31|-77.86|861
+walnut creek|Walnut Creek|OH|US|40.54|-81.72|878
+walnut creek|Walnut Creek|CA|US|37.91|-122.06|68910
+walnut creek|Walnut Creek|AZ|US|35.13|-114.13|562
+walnut grove|Walnut Grove|AL|US|34.07|-86.31|685
+walnut grove|Walnut Grove|GA|US|33.74|-83.85|1378
+walnut grove|Walnut Grove|MO|US|37.41|-93.55|766
+walnut grove|Walnut Grove|MS|US|32.59|-89.46|1619
+walnut grove|Walnut Grove|TN|US|36.48|-86.61|864
+walnut grove|Walnut Grove|MN|US|44.22|-95.47|828
+walnut grove|Walnut Grove|CA|US|38.24|-121.51|1542
+walnut grove|Walnut Grove|WA|US|45.67|-122.60|9790
+walnut hill|Walnut Hill|IL|US|38.48|-89.04|106
+walnut hill|Walnut Hill|TN|US|36.57|-82.26|2394
+walnut hills|Walnut Hills|OH|US|39.13|-84.48|6344
+walnut park|Walnut Park|CA|US|33.97|-118.23|15966
+walnut ridge|Walnut Ridge|AR|US|36.07|-90.96|4673
+walnut shade|Walnut Shade|MO|US|36.73|-93.19|
+walnut springs|Walnut Springs|TX|US|32.06|-97.75|811
+walnut village|Walnut Village|CA|US|33.71|-117.80|7675
+walnutport|Walnutport|PA|US|40.75|-75.60|2061
+walnuttown|Walnuttown|PA|US|40.45|-75.84|484
+walpole|Walpole|MA|US|42.14|-71.25|5918
+walpole|Walpole|ME|US|43.96|-69.56|
+walpole|Walpole|NH|US|43.08|-72.43|605
+walsall|Walsall||GB|52.59|-1.98|172141
+walsenburg|Walsenburg|CO|US|37.62|-104.78|2898
+walsh|Walsh|IL|US|38.09|-89.85|
+walsh|Walsh|CO|US|37.39|-102.28|518
+walsh county|Walsh County|ND|US|48.37|-97.72|11119
+walshville|Walshville|IL|US|39.07|-89.62|62
+walsrode|Walsrode||DE|52.86|9.59|24448
+walston|Walston|PA|US|40.97|-78.99|
+walstonburg|Walstonburg|NC|US|35.59|-77.70|218
+waltenhofen|Waltenhofen||DE|47.67|10.31|9045
+walterboro|Walterboro|SC|US|32.91|-80.67|5278
+walterhill|Walterhill|TN|US|35.95|-86.38|401
+walters|Walters|OK|US|34.36|-98.31|2502
+walters|Walters|MN|US|43.61|-93.67|71
+waltersburg|Waltersburg|PA|US|39.98|-79.76|
+waltershausen|Waltershausen||DE|50.90|10.56|11445
+walterville|Walterville|OR|US|44.07|-122.80|
+walthall|Walthall|MS|US|33.61|-89.28|139
+walthall county|Walthall County|MS|US|31.15|-90.11|14465
+waltham|Waltham|MA|US|42.38|-71.24|63378
+waltham|Waltham|ME|US|44.71|-68.34|318
+waltham|Waltham|MN|US|43.82|-92.88|151
+waltham|Waltham||GB|53.52|-0.10|6563
+waltham abbey|Waltham Abbey||GB|51.69|-0.00|22858
+waltham cross|Waltham Cross||GB|51.69|-0.04|10000
+walthamstow|Walthamstow||GB|51.59|-0.02|109424
+waltherson|Waltherson|MD|US|39.35|-76.56|6181
+walthill|Walthill|NE|US|42.15|-96.49|777
+walthourville|Walthourville|GA|US|31.77|-81.63|3974
+walton|Walton|KS|US|38.12|-97.26|240
+walton|Walton|KY|US|38.88|-84.61|3907
+walton|Walton|WV|US|38.64|-81.40|
+walton|Walton|IN|US|40.66|-86.24|1022
+walton|Walton|NE|US|40.80|-96.56|306
+walton|Walton|NY|US|42.17|-75.13|2930
+walton|Walton|OR|US|44.03|-123.59|
+walton county|Walton County|FL|US|30.62|-86.17|75305
+walton county|Walton County|GA|US|33.78|-83.73|93503
+walton hills|Walton Hills|OH|US|41.37|-81.56|2245
+walton on thames|Walton-on-Thames||GB|51.39|-0.41|22834
+walton on the naze|Walton-on-the-Naze||GB|51.85|1.27|17458
+walton park|Walton Park|NY|US|41.31|-74.23|2669
+waltonville|Waltonville|IL|US|38.21|-89.04|432
+waltrop|Waltrop||DE|51.62|7.40|30220
+waluj buzurg|Waluj Buzurg||IN|19.80|75.23|20220
+walvis bay|Walvis Bay||NA|-22.96|14.51|73598
+walwadi|Walwadi||IN|20.92|74.76|29636
+walworth|Walworth|NY|US|43.14|-77.27|
+walworth|Walworth|WI|US|42.53|-88.60|2838
+walworth county|Walworth County|SD|US|45.43|-100.03|5438
+walworth county|Walworth County|WI|US|42.67|-88.54|103953
+wamac|Wamac|IL|US|38.51|-89.14|1143
+wamba|Wamba||CD|2.15|27.99|17373
+wamba|Wamba||NG|8.94|8.60|27137
+wambrechies|Wambrechies||FR|50.68|3.05|8699
+wambu|Huambo||AO|-12.78|15.74|595304
+wamego|Wamego|KS|US|39.20|-96.31|4627
+wamena|Wamena||ID|-4.10|138.95|66080
+wamic|Wamic|OR|US|45.23|-121.27|85
+wampsville|Wampsville|NY|US|43.08|-75.71|546
+wampum|Wampum|PA|US|40.89|-80.34|688
+wamsutter|Wamsutter|WY|US|41.67|-107.98|493
+wan bo|Huambo||AO|-12.78|15.74|595304
+wan chai|Wan Chai||HK|22.28|114.17|166695
+wan cheng|Wanning||CN|18.80|110.38|545992
+wan cheng chen|Wanning||CN|18.80|110.38|545992
+wan chuan|Zhangjiakou||CN|40.78|114.87|692602
+wan chuan hsien|Zhangjiakou||CN|40.78|114.87|692602
+wan hsien|Wanxian||CN|30.82|108.37|859662
+wan hsien|Wanning||CN|18.80|110.38|545992
+wan hsien shih|Wanxian||CN|30.82|108.37|859662
+wan long|Bandung||ID|-6.92|107.61|2528163
+wan ning|Wanning||CN|18.80|110.38|545992
+wan ning hsien|Wanning||CN|18.80|110.38|545992
+wan ning shi|Wanning||CN|18.80|110.38|545992
+wan trky|Van||TR|38.49|43.38|525016
+wan tsui estate|Wan Tsui Estate||HK|22.26|114.24|9532
+wan xiang|Vientiane||LA|17.97|102.60|840940
+wan zhou|Wanxian||CN|30.82|108.37|859662
+wan zhou qu|Wanzhou||CN|30.76|108.40|1545900
+wana|Wana|WV|US|39.70|-80.30|
+wanadongri|Wānādongri||IN|21.09|78.97|37667
+wanaka|Wanaka||NZ|-44.70|169.15|13200
+wanakah|Wanakah|NY|US|42.75|-78.90|3199
+wanakena|Wanakena|NY|US|44.13|-74.92|
+wanamassa|Wanamassa|NJ|US|40.23|-74.03|4532
+wanamie|Wanamie|PA|US|41.17|-76.04|612
+wanamingo|Wanamingo|MN|US|44.30|-92.79|1081
+wanaque|Wanaque|NJ|US|41.04|-74.29|11848
+wanaraja|Wanaraja||ID|-7.17|107.98|26240
+wanatah|Wanatah|IN|US|41.43|-86.90|1024
+wanblee|Wanblee|SD|US|43.57|-101.66|725
+wanchao|Wanchao||CN|26.60|107.85|12067
+wanchao|Wanchao||CN|30.19|108.15|11718
+wanchaq|Wanchaq||PE|-13.52|-71.97|59134
+wancheng|Wanning||CN|18.80|110.38|545992
+wanchese|Wanchese|NC|US|35.84|-75.64|1642
+wanda|Wanda|MN|US|44.32|-95.21|81
+wanderlandia|Wanderlândia||BR|-6.85|-47.96|11734
+wanderley|Wanderley||BR|-12.12|-43.89|12968
+wandlitz|Wandlitz||DE|52.74|13.46|19888
+wandre|Wandre||BE|50.67|5.66|6076
+wandsbek|Wandsbek||DE|53.58|10.08|411422
+waneta|Waneta|KY|US|37.47|-84.04|
+wanette|Wanette|OK|US|34.96|-97.03|356
+wanewa|Wanéwa||CI|5.82|-6.11|7036
+wanfeng|Wanfeng||CN|22.72|113.83|12024
+wanfercee baulet|Wanfercée-Baulet||BE|50.47|4.59|7246
+wanfow|Yunfu||CN|22.93|112.04|2612800
+wang ching|Seoul||KR|37.57|126.98|10349312
+wang nam yen|Wang Nam Yen||TH|13.50|102.18|16299
+wang noi|Wang Noi||TH|14.23|100.72|15865
+wang sai phun|Wang Sai Phun||TH|16.39|100.54|8899
+wang saphung|Wang Saphung||TH|17.30|101.77|15747
+wang tau hom|Wang Tau Hom||HK|22.34|114.19|16936
+wang tau hom estate|Wang Tau Hom Estate||HK|22.34|114.19|16794
+wang thonglang|Wang Thonglang||TH|13.79|100.61|114768
+wangan|Wañgan||PH|7.16|125.45|7621
+wangaratta|Wangaratta||AU|-36.36|146.32|29808
+wangba|Wangba||CN|33.74|105.01|10216
+wangba|Wangba||CN|33.34|105.69|7752
+wangchang|Wangchang||CN|30.32|108.18|10297
+wangdue phodrang|Wangdue Phodrang||BT|27.49|89.90|8954
+wangen|Wangen||DE|47.69|9.83|27045
+wangfen|Wangfen||CN|36.55|118.38|48052
+wanggou|Wanggou||CN|34.67|116.49|67140
+wangguan|Wangguan||CN|33.46|105.36|6100
+wanghe|Wanghe||CN|34.90|105.95|12410
+wanghong|Wanghong||CN|38.21|106.22|30943
+wangji|Wangji||CN|33.98|117.75|54578
+wangjia|Wangjia||CN|30.35|108.31|5503
+wangjia|Wangjia||CN|29.77|106.70|15451
+wangjing|Wāngjing||IN|24.59|94.06|8055
+wangkui|Wangkui||CN|46.83|126.48|99617
+wangmo|Wangmo||CN|33.85|105.68|8503
+wangoi|Wangoi||IN|24.67|93.90|14878
+wangon|Wangon||ID|-7.52|109.05|35530
+wangpu|Wangpu||CN|35.06|105.44|23414
+wangqi|Wangqi||CN|34.68|103.85|11941
+wangqing|Wangqing||CN|43.31|129.76|88732
+wangsa maju|Wangsa Maju||MY|3.20|101.74|215600
+wangu|Wangu||CN|29.68|105.94|28871
+wanguru|Wanguru||KE|-0.68|37.36|51722
+wangwu|Wangwu||CN|19.66|109.29|24274
+wangyao|Wangyao||CN|34.88|105.54|17925
+wangyao|Wangyao||CN|22.91|115.70|5800
+wangyin|Wangyin||CN|34.83|105.76|22131
+wangyuan|Wangyuan||CN|38.38|106.27|42022
+wangzang|Wangzang||CN|33.95|103.60|6851
+wani|Wani||IN|20.06|78.95|58840
+wanju|Wanju||KR|35.85|127.15|84009
+wankaner|Wānkāner||IN|22.61|70.94|47814
+wankuwer|Vancouver|BC|CA|49.25|-123.12|662248
+wankyi|Wankyi||GH|7.74|-2.10|45877
+wanlaweyn|Wanlaweyn||SO|2.62|44.89|22022
+wanling|Wanling||CN|29.49|105.65|10626
+wanmu|Wanmu||CN|28.63|108.50|15220
+wann|Wann|OK|US|36.92|-95.80|125
+wann|Wann|NE|US|41.15|-96.36|86
+wannaska|Wannaska|MN|US|48.66|-95.73|
+wanning|Wanning||CN|18.80|110.38|545992
+wanning shi|Wanning||CN|18.80|110.38|545992
+wanning si|Wanning||CN|18.80|110.38|545992
+wannweil|Wannweil||DE|48.52|9.15|5092
+wannyng|Wanning||CN|18.80|110.38|545992
+wanouchi|Wanouchi||JP|35.29|136.64|9654
+wanparti|Wanparti||IN|16.37|78.07|60949
+wanqiao zhen|Wanqiao Zhen||CN|25.79|100.12|20784
+wanseko|Wanseko||UG|2.18|31.38|13616
+wansheng|Wansheng||CN|28.96|106.93|113751
+wanshien|Wanxian||CN|30.82|108.37|859662
+wanship|Wanship|UT|US|40.81|-111.41|400
+wanshui|Wanshui||CN|26.74|107.99|17141
+wanshun|Wanshun||CN|30.04|106.97|22256
+wanstead|Wanstead||GB|51.58|0.02|11543
+wantage|Wantage||GB|51.59|-1.43|13106
+wantagh|Wantagh|NY|US|40.68|-73.51|18871
+wanxian|Wanxian||CN|30.82|108.37|859662
+wanze|Wanze||BE|50.54|5.21|12918
+wanzhou|Wanzhou||CN|30.76|108.40|1545900
+wanzleben|Wanzleben||DE|52.06|11.44|5397
+wanzu|Wanzu||CN|29.21|108.21|5200
+wao|Wao||PH|7.68|124.67|17845
+waounde|Waoundé||SN|15.26|-12.87|7816
+wapakoneta|Wapakoneta|OH|US|40.57|-84.19|9823
+wapanitia|Wapanitia|OR|US|45.25|-121.71|2
+wapanucka|Wapanucka|OK|US|34.37|-96.42|437
+wapato|Wapato|WA|US|46.45|-120.42|5068
+wapella|Wapella|IL|US|40.22|-88.96|542
+wapello|Wapello|IA|US|41.18|-91.19|2041
+wapello county|Wapello County|IA|US|41.03|-92.41|35437
+wapi pathum|Wapi Pathum||TH|15.85|103.38|10198
+wapiti|Wapiti|WY|US|44.47|-109.44|
+wappapello|Wappapello|MO|US|36.94|-90.27|
+wappingers falls|Wappingers Falls|NY|US|41.60|-73.91|5552
+wapwallopen|Wapwallopen|PA|US|41.07|-76.13|
+waqqas|Waqqāş||JO|32.54|35.61|5678
+war|War|WV|US|37.30|-81.69|775
+war net kone|War Net Kone||MM|17.13|96.27|9683
+warabi|Warabi||JP|35.82|139.69|75614
+waradinne|Oran||DZ|35.70|-0.64|803329
+warah|Warah||PK|27.45|67.80|18724
+waranashi|Varanasi||IN|25.32|83.01|1164404
+waranasi|Varanasi||IN|25.32|83.01|1164404
+waranasy|Varanasi||IN|25.32|83.01|1164404
+warangal|Warangal||IN|18.00|79.58|704570
+warangala|Warangal||IN|18.00|79.58|704570
+warangaru|Warangal||IN|18.00|79.58|704570
+warangl|Warangal||IN|18.00|79.58|704570
+waransy|Varanasi||IN|25.32|83.01|1164404
+waranyene|Waranyéné||CI|9.42|-5.67|6305
+waraseoni|Wārāseonī||IN|21.76|80.04|27494
+warba|Warba|MN|US|47.13|-93.27|181
+warbranch|Warbranch|KY|US|36.96|-83.45|
+warburg|Warburg||DE|51.49|9.15|24317
+ward|Ward|AL|US|32.36|-88.28|
+ward|Ward|AR|US|35.03|-91.95|4704
+ward|Ward|SC|US|33.86|-81.73|92
+ward|Ward|SD|US|44.15|-96.46|49
+ward|Ward|CO|US|40.07|-105.51|155
+ward county|Ward County|TX|US|31.51|-103.10|11644
+ward county|Ward County|ND|US|48.22|-101.54|61675
+ward cove|Ward Cove|AK|US|55.41|-131.72|
+warda|Warda|TX|US|30.06|-96.91|
+wardamah|Wardāmah||LY|32.80|21.79|11058
+wardell|Wardell|MO|US|36.35|-89.82|402
+warden|Warden|WA|US|46.97|-119.04|2736
+warden|Warden||ZA|-27.85|28.97|13152
+wardenburg|Wardenburg||DE|53.06|8.20|16019
+wardensville|Wardensville|WV|US|39.08|-78.60|274
+warder|Warder||ET|6.97|45.34|450400
+wardha|Wardha||IN|20.74|78.60|113759
+wardhamna|Wardhāmna||IN|21.13|78.95|6148
+wardle|Wardle||GB|53.65|-2.13|7250
+wardner|Wardner|ID|US|47.52|-116.13|186
+wardsboro|Wardsboro|VT|US|43.04|-72.79|
+wardsville|Wardsville|MO|US|38.49|-92.17|1546
+wardtown|Wardtown|VA|US|37.53|-75.88|
+wardville|Wardville|OK|US|34.65|-96.03|54
+ware|Ware|MA|US|42.26|-72.24|6170
+ware|Ware||GB|51.81|-0.03|17576
+ware county|Ware County|GA|US|31.05|-82.42|35680
+ware neck|Ware Neck|VA|US|37.40|-76.46|
+ware place|Ware Place|SC|US|34.63|-82.39|228
+ware shoals|Ware Shoals|SC|US|34.40|-82.25|2175
+waregem|Waregem||BE|50.89|3.43|35896
+wareham|Wareham|MA|US|41.76|-70.72|
+wareham|Wareham||GB|50.69|-2.11|7592
+wareham center|Wareham Center|MA|US|41.77|-70.73|2896
+waremme|Waremme||BE|50.70|5.26|13737
+waren|Waren||DE|53.52|12.68|21470
+warendorf|Warendorf||DE|51.95|7.99|38707
+waresboro|Waresboro|GA|US|31.25|-82.47|
+waretown|Waretown|NJ|US|39.79|-74.20|1569
+warfield|Warfield|KY|US|37.84|-82.42|255
+warfield|Warfield|VA|US|36.90|-77.83|115
+warfordsburg|Warfordsburg|PA|US|39.75|-78.19|
+wari|Wāri||IN|21.15|79.01|54048
+wari|Warri||NG|5.52|5.75|910000
+warichaphum|Warichaphum||TH|17.29|103.64|15760
+warin chamrap|Warin Chamrap||TH|15.19|104.86|43102
+waring|Waring|TX|US|29.95|-98.80|
+waris aliganj|Wāris Alīganj||IN|25.02|85.64|35243
+warisan|Warīsān||AE|25.17|55.41|108759
+warka|Warka||PL|51.78|21.19|11048
+warkworth|Warkworth||NZ|-36.40|174.67|6960
+warlingham|Warlingham||GB|51.31|-0.06|7970
+warm beach|Warm Beach|WA|US|48.17|-122.36|2437
+warm mineral springs|Warm Mineral Springs|FL|US|27.06|-82.26|5061
+warm river|Warm River|ID|US|44.11|-111.32|3
+warm springs|Warm Springs|AR|US|36.48|-91.05|
+warm springs|Warm Springs|GA|US|32.89|-84.68|404
+warm springs|Warm Springs|VA|US|38.05|-79.79|123
+warm springs|Warm Springs|MT|US|46.18|-112.78|3000
+warm springs|Warm Springs|OR|US|44.76|-121.27|2945
+warman|Warman|SK|CA|52.32|-106.57|10961
+warmbad|Warmbad||NA|-28.45|18.74|6700
+warmenhuizen|Warmenhuizen||NL|52.72|4.74|6495
+warminster|Warminster|PA|US|40.21|-75.10|
+warminster|Warminster||GB|51.20|-2.18|17490
+warminster heights|Warminster Heights|PA|US|40.19|-75.08|4124
+warne|Warne|NC|US|34.99|-83.89|
+warner|Warner|OK|US|35.49|-95.31|1623
+warner|Warner|NH|US|43.28|-71.82|444
+warner|Warner|SD|US|45.33|-98.50|482
+warner robins|Warner Robins|GA|US|32.62|-83.63|73490
+warner springs|Warner Springs|CA|US|33.28|-116.63|
+warners|Warners|NY|US|43.09|-76.33|
+warnerville|Warnerville|NY|US|42.66|-74.51|
+warnes|Warnes||BO|-17.52|-63.17|22036
+warnock|Warnock|OH|US|40.02|-80.94|
+warnsveld|Warnsveld||NL|52.14|6.23|9200
+warora|Warora||IN|20.23|79.00|46532
+warr acres|Warr Acres|OK|US|35.52|-97.62|10431
+warragul|Warragul||AU|-38.16|145.93|19856
+warren|Warren|AR|US|33.61|-92.06|5804
+warren|Warren|TX|US|30.61|-94.41|757
+warren|Warren|IL|US|42.50|-89.99|1376
+warren|Warren|IN|US|40.68|-85.43|1223
+warren|Warren|MA|US|42.21|-72.19|1405
+warren|Warren|ME|US|44.12|-69.24|3945
+warren|Warren|MI|US|42.49|-83.01|134056
+warren|Warren|MN|US|48.20|-96.77|1563
+warren|Warren|NH|US|43.92|-71.89|930
+warren|Warren|OH|US|41.24|-80.82|40245
+warren|Warren|PA|US|41.84|-79.15|9334
+warren|Warren|RI|US|41.73|-71.28|11280
+warren|Warren|VT|US|44.11|-72.86|
+warren|Warren|ID|US|45.26|-115.68|
+warren|Warren|OR|US|45.82|-122.85|1787
+warren center|Warren Center|PA|US|41.94|-76.18|
+warren city|Warren City|TX|US|32.55|-94.90|299
+warren county|Warren County|GA|US|33.41|-82.68|5215
+warren county|Warren County|KY|US|36.99|-86.42|134554
+warren county|Warren County|MO|US|38.76|-91.16|34711
+warren county|Warren County|MS|US|32.36|-90.85|46176
+warren county|Warren County|NC|US|36.40|-78.11|20972
+warren county|Warren County|OH|US|39.43|-84.17|242337
+warren county|Warren County|TN|US|35.68|-85.78|40953
+warren county|Warren County|VA|US|38.91|-78.21|37575
+warren county|Warren County|IA|US|41.33|-93.56|46225
+warren county|Warren County|IL|US|40.85|-90.62|17707
+warren county|Warren County|IN|US|40.35|-87.35|8263
+warren county|Warren County|NJ|US|40.86|-75.00|108692
+warren county|Warren County|NY|US|43.56|-73.85|65707
+warren county|Warren County|PA|US|41.81|-79.27|41815
+warren park|Warren Park|IN|US|39.78|-86.05|1539
+warren township|Warren Township|NJ|US|40.61|-74.52|15311
+warrendale|Warrendale|PA|US|40.65|-80.08|
+warrenpoint|Warrenpoint||GB|54.10|-6.26|7670
+warrens|Warrens|WI|US|44.13|-90.50|352
+warrensburg|Warrensburg|IL|US|39.93|-89.06|1163
+warrensburg|Warrensburg|MO|US|38.76|-93.74|19927
+warrensburg|Warrensburg|NY|US|43.50|-73.78|3103
+warrensville|Warrensville|NC|US|36.46|-81.52|
+warrensville heights|Warrensville Heights|OH|US|41.44|-81.54|13542
+warrenton|Warrenton|GA|US|33.41|-82.66|1812
+warrenton|Warrenton|MO|US|38.81|-91.14|8106
+warrenton|Warrenton|NC|US|36.40|-78.16|866
+warrenton|Warrenton|VA|US|38.71|-77.80|9897
+warrenton|Warrenton|OR|US|46.17|-123.92|5282
+warrenton|Warrenton||ZA|-28.11|24.85|17946
+warrenville|Warrenville|SC|US|33.55|-81.80|1233
+warrenville|Warrenville|IL|US|41.82|-88.17|13317
+warri|Warri||NG|5.52|5.75|910000
+warrick county|Warrick County|IN|US|38.09|-87.27|63898
+warrington|Warrington|FL|US|30.38|-87.27|14531
+warrington|Warrington|PA|US|40.25|-75.13|
+warrington|Warrington||GB|53.39|-2.58|172330
+warrior|Warrior|AL|US|33.81|-86.81|3199
+warrior run|Warrior Run|PA|US|41.10|-76.81|588
+warriormine|Warriormine|WV|US|37.29|-81.70|
+warriors mark|Warriors Mark|PA|US|40.70|-78.13|
+warrnambool|Warrnambool||AU|-38.38|142.49|32894
+warroad|Warroad|MN|US|48.91|-95.31|1799
+warsaw|Warsaw|KY|US|38.78|-84.90|1695
+warsaw|Warsaw|MO|US|38.24|-93.38|2100
+warsaw|Warsaw|NC|US|35.00|-78.09|3175
+warsaw|Warsaw|VA|US|37.96|-76.76|1495
+warsaw|Warsaw|IL|US|40.36|-91.43|1551
+warsaw|Warsaw|IN|US|41.24|-85.85|14472
+warsaw|Warsaw|MN|US|44.25|-93.39|627
+warsaw|Warsaw|NY|US|42.74|-78.13|3376
+warsaw|Warsaw|OH|US|40.34|-82.01|674
+warsaw|Warsaw||PL|52.23|21.01|1702139
+warsawa|Warsaw||PL|52.23|21.01|1702139
+warschau|Warsaw||PL|52.23|21.01|1702139
+warskou|Warsaw||PL|52.23|21.01|1702139
+warson woods|Warson Woods|MO|US|38.61|-90.38|1958
+warsop|Warsop||GB|53.21|-1.15|9766
+warstein|Warstein||DE|51.44|8.35|28532
+warsw|Warsaw||PL|52.23|21.01|1702139
+warszaw|Warsaw||PL|52.23|21.01|1702139
+warszawa|Warsaw||PL|52.23|21.01|1702139
+wartburg|Wartburg|TN|US|36.10|-84.60|904
+warthen|Warthen|GA|US|33.10|-82.80|
+wartrace|Wartrace|TN|US|35.53|-86.33|659
+warud|Warud||IN|21.47|78.27|47817
+warushawa|Warsaw||PL|52.23|21.01|1702139
+warwick|Warwick|GA|US|31.83|-83.92|407
+warwick|Warwick|OK|US|35.69|-97.00|151
+warwick|Warwick|MD|US|39.42|-75.78|
+warwick|Warwick|MA|US|42.68|-72.34|763
+warwick|Warwick|ND|US|47.85|-98.71|64
+warwick|Warwick|NY|US|41.26|-74.36|6823
+warwick|Warwick|RI|US|41.70|-71.42|81699
+warwick|Warwick||AU|-28.22|152.03|15380
+warwick|Warwick||GB|52.28|-1.58|37267
+warwick parish|Warwick Parish||BM|32.27|-64.81|8615
+wary|Warri||NG|5.52|5.75|910000
+wasa|Wasa||JP|33.90|135.21|9219
+wasaga beach|Wasaga Beach|ON|CA|44.52|-80.02|20675
+wasagu|Wasagu||NG|11.38|5.80|8157
+wasatch county|Wasatch County|UT|US|40.33|-111.17|34788
+wasco|Wasco|IL|US|41.94|-88.40|22560
+wasco|Wasco|CA|US|35.59|-119.34|26279
+wasco|Wasco|OR|US|45.59|-120.70|389
+wasco county|Wasco County|OR|US|45.16|-121.17|26726
+wascott|Wascott|WI|US|46.17|-91.80|
+waseca|Waseca|MN|US|44.08|-93.51|9241
+waseca county|Waseca County|MN|US|44.02|-93.59|19000
+waseda tsurumakicho|Waseda-tsurumakichō||JP|35.71|139.72|5614
+washakie county|Washakie County|WY|US|43.91|-107.68|7685
+washakie ten|Washakie Ten|WY|US|44.10|-107.91|619
+washam|Washam|WY|US|41.00|-109.69|51
+washburn|Washburn|MO|US|36.59|-93.97|435
+washburn|Washburn|TN|US|36.29|-83.59|
+washburn|Washburn|IA|US|42.41|-92.27|876
+washburn|Washburn|IL|US|40.92|-89.29|1128
+washburn|Washburn|ME|US|46.79|-68.16|997
+washburn|Washburn|WI|US|46.67|-90.89|2055
+washburn|Washburn|ND|US|47.29|-101.03|1309
+washburn county|Washburn County|WI|US|45.90|-91.79|15712
+washim|Wāshīm||IN|20.11|77.13|78387
+washingborough|Washingborough||GB|53.22|-0.47|6463
+washington|Washington|AR|US|33.77|-93.68|176
+washington|Washington|DC|US|38.90|-77.04|689545
+washington|Washington|GA|US|33.74|-82.74|3981
+washington|Washington|IN|US|38.66|-87.17|12078
+washington|Washington|KS|US|39.82|-97.05|1085
+washington|Washington|LA|US|30.62|-92.06|956
+washington|Washington|MO|US|38.56|-91.01|14050
+washington|Washington|MS|US|31.58|-91.30|
+washington|Washington|NC|US|35.55|-77.05|9788
+washington|Washington|NJ|US|40.76|-74.98|6498
+washington|Washington|OK|US|35.06|-97.48|634
+washington|Washington|TX|US|30.33|-96.16|
+washington|Washington|VA|US|38.71|-78.16|128
+washington|Washington|WV|US|39.23|-81.67|1175
+washington|Washington|CT|US|41.63|-73.31|3466
+washington|Washington|IA|US|41.30|-91.69|7408
+washington|Washington|IL|US|40.70|-89.41|16664
+washington|Washington|MA|US|42.37|-73.12|554
+washington|Washington|ME|US|44.27|-69.37|1398
+washington|Washington|MI|US|42.72|-83.04|
+washington|Washington|NE|US|41.40|-96.21|147
+washington|Washington|NH|US|43.18|-72.10|953
+washington|Washington|PA|US|40.17|-80.25|13497
+washington|Washington|VT|US|44.11|-72.43|1035
+washington|Washington|WI|US|45.39|-86.93|833
+washington|Washington|CA|US|39.36|-120.80|185
+washington|Washington|UT|US|37.13|-113.51|24299
+washington|Washington||GB|54.90|-1.52|67085
+washington boro|Washington Boro|PA|US|39.99|-76.47|729
+washington city|Washington|DC|US|38.90|-77.04|689545
+washington county|Washington County|AL|US|31.41|-88.21|15147
+washington county|Washington County|AR|US|35.98|-94.22|245871
+washington county|Washington County|FL|US|30.61|-85.67|25473
+washington county|Washington County|GA|US|32.97|-82.80|20386
+washington county|Washington County|IL|US|38.35|-89.41|14716
+washington county|Washington County|IN|US|38.60|-86.11|27943
+washington county|Washington County|KS|US|39.78|-97.09|5530
+washington county|Washington County|KY|US|37.75|-85.17|12027
+washington county|Washington County|MD|US|39.60|-77.81|151049
+washington county|Washington County|MO|US|37.96|-90.88|23514
+washington county|Washington County|MS|US|33.28|-90.95|45063
+washington county|Washington County|NC|US|35.84|-76.57|13228
+washington county|Washington County|OH|US|39.46|-81.50|59711
+washington county|Washington County|OK|US|36.72|-95.90|52455
+washington county|Washington County|TN|US|36.29|-82.50|133001
+washington county|Washington County|TX|US|30.21|-96.40|35805
+washington county|Washington County|VA|US|36.72|-81.96|54876
+washington county|Washington County|IA|US|41.34|-91.72|22565
+washington county|Washington County|ME|US|44.97|-67.61|31095
+washington county|Washington County|MN|US|45.04|-92.88|272256
+washington county|Washington County|NE|US|41.53|-96.22|20667
+washington county|Washington County|NY|US|43.31|-73.43|63216
+washington county|Washington County|PA|US|40.19|-80.25|207820
+washington county|Washington County|RI|US|41.40|-71.62|126979
+washington county|Washington County|VT|US|44.27|-72.61|59807
+washington county|Washington County|WI|US|43.37|-88.23|136445
+washington county|Washington County|CO|US|39.97|-103.20|4817
+washington county|Washington County|UT|US|37.28|-113.50|180279
+washington county|Washington County|ID|US|44.45|-116.78|10360
+washington county|Washington County|OR|US|45.56|-123.10|600811
+washington court house|Washington Court House|OH|US|39.54|-83.44|14019
+washington crossing|Washington Crossing|PA|US|40.29|-74.87|
+washington d c|Washington|DC|US|38.90|-77.04|689545
+washington dc|Washington|DC|US|38.90|-77.04|689545
+washington grove|Washington Grove|MD|US|39.14|-77.18|578
+washington headquarters|Washington Headquarters National Park|NJ|US|40.80|-74.47|50000
+washington headquarters national park|Washington Headquarters National Park|NJ|US|40.80|-74.47|50000
+washington heights|Washington Heights|NY|US|40.85|-73.94|152613
+washington mills|Washington Mills|NY|US|43.05|-75.27|1183
+washington parish|Washington Parish|LA|US|30.85|-90.04|47168
+washington park|Washington Park|FL|US|26.13|-80.18|1672
+washington park|Washington Park|IL|US|38.64|-90.09|3990
+washington park|Washington Park|NC|US|35.53|-77.03|450
+washington park|Washington Park|AZ|US|34.42|-111.27|70
+washington square|Washington Square|PA|US|39.95|-75.16|13438
+washington terrace|Washington Terrace|UT|US|41.17|-111.98|9157
+washingtonville|Washingtonville|NY|US|41.43|-74.17|5788
+washingtonville|Washingtonville|OH|US|40.90|-80.76|777
+washingtonville|Washingtonville|PA|US|41.05|-76.67|278
+washinomiya|Washinomiya||JP|36.10|139.66|36544
+washita county|Washita County|OK|US|35.29|-98.99|10916
+washoe county|Washoe County|NV|US|40.67|-119.66|421407
+washougal|Washougal|WA|US|45.58|-122.35|15288
+washta|Washta|IA|US|42.58|-95.72|237
+washtenaw county|Washtenaw County|MI|US|42.25|-83.84|372258
+washtucna|Washtucna|WA|US|46.76|-118.31|202
+washuk|Washuk||PK|27.73|64.81|41107
+wasilkow|Wasilków||PL|53.20|23.21|9440
+wasilla|Wasilla|AK|US|61.58|-149.44|9284
+waskish|Waskish|MN|US|48.16|-94.51|
+waskom|Waskom|TX|US|32.48|-94.06|2177
+waslala|Waslala||NI|13.34|-85.37|6498
+wasmes|Wasmes||BE|50.41|3.85|11731
+wasola|Wasola|MO|US|36.79|-92.58|113
+waspan|Waspán||NI|14.74|-83.97|6403
+waspik|Waspik||NL|51.69|4.94|5120
+wasquehal|Wasquehal||FR|50.67|3.13|19320
+wassaic|Wassaic|NY|US|41.80|-73.56|
+wasselonne|Wasselonne||FR|48.64|7.45|5844
+wassenaar|Wassenaar||NL|52.15|4.40|25353
+wassenberg|Wassenberg||DE|51.10|6.15|16641
+wasserburg am inn|Wasserburg am Inn||DE|48.05|12.22|12375
+wassertrudingen|Wassertrüdingen||DE|49.04|10.60|6245
+wasta|Wasta|SD|US|44.07|-102.45|82
+wastok|Boston|MA|US|42.36|-71.06|653833
+waszyngton|Washington|DC|US|38.90|-77.04|689545
+wat tha phra|Wat Tha Phra||TH|13.73|100.48|53111
+wataga|Wataga|IL|US|41.03|-90.28|816
+watampone|Watampone||ID|-4.54|120.33|149336
+watamu|Watamu||KE|-3.35|40.02|27857
+wataradougou|Wataradougou||CI|8.67|-5.82|6130
+watargam|Watargām||IN|34.32|74.37|7015
+watari|Watari||JP|38.03|140.85|33459
+watauga|Watauga|TN|US|36.37|-82.30|444
+watauga|Watauga|TX|US|32.86|-97.25|24525
+watauga|Watauga|SD|US|45.92|-101.54|
+watauga county|Watauga County|NC|US|36.23|-81.70|51079
+watch hill|Watch Hill|RI|US|41.31|-71.85|154
+watchtower|Watchtower|NY|US|41.64|-74.26|2381
+watchung|Watchung|NJ|US|40.64|-74.45|5916
+water eaton|Water Eaton||GB|51.99|-0.72|8412
+water mill|Water Mill|NY|US|40.92|-72.34|1559
+water valley|Water Valley|KY|US|36.57|-88.81|282
+water valley|Water Valley|MS|US|34.15|-89.63|3380
+water valley|Water Valley|TX|US|31.67|-100.72|
+water view|Water View|VA|US|37.72|-76.61|
+waterbeach|Waterbeach||GB|52.27|0.19|5795
+waterboro|Waterboro|ME|US|43.54|-70.72|7532
+waterbury|Waterbury|CT|US|41.56|-73.05|108802
+waterbury|Waterbury|NE|US|42.46|-96.73|70
+waterbury|Waterbury|VT|US|44.34|-72.76|1821
+waterbury center|Waterbury Center|VT|US|44.38|-72.72|
+waterdown|Waterdown|ON|CA|43.33|-79.88|24400
+waterfall|Waterfall|PA|US|40.13|-78.06|
+waterflow|Waterflow|NM|US|36.76|-108.48|1670
+waterford|Waterford|MS|US|34.65|-89.46|
+waterford|Waterford|OH|US|39.54|-81.64|450
+waterford|Waterford|PA|US|41.94|-79.98|1538
+waterford|Waterford|VA|US|39.19|-77.61|
+waterford|Waterford|MI|US|42.69|-83.41|75737
+waterford|Waterford|NY|US|42.79|-73.68|2037
+waterford|Waterford|WI|US|42.76|-88.21|5358
+waterford|Waterford|CA|US|37.64|-120.76|8824
+waterford|Waterford|CT|US|41.34|-72.14|19281
+waterford|Waterford||IE|52.26|-7.11|60079
+waterford works|Waterford Works|NJ|US|39.72|-74.85|
+waterfront communities the island|Waterfront Communities-The Island|ON|CA|43.63|-79.38|65913
+waterloo|Waterloo|AL|US|34.92|-88.06|200
+waterloo|Waterloo|IL|US|38.34|-90.15|10236
+waterloo|Waterloo|IN|US|41.43|-85.02|2248
+waterloo|Waterloo|OH|US|39.84|-82.78|
+waterloo|Waterloo|SC|US|34.35|-82.06|160
+waterloo|Waterloo|IA|US|42.49|-92.34|68460
+waterloo|Waterloo|NE|US|41.29|-96.29|1044
+waterloo|Waterloo|NY|US|42.90|-76.86|5036
+waterloo|Waterloo|WI|US|43.18|-88.99|3343
+waterloo|Waterloo|CA|US|38.03|-121.19|572
+waterloo|Waterloo|OR|US|44.49|-122.83|235
+waterloo|Waterloo||BE|50.71|4.40|29778
+waterloo|Waterloo|ON|CA|43.47|-80.52|104986
+waterloo|Waterloo||SL|8.34|-13.07|55000
+waterloo|Austin|TX|US|30.27|-97.74|974447
+waterlooville|Waterlooville||GB|50.88|-1.03|64350
+watermael boitsfort|Watermael-Boitsfort||BE|50.80|4.41|25157
+waterman|Waterman|IL|US|41.77|-88.77|1494
+waterport|Waterport|NY|US|43.32|-78.25|
+waterproof|Waterproof|LA|US|31.80|-91.38|609
+waters|Waters|MI|US|44.88|-84.70|
+watersmeet|Watersmeet|MI|US|46.27|-89.18|428
+watertown|Watertown|FL|US|30.19|-82.61|2829
+watertown|Watertown|OH|US|39.47|-81.63|
+watertown|Watertown|TN|US|36.10|-86.13|1517
+watertown|Watertown|CT|US|41.61|-73.12|3574
+watertown|Watertown|MA|US|42.37|-71.18|31915
+watertown|Watertown|MN|US|44.96|-93.85|4289
+watertown|Watertown|NY|US|43.97|-75.91|26780
+watertown|Watertown|SD|US|44.90|-97.12|22073
+watertown|Watertown|WI|US|43.19|-88.73|23819
+watertown square|Watertown Square|MA|US|42.37|-71.18|5331
+waterview|Waterview|MD|US|38.25|-75.90|40
+waterville|Waterville|KS|US|39.69|-96.75|651
+waterville|Waterville|PA|US|39.88|-75.37|
+waterville|Waterville|IA|US|43.21|-91.30|139
+waterville|Waterville|ME|US|44.55|-69.63|16261
+waterville|Waterville|MN|US|44.22|-93.57|1849
+waterville|Waterville|NY|US|42.93|-75.38|1551
+waterville|Waterville|OH|US|41.50|-83.72|5514
+waterville|Waterville|VT|US|44.69|-72.77|
+waterville|Waterville|WA|US|47.65|-120.07|1171
+waterville valley|Waterville Valley|NH|US|43.95|-71.50|516
+watervliet|Watervliet|NY|US|42.73|-73.70|10214
+watervliet|Watervliet|MI|US|42.19|-86.26|1692
+watford|Watford||GB|51.66|-0.40|125707
+watford city|Watford City|ND|US|47.80|-103.28|6708
+wath upon dearne|Wath upon Dearne||GB|53.50|-1.35|16964
+watha|Watha|NC|US|34.64|-77.96|226
+wathena|Wathena|KS|US|39.76|-94.95|1336
+wathlingen|Wathlingen||DE|52.54|10.15|6431
+watkins|Watkins|IA|US|41.89|-91.99|118
+watkins|Watkins|MN|US|45.32|-94.41|942
+watkins|Watkins|CO|US|39.75|-104.61|
+watkins glen|Watkins Glen|NY|US|42.38|-76.87|1859
+watkinsville|Watkinsville|GA|US|33.86|-83.41|2872
+watlam|Yulin||CN|22.63|110.15|1056743
+watlam hsien|Yulin||CN|22.63|110.15|1056743
+watonga|Watonga|OK|US|35.84|-98.41|3008
+watonwan county|Watonwan County|MN|US|43.98|-94.61|11135
+watrous|Watrous|NM|US|35.79|-104.98|135
+watsa|Watsa||CD|3.04|29.54|47278
+watseka|Watseka|IL|US|40.78|-87.74|5070
+watson|Watson|AL|US|34.33|-85.57|
+watson|Watson|AR|US|33.90|-91.26|193
+watson|Watson|IL|US|39.03|-88.57|745
+watson|Watson|LA|US|30.58|-90.95|1047
+watson|Watson|OK|US|34.44|-94.56|
+watson|Watson|MN|US|45.01|-95.80|200
+watson|Watson|MO|US|40.48|-95.62|94
+watsontown|Watsontown|PA|US|41.08|-76.86|2320
+watsonville|Watsonville|CA|US|36.91|-121.76|53628
+wattala|Wattala||LK|6.99|79.89|30725
+watte|Watté||CI|4.94|-6.78|20769
+wattegama|Wattegama||LK|6.80|81.48|8000
+wattens|Wattens||AT|47.29|11.59|8198
+wattenscheid|Wattenscheid||DE|51.48|7.14|73965
+watterson park|Watterson Park|KY|US|38.19|-85.68|1001
+watthana|Watthana||TH|13.73|100.59|171150
+wattignies|Wattignies||FR|50.59|3.04|14766
+watton|Watton|MI|US|46.54|-88.61|
+watton|Watton||GB|53.93|-0.45|7601
+watton|Watton||GB|52.57|0.83|9924
+wattrelos|Wattrelos||FR|50.70|3.22|42826
+watts|Watts|OK|US|36.11|-94.57|311
+watts mills|Watts Mills|SC|US|34.52|-81.99|1635
+wattsburg|Wattsburg|PA|US|42.00|-79.81|385
+wattsville|Wattsville|AL|US|33.68|-86.28|
+wattsville|Wattsville|VA|US|37.93|-75.50|1128
+wattwil|Wattwil||CH|47.30|9.09|8089
+wau|Wau||PG|-7.34|146.72|14629
+wau|Wau||SS|7.70|27.99|127384
+waubay|Waubay|SD|US|45.33|-97.31|567
+waubeka|Waubeka|WI|US|43.48|-87.99|657
+waubun|Waubun|MN|US|47.18|-95.94|397
+wauchope|Wauchope||AU|-31.46|152.73|6252
+wauchula|Wauchula|FL|US|27.55|-81.81|4935
+waucoma|Waucoma|IA|US|43.06|-92.03|257
+wauconda|Wauconda|IL|US|42.26|-88.14|13814
+wauconda|Wauconda|WA|US|48.73|-119.01|
+wauhillau|Wauhillau|OK|US|35.86|-94.77|345
+waukau|Waukau|WI|US|43.99|-88.77|255
+waukee|Waukee|IA|US|41.61|-93.89|18990
+waukeenah|Waukeenah|FL|US|30.41|-83.95|272
+waukegan|Waukegan|IL|US|42.36|-87.84|88475
+waukena|Waukena|CA|US|36.14|-119.51|108
+waukesha|Waukesha|WI|US|43.01|-88.23|71970
+waukesha county|Waukesha County|WI|US|43.02|-88.30|406172
+waukomis|Waukomis|OK|US|36.28|-97.90|1365
+waukon|Waukon|IA|US|43.27|-91.48|3736
+waumandee|Waumandee|WI|US|44.30|-91.71|68
+wauna|Wauna|WA|US|47.38|-122.64|4186
+waunakee|Waunakee|WI|US|43.19|-89.46|13311
+wauneta|Wauneta|NE|US|40.42|-101.37|574
+waupaca|Waupaca|WI|US|44.36|-89.09|6014
+waupaca county|Waupaca County|WI|US|44.47|-88.96|51812
+waupun|Waupun|WI|US|43.63|-88.73|11343
+wauregan|Wauregan|CT|US|41.74|-71.91|1205
+waurika|Waurika|OK|US|34.17|-98.00|1988
+wausa|Wausa|NE|US|42.50|-97.54|607
+wausau|Wausau|FL|US|30.63|-85.59|375
+wausau|Wausau|WI|US|44.96|-89.63|39094
+wausaukee|Wausaukee|WI|US|45.37|-87.95|568
+wauseon|Wauseon|OH|US|41.55|-84.14|7316
+waushara county|Waushara County|WI|US|44.11|-89.24|24326
+wautoma|Wautoma|WI|US|44.07|-89.29|2136
+wauwatosa|Wauwatosa|WI|US|43.05|-88.01|47614
+wauzeka|Wauzeka|WI|US|43.09|-90.88|727
+waveland|Waveland|IN|US|39.88|-87.04|421
+waveland|Waveland|MS|US|30.29|-89.38|6391
+waverley|Waverley|MA|US|42.39|-71.18|
+waverly|Waverly|AL|US|32.74|-85.58|148
+waverly|Waverly|FL|US|27.98|-81.61|767
+waverly|Waverly|GA|US|33.49|-82.06|
+waverly|Waverly|IL|US|39.59|-89.95|1268
+waverly|Waverly|KS|US|38.39|-95.60|564
+waverly|Waverly|KY|US|37.71|-87.81|312
+waverly|Waverly|MD|US|39.33|-76.61|2383
+waverly|Waverly|MO|US|39.21|-93.52|824
+waverly|Waverly|OH|US|39.13|-82.99|4274
+waverly|Waverly|TN|US|36.08|-87.79|4090
+waverly|Waverly|VA|US|37.04|-77.10|2073
+waverly|Waverly|WV|US|39.34|-81.38|395
+waverly|Waverly|IA|US|42.73|-92.48|10066
+waverly|Waverly|MI|US|42.74|-84.62|23925
+waverly|Waverly|MN|US|45.07|-93.97|1396
+waverly|Waverly|NE|US|40.92|-96.53|3739
+waverly|Waverly|NY|US|42.01|-76.53|4264
+waverly|Waverly|PA|US|41.53|-75.71|604
+waverly|Waverly|SD|US|45.00|-96.97|37
+waverly|Waverly|WA|US|47.34|-117.23|109
+waverly hall|Waverly Hall|GA|US|32.68|-84.74|823
+waves|Waves|NC|US|35.57|-75.47|134
+wavre|Wavre||BE|50.72|4.60|34305
+wavrin|Wavrin||FR|50.57|2.94|7770
+waw|Waw||MM|17.48|96.68|23143
+wawa|Wawa||NG|9.90|4.41|10200
+wawa|Warsaw||PL|52.23|21.01|1702139
+wawaka|Wawaka|IN|US|41.46|-85.48|
+wawarsing|Wawarsing|NY|US|41.76|-74.36|12925
+wawer|Wawer||PL|52.20|21.18|77205
+wawona|Wawona|CA|US|37.55|-119.64|169
+wawyachtenok|Detroit|MI|US|42.33|-83.05|645705
+waxahachie|Waxahachie|TX|US|32.39|-96.85|33384
+waxhaw|Waxhaw|NC|US|34.92|-80.74|13495
+waxxari|Waxxari||CN|38.69|87.37|5886
+wayakil|Guayaquil||EC|-2.20|-79.89|2723665
+wayan|Wayan|ID|US|42.98|-111.38|
+wayao|Wayao||CN|34.38|118.23|37080
+wayaobu|Wayaobu||CN|37.14|109.66|113698
+waycross|Waycross|GA|US|31.21|-82.36|14053
+wayland|Wayland|KY|US|37.45|-82.81|409
+wayland|Wayland|NY|US|42.57|-77.59|1813
+wayland|Wayland|IA|US|41.15|-91.66|969
+wayland|Wayland|MA|US|42.36|-71.36|13155
+wayland|Wayland|MI|US|42.67|-85.64|4166
+wayland|Wayland|MO|US|40.39|-91.58|501
+wayland|Wayland|OH|US|41.16|-81.07|
+waymart|Waymart|PA|US|41.58|-75.41|1279
+waynan|Weinan||CN|34.50|109.51|1199290
+wayne|Wayne|OK|US|34.92|-97.31|706
+wayne|Wayne|WV|US|38.22|-82.44|1382
+wayne|Wayne|IL|US|41.95|-88.24|2444
+wayne|Wayne|ME|US|44.35|-70.07|1156
+wayne|Wayne|MI|US|42.28|-83.39|17081
+wayne|Wayne|NE|US|42.23|-97.02|5569
+wayne|Wayne|NJ|US|40.93|-74.28|57915
+wayne|Wayne|NY|US|42.47|-77.11|
+wayne|Wayne|OH|US|41.30|-83.47|898
+wayne|Wayne|PA|US|40.04|-75.39|30892
+wayne city|Wayne City|IL|US|38.35|-88.59|1012
+wayne county|Wayne County|GA|US|31.55|-81.92|29808
+wayne county|Wayne County|IL|US|38.43|-88.43|16760
+wayne county|Wayne County|IN|US|39.86|-85.01|65936
+wayne county|Wayne County|KY|US|36.80|-84.83|19555
+wayne county|Wayne County|MO|US|37.11|-90.46|10974
+wayne county|Wayne County|MS|US|31.64|-88.70|20298
+wayne county|Wayne County|NC|US|35.36|-78.00|122623
+wayne county|Wayne County|TN|US|35.24|-87.79|16232
+wayne county|Wayne County|WV|US|38.15|-82.43|42481
+wayne county|Wayne County|IA|US|40.74|-93.33|6497
+wayne county|Wayne County|MI|US|42.28|-83.26|1820584
+wayne county|Wayne County|NE|US|42.21|-97.12|9403
+wayne county|Wayne County|NY|US|43.07|-76.98|93772
+wayne county|Wayne County|OH|US|40.83|-81.89|116894
+wayne county|Wayne County|PA|US|41.65|-75.30|52822
+wayne county|Wayne County|UT|US|38.32|-110.90|2486
+wayne heights|Wayne Heights|PA|US|39.74|-77.55|2545
+wayne lakes park|Wayne Lakes Park|OH|US|40.02|-84.66|718
+waynesboro|Waynesboro|GA|US|33.09|-82.02|5704
+waynesboro|Waynesboro|MS|US|31.67|-88.65|4975
+waynesboro|Waynesboro|PA|US|39.76|-77.58|10848
+waynesboro|Waynesboro|TN|US|35.32|-87.76|2390
+waynesboro|Waynesboro|VA|US|38.07|-78.89|21491
+waynesburg|Waynesburg|KY|US|37.33|-84.67|
+waynesburg|Waynesburg|PA|US|39.90|-80.18|4045
+waynesburg|Waynesburg|OH|US|40.96|-82.79|968
+waynesfield|Waynesfield|OH|US|40.60|-83.98|847
+waynesville|Waynesville|GA|US|31.23|-81.79|
+waynesville|Waynesville|MO|US|37.83|-92.20|5374
+waynesville|Waynesville|NC|US|35.49|-82.99|9809
+waynesville|Waynesville|OH|US|39.53|-84.09|2999
+waynesville|Waynesville|IL|US|40.24|-89.12|420
+waynetown|Waynetown|IN|US|40.09|-87.06|956
+waynoka|Waynoka|OK|US|36.58|-98.88|966
+wayside|Wayside|MS|US|33.27|-91.03|
+wayside|Wayside|WV|US|37.59|-80.69|
+wayside|Wayside|TX|US|34.79|-101.55|
+wayzata|Wayzata|MN|US|44.97|-93.51|4610
+wazhw|Wuzhou||CN|23.48|111.29|761948
+waziers|Waziers||FR|50.39|3.11|7498
+wazirabad|Wazirabad||PK|32.44|74.12|152624
+wazirganj|Wazīrganj||IN|28.21|79.06|19372
+wdwdrh|Vadodara||IN|22.30|73.21|1822221
+we|Wé||NC|-20.92|167.26|10375
+weakley county|Weakley County|TN|US|36.30|-88.72|32902
+weallup lake|Weallup Lake|WA|US|48.11|-122.31|974
+wean|Vienna||AT|48.21|16.37|1691468
+weare|Weare|NH|US|43.09|-71.73|8583
+weatherby|Weatherby|MO|US|39.91|-94.24|106
+weatherby lake|Weatherby Lake|MO|US|39.24|-94.70|1848
+weatherford|Weatherford|OK|US|35.53|-98.71|12126
+weatherford|Weatherford|TX|US|32.76|-97.80|28742
+weatherly|Weatherly|PA|US|40.94|-75.83|2462
+weatogue|Weatogue|CT|US|41.84|-72.83|2776
+weaubleau|Weaubleau|MO|US|37.89|-93.54|398
+weaver|Weaver|AL|US|33.75|-85.81|3091
+weaverham|Weaverham||GB|53.26|-2.57|6087
+weaverville|Weaverville|NC|US|35.70|-82.56|3936
+weaverville|Weaverville|CA|US|40.73|-122.94|3600
+webb|Webb|AL|US|31.26|-85.27|1413
+webb|Webb|MS|US|33.95|-90.34|528
+webb|Webb|IA|US|42.95|-95.01|138
+webb city|Webb City|MO|US|37.15|-94.46|11165
+webb city|Webb City|OK|US|36.81|-96.71|61
+webb county|Webb County|TX|US|27.76|-99.33|267114
+webber|Webber|KS|US|39.94|-98.04|24
+webbers falls|Webbers Falls|OK|US|35.51|-95.13|601
+webberville|Webberville|TX|US|30.23|-97.52|412
+webberville|Webberville|MI|US|42.67|-84.17|1274
+webbville|Webbville|KY|US|38.18|-82.87|
+weber city|Weber City|VA|US|37.76|-78.28|1276
+weber county|Weber County|UT|US|41.27|-111.91|260213
+webster|Webster|FL|US|28.61|-82.06|995
+webster|Webster|IN|US|39.90|-84.95|
+webster|Webster|KY|US|37.89|-86.34|
+webster|Webster|NC|US|35.35|-83.22|375
+webster|Webster|TX|US|29.54|-95.12|11116
+webster|Webster|IA|US|41.44|-92.17|72
+webster|Webster|MA|US|42.05|-71.88|11412
+webster|Webster|ME|US|44.89|-68.66|85
+webster|Webster|MN|US|44.53|-93.35|
+webster|Webster|ND|US|48.28|-98.88|
+webster|Webster|NH|US|43.33|-71.72|1682
+webster|Webster|NY|US|43.21|-77.43|5534
+webster|Webster|PA|US|40.19|-79.85|255
+webster|Webster|SD|US|45.33|-97.52|1802
+webster|Webster|WI|US|45.88|-92.37|627
+webster city|Webster City|IA|US|42.47|-93.82|7814
+webster county|Webster County|GA|US|32.05|-84.55|2611
+webster county|Webster County|KY|US|37.52|-87.68|13017
+webster county|Webster County|MO|US|37.28|-92.88|39592
+webster county|Webster County|MS|US|33.61|-89.28|9788
+webster county|Webster County|WV|US|38.49|-80.42|9154
+webster county|Webster County|IA|US|42.43|-94.18|36999
+webster county|Webster County|NE|US|40.18|-98.50|3524
+webster groves|Webster Groves|MO|US|38.59|-90.36|23177
+webster parish|Webster Parish|LA|US|32.71|-93.33|41207
+webster springs|Webster Springs|WV|US|38.48|-80.41|1009
+websters crossing|Websters Crossing|NY|US|42.67|-77.63|69
+websterville|Websterville|VT|US|44.16|-72.47|550
+webuye|Webuye||KE|0.60|34.77|42642
+wedderburn|Wedderburn|OR|US|42.43|-124.42|
+wedding|Wedding||DE|52.55|13.36|85275
+weddington|Weddington|NC|US|35.02|-80.76|10531
+wedel|Wedel||DE|53.58|9.70|34912
+wedgefield|Wedgefield|FL|US|28.49|-81.08|6705
+wedgefield|Wedgefield|SC|US|33.89|-80.52|1615
+wedgewood|Wedgewood|SC|US|33.88|-80.51|1628
+wedgewood|Wedgewood|MI|US|44.19|-85.49|237
+wedi|Wedi||ID|-7.74|110.58|55300
+wednesbury|Wednesbury||GB|52.55|-2.02|20313
+wednesfield|Wednesfield||GB|52.60|-2.09|33555
+wedowee|Wedowee|AL|US|33.31|-85.48|809
+wedron|Wedron|IL|US|41.44|-88.77|
+weed|Weed|NM|US|32.80|-105.52|63
+weed|Weed|CA|US|41.42|-122.39|2556
+weedpatch|Weedpatch|CA|US|35.24|-118.92|2658
+weedsport|Weedsport|NY|US|43.05|-76.56|1761
+weedville|Weedville|PA|US|41.28|-78.49|542
+weehawken|Weehawken|NJ|US|40.77|-74.02|14104
+weekapaug|Weekapaug|RI|US|41.33|-71.76|425
+weeki wachee|Weeki Wachee|FL|US|28.52|-82.57|12
+weeki wachee gardens|Weeki Wachee Gardens|FL|US|28.53|-82.63|1146
+weeksbury|Weeksbury|KY|US|37.33|-82.69|
+weeksville|Weeksville|MT|US|47.52|-114.99|83
+weems|Weems|VA|US|37.65|-76.44|
+weenen|Weenen||ZA|-28.85|30.08|8183
+weener|Weener||DE|53.17|7.35|15718
+weeping water|Weeping Water|NE|US|40.87|-96.14|1057
+weert|Weert||NL|51.25|5.71|48662
+weesatche|Weesatche|TX|US|28.85|-97.45|
+weesp|Weesp||NL|52.31|5.04|17802
+weeze|Weeze||DE|51.63|6.20|10131
+wegberg|Wegberg||DE|51.14|6.28|28089
+wegeda|Wegeda||ET|11.22|38.36|23200
+wegorzewo|Węgorzewo||PL|54.22|21.74|11864
+wegrow|Węgrów||PL|52.40|22.02|12512
+wegscheid|Wegscheid||DE|48.60|13.79|5817
+wehl|Wehl||NL|51.96|6.21|7035
+wehr|Wehr||DE|47.63|7.90|13037
+wehran|Oran||DZ|35.70|-0.64|803329
+wehrda|Wehrda||DE|50.84|8.76|5718
+wehrheim|Wehrheim||DE|50.30|8.57|9383
+wei er niu si|Vilnius||LT|54.69|25.28|542366
+wei fang|Weifang||CN|36.71|119.10|9386705
+wei fang shi|Weifang||CN|36.71|119.10|9386705
+wei fang shih|Weifang||CN|36.71|119.10|9386705
+wei hai|Weihai||CN|37.51|122.11|844310
+wei hai shi|Weihai||CN|37.51|122.11|844310
+wei hai shih|Weihai||CN|37.51|122.11|844310
+wei hai wei|Weihai||CN|37.51|122.11|844310
+wei hai wei shih|Weihai||CN|37.51|122.11|844310
+wei hsien|Weifang||CN|36.71|119.10|9386705
+wei jie ya wa da|Vijayawada||IN|16.51|80.65|1143232
+wei liu gang|Porto Velho||BR|-8.76|-63.90|548952
+wei nan|Weinan||CN|34.50|109.51|1199290
+wei nan hsien|Weinan||CN|34.50|109.51|1199290
+wei nan shi|Weinan||CN|34.50|109.51|1199290
+wei sha ka pa te nan|Visakhapatnam||IN|17.68|83.20|1063178
+wei shan|Ulsan||KR|35.54|129.31|1098421
+wei shan guang yu shi|Ulsan||KR|35.54|129.31|1098421
+wei tien|Vientiane||LA|17.97|102.60|840940
+wei ye na|Vienna||AT|48.21|16.37|1691468
+weichow|Huizhou||CN|23.11|114.42|2900113
+weida|Weida||DE|50.77|12.06|8528
+weiden|Weiden||DE|49.68|12.16|42550
+weidian|Weidian||CN|35.10|105.57|26896
+weidman|Weidman|MI|US|43.69|-84.97|959
+weifang|Weifang||CN|36.71|119.10|9386705
+weigelstown|Weigelstown|PA|US|39.98|-76.82|12875
+weihai|Weihai||CN|37.51|122.11|844310
+weihai shi|Weihai||CN|37.51|122.11|844310
+weihai si|Weihai||CN|37.51|122.11|844310
+weiji|Weiji||CN|34.03|117.95|48069
+weikersheim|Weikersheim||DE|49.48|9.90|7569
+weikert|Weikert|PA|US|40.86|-77.30|
+weil am rhein|Weil am Rhein||DE|47.59|7.62|32236
+weil der stadt|Weil der Stadt||DE|48.75|8.87|19338
+weil im schonbuch|Weil im Schönbuch||DE|48.62|9.06|10037
+weilburg|Weilburg||DE|50.48|8.26|13798
+weiler simmerberg|Weiler-Simmerberg||DE|47.58|9.91|6510
+weilerswist|Weilerswist||DE|50.75|6.85|16321
+weilheim|Weilheim||DE|47.84|11.15|23378
+weilheim an der teck|Weilheim an der Teck||DE|48.62|9.54|9634
+weilmuenster|Weilmünster||DE|50.43|8.38|8704
+weilmunster|Weilmünster||DE|50.43|8.38|8704
+weilong|Weilong||CN|29.62|106.01|14690
+weimar|Weimar|TX|US|29.70|-96.78|2161
+weimar|Weimar|CA|US|39.04|-120.97|
+weimar|Weimar||DE|50.98|11.33|64727
+weimiao|Weimiao||CN|34.58|117.07|51820
+weinan|Weinan||CN|34.50|109.51|1199290
+weinan shi|Weinan||CN|34.50|109.51|1199290
+weinan si|Weinan||CN|34.50|109.51|1199290
+weinbohla|Weinböhla||DE|51.17|13.57|10456
+weiner|Weiner|AR|US|35.62|-90.90|688
+weinert|Weinert|TX|US|33.32|-99.67|168
+weinfelden|Weinfelden||CH|47.57|9.10|9414
+weingarten|Weingarten|MO|US|37.89|-90.21|133
+weingarten|Weingarten||DE|49.05|8.53|9556
+weingarten|Weingarten||DE|47.81|9.64|23802
+weinheim|Weinheim||DE|49.55|8.67|43325
+weining|Weining||CN|26.85|104.23|56744
+weinsberg|Weinsberg||DE|49.15|9.29|11855
+weinstadt endersbach|Weinstadt-Endersbach||DE|48.81|9.36|26166
+weipang si|Weifang||CN|36.71|119.10|9386705
+weippe|Weippe|ID|US|46.38|-115.94|406
+weir|Weir|KS|US|37.31|-94.77|647
+weir|Weir|MS|US|33.27|-89.29|445
+weir|Weir|TX|US|30.67|-97.58|450
+weir|Weir||IN|27.02|77.18|19385
+weirsdale|Weirsdale|FL|US|28.98|-81.92|
+weirton|Weirton|WV|US|40.42|-80.59|19175
+weirton heights|Weirton Heights|WV|US|40.41|-80.54|19450
+weisendorf|Weisendorf||DE|49.62|10.83|6118
+weiser|Weiser|ID|US|44.25|-116.97|5317
+weiskirchen|Weiskirchen||DE|49.55|6.82|6316
+weissach|Weissach||DE|48.85|8.93|7712
+weissenburg in bayern|Weißenburg in Bayern||DE|49.03|10.97|18345
+weissenfels|Weißenfels||DE|51.20|11.97|37929
+weissenhorn|Weißenhorn||DE|48.31|10.16|13377
+weissenthurm|Weißenthurm||DE|50.42|7.45|7639
+weissport|Weissport|PA|US|40.83|-75.70|412
+weissport east|Weissport East|PA|US|40.84|-75.69|1624
+weisswasser|Weißwasser||DE|51.50|14.64|15002
+weiterstadt|Weiterstadt||DE|49.90|8.59|26583
+weitnau|Weitnau||DE|47.64|10.13|5143
+weitramsdorf|Weitramsdorf||DE|50.26|10.88|5183
+weituo|Weituo||CN|30.04|106.15|36068
+weiwueryuqiwen|Weiwu'eryuqiwen||CN|43.76|81.86|18669
+weixin|Weixin||CN|30.05|105.89|10872
+weixinghu|Weixinghu||CN|29.24|105.88|38112
+weiyngcanthn|Vientiane||LA|17.97|102.60|840940
+weiynna|Vienna||AT|48.21|16.37|1691468
+weiz|Weiz||AT|47.22|15.62|9803
+wej chaj|Weihai||CN|37.51|122.11|844310
+wej fang|Weifang||CN|36.71|119.10|9386705
+wej nan|Weinan||CN|34.50|109.51|1199290
+wejda|Oujda||MA|34.68|-1.91|539711
+wejherowo|Wejherowo||PL|54.61|18.24|46820
+wekiwa springs|Wekiwa Springs|FL|US|28.70|-81.43|21998
+welahan|Welahan||ID|-6.80|110.72|26163
+welaka|Welaka|FL|US|29.48|-81.67|681
+welby|Welby|CO|US|39.84|-104.96|14846
+welch|Welch|OK|US|36.87|-95.10|611
+welch|Welch|WV|US|37.43|-81.58|1973
+welch|Welch|MN|US|44.57|-92.74|
+welch|Welch|TX|US|32.93|-102.13|222
+welches|Welches|OR|US|45.33|-121.96|
+welchman hall|Welchman Hall||BB|13.19|-59.58|
+welcome|Welcome|LA|US|30.06|-90.87|800
+welcome|Welcome|NC|US|35.90|-80.26|4162
+welcome|Welcome|SC|US|34.83|-82.44|6668
+welcome|Welcome|MN|US|43.67|-94.62|659
+weld|Weld|ME|US|44.70|-70.42|418
+weld county|Weld County|CO|US|40.55|-104.39|328981
+welda|Welda|KS|US|38.17|-95.29|129
+weldiya|Weldiya||ET|11.83|39.59|104000
+weldon|Weldon|AR|US|35.45|-91.23|71
+weldon|Weldon|NC|US|36.43|-77.60|1586
+weldon|Weldon|IA|US|40.90|-93.73|119
+weldon|Weldon|IL|US|40.12|-88.75|421
+weldon|Weldon|CA|US|35.67|-118.29|2642
+weldon spring|Weldon Spring|MO|US|38.71|-90.69|5575
+weldon spring heights|Weldon Spring Heights|MO|US|38.71|-90.69|92
+weldona|Weldona|CO|US|40.35|-103.97|139
+weleetka|Weleetka|OK|US|35.34|-96.14|987
+welenchiti|Welench’ītī||ET|8.67|39.43|31500
+weleri|Weleri||ID|-6.97|110.07|58448
+weligama|Weligama||LK|5.98|80.43|22179
+welingara|Welingara||GM|13.40|-16.67|27856
+welisara|Welisara||LK|7.03|79.90|41306
+welkenraedt|Welkenraedt||BE|50.66|5.97|9006
+welkite|Welk’īt’ē||ET|8.28|37.78|77500
+welkom|Welkom||ZA|-27.98|26.74|431944
+welland|Welland|ON|CA|42.98|-79.25|52293
+wellawaya|Wellawaya||LK|6.74|81.10|10000
+wellborn|Wellborn|FL|US|30.23|-82.82|2724
+wellborn|Wellborn|TX|US|30.53|-96.30|
+wellen|Wellen||BE|50.84|5.34|6804
+wellersburg|Wellersburg|PA|US|39.73|-78.85|175
+wellesbourne|Wellesbourne||GB|52.20|-1.59|5849
+wellesbourne mountford|Wellesbourne Mountford||GB|52.19|-1.61|6007
+wellesley|Wellesley|MA|US|42.30|-71.29|27982
+wellesley hills|Wellesley Hills|MA|US|42.31|-71.28|
+wellfleet|Wellfleet|MA|US|41.94|-70.03|2797
+wellfleet|Wellfleet|NE|US|40.75|-100.73|77
+wellford|Wellford|SC|US|34.95|-82.11|2526
+welling|Welling|OK|US|35.88|-94.90|771
+welling|Welling||GB|51.46|0.11|41000
+wellingborough|Wellingborough||GB|52.30|-0.69|56564
+wellinghofen|Wellinghofen||DE|51.47|7.49|7160
+wellington|Wellington|AL|US|33.82|-85.89|
+wellington|Wellington|FL|US|26.66|-80.24|62560
+wellington|Wellington|KS|US|37.27|-97.37|7987
+wellington|Wellington|KY|US|38.22|-85.67|579
+wellington|Wellington|MO|US|39.13|-93.98|790
+wellington|Wellington|IL|US|40.54|-87.68|234
+wellington|Wellington|ME|US|45.04|-69.60|268
+wellington|Wellington|OH|US|41.17|-82.22|4852
+wellington|Wellington|NV|US|38.76|-119.38|
+wellington|Wellington|TX|US|34.86|-100.21|2174
+wellington|Wellington|UT|US|39.54|-110.74|1621
+wellington|Wellington|CO|US|40.70|-105.01|7807
+wellington|Wellington||GB|52.70|-2.52|22816
+wellington|Wellington||IN|11.37|76.78|20254
+wellington|Wellington||NZ|-41.29|174.78|381900
+wellington|Wellington||ZA|-33.64|19.01|55543
+wellman|Wellman|IA|US|41.46|-91.84|1431
+wellman|Wellman|TX|US|33.05|-102.43|203
+wellpinit|Wellpinit|WA|US|47.89|-117.99|
+wells|Wells|TX|US|31.49|-94.94|796
+wells|Wells|ME|US|43.32|-70.58|
+wells|Wells|MI|US|45.78|-87.08|
+wells|Wells|MN|US|43.75|-93.73|2247
+wells|Wells|NY|US|43.40|-74.29|
+wells|Wells|VT|US|43.42|-73.20|397
+wells|Wells|NV|US|41.11|-114.96|1261
+wells|Wells||GB|51.21|-2.65|11145
+wells beach station|Wells Beach Station|ME|US|43.32|-70.59|10162
+wells branch|Wells Branch|TX|US|30.45|-97.68|12120
+wells bridge|Wells Bridge|NY|US|42.37|-75.25|
+wells county|Wells County|IN|US|40.73|-85.22|28180
+wells county|Wells County|ND|US|47.59|-99.66|4207
+wells river|Wells River|VT|US|44.15|-72.05|394
+wells tannery|Wells Tannery|PA|US|40.09|-78.17|
+wellsboro|Wellsboro|PA|US|41.75|-77.30|3290
+wellsburg|Wellsburg|IA|US|42.46|-92.94|707
+wellsburg|Wellsburg|NY|US|42.02|-76.73|555
+wellsburg|Wellsburg|WV|US|40.27|-80.61|2704
+wellston|Wellston|MO|US|38.67|-90.30|2323
+wellston|Wellston|OH|US|39.12|-82.53|5494
+wellston|Wellston|OK|US|35.69|-97.06|795
+wellston|Wellston|MI|US|44.22|-85.96|311
+wellsville|Wellsville|KS|US|38.72|-95.08|1818
+wellsville|Wellsville|MO|US|39.07|-91.57|1151
+wellsville|Wellsville|NY|US|42.88|-74.27|4753
+wellsville|Wellsville|OH|US|40.60|-80.65|3410
+wellsville|Wellsville|PA|US|40.05|-76.94|258
+wellsville|Wellsville|UT|US|41.64|-111.93|3650
+wellton|Wellton|AZ|US|32.67|-114.15|2936
+wels|Wels||AT|48.17|14.03|18110
+welsh|Welsh|LA|US|30.24|-92.82|3227
+welshpool|Welshpool||GB|52.66|-3.15|6764
+welton|Welton|IA|US|41.91|-90.60|160
+welver|Welver||DE|51.62|7.97|5030
+welverdiend|Welverdiend||ZA|-24.58|31.33|7601
+welwyn garden city|Welwyn Garden City||GB|51.80|-0.21|51505
+welzheim|Welzheim||DE|48.88|9.63|11306
+wem|Wem||GB|52.86|-2.72|5870
+wembesi|Wembesi||ZA|-29.05|29.78|33849
+wembley|Wembley||GB|51.55|-0.30|90045
+wemding|Wemding||DE|48.87|10.72|5669
+wemmel|Wemmel||BE|50.91|4.31|14406
+wen chang|Wenchang||CN|19.55|110.80|560894
+wen chang hsien|Wenchang||CN|19.55|110.80|560894
+wen chang shi|Wenchang||CN|19.55|110.80|560894
+wen cheng|Wenchang||CN|19.55|110.80|560894
+wen cheng chen|Wenchang||CN|19.55|110.80|560894
+wen cheng zhen|Wenchang||CN|19.55|110.80|560894
+wen chiang|Wenchang||CN|19.55|110.80|560894
+wen chou|Wenzhou||CN|28.00|120.67|2650000
+wen chou shih|Wenzhou||CN|28.00|120.67|2650000
+wen cou|Wenzhou||CN|28.00|120.67|2650000
+wen ge hua|Vancouver|BC|CA|49.25|-123.12|662248
+wen ni bo|Winnipeg|MB|CA|49.88|-97.15|749607
+wen zhou|Wenzhou||CN|28.00|120.67|2650000
+wen zhou shi|Wenzhou||CN|28.00|120.67|2650000
+wenago|Wenago||ET|6.32|38.27|22800
+wenatchee|Wenatchee|WA|US|47.42|-120.31|33636
+wenceslau braz|Wenceslau Braz||BR|-23.87|-49.80|19386
+wenceslau guimaraes|Wenceslau Guimarães||BR|-13.69|-39.48|24474
+wenchang|Wenchang||CN|19.55|110.80|560894
+wenchang shi|Wenchang||CN|19.55|110.80|560894
+wencheng|Wenchang||CN|19.55|110.80|560894
+wencheng zhen|Wenchang||CN|19.55|110.80|560894
+wenchow|Wenzhou||CN|28.00|120.67|2650000
+wenchow fu|Wenzhou||CN|28.00|120.67|2650000
+wendeburg|Wendeburg||DE|52.33|10.39|10147
+wendel|Wendel|PA|US|40.30|-79.69|
+wendel|Wendel|CA|US|40.35|-120.23|
+wendell|Wendell|NC|US|35.78|-78.37|6285
+wendell|Wendell|MA|US|42.55|-72.40|1003
+wendell|Wendell|MN|US|46.04|-96.10|165
+wendell|Wendell|ID|US|42.78|-114.70|2744
+wendell depot|Wendell Depot|MA|US|42.60|-72.36|
+wendelstein|Wendelstein||DE|49.35|11.15|16446
+wenden|Wenden|AZ|US|33.82|-113.54|728
+wenden|Wenden||DE|50.97|7.87|5090
+wendlingen am neckar|Wendlingen am Neckar||DE|48.67|9.38|15728
+wendo|Wendo||ET|6.60|38.42|59300
+wendong|Wendong||CN|23.17|99.90|14517
+wendou borou|Wendou Borou||GN|11.43|-13.88|25150
+wendover|Wendover|KY|US|37.13|-83.36|
+wendover|Wendover|UT|US|40.74|-114.04|1400
+wendover|Wendover||GB|51.76|-0.74|7702
+wene|Vienna||AT|48.21|16.37|1691468
+wenen|Vienna||AT|48.21|16.37|1691468
+wenfeng|Wenfeng||CN|31.40|109.23|31338
+wenfu|Wenfu||CN|29.28|107.95|6926
+wenham|Wenham|MA|US|42.60|-70.89|4518
+wenheng|Wenheng||CN|25.67|116.75|20542
+wenhua|Wenhua||CN|30.81|107.77|12435
+wenji|Wenjī||ET|8.45|39.28|17120
+wenjiang|Wenjiang||CN|28.39|104.56|68433
+wenju shehiri|Wenzhou||CN|28.00|120.67|2650000
+wenling|Wenling||CN|28.38|121.38|67433
+wennigsen|Wennigsen||DE|52.27|9.57|14137
+weno|Weno||FM|7.45|151.84|13856
+wenona|Wenona|IL|US|41.05|-89.05|995
+wenonah|Wenonah|IL|US|39.33|-89.29|36
+wenonah|Wenonah|NJ|US|39.79|-75.15|2254
+wenquan|Wenquan||CN|31.36|108.52|39402
+wenquan|Wenquan||CN|34.65|105.05|18314
+wenquan|Wenquan||CN|47.18|119.95|32301
+wenshan city|Wenshan City||CN|23.36|104.25|450000
+wenshang|Wenshang||CN|35.73|116.50|59455
+wenshui|Wenshui||CN|28.45|106.53|5531
+wensu|Wensu||CN|41.28|80.24|83110
+wentorf bei hamburg|Wentorf bei Hamburg||DE|53.49|10.25|12104
+wentsjou|Wenzhou||CN|28.00|120.67|2650000
+wentworth|Wentworth|MO|US|36.99|-94.07|148
+wentworth|Wentworth|NC|US|36.40|-79.77|2765
+wentworth|Wentworth|NH|US|43.87|-71.91|850
+wentworth|Wentworth|SD|US|44.00|-96.96|193
+wentzville|Wentzville|MO|US|38.81|-90.85|35603
+wenxian chengguanzhen|Wenxian Chengguanzhen||CN|32.95|104.68|31339
+wenxing|Wenxing||CN|28.68|112.88|57117
+wenzenbach|Wenzenbach||DE|49.08|12.20|8101
+wenzhou|Wenzhou||CN|28.00|120.67|2650000
+wenzhou shi|Wenzhou||CN|28.00|120.67|2650000
+weogufka|Weogufka|AL|US|33.02|-86.31|282
+weott|Weott|CA|US|40.32|-123.92|288
+wepener|Wepener||ZA|-29.73|27.04|11446
+wepion|Wépion||BE|50.42|4.86|6586
+werdau|Werdau||DE|50.74|12.38|20520
+werder|Werder||DE|52.38|12.93|22384
+werdohl|Werdohl||DE|51.26|7.77|20366
+were ilu|Were Īlu||ET|10.59|39.44|20600
+werkendam|Werkendam||NL|51.81|4.89|11204
+werl|Werl||DE|51.55|7.91|32149
+werlte|Werlte||DE|52.85|7.67|9255
+wermelskirchen|Wermelskirchen||DE|51.14|7.22|36816
+wermsdorf|Wermsdorf||DE|51.28|12.95|6074
+wernau|Wernau||DE|48.69|9.42|12518
+wernberg koblitz|Wernberg-Köblitz||DE|49.54|12.16|5830
+werne|Werne||DE|51.66|7.63|30810
+werneck|Werneck||DE|49.98|10.10|10051
+wernersville|Wernersville|PA|US|40.33|-76.08|2540
+werneuchen|Werneuchen||DE|52.63|13.73|7767
+wernigerode|Wernigerode||DE|51.84|10.78|32167
+werny|Almaty||KZ|43.25|76.91|1977011
+werota|Werota||ET|11.92|37.70|47800
+werribee|Werribee||AU|-37.90|144.67|50027
+wertheim|Wertheim||DE|49.76|9.51|24869
+werther|Werther||DE|52.08|8.42|11575
+wertingen|Wertingen||DE|48.56|10.68|8958
+weru|Weru||ID|-6.71|108.50|139004
+wervershoof|Wervershoof||NL|52.73|5.16|6345
+wervik|Wervik||BE|50.78|3.04|17340
+wesco|Wesco|MO|US|37.86|-91.43|
+wescosville|Wescosville|PA|US|40.57|-75.55|5872
+wesel|Wesel||DE|51.67|6.62|61685
+weskan|Weskan|KS|US|38.87|-101.96|161
+weslaco|Weslaco|TX|US|26.16|-97.99|39474
+wesley|Wesley|AR|US|36.03|-93.92|
+wesley|Wesley|IA|US|43.09|-93.99|381
+wesley|Wesley|ME|US|44.95|-67.66|119
+wesley|Wesley||DM|15.57|-61.32|1933
+wesley chapel|Wesley Chapel|FL|US|28.24|-82.33|44092
+wesley chapel|Wesley Chapel|NC|US|35.01|-80.67|8355
+wesley hills|Wesley Hills|NY|US|41.16|-74.07|5935
+wesleyville|Wesleyville|PA|US|42.14|-80.02|3226
+wesola|Wesoła||PL|52.25|21.22|20000
+wesseling|Wesseling||DE|50.83|6.97|35665
+wesselsbron|Wesselsbron||ZA|-27.85|26.37|42552
+wessington|Wessington|SD|US|44.45|-98.70|181
+wessington springs|Wessington Springs|SD|US|44.08|-98.57|919
+wessling|Weßling||DE|48.07|11.25|5172
+wesson|Wesson|MS|US|31.70|-90.40|1908
+west|West|MS|US|33.20|-89.78|173
+west|West|TX|US|31.80|-97.09|2883
+west albany|West Albany|NY|US|42.68|-73.78|93794
+west alexander|West Alexander|PA|US|40.11|-80.51|604
+west alexandria|West Alexandria|OH|US|39.74|-84.53|1341
+west allis|West Allis|WI|US|43.02|-88.01|60620
+west alto bonito colonia|West Alto Bonito Colonia|TX|US|26.31|-98.66|696
+west alton|West Alton|MO|US|38.87|-90.22|530
+west amana|West Amana|IA|US|41.81|-91.96|135
+west and east lealman|West and East Lealman|FL|US|27.82|-82.69|21924
+west arlington|West Arlington|MD|US|39.34|-76.69|1773
+west athens|West Athens|CA|US|33.92|-118.30|8729
+west augusta|West Augusta|VA|US|38.27|-79.31|
+west babylon|West Babylon|NY|US|40.72|-73.35|43213
+west baden springs|West Baden Springs|IN|US|38.57|-86.61|564
+west baldwin|West Baldwin|ME|US|43.83|-70.78|
+west baraboo|West Baraboo|WI|US|43.47|-89.77|1439
+west barnstable|West Barnstable|MA|US|41.71|-70.37|1508
+west baton rouge parish|West Baton Rouge Parish|LA|US|30.46|-91.31|23788
+west bay|West Bay||KY|19.38|-81.39|15335
+west bay shore|West Bay Shore|NY|US|40.71|-73.28|4648
+west belmar|West Belmar|NJ|US|40.17|-74.04|2493
+west bend|West Bend|IA|US|42.96|-94.44|759
+west bend|West Bend|WI|US|43.43|-88.18|31695
+west berlin|West Berlin|NJ|US|39.81|-74.94|
+west bethel|West Bethel|ME|US|44.40|-70.86|
+west bishop|West Bishop|CA|US|37.36|-118.46|2607
+west blocton|West Blocton|AL|US|33.12|-87.13|1261
+west bloomfield|West Bloomfield|NY|US|42.91|-77.54|
+west bloomfield township|West Bloomfield Township|MI|US|42.57|-83.38|64690
+west boothbay harbor|West Boothbay Harbor|ME|US|43.85|-69.64|
+west bountiful|West Bountiful|UT|US|40.89|-111.90|5511
+west boxford|West Boxford|MA|US|42.71|-71.06|
+west boylston|West Boylston|MA|US|42.37|-71.79|7612
+west bradenton|West Bradenton|FL|US|27.50|-82.61|4192
+west branch|West Branch|IA|US|41.67|-91.35|2337
+west branch|West Branch|MI|US|44.28|-84.24|2067
+west brattleboro|West Brattleboro|VT|US|42.86|-72.60|2740
+west bridgewater|West Bridgewater|MA|US|42.02|-71.01|6750
+west bridgford|West Bridgford||GB|52.93|-1.13|36487
+west bromwich|West Bromwich||GB|52.52|-1.99|103112
+west brookfield|West Brookfield|MA|US|42.24|-72.14|1413
+west brooklyn|West Brooklyn|IL|US|41.69|-89.15|135
+west brownsville|West Brownsville|PA|US|40.02|-79.89|974
+west buechel|West Buechel|KY|US|38.20|-85.66|1269
+west burke|West Burke|VT|US|44.64|-71.98|336
+west burlington|West Burlington|IA|US|40.83|-91.16|3047
+west burlington|West Burlington|NY|US|42.71|-75.19|
+west busselton|West Busselton||AU|-33.66|115.32|8072
+west byfleet|West Byfleet||GB|51.34|-0.51|5054
+west cambridge harvard square|West Cambridge/Harvard Square|MA|US|42.37|-71.12|8023
+west camp|West Camp|NY|US|42.12|-73.93|
+west canton|West Canton|NC|US|35.54|-82.86|1247
+west cape may|West Cape May|NJ|US|38.94|-74.94|1016
+west carroll parish|West Carroll Parish|LA|US|32.79|-91.46|11604
+west carrollton city|West Carrollton City|OH|US|39.67|-84.25|13297
+west carson|West Carson|CA|US|33.82|-118.29|21699
+west carthage|West Carthage|NY|US|43.97|-75.62|2065
+west charleston|West Charleston|VT|US|44.90|-72.06|
+west chatham|West Chatham|MA|US|41.68|-69.99|1410
+west chazy|West Chazy|NY|US|44.82|-73.51|529
+west chester|West Chester|PA|US|39.96|-75.61|19842
+west chester|West Chester|IA|US|41.34|-91.82|149
+west chester|West Chester|OH|US|40.23|-81.34|
+west chesterfield|West Chesterfield|MA|US|42.40|-72.88|
+west chesterfield|West Chesterfield|NH|US|42.90|-72.52|
+west chicago|West Chicago|IL|US|41.88|-88.20|27447
+west city|West City|IL|US|37.99|-88.94|654
+west clandon|West Clandon||GB|51.26|-0.50|5422
+west clarkston highland|West Clarkston-Highland|WA|US|46.40|-117.06|5261
+west clarksville|West Clarksville|NY|US|42.13|-78.24|
+west coast village|West Coast Village||SG|1.32|103.75|6870
+west college corner|West College Corner|IN|US|39.57|-84.82|644
+west columbia|West Columbia|SC|US|33.99|-81.07|16060
+west columbia|West Columbia|TX|US|29.14|-95.65|3935
+west columbia|West Columbia|WV|US|38.98|-82.06|
+west concord|West Concord|MA|US|42.46|-71.40|6028
+west concord|West Concord|MN|US|44.15|-92.90|774
+west conshohocken|West Conshohocken|PA|US|40.07|-75.32|1381
+west coon rapids|West Coon Rapids|MN|US|45.16|-93.35|62528
+west cornwall|West Cornwall|CT|US|41.87|-73.36|
+west covina|West Covina|CA|US|34.07|-117.94|108484
+west coxsackie|West Coxsackie|NY|US|42.36|-73.82|
+west creek|West Creek|NJ|US|39.63|-74.31|
+west crossett|West Crossett|AR|US|33.14|-91.99|1256
+west danville|West Danville|VT|US|44.41|-72.20|
+west davenport|West Davenport|NY|US|42.45|-74.96|
+west decatur|West Decatur|PA|US|40.93|-78.28|533
+west deland|West DeLand|FL|US|29.02|-81.33|3535
+west dennis|West Dennis|MA|US|41.66|-70.17|2242
+west denton|West Denton|MD|US|38.89|-75.84|52
+west derby|West Derby||GB|53.43|-2.91|13837
+west des moines|West Des Moines|IA|US|41.58|-93.71|64113
+west dover|West Dover|VT|US|42.94|-72.85|
+west drayton|West Drayton||GB|51.50|-0.47|14370
+west dummerston|West Dummerston|VT|US|42.93|-72.62|
+west dundee|West Dundee|IL|US|42.10|-88.28|7395
+west ealing|West Ealing||GB|51.51|-0.32|15169
+west easton|West Easton|PA|US|40.68|-75.24|1251
+west eaton|West Eaton|NY|US|42.85|-75.66|
+west edmeston|West Edmeston|NY|US|42.76|-75.28|
+west elizabeth|West Elizabeth|PA|US|40.27|-79.90|508
+west elkridge|West Elkridge|MD|US|39.21|-76.73|28734
+west elkton|West Elkton|OH|US|39.59|-84.55|193
+west elmira|West Elmira|NY|US|42.08|-76.85|4967
+west elsdon|West Elsdon|IL|US|41.79|-87.72|19219
+west end|West End|NC|US|35.24|-79.57|
+west end|West End|NY|US|42.47|-75.09|1940
+west end|West End||BS|26.69|-78.98|12724
+west end cobb town|West End-Cobb Town|AL|US|33.65|-85.87|3465
+west end village|West End Village||AI|18.17|-63.15|
+west enfield|West Enfield|ME|US|45.24|-68.65|
+west englewood|West Englewood|IL|US|41.78|-87.67|32156
+west fairlee|West Fairlee|VT|US|43.91|-72.26|
+west fairview|West Fairview|PA|US|40.28|-76.92|1282
+west falls|West Falls|NY|US|42.70|-78.68|
+west falls|West Falls|PA|US|41.46|-75.86|382
+west falls church|West Falls Church|VA|US|38.86|-77.19|29207
+west falmouth|West Falmouth|MA|US|41.60|-70.63|1738
+west fargo|West Fargo|ND|US|46.87|-96.90|33597
+west farmington|West Farmington|ME|US|44.66|-70.16|
+west farmington|West Farmington|OH|US|41.39|-80.97|487
+west feliciana parish|West Feliciana Parish|LA|US|30.88|-91.42|15625
+west fens|West Fens|MA|US|42.34|-71.10|6548
+west ferriday|West Ferriday|LA|US|31.64|-91.57|1478
+west finley|West Finley|PA|US|39.99|-80.46|
+west forest park|West Forest Park|MD|US|39.32|-76.69|2196
+west fork|West Fork|AR|US|35.92|-94.19|2543
+west forks|West Forks|ME|US|45.40|-70.04|49
+west frankfort|West Frankfort|IL|US|37.90|-88.93|8067
+west freehold|West Freehold|NJ|US|40.24|-74.30|13613
+west friendship|West Friendship|MD|US|39.30|-76.95|
+west fulton|West Fulton|NY|US|42.56|-74.46|
+west garfield park|West Garfield Park|IL|US|41.88|-87.73|17742
+west gate|West Gate|FL|US|26.70|-80.10|7975
+west gate|West Gate|VA|US|38.78|-77.50|8046
+west glacier|West Glacier|MT|US|48.50|-113.98|227
+west glendive|West Glendive|MT|US|47.11|-104.75|1948
+west glens falls|West Glens Falls|NY|US|43.30|-73.68|7071
+west granby|West Granby|CT|US|41.96|-72.84|
+west green|West Green|GA|US|31.61|-82.73|
+west greene|West Greene|AL|US|32.92|-88.09|
+west greenwich|West Greenwich|RI|US|41.64|-71.66|6135
+west groton|West Groton|MA|US|42.60|-71.63|
+west grove|West Grove|PA|US|39.82|-75.83|2859
+west gulfport|West Gulfport|MS|US|30.40|-89.09|71329
+west halifax|West Halifax|VT|US|42.79|-72.77|
+west hallam|West Hallam||GB|52.97|-1.36|6314
+west ham|West Ham||GB|51.53|0.02|15551
+west hamburg|West Hamburg|PA|US|40.55|-76.00|1979
+west hamlin|West Hamlin|WV|US|38.29|-82.20|762
+west hammond|West Hammond|NM|US|36.68|-108.05|2790
+west hampton dunes|West Hampton Dunes|NY|US|40.78|-72.72|58
+west harrison|West Harrison|IN|US|39.26|-84.82|284
+west hartford|West Hartford|CT|US|41.76|-72.74|63268
+west hartford|West Hartford|VT|US|43.71|-72.42|
+west hartland|West Hartland|CT|US|42.01|-72.97|
+west harwich|West Harwich|MA|US|41.67|-70.12|
+west hatfield|West Hatfield|MA|US|42.37|-72.64|
+west hattiesburg|West Hattiesburg|MS|US|31.32|-89.38|5909
+west haven|West Haven|CT|US|41.27|-72.95|54927
+west haven|West Haven|OR|US|45.52|-122.77|6009
+west haven|West Haven|UT|US|41.20|-112.05|11921
+west haven sylvan|West Haven-Sylvan|OR|US|45.52|-122.77|8001
+west haverstraw|West Haverstraw|NY|US|41.21|-73.99|10421
+west havre|West Havre|MT|US|48.55|-109.73|316
+west hazleton|West Hazleton|PA|US|40.96|-76.00|4503
+west helena|West Helena|AR|US|34.55|-90.64|7679
+west hempstead|West Hempstead|NY|US|40.70|-73.65|18862
+west henrietta|West Henrietta|NY|US|43.04|-77.66|11691
+west hickory|West Hickory|PA|US|41.57|-79.41|
+west hill|West Hill|OH|US|41.23|-80.52|2273
+west hills|West Hills|NY|US|40.82|-73.43|5592
+west hills|West Hills|PA|US|40.82|-79.54|1263
+west hills|West Hills|CA|US|34.20|-118.64|41426
+west hollywood|West Hollywood|FL|US|26.02|-80.18|60806
+west hollywood|West Hollywood|CA|US|34.09|-118.36|36222
+west homestead|West Homestead|PA|US|40.39|-79.91|1919
+west hurley|West Hurley|NY|US|42.00|-74.10|1939
+west hyannisport|West Hyannisport|MA|US|41.64|-70.32|
+west ilsley|West Ilsley||GB|51.54|-1.32|332
+west ishpeming|West Ishpeming|MI|US|46.48|-87.70|2662
+west island|West Island||CC|-12.16|96.82|120
+west islip|West Islip|NY|US|40.71|-73.31|28335
+west jefferson|West Jefferson|AL|US|33.65|-87.07|336
+west jefferson|West Jefferson|NC|US|36.40|-81.49|1308
+west jefferson|West Jefferson|OH|US|39.94|-83.27|4279
+west jerusalem|West Jerusalem||IL|31.78|35.22|400000
+west jordan|West Jordan|UT|US|40.61|-111.94|111946
+west kelowna|West Kelowna|BC|CA|49.86|-119.58|28793
+west kennebunk|West Kennebunk|ME|US|43.41|-70.58|1176
+west kensington|West Kensington|PA|US|39.99|-75.14|11532
+west kill|West Kill|NY|US|42.21|-74.39|
+west kingsdown|West Kingsdown||GB|51.34|0.26|5484
+west kingston|West Kingston|RI|US|41.48|-71.55|
+west kirby|West Kirby||GB|53.37|-3.18|7680
+west kittanning|West Kittanning|PA|US|40.81|-79.53|1134
+west kootenai|West Kootenai|MT|US|48.96|-115.22|365
+west lafayette|West Lafayette|IN|US|40.43|-86.91|45550
+west lafayette|West Lafayette|OH|US|40.28|-81.75|2286
+west lake hills|West Lake Hills|TX|US|30.30|-97.80|3317
+west lake sammamish|West Lake Sammamish|WA|US|47.58|-122.10|33929
+west lake stevens|West Lake Stevens|WA|US|47.99|-122.10|21047
+west laurel|West Laurel|MD|US|39.10|-76.90|4230
+west lawn|West Lawn|IL|US|41.77|-87.72|32749
+west lawn|West Lawn|PA|US|40.33|-75.99|1715
+west lebanon|West Lebanon|IN|US|40.27|-87.39|703
+west lebanon|West Lebanon|NH|US|43.65|-72.31|
+west lebanon|West Lebanon|NY|US|42.49|-73.47|
+west lebanon|West Lebanon|PA|US|40.60|-79.35|
+west leechburg|West Leechburg|PA|US|40.62|-79.61|1294
+west leipsic|West Leipsic|OH|US|41.11|-84.00|202
+west leisenring|West Leisenring|PA|US|39.96|-79.70|
+west leyden|West Leyden|NY|US|43.46|-75.46|
+west liberty|West Liberty|IL|US|38.85|-88.08|
+west liberty|West Liberty|KY|US|37.92|-83.26|3330
+west liberty|West Liberty|IA|US|41.57|-91.26|3728
+west liberty|West Liberty|OH|US|40.25|-83.76|1775
+west liberty|West Liberty|PA|US|41.01|-80.05|340
+west liberty|West Liberty|WV|US|40.17|-80.59|1590
+west line|West Line|MO|US|38.63|-94.58|100
+west linn|West Linn|OR|US|45.37|-122.61|26593
+west little river|West Little River|FL|US|25.86|-80.24|34699
+west livingston|West Livingston|TX|US|30.70|-95.00|8071
+west loch estates|West Loch Estates|HI|US|21.37|-158.02|5523
+west logan|West Logan|WV|US|37.87|-81.99|400
+west long branch|West Long Branch|NJ|US|40.29|-74.02|7994
+west longview|West Longview|WA|US|46.17|-123.00|2698
+west louisville|West Louisville|KY|US|37.70|-87.29|
+west lynchburg|West Lynchburg|VA|US|37.40|-79.18|65517
+west manchester|West Manchester|OH|US|39.90|-84.63|465
+west mansfield|West Mansfield|OH|US|40.40|-83.55|667
+west marion|West Marion|NC|US|35.66|-82.03|1348
+west mayfield|West Mayfield|PA|US|40.78|-80.34|1213
+west mclean|West McLean|VA|US|38.93|-77.18|
+west medford|West Medford|MA|US|42.42|-71.13|
+west melbourne|West Melbourne|FL|US|28.07|-80.65|20679
+west memphis|West Memphis|AR|US|35.15|-90.18|25052
+west menlo park|West Menlo Park|CA|US|37.43|-122.20|3659
+west mersea|West Mersea||GB|51.78|0.92|7057
+west miami|West Miami|FL|US|25.76|-80.30|5965
+west middlesex|West Middlesex|PA|US|41.17|-80.45|841
+west middleton|West Middleton|IN|US|40.44|-86.22|
+west middletown|West Middletown|PA|US|40.24|-80.43|138
+west mifflin|West Mifflin|PA|US|40.36|-79.87|20075
+west milford|West Milford|WV|US|39.20|-80.40|619
+west milford|West Milford|NJ|US|41.13|-74.37|26968
+west millbury|West Millbury|MA|US|42.17|-71.80|
+west millgrove|West Millgrove|OH|US|41.24|-83.49|178
+west milton|West Milton|OH|US|39.96|-84.33|4714
+west milton|West Milton|PA|US|41.02|-76.87|900
+west milton|West Milton|VT|US|44.63|-73.17|480
+west milwaukee|West Milwaukee|WI|US|43.01|-87.97|4212
+west mineral|West Mineral|KS|US|37.28|-94.92|177
+west minot|West Minot|ME|US|44.17|-70.37|
+west modesto|West Modesto|CA|US|37.62|-121.04|5682
+west molesey|West Molesey||GB|51.40|-0.38|18565
+west monroe|West Monroe|LA|US|32.52|-92.15|12966
+west monroe|West Monroe|MI|US|41.91|-83.43|3503
+west monroe|West Monroe|NY|US|43.28|-76.07|
+west mount airy|West Mount Airy|PA|US|40.05|-75.20|12635
+west mountain|West Mountain|UT|US|40.06|-111.79|1186
+west mystic|West Mystic|CT|US|41.35|-71.98|
+west nanticoke|West Nanticoke|PA|US|41.22|-76.02|749
+west new york|West New York|NJ|US|40.79|-74.01|53366
+west newbury|West Newbury|MA|US|42.80|-70.99|4221
+west newbury|West Newbury|VT|US|44.06|-72.12|
+west newfield|West Newfield|ME|US|43.64|-70.92|
+west newton|West Newton|IN|US|39.65|-86.28|
+west newton|West Newton|MA|US|42.35|-71.23|9347
+west newton|West Newton|PA|US|40.21|-79.77|2544
+west nipissing|West Nipissing|ON|CA|46.37|-79.92|14583
+west norriton|West Norriton|PA|US|40.13|-75.38|14702
+west nottingham|West Nottingham|NH|US|43.17|-71.14|
+west nyack|West Nyack|NY|US|41.10|-73.97|3439
+west oak lane|West Oak Lane|PA|US|40.07|-75.17|38699
+west ocean city|West Ocean City|MD|US|38.33|-75.11|4375
+west odessa|West Odessa|TX|US|31.84|-102.50|22707
+west okoboji|West Okoboji|IA|US|43.35|-95.16|295
+west olive|West Olive|MI|US|42.92|-86.15|
+west oneonta|West Oneonta|NY|US|42.47|-75.12|
+west orange|West Orange|TX|US|30.08|-93.76|3458
+west orange|West Orange|NJ|US|40.80|-74.24|48131
+west ossipee|West Ossipee|NH|US|43.82|-71.20|
+west paducah|West Paducah|KY|US|37.08|-88.74|
+west palm beach|West Palm Beach|FL|US|26.72|-80.05|120932
+west paris|West Paris|ME|US|44.32|-70.57|1790
+west park|West Park|FL|US|25.98|-80.20|15097
+west park|West Park|NY|US|41.79|-73.96|
+west park|West Park|CA|US|36.71|-119.85|1157
+west pasco|West Pasco|WA|US|46.25|-119.18|3739
+west pawlet|West Pawlet|VT|US|43.35|-73.25|502
+west pearsall|West Pearsall|TX|US|28.90|-99.11|383
+west peavine|West Peavine|OK|US|35.91|-94.65|218
+west pelzer|West Pelzer|SC|US|34.64|-82.47|906
+west pensacola|West Pensacola|FL|US|30.43|-87.28|21339
+west peoria|West Peoria|IL|US|40.69|-89.63|4418
+west perrine|West Perrine|FL|US|25.61|-80.36|10602
+west peterborough|West Peterborough|NH|US|42.89|-71.99|
+west pittsburg|West Pittsburg|PA|US|40.93|-80.36|808
+west pittston|West Pittston|PA|US|41.33|-75.79|4772
+west plains|West Plains|MO|US|36.73|-91.85|12285
+west pleasant view|West Pleasant View|CO|US|39.73|-105.18|3840
+west pocomoke|West Pocomoke|MD|US|38.10|-75.58|454
+west point|West Point|AL|US|34.24|-86.96|593
+west point|West Point|AR|US|35.21|-91.61|185
+west point|West Point|GA|US|32.88|-85.18|3728
+west point|West Point|IL|US|40.26|-91.18|174
+west point|West Point|KY|US|38.00|-85.94|868
+west point|West Point|MS|US|33.61|-88.65|10990
+west point|West Point|TX|US|29.94|-97.04|
+west point|West Point|VA|US|37.53|-76.80|3333
+west point|West Point|IA|US|40.72|-91.45|962
+west point|West Point|NE|US|41.84|-96.71|3368
+west point|West Point|NY|US|41.39|-73.96|6763
+west point|West Point|OH|US|40.71|-80.70|
+west point|West Point|PA|US|40.21|-75.30|
+west point|West Point|CA|US|38.40|-120.53|674
+west point|West Point|UT|US|41.12|-112.08|10345
+west poland|West Poland|ME|US|44.04|-70.44|
+west portsmouth|West Portsmouth|OH|US|38.76|-83.03|3149
+west puente valley|West Puente Valley|CA|US|34.05|-117.97|22636
+west raleigh|West Raleigh|NC|US|35.79|-78.66|338759
+west rancho dominguez|West Rancho Dominguez|CA|US|33.89|-118.27|5669
+west reading|West Reading|PA|US|40.33|-75.95|4191
+west richland|West Richland|WA|US|46.30|-119.36|13746
+west ridge|West Ridge|AR|US|35.68|-90.26|
+west ridge|West Ridge|IL|US|42.00|-87.69|72211
+west river|West River|MD|US|38.85|-76.60|
+west river|West River|WY|US|44.10|-107.95|329
+west rockport|West Rockport|ME|US|44.18|-69.14|
+west roxbury|West Roxbury|MA|US|42.28|-71.15|30442
+west rupert|West Rupert|VT|US|43.24|-73.24|
+west rushville|West Rushville|OH|US|39.76|-82.45|135
+west rutland|West Rutland|VT|US|43.59|-73.05|2024
+west sacramento|West Sacramento|CA|US|38.58|-121.53|52721
+west saint paul|West Saint Paul|MN|US|44.92|-93.10|19540
+west saint paul|West St. Paul|MB|CA|50.01|-97.14|6682
+west salem|West Salem|IL|US|38.52|-88.00|872
+west salem|West Salem|OH|US|40.97|-82.11|1487
+west salem|West Salem|WI|US|43.90|-91.08|5014
+west salisbury|West Salisbury|PA|US|39.75|-79.10|
+west samoset|West Samoset|FL|US|27.47|-82.56|5583
+west sand lake|West Sand Lake|NY|US|42.64|-73.61|2660
+west sayville|West Sayville|NY|US|40.73|-73.10|5011
+west scarborough|West Scarborough|ME|US|43.57|-70.39|27706
+west scio|West Scio|OR|US|44.71|-122.88|120
+west sedona|West Sedona|AZ|US|34.87|-111.81|11299
+west seneca|West Seneca|NY|US|42.85|-78.80|44711
+west sharyland|West Sharyland|TX|US|26.27|-98.34|2309
+west shokan|West Shokan|NY|US|41.97|-74.29|
+west side highway|West Side Highway|WA|US|46.18|-122.92|5517
+west siloam springs|West Siloam Springs|OK|US|36.18|-94.57|840
+west simsbury|West Simsbury|CT|US|41.87|-72.86|2447
+west slope|West Slope|OR|US|45.50|-122.76|6554
+west smithfield|West Smithfield|NC|US|35.53|-78.36|63
+west somerville davis square|West Somerville/Davis Square|MA|US|42.40|-71.12|6393
+west springfield|West Springfield|VA|US|38.77|-77.22|22460
+west springfield|West Springfield|MA|US|42.11|-72.62|27912
+west springfield|West Springfield|PA|US|41.95|-80.47|
+west stewartstown|West Stewartstown|NH|US|45.00|-71.53|386
+west stockbridge|West Stockbridge|MA|US|42.35|-73.37|1441
+west stockholm|West Stockholm|NY|US|44.71|-74.90|
+west suffield|West Suffield|CT|US|41.99|-72.69|
+west sullivan|West Sullivan|MO|US|38.19|-91.20|119
+west sunbury|West Sunbury|PA|US|41.01|-79.90|188
+west swanzey|West Swanzey|NH|US|42.87|-72.32|1308
+west tawakoni|West Tawakoni|TX|US|32.89|-96.03|1576
+west terre haute|West Terre Haute|IN|US|39.47|-87.45|2217
+west thurrock|West Thurrock||GB|51.48|0.28|7795
+west tisbury|West Tisbury|MA|US|41.38|-70.67|2510
+west topsham|West Topsham|VT|US|44.12|-72.31|
+west torrington|West Torrington|CT|US|41.82|-73.14|36000
+west town|West Town|IL|US|41.89|-87.67|86429
+west townsend|West Townsend|MA|US|42.68|-71.74|
+west townshend|West Townshend|VT|US|43.08|-72.71|
+west union|West Union|IL|US|39.22|-87.67|288
+west union|West Union|OH|US|38.79|-83.55|3179
+west union|West Union|SC|US|34.76|-83.04|312
+west union|West Union|WV|US|39.30|-80.78|831
+west union|West Union|IA|US|42.96|-91.81|2409
+west union|West Union|MN|US|45.80|-95.08|123
+west unity|West Unity|OH|US|41.59|-84.43|1645
+west university place|West University Place|TX|US|29.72|-95.43|15741
+west valley|West Valley|NY|US|42.40|-78.61|518
+west valley|West Valley|WA|US|46.59|-120.61|12655
+west valley city|West Valley City|UT|US|40.69|-112.00|136208
+west van lear|West Van Lear|KY|US|37.79|-82.78|
+west vancouver|West Vancouver|BC|CA|49.33|-123.16|45487
+west vero corridor|West Vero Corridor|FL|US|27.64|-80.49|7138
+west view|West View|PA|US|40.52|-80.03|6685
+west village|West Village|NY|US|40.73|-74.01|32518
+west wardsboro|West Wardsboro|VT|US|43.03|-72.85|
+west wareham|West Wareham|MA|US|41.79|-70.76|2064
+west warren|West Warren|MA|US|42.21|-72.23|
+west warwick|West Warwick|RI|US|41.70|-71.52|30146
+west waynesburg|West Waynesburg|PA|US|39.90|-80.20|446
+west wenatchee|West Wenatchee|WA|US|47.44|-120.35|1565
+west wendover|West Wendover|NV|US|40.74|-114.07|4294
+west whittier los nietos|West Whittier-Los Nietos|CA|US|33.98|-118.07|25540
+west wickham|West Wickham||GB|51.37|-0.02|14276
+west wildwood|West Wildwood|NJ|US|39.00|-74.82|572
+west willow|West Willow|PA|US|39.97|-76.29|
+west winfield|West Winfield|NY|US|42.89|-75.19|873
+west winslow|West Winslow|AZ|US|35.04|-110.74|150
+west wodonga|West Wodonga||AU|-36.12|146.85|14281
+west wood|West Wood|UT|US|39.61|-110.84|844
+west wyoming|West Wyoming|PA|US|41.32|-75.85|2703
+west wyomissing|West Wyomissing|PA|US|40.32|-75.99|3407
+west yarmouth|West Yarmouth|MA|US|41.65|-70.24|6012
+west yellowstone|West Yellowstone|MT|US|44.66|-111.10|1339
+west york|West York|IL|US|39.17|-87.67|129
+west york|West York|PA|US|39.95|-76.75|4569
+westboro|Westboro|MO|US|40.53|-95.32|133
+westboro|Westboro|WI|US|45.36|-90.30|190
+westborough|Westborough|MA|US|42.27|-71.62|4045
+westbrook|Westbrook|TX|US|32.36|-101.01|254
+westbrook|Westbrook|CT|US|41.29|-72.45|
+westbrook|Westbrook|ME|US|43.68|-70.37|17978
+westbrook|Westbrook|MN|US|44.04|-95.44|726
+westbrook center|Westbrook Center|CT|US|41.28|-72.44|2413
+westbrookville|Westbrookville|NY|US|41.50|-74.56|
+westbury|Westbury|NY|US|40.76|-73.59|15379
+westbury|Westbury||GB|51.26|-2.19|16989
+westby|Westby|WI|US|43.66|-90.85|2263
+westby|Westby|MT|US|48.87|-104.05|176
+westchase|Westchase|FL|US|28.06|-82.61|21747
+westchester|Westchester|FL|US|25.75|-80.33|29862
+westchester|Westchester|IL|US|41.85|-87.88|16729
+westchester county|Westchester County|NY|US|41.15|-73.75|949113
+westcliffe|Westcliffe|CO|US|38.13|-105.47|577
+westcreek|Westcreek|CO|US|39.15|-105.16|129
+westdale|Westdale|TX|US|27.97|-97.98|372
+westdale|Westdale|NY|US|43.39|-75.82|
+westende|Westende||BE|51.16|2.77|5522
+westerburg|Westerburg||DE|50.56|7.97|5863
+westerfilde|Westerfilde||DE|51.54|7.37|6965
+westergate|Westergate||GB|50.84|-0.67|9783
+westerkappeln|Westerkappeln||DE|52.32|7.88|11397
+westerland|Westerland||DE|54.91|8.30|12500
+westerleigh|Westerleigh|NY|US|40.62|-74.13|8927
+westerlo|Westerlo|NY|US|42.52|-74.05|
+westerlo|Westerlo||BE|51.09|4.92|22579
+westerly|Westerly|RI|US|41.38|-71.83|17936
+western|Western|NE|US|40.39|-97.20|235
+western connecticut planning region|Western Connecticut Planning Region|CT|US|41.33|-73.45|
+western grove|Western Grove|AR|US|36.10|-92.95|364
+western lake|Western Lake|TX|US|32.62|-97.81|1525
+western springs|Western Springs|IL|US|41.81|-87.90|13369
+westernport|Westernport|MD|US|39.49|-79.04|1810
+westernville|Westernville|NY|US|43.31|-75.38|
+westerronfeld|Westerrönfeld||DE|54.28|9.65|5227
+westerstede|Westerstede||DE|53.26|7.93|21902
+westervelt|Westervelt|IL|US|39.48|-88.86|128
+westerville|Westerville|NE|US|41.40|-99.38|39
+westerville|Westerville|OH|US|40.13|-82.93|38384
+westervoort|Westervoort||NL|51.96|5.97|5635
+westfall|Westfall|OR|US|43.99|-117.71|
+westfield|Westfield|IL|US|39.46|-88.00|580
+westfield|Westfield|NC|US|36.48|-80.45|
+westfield|Westfield|IA|US|41.70|-92.76|188
+westfield|Westfield|IN|US|40.04|-86.13|36738
+westfield|Westfield|MA|US|42.13|-72.75|41690
+westfield|Westfield|ME|US|46.57|-67.92|581
+westfield|Westfield|NJ|US|40.66|-74.35|30548
+westfield|Westfield|NY|US|42.32|-79.58|3090
+westfield|Westfield|PA|US|41.92|-77.54|1052
+westfield|Westfield|VT|US|44.89|-72.43|
+westfield|Westfield|WI|US|43.88|-89.49|1226
+westfield center|Westfield Center|OH|US|41.03|-81.93|1134
+westfir|Westfir|OR|US|43.76|-122.50|257
+westford|Westford|MA|US|42.58|-71.44|21587
+westford|Westford|NY|US|42.65|-74.80|
+westford|Westford|VT|US|44.61|-73.01|
+westgate|Westgate|IA|US|42.77|-92.00|203
+westgate on sea|Westgate on Sea||GB|51.38|1.34|6594
+westhampton|Westhampton|MA|US|42.30|-72.77|1494
+westhampton|Westhampton|NY|US|40.82|-72.67|3079
+westhampton beach|Westhampton Beach|NY|US|40.80|-72.61|1721
+westhausen|Westhausen||DE|48.88|10.18|5884
+westhaven moonstone|Westhaven-Moonstone|CA|US|41.04|-124.10|1205
+westhill|Westhill||GB|57.15|-2.28|12110
+westhill|Westhill||GB|57.47|-4.15|5410
+westhofen|Westhofen||DE|51.42|7.53|5120
+westhoff|Westhoff|TX|US|29.19|-97.47|
+westhope|Westhope|ND|US|48.91|-101.02|428
+westhoughton|Westhoughton||GB|53.55|-2.52|26260
+westlake|Westlake|LA|US|30.24|-93.25|4615
+westlake|Westlake|TX|US|32.99|-97.20|1264
+westlake|Westlake|OH|US|41.46|-81.92|32428
+westlake corner|Westlake Corner|VA|US|37.12|-79.70|976
+westlake village|Westlake Village|CA|US|34.15|-118.81|8507
+westland|Westland|MI|US|42.32|-83.40|82000
+westland|Westland|PA|US|40.28|-80.27|167
+westley|Westley|CA|US|37.55|-121.20|603
+westmalle|Westmalle||BE|51.30|4.69|8173
+westmere|Westmere|NY|US|42.69|-73.87|7284
+westminster|Westminster|MD|US|39.58|-77.00|18670
+westminster|Westminster|SC|US|34.66|-83.10|2484
+westminster|Westminster|TX|US|33.36|-96.46|861
+westminster|Westminster|MA|US|42.55|-71.91|7028
+westminster|Westminster|VT|US|43.07|-72.46|282
+westminster|Westminster|CA|US|33.76|-118.01|92114
+westminster|Westminster|CO|US|39.84|-105.04|116317
+westminster station|Westminster Station|VT|US|43.09|-72.44|
+westmont|Westmont|IL|US|41.80|-87.98|24941
+westmont|Westmont|PA|US|40.32|-78.95|4938
+westmont|Westmont|CA|US|33.94|-118.30|31853
+westmoreland|Westmoreland|KS|US|39.39|-96.41|774
+westmoreland|Westmoreland|TN|US|36.56|-86.25|2291
+westmoreland|Westmoreland|NH|US|42.96|-72.44|1861
+westmoreland|Westmoreland|NY|US|43.12|-75.40|427
+westmoreland city|Westmoreland City|PA|US|40.33|-79.68|
+westmoreland county|Westmoreland County|VA|US|38.11|-76.80|17454
+westmoreland county|Westmoreland County|PA|US|40.31|-79.47|365169
+westmorland|Westmorland|CA|US|33.04|-115.62|2267
+westmount|Westmount|QC|CA|45.48|-73.60|20494
+weston|Weston|AL|US|34.16|-88.03|384
+weston|Weston|FL|US|26.10|-80.40|69959
+weston|Weston|GA|US|31.98|-84.61|69
+weston|Weston|MO|US|39.41|-94.90|1724
+weston|Weston|TX|US|33.35|-96.67|334
+weston|Weston|WV|US|39.04|-80.47|4082
+weston|Weston|CT|US|41.20|-73.38|
+weston|Weston|IA|US|41.34|-95.74|92
+weston|Weston|MA|US|42.37|-71.30|11682
+weston|Weston|ME|US|45.73|-67.88|211
+weston|Weston|MI|US|41.77|-84.10|
+weston|Weston|NE|US|41.19|-96.74|326
+weston|Weston|NJ|US|40.52|-74.58|1235
+weston|Weston|OH|US|41.34|-83.80|1638
+weston|Weston|PA|US|40.94|-76.14|321
+weston|Weston|VT|US|43.29|-72.79|570
+weston|Weston|WI|US|44.89|-89.55|15069
+weston|Weston|CO|US|37.13|-104.85|55
+weston|Weston|ID|US|42.04|-111.98|450
+weston|Weston|OR|US|45.81|-118.42|647
+weston|Weston|WY|US|44.64|-105.34|
+weston county|Weston County|WY|US|43.84|-104.57|6927
+weston lakes|Weston Lakes|TX|US|29.68|-95.94|2589
+weston mills|Weston Mills|NY|US|42.08|-78.37|1472
+weston super mare|Weston-super-Mare||GB|51.35|-2.98|82903
+westonaria|Westonaria||ZA|-26.32|27.65|156831
+westons mills|Westons Mills|NY|US|42.06|-78.38|1750
+westover|Westover|AL|US|33.35|-86.54|1473
+westover|Westover|MD|US|38.12|-75.71|
+westover|Westover|WV|US|39.63|-79.97|4223
+westover|Westover|PA|US|40.75|-78.67|382
+westover hills|Westover Hills|TX|US|32.74|-97.41|721
+westpark|Westpark|CA|US|33.69|-117.81|22993
+westphalia|Westphalia|IN|US|38.86|-87.23|202
+westphalia|Westphalia|KS|US|38.18|-95.49|157
+westphalia|Westphalia|MD|US|38.82|-76.83|7266
+westphalia|Westphalia|MO|US|38.44|-92.00|388
+westphalia|Westphalia|IA|US|41.72|-95.39|126
+westphalia|Westphalia|MI|US|42.93|-84.80|937
+westpoint|Westpoint|TN|US|35.13|-87.53|
+westpoint|Westpoint|IN|US|40.35|-87.04|594
+westport|Westport|IN|US|39.18|-85.57|1422
+westport|Westport|KY|US|38.48|-85.47|268
+westport|Westport|MD|US|39.26|-76.64|1287
+westport|Westport|NC|US|35.50|-80.98|4026
+westport|Westport|OK|US|36.22|-96.32|293
+westport|Westport|TN|US|35.90|-88.32|
+westport|Westport|CT|US|41.14|-73.36|26391
+westport|Westport|ME|US|43.90|-69.71|775
+westport|Westport|MN|US|45.71|-95.17|56
+westport|Westport|NY|US|44.18|-73.44|518
+westport|Westport|PA|US|41.30|-77.84|
+westport|Westport|SD|US|45.65|-98.50|134
+westport|Westport|CA|US|39.64|-123.78|
+westport|Westport|OR|US|46.13|-123.38|321
+westport|Westport|WA|US|46.89|-124.10|2023
+westport|Westport|MA|US|41.63|-71.03|
+westport|Westport||IE|53.80|-9.52|6198
+westport point|Westport Point|MA|US|41.52|-71.07|
+westside|Westside|IA|US|42.06|-95.10|299
+westside|Las Vegas|NV|US|36.17|-115.14|641903
+westtown|Westtown|PA|US|39.93|-75.55|
+westtown|Westtown|NY|US|41.34|-74.54|
+westvale|Westvale|NY|US|43.04|-76.22|4963
+westview|Westview|FL|US|25.88|-80.24|9650
+westview|Westview|KY|US|37.70|-86.41|
+westview circle|Westview Circle|WY|US|42.06|-105.06|52
+westville|Westville|FL|US|30.77|-85.85|275
+westville|Westville|NJ|US|40.84|-74.30|4439
+westville|Westville|OK|US|35.99|-94.57|1567
+westville|Westville|SC|US|34.85|-82.45|
+westville|Westville|IL|US|40.04|-87.64|3105
+westville|Westville|IN|US|41.54|-86.90|5662
+westville|Westville|OH|US|40.11|-83.84|
+westway|Westway|TX|US|31.96|-106.58|4188
+westwego|Westwego|LA|US|29.91|-90.14|8542
+westwood|Westwood|KS|US|39.04|-94.62|1719
+westwood|Westwood|KY|US|38.48|-82.67|4746
+westwood|Westwood|MO|US|38.64|-90.44|279
+westwood|Westwood|PA|US|39.97|-75.85|950
+westwood|Westwood|IA|US|40.97|-91.62|112
+westwood|Westwood|MA|US|42.21|-71.22|14029
+westwood|Westwood|MI|US|42.30|-85.63|8653
+westwood|Westwood|NJ|US|40.99|-74.03|11247
+westwood|Westwood|CA|US|40.31|-121.01|1647
+westwood hills|Westwood Hills|KS|US|39.04|-94.61|364
+westwood lake|Westwood Lake|FL|US|25.73|-80.37|11838
+westworth|Westworth|TX|US|32.76|-97.41|2124
+westzaan|Westzaan||NL|52.46|4.77|5131
+wetaskiwin|Wetaskiwin|AB|CA|52.97|-113.37|12594
+wete|Wete||TZ|-5.06|39.73|35951
+wetherby|Wetherby||GB|53.93|-1.39|13572
+wetherington|Wetherington|OH|US|39.36|-84.38|1302
+wethersfield|Wethersfield|CT|US|41.71|-72.65|26668
+wetmore|Wetmore|KS|US|39.63|-95.81|369
+wetmore|Wetmore|MI|US|46.38|-86.62|
+wetmore|Wetmore|CO|US|38.24|-105.08|
+wetonka|Wetonka|SD|US|45.63|-98.77|8
+wettbergen|Wettbergen||DE|52.33|9.69|13091
+wetter|Wetter||DE|51.39|7.39|29146
+wetter|Wetter||DE|50.90|8.72|8867
+wetteren|Wetteren||BE|51.01|3.88|22930
+wettingen|Wettingen||CH|47.47|8.33|18191
+wettringen|Wettringen||DE|52.21|7.32|7897
+wetumka|Wetumka|OK|US|35.24|-96.24|1245
+wetumpka|Wetumpka|AL|US|32.54|-86.21|7994
+wetzel county|Wetzel County|WV|US|39.61|-80.64|16583
+wetzikon|Wetzikon||CH|47.33|8.80|24764
+wetzlar|Wetzlar||DE|50.56|8.50|52656
+wevelgem|Wevelgem||BE|50.80|3.17|30954
+wever|Wever|IA|US|40.71|-91.23|
+wevertown|Wevertown|NY|US|43.63|-73.94|
+wewahitchka|Wewahitchka|FL|US|30.11|-85.20|1995
+wewak|Wewak||PG|-3.55|143.63|18230
+weweantic|Weweantic|MA|US|41.74|-70.73|2105
+wewoka|Wewoka|OK|US|35.16|-96.49|3445
+wexford|Wexford|PA|US|40.63|-80.06|25763
+wexford|Wexford||IE|52.33|-6.46|21524
+wexford county|Wexford County|MI|US|44.34|-85.58|33673
+wey hi|Weihai||CN|37.51|122.11|844310
+weyang si|Yueyang||CN|29.37|113.09|991465
+weyanoke|Weyanoke|LA|US|30.95|-91.46|
+weyauwega|Weyauwega|WI|US|44.32|-88.93|1866
+weybridge|Weybridge||GB|51.37|-0.46|19463
+weyburn|Weyburn|SK|CA|49.67|-103.85|10870
+weyerhaeuser|Weyerhaeuser|WI|US|45.42|-91.41|224
+weyers cave|Weyers Cave|VA|US|38.29|-78.91|2473
+weymouth|Weymouth|MA|US|42.22|-70.94|54395
+weymouth|Weymouth||GB|50.61|-2.46|53416
+wezembeek oppem|Wezembeek-Oppem||BE|50.84|4.49|13245
+wezep|Wezep||NL|52.46|6.00|13885
+wgdh|Oujda||MA|34.68|-1.91|539711
+whakatane|Whakatane||NZ|-37.96|176.99|18602
+whalan|Whalan|MN|US|43.73|-91.93|67
+whale pass|Whale Pass|AK|US|56.12|-133.12|31
+whaley bridge|Whaley Bridge||GB|53.33|-1.98|5140
+whaleyville|Whaleyville|MD|US|38.40|-75.30|149
+whalley|Whalley|BC|CA|49.18|-122.87|102555
+whampoa|Whampoa||HK|22.31|114.19|39134
+whampoa estate|Whampoa Estate||HK|22.31|114.19|6647
+whampoa garden|Whampoa Garden||HK|22.31|114.19|30038
+whan|Wuhan||CN|30.58|114.27|13739000
+whanganui|Whanganui||NZ|-39.93|175.05|49200
+whangarei|Whangarei||NZ|-35.73|174.32|50900
+wharncliffe|Wharncliffe|WV|US|37.56|-81.97|
+wharton|Wharton|PA|US|39.93|-75.16|49732
+wharton|Wharton|TX|US|29.31|-96.10|8726
+wharton|Wharton|WV|US|37.90|-81.68|
+wharton|Wharton|NJ|US|40.89|-74.58|6613
+wharton|Wharton|OH|US|40.86|-83.46|352
+wharton county|Wharton County|TX|US|29.28|-96.22|41570
+what cheer|What Cheer|IA|US|41.40|-92.35|622
+whatcom county|Whatcom County|WA|US|48.83|-121.87|201140
+whately|Whately|MA|US|42.44|-72.63|1600
+whatley|Whatley|AL|US|31.65|-87.70|150
+wheat ridge|Wheat Ridge|CO|US|39.77|-105.08|31192
+wheatcroft|Wheatcroft|KY|US|37.49|-87.86|155
+wheatfield|Wheatfield|IN|US|41.19|-87.06|845
+wheatland|Wheatland|IN|US|38.66|-87.31|474
+wheatland|Wheatland|MO|US|37.95|-93.40|355
+wheatland|Wheatland|OK|US|35.40|-97.65|
+wheatland|Wheatland|IA|US|41.83|-90.84|733
+wheatland|Wheatland|ND|US|46.91|-97.35|68
+wheatland|Wheatland|PA|US|40.04|-76.35|723
+wheatland|Wheatland|CA|US|39.01|-121.42|3725
+wheatland|Wheatland|WY|US|42.05|-104.95|3659
+wheatland county|Wheatland County|MT|US|46.47|-109.84|2069
+wheatley|Wheatley|AR|US|34.91|-91.11|328
+wheatley|Wheatley||GB|51.75|-1.14|5574
+wheatley heights|Wheatley Heights|NY|US|40.76|-73.37|5130
+wheaton|Wheaton|KS|US|39.50|-96.32|101
+wheaton|Wheaton|MD|US|39.04|-77.06|48284
+wheaton|Wheaton|MO|US|36.76|-94.06|699
+wheaton|Wheaton|IL|US|41.87|-88.11|53715
+wheaton|Wheaton|MN|US|45.80|-96.50|1362
+wheeler|Wheeler|IL|US|39.05|-88.32|146
+wheeler|Wheeler|MS|US|34.58|-88.61|
+wheeler|Wheeler|IN|US|41.51|-87.18|443
+wheeler|Wheeler|MI|US|43.41|-84.44|
+wheeler|Wheeler|WI|US|45.04|-91.91|335
+wheeler|Wheeler|TX|US|35.45|-100.27|1656
+wheeler|Wheeler|OR|US|45.69|-123.88|419
+wheeler army airfield|Wheeler Army Airfield|HI|US|21.48|-158.03|2412
+wheeler county|Wheeler County|GA|US|32.12|-82.72|7879
+wheeler county|Wheeler County|NE|US|41.91|-98.53|818
+wheeler county|Wheeler County|TX|US|35.40|-100.27|4990
+wheeler county|Wheeler County|OR|US|44.73|-120.03|1451
+wheelersburg|Wheelersburg|OH|US|38.73|-82.86|6437
+wheeling|Wheeling|MO|US|39.79|-93.39|264
+wheeling|Wheeling|IL|US|42.14|-87.93|38079
+wheeling|Wheeling|WV|US|40.06|-80.72|27648
+wheelock|Wheelock|TX|US|30.90|-96.39|
+wheelock|Wheelock|ND|US|48.30|-103.25|22
+wheelwright|Wheelwright|KY|US|37.33|-82.72|551
+wheelwright|Wheelwright|MA|US|42.35|-72.14|
+whelen springs|Whelen Springs|AR|US|33.83|-93.13|89
+whenzou|Wenzhou||CN|28.00|120.67|2650000
+whetstone|Whetstone|AZ|US|31.69|-110.35|2617
+whetstone|Whetstone||GB|52.57|-1.18|6556
+whick|Whick|KY|US|37.42|-83.38|
+whickham|Whickham||GB|54.95|-1.68|16625
+whigham|Whigham|GA|US|30.88|-84.32|478
+whipholt|Whipholt|MN|US|47.05|-94.37|99
+whippany|Whippany|NJ|US|40.82|-74.42|8822
+whipple|Whipple|OH|US|39.52|-81.41|
+whippleville|Whippleville|NY|US|44.81|-74.26|
+whipps millgate|Whipps Millgate|KY|US|38.27|-85.57|394
+whiskey creek|Whiskey Creek|FL|US|26.57|-81.89|4655
+whiskeytown|Whiskeytown|CA|US|40.64|-122.56|
+whispering pines|Whispering Pines|NC|US|35.26|-79.37|3148
+whispering pines|Whispering Pines|AZ|US|34.37|-111.28|148
+whistler|Whistler|BC|CA|50.12|-122.95|8713
+whiston|Whiston||GB|53.42|-2.79|13629
+whitaker|Whitaker|PA|US|40.40|-79.89|1254
+whitakers|Whitakers|NC|US|36.11|-77.71|725
+whitburn|Whitburn||GB|55.87|-3.68|11490
+whitburn|Whitburn||GB|54.95|-1.37|5352
+whitby|Whitby|ON|CA|43.88|-78.93|138501
+whitby|Whitby||GB|54.49|-0.61|13213
+whitchurch|Whitchurch||GB|52.97|-2.68|10142
+whitchurch|Whitchurch||GB|51.51|-3.22|13974
+whitchurch stouffville|Whitchurch-Stouffville|ON|CA|44.00|-79.32|49864
+white|White|GA|US|34.28|-84.75|724
+white|White|PA|US|40.07|-79.44|
+white|White|SD|US|44.43|-96.65|491
+white ash|White Ash|IL|US|37.79|-88.92|241
+white bear lake|White Bear Lake|MN|US|45.08|-93.01|25205
+white bird|White Bird|ID|US|45.76|-116.30|93
+white bluff|White Bluff|TN|US|36.11|-87.22|3402
+white castle|White Castle|LA|US|30.17|-91.15|1825
+white center|White Center|WA|US|47.52|-122.35|13495
+white city|White City|FL|US|27.37|-80.33|3719
+white city|White City|IL|US|39.06|-89.76|228
+white city|White City|KS|US|38.80|-96.74|581
+white city|White City|OR|US|42.44|-122.83|7975
+white city|White City|UT|US|40.57|-111.86|5407
+white cloud|White Cloud|KS|US|39.98|-95.30|174
+white cloud|White Cloud|MI|US|43.55|-85.77|1383
+white cone|White Cone|AZ|US|35.61|-110.07|817
+white cottage|White Cottage|OH|US|39.87|-82.10|
+white county|White County|AR|US|35.26|-91.75|78753
+white county|White County|GA|US|34.65|-83.75|29970
+white county|White County|IL|US|38.09|-88.18|13665
+white county|White County|TN|US|35.93|-85.46|27351
+white county|White County|IN|US|40.75|-86.87|24133
+white deer|White Deer|PA|US|41.08|-76.87|
+white deer|White Deer|TX|US|35.44|-101.17|966
+white earth|White Earth|MN|US|47.10|-95.84|580
+white earth|White Earth|ND|US|48.38|-102.77|92
+white hall|White Hall|MD|US|39.59|-75.84|
+white hall|White Hall|AL|US|32.33|-86.71|811
+white hall|White Hall|AR|US|34.27|-92.09|5180
+white hall|White Hall|IL|US|39.44|-90.40|2410
+white hall|White Hall|VA|US|38.12|-78.66|
+white hall|White Hall|WV|US|39.42|-80.18|663
+white hall|Atlanta|GA|US|33.75|-84.39|510823
+white haven|White Haven|PA|US|41.06|-75.77|1097
+white haven|White Haven|MT|US|48.34|-115.52|577
+white heath|White Heath|IL|US|40.09|-88.51|290
+white hill|White Hill||BB|13.21|-59.58|5139
+white hills|White Hills|AZ|US|35.74|-114.40|323
+white horse|White Horse|NJ|US|40.19|-74.70|9494
+white horse|White Horse|SD|US|43.31|-100.60|276
+white horse beach|White Horse Beach|MA|US|41.93|-70.56|
+white house|White House|TN|US|36.47|-86.65|11226
+white house|Casablanca||MA|33.59|-7.61|3665954
+white island shores|White Island Shores|MA|US|41.80|-70.63|2106
+white lake|White Lake|NC|US|34.64|-78.48|782
+white lake|White Lake|MI|US|42.69|-83.55|
+white lake|White Lake|NY|US|41.68|-74.83|
+white lake|White Lake|SD|US|43.73|-98.71|370
+white lake|White Lake|WI|US|45.16|-88.76|339
+white marsh|White Marsh|MD|US|39.38|-76.43|9513
+white marsh|White Marsh|VA|US|37.34|-76.52|
+white meadow lake|White Meadow Lake|NJ|US|40.92|-74.51|8836
+white mesa|White Mesa|UT|US|37.47|-109.47|242
+white mills|White Mills|KY|US|37.56|-86.03|
+white mills|White Mills|PA|US|41.53|-75.20|659
+white mountain|White Mountain|AK|US|64.68|-163.41|196
+white mountain lake|White Mountain Lake|AZ|US|34.35|-110.00|2205
+white oak|White Oak|GA|US|31.03|-81.73|
+white oak|White Oak|MD|US|39.04|-76.99|17403
+white oak|White Oak|MS|US|34.65|-90.35|692
+white oak|White Oak|NC|US|34.75|-78.71|338
+white oak|White Oak|OH|US|39.21|-84.60|19167
+white oak|White Oak|OK|US|36.62|-95.26|263
+white oak|White Oak|TX|US|32.53|-94.86|6345
+white oak|White Oak|WV|US|37.69|-81.07|
+white oak|White Oak|PA|US|40.34|-79.81|7775
+white owl|White Owl|SD|US|44.59|-102.43|
+white pigeon|White Pigeon|MI|US|41.80|-85.64|1514
+white pine|White Pine|TN|US|36.11|-83.29|2244
+white pine|White Pine|MI|US|46.75|-89.58|474
+white pine county|White Pine County|NV|US|39.44|-114.90|9080
+white plains|White Plains|AL|US|33.75|-85.69|811
+white plains|White Plains|GA|US|33.47|-83.04|291
+white plains|White Plains|KY|US|37.18|-87.38|872
+white plains|White Plains|MD|US|38.59|-76.94|
+white plains|White Plains|NC|US|36.45|-80.63|1074
+white plains|White Plains|VA|US|36.64|-77.96|
+white plains|White Plains|NY|US|41.03|-73.76|58459
+white post|White Post|VA|US|39.06|-78.10|
+white river|White River|SD|US|43.57|-100.75|575
+white river|White River||ZA|-25.33|31.01|25607
+white river junction|White River Junction|VT|US|43.65|-72.32|2286
+white river junction va medical center|White River Junction VA Medical Center|VT|US|42.83|-72.57|2286
+white rock|White Rock|SC|US|34.15|-81.28|
+white rock|White Rock|SD|US|45.92|-96.57|3
+white rock|White Rock|NM|US|35.83|-106.20|5725
+white rock|White Rock|BC|CA|49.02|-122.80|23670
+white salmon|White Salmon|WA|US|45.73|-121.49|2343
+white sands|White Sands|NM|US|32.38|-106.48|1651
+white settlement|White Settlement|TX|US|32.76|-97.46|17077
+white shield|White Shield|ND|US|47.66|-101.85|336
+white signal|White Signal|NM|US|32.56|-108.37|181
+white springs|White Springs|FL|US|30.33|-82.76|773
+white stone|White Stone|SC|US|34.90|-81.82|
+white stone|White Stone|VA|US|37.65|-76.39|342
+white sulphur springs|White Sulphur Springs|WV|US|37.80|-80.30|2438
+white sulphur springs|White Sulphur Springs|NY|US|41.80|-74.83|
+white sulphur springs|White Sulphur Springs|MT|US|46.55|-110.90|910
+white swan|White Swan|WA|US|46.38|-120.73|793
+white water|White Water|OK|US|36.50|-94.73|80
+whiteclay|Whiteclay|NE|US|43.00|-102.55|10
+whitecourt|Whitecourt|AB|CA|54.15|-115.69|8763
+whiteface|Whiteface|TX|US|33.60|-102.61|422
+whitefield|Whitefield|OK|US|35.25|-95.24|391
+whitefield|Whitefield|ME|US|44.17|-69.63|2363
+whitefield|Whitefield|NH|US|44.37|-71.61|1142
+whitefield|Whitefield||GB|53.55|-2.30|23545
+whitefish|Whitefish|MT|US|48.41|-114.34|7073
+whitefish bay|Whitefish Bay|WI|US|43.11|-87.90|14110
+whiteford|Whiteford|MD|US|39.71|-76.35|
+whitehall|Whitehall|OH|US|39.97|-82.89|18694
+whitehall|Whitehall|PA|US|40.36|-79.99|13834
+whitehall|Whitehall|MI|US|43.41|-86.35|2711
+whitehall|Whitehall|NY|US|43.56|-73.40|2582
+whitehall|Whitehall|WI|US|44.37|-91.32|1568
+whitehall|Whitehall|MT|US|45.87|-112.10|1094
+whitehall|Atlanta|GA|US|33.75|-84.39|510823
+whitehall estates|Whitehall Estates||KY|19.31|-81.38|10768
+whitehall township|Whitehall Township|PA|US|40.67|-75.50|24896
+whitehaven|Whitehaven|MD|US|38.27|-75.79|43
+whitehaven|Whitehaven||GB|54.55|-3.58|22945
+whitehawk|Whitehawk|CA|US|39.72|-120.55|113
+whitehorse|Whitehorse|SD|US|45.27|-100.89|141
+whitehorse|Whitehorse|YT|CA|60.72|-135.05|28201
+whitehouse|Whitehouse|TX|US|32.23|-95.23|8189
+whitehouse|Whitehouse|NJ|US|40.62|-74.74|
+whitehouse|Whitehouse|OH|US|41.52|-83.80|4462
+whitehouse station|Whitehouse Station|NJ|US|40.62|-74.77|2089
+whiteland|Whiteland|IN|US|39.55|-86.08|4320
+whitelaw|Whitelaw|WI|US|44.14|-87.82|744
+whiteman air force base|Whiteman Air Force Base|MO|US|38.73|-93.56|2556
+whitemarsh island|Whitemarsh Island|GA|US|32.03|-81.02|6792
+whiteoak hollow|Whiteoak Hollow|TN|US|36.42|-83.84|17
+whiteriver|Whiteriver|AZ|US|33.84|-109.96|4104
+whiterocks|Whiterocks|UT|US|40.47|-109.93|289
+whites city|Whites City|NM|US|32.18|-104.38|7
+whites creek|Whites Creek|TN|US|36.27|-86.83|
+whites landing|Whites Landing|OH|US|41.43|-82.90|375
+whitesboro|Whitesboro|AL|US|34.16|-86.07|2138
+whitesboro|Whitesboro|NJ|US|39.04|-74.86|2205
+whitesboro|Whitesboro|OK|US|34.69|-94.89|250
+whitesboro|Whitesboro|TX|US|33.66|-96.91|3909
+whitesboro|Whitesboro|NY|US|43.12|-75.29|3694
+whitesboro burleigh|Whitesboro-Burleigh|NJ|US|39.04|-74.87|2205
+whitesburg|Whitesburg|GA|US|33.49|-84.91|596
+whitesburg|Whitesburg|KY|US|37.12|-82.83|2006
+whitesburg|Whitesburg|TN|US|36.27|-83.14|
+whiteside|Whiteside|MO|US|39.19|-91.02|78
+whiteside|Whiteside|TN|US|34.99|-85.50|
+whiteside county|Whiteside County|IL|US|41.76|-89.91|55626
+whitestone|Whitestone|NY|US|40.79|-73.82|36984
+whitestone|Whitestone|AK|US|64.15|-145.91|97
+whitestone logging camp|Whitestone Logging Camp|AK|US|58.07|-135.43|17
+whitestown|Whitestown|IN|US|40.00|-86.35|6013
+whitesville|Whitesville|KY|US|37.68|-86.87|538
+whitesville|Whitesville|VA|US|37.78|-75.66|219
+whitesville|Whitesville|WV|US|37.97|-81.53|475
+whitesville|Whitesville|NY|US|42.04|-77.76|
+whitetail|Whitetail|MT|US|48.90|-105.16|
+whitethorn|Whitethorn|CA|US|40.02|-123.94|
+whitetop|Whitetop|VA|US|36.60|-81.63|
+whiteville|Whiteville|NC|US|34.34|-78.70|5589
+whiteville|Whiteville|TN|US|35.33|-89.15|4523
+whitewater|Whitewater|IN|US|39.94|-84.83|70
+whitewater|Whitewater|KS|US|37.96|-97.15|710
+whitewater|Whitewater|MO|US|37.24|-89.80|128
+whitewater|Whitewater|WI|US|42.83|-88.73|14692
+whitewater|Whitewater|CO|US|38.99|-108.45|
+whitewater|Whitewater|MT|US|48.76|-107.63|64
+whitewood|Whitewood|VA|US|37.24|-81.86|
+whitewood|Whitewood|SD|US|44.46|-103.64|919
+whitewright|Whitewright|TX|US|33.51|-96.39|1633
+whitfield|Whitfield|FL|US|27.41|-82.57|2882
+whitfield|Whitfield|MS|US|31.45|-89.07|
+whitfield|Whitfield|PA|US|40.34|-76.01|4733
+whitfield county|Whitfield County|GA|US|34.81|-84.97|104062
+whitharral|Whitharral|TX|US|33.74|-102.33|
+whitianga|Whitianga||NZ|-36.83|175.70|6230
+whiting|Whiting|KS|US|39.59|-95.61|185
+whiting|Whiting|IA|US|42.13|-96.15|753
+whiting|Whiting|IN|US|41.68|-87.49|4872
+whiting|Whiting|ME|US|44.79|-67.18|447
+whiting|Whiting|VT|US|43.86|-73.20|
+whiting|Whiting|WI|US|44.49|-89.56|1727
+whiting|Whiting|WY|US|42.01|-104.96|83
+whitingham|Whitingham|VT|US|42.79|-72.89|
+whitinsville|Whitinsville|MA|US|42.11|-71.67|6704
+whitlash|Whitlash|MT|US|48.91|-111.25|
+whitley bay|Whitley Bay||GB|55.04|-1.45|38055
+whitley city|Whitley City|KY|US|36.72|-84.47|1170
+whitley county|Whitley County|KY|US|36.76|-84.15|36712
+whitley county|Whitley County|IN|US|41.14|-85.51|34191
+whitley gardens|Whitley Gardens|CA|US|35.66|-120.51|285
+whitleyville|Whitleyville|TN|US|36.45|-85.67|
+whitman|Whitman|PA|US|39.92|-75.16|49732
+whitman|Whitman|WV|US|37.81|-82.02|
+whitman|Whitman|MA|US|42.08|-70.94|14495
+whitman|Whitman|NE|US|42.04|-101.52|
+whitman county|Whitman County|WA|US|46.90|-117.52|44776
+whitmer|Whitmer|WV|US|38.81|-79.55|106
+whitmire|Whitmire|SC|US|34.50|-81.61|1462
+whitmore|Whitmore|CA|US|40.63|-121.92|
+whitmore lake|Whitmore Lake|MI|US|42.44|-83.75|6423
+whitmore village|Whitmore Village|HI|US|21.51|-158.02|4499
+whitney|Whitney|TX|US|31.95|-97.32|2101
+whitney|Whitney|PA|US|40.25|-79.41|
+whitney|Whitney|NV|US|36.10|-115.04|38585
+whitney|Whitney|NE|US|42.78|-103.26|76
+whitney point|Whitney Point|NY|US|42.33|-75.97|941
+whitneyville|Whitneyville|ME|US|44.72|-67.52|272
+whitsett|Whitsett|NC|US|36.07|-79.56|623
+whitsett|Whitsett|TX|US|28.63|-98.27|
+whitstable|Whitstable||GB|51.36|1.03|32196
+whitt|Whitt|TX|US|32.96|-98.02|
+whittaker|Whittaker|MI|US|42.13|-83.60|
+whittemore|Whittemore|IA|US|43.06|-94.43|492
+whittemore|Whittemore|MI|US|44.23|-83.80|375
+whitten|Whitten|IA|US|42.26|-93.01|149
+whittier|Whittier|NC|US|35.43|-83.36|
+whittier|Whittier|CA|US|33.98|-118.03|87438
+whittier|Whittier|AK|US|60.77|-148.69|214
+whittingham|Whittingham|NJ|US|40.33|-74.45|2476
+whittington|Whittington|IL|US|38.09|-88.90|
+whittlesea|Whittlesea||ZA|-32.18|26.82|33844
+whittlesey|Whittlesey|WI|US|45.22|-90.33|105
+whittlesey|Whittlesey||GB|52.56|-0.13|12745
+whitwell|Whitwell|TN|US|35.20|-85.52|1725
+whitworth|Whitworth||GB|53.66|-2.18|5798
+whran|Oran||DZ|35.70|-0.64|803329
+whran aljzayr|Oran||DZ|35.70|-0.64|803329
+why|Why|AZ|US|32.27|-112.74|167
+whyalla|Whyalla||AU|-33.03|137.56|20880
+wi lni xus|Vilnius||LT|54.69|25.28|542366
+wiang chan|Vientiane||LA|17.97|102.60|840940
+wiang sa|Wiang Sa||TH|8.64|99.37|11933
+wiangcan|Vientiane||LA|17.97|102.60|840940
+wibaux|Wibaux|MT|US|46.99|-104.19|666
+wibaux county|Wibaux County|MT|US|46.97|-104.25|937
+wichelen|Wichelen||BE|51.01|3.98|11014
+wichian buri|Wichian Buri||TH|15.66|101.11|39272
+wichit|Wichit||TH|7.89|98.39|38701
+wichita|Wichita|KS|US|37.69|-97.34|396119
+wichita county|Wichita County|TX|US|33.99|-98.70|129350
+wichita county|Wichita County|KS|US|38.48|-101.35|2152
+wichita falls|Wichita Falls|TX|US|33.91|-98.49|104710
+wick|Wick||GB|58.44|-3.09|7140
+wickatunk|Wickatunk|NJ|US|40.35|-74.25|
+wickede|Wickede||DE|51.53|7.62|15225
+wickede|Wickede||DE|51.50|7.87|12504
+wickenburg|Wickenburg|AZ|US|33.97|-112.73|6806
+wickerham manor fisher|Wickerham Manor-Fisher|PA|US|40.18|-79.91|1728
+wickes|Wickes|AR|US|34.30|-94.34|734
+wickett|Wickett|TX|US|31.57|-103.00|539
+wickford|Wickford||GB|51.61|0.52|27535
+wickhaven|Wickhaven|PA|US|40.12|-79.77|
+wickliffe|Wickliffe|KY|US|36.96|-89.09|685
+wickliffe|Wickliffe|OH|US|41.61|-81.45|12545
+wickliffe|Wickliffe|OK|US|36.30|-95.11|75
+wicklow|Wicklow||IE|52.98|-6.05|12957
+wicomico|Wicomico|VA|US|37.29|-76.51|
+wicomico church|Wicomico Church|VA|US|37.82|-76.38|
+wicomico county|Wicomico County|MD|US|38.37|-75.63|103609
+wiconisco|Wiconisco|PA|US|40.57|-76.69|921
+wide ruins|Wide Ruins|AZ|US|35.42|-109.50|176
+wideman|Wideman|AR|US|36.19|-92.01|
+widen|Widen|WV|US|38.47|-80.86|
+widener|Widener|AR|US|35.02|-90.68|252
+wideopen|Wideopen||GB|55.05|-1.62|8976
+widnes|Widnes||GB|53.36|-2.73|61464
+widnoon|Widnoon|PA|US|40.96|-79.47|
+widzajawada|Vijayawada||IN|16.51|80.65|1143232
+wiecbork|Więcbork||PL|53.35|17.49|5953
+wieden|Vienna||AT|48.21|16.37|1691468
+wiederkehr village|Wiederkehr Village|AR|US|35.47|-93.76|37
+wiefelstede|Wiefelstede||DE|53.26|8.12|14775
+wiehl|Wiehl||DE|50.95|7.55|26291
+wielen|Wieleń||PL|52.89|16.17|6067
+wieliczka|Wieliczka||PL|49.99|20.06|18677
+wielki kack|Wielki Kack||PL|54.47|18.49|10012
+wielsbeke|Wielsbeke||BE|50.90|3.37|8828
+wielun|Wieluń||PL|51.22|18.57|21624
+wien|Vienna||AT|48.21|16.37|1691468
+wien tsjan|Vientiane||LA|17.97|102.60|840940
+wiener neudorf|Wiener Neudorf||AT|48.08|16.31|9647
+wiener neustadt|Wiener Neustadt||AT|47.80|16.23|50025
+wientian|Vientiane||LA|17.97|102.60|840940
+wieprz|Wieprz||PL|49.89|19.36|5002
+wierden|Wierden||NL|52.36|6.59|25342
+wiergate|Wiergate|TX|US|31.00|-93.71|
+wieringerwerf|Wieringerwerf||NL|52.85|5.03|6305
+wiernsheim|Wiernsheim||DE|48.88|8.85|6391
+wieruszow|Wieruszów||PL|51.29|18.16|8692
+wiesbaden|Wiesbaden||DE|50.09|8.24|288850
+wiesenburg|Wiesenburg||DE|52.11|12.46|5380
+wiesloch|Wiesloch||DE|49.30|8.70|27731
+wiesmoor|Wiesmoor||DE|53.42|7.74|13157
+wietmarschen|Wietmarschen||DE|52.52|7.13|10903
+wietze|Wietze||DE|52.65|9.85|8216
+wigan|Wigan||GB|53.54|-2.64|175405
+wiggensbach|Wiggensbach||DE|47.75|10.23|5065
+wiggins|Wiggins|MS|US|30.86|-89.14|4550
+wiggins|Wiggins|CO|US|40.23|-104.07|893
+wightmans grove|Wightmans Grove|OH|US|41.42|-83.05|72
+wigram|Wigram||NZ|-43.55|172.55|12270
+wigston magna|Wigston Magna||GB|52.58|-1.09|37260
+wigton|Wigton||GB|54.82|-3.16|5831
+wihae|Weihai||CN|37.51|122.11|844310
+wijchen|Wijchen||NL|51.81|5.72|32693
+wijhe|Wijhe||NL|52.39|6.13|5640
+wijk bij duurstede|Wijk bij Duurstede||NL|51.97|5.34|17465
+wijnegem|Wijnegem||BE|51.23|4.52|8932
+wikieup|Wikieup|AZ|US|34.70|-113.61|133
+wikro|Wik’ro||ET|13.80|39.60|64000
+wil|Wil||CH|47.46|9.05|23955
+wilanow|Wilanów||PL|52.16|21.09|14032
+wilayah persekutuan kuala lumpur|Kuala Lumpur||MY|3.14|101.69|1453975
+wilbarger county|Wilbarger County|TX|US|34.08|-99.24|13535
+wilber|Wilber|NE|US|40.48|-96.96|1870
+wilberforce|Wilberforce|OH|US|39.72|-83.88|2271
+wilbraham|Wilbraham|MA|US|42.12|-72.43|3915
+wilbur|Wilbur|OR|US|43.32|-123.34|
+wilbur|Wilbur|WA|US|47.76|-118.71|849
+wilbur park|Wilbur Park|MO|US|38.55|-90.31|477
+wilburn|Wilburn|AR|US|35.51|-91.89|
+wilburton|Wilburton|OK|US|34.92|-95.31|2683
+wilburton|Wilburton|PA|US|40.82|-76.37|
+wilburton number one|Wilburton Number One|PA|US|40.81|-76.39|196
+wilburton number two|Wilburton Number Two|PA|US|40.82|-76.37|96
+wilcoe|Wilcoe|WV|US|37.38|-81.56|
+wilcox|Wilcox|NE|US|40.37|-99.17|358
+wilcox|Wilcox|PA|US|41.58|-78.69|383
+wilcox county|Wilcox County|AL|US|31.99|-87.31|10446
+wilcox county|Wilcox County|GA|US|31.97|-83.43|8812
+wild horse|Wild Horse|CO|US|38.83|-103.01|
+wild peach village|Wild Peach Village|TX|US|29.08|-95.63|2452
+wild rose|Wild Rose|WI|US|44.18|-89.25|699
+wildberg|Wildberg||DE|48.62|8.75|10187
+wilder|Wilder|KY|US|39.06|-84.49|3088
+wilder|Wilder|TN|US|36.27|-85.09|
+wilder|Wilder|MN|US|43.83|-95.20|61
+wilder|Wilder|VT|US|43.67|-72.31|1690
+wilder|Wilder|ID|US|43.68|-116.91|1622
+wilderness|Wilderness||ZA|-33.99|22.58|7385
+wilderness rim|Wilderness Rim|WA|US|47.45|-121.77|1523
+wildersville|Wildersville|TN|US|35.78|-88.36|
+wilderville|Wilderville|OR|US|42.38|-123.47|
+wildeshausen|Wildeshausen||DE|52.89|8.43|18114
+wildie|Wildie|KY|US|37.42|-84.30|
+wildomar|Wildomar|CA|US|33.60|-117.28|35632
+wildorado|Wildorado|TX|US|35.21|-102.20|
+wildrose|Wildrose|ND|US|48.63|-103.18|98
+wildsville|Wildsville|LA|US|31.62|-91.78|
+wildwood|Wildwood|FL|US|28.87|-82.04|6590
+wildwood|Wildwood|GA|US|34.96|-85.41|
+wildwood|Wildwood|KY|US|38.25|-85.57|271
+wildwood|Wildwood|MO|US|38.58|-90.66|35899
+wildwood|Wildwood|NJ|US|38.99|-74.81|5149
+wildwood|Wildwood|TN|US|35.80|-83.87|1098
+wildwood|Wildwood|TX|US|30.52|-94.44|1235
+wildwood|Wildwood|PA|US|40.59|-79.97|
+wildwood crest|Wildwood Crest|NJ|US|38.97|-74.83|3182
+wildwood lake|Wildwood Lake|TN|US|35.09|-84.85|3124
+wiley|Wiley|GA|US|34.80|-83.42|
+wiley|Wiley|CO|US|38.15|-102.72|385
+wiley ford|Wiley Ford|WV|US|39.61|-78.78|1026
+wilhelmsburg|Wilhelmsburg||AT|48.11|15.61|6624
+wilhelmsburg|Wilhelmsburg||DE|53.49|10.01|53064
+wilhelmshaven|Wilhelmshaven||DE|53.55|8.10|84393
+wilhermsdorf|Wilhermsdorf||DE|49.48|10.72|5105
+wilhoit|Wilhoit|AZ|US|34.43|-112.59|868
+wilin si|Yulin||CN|22.63|110.15|1056743
+wilkau hasslau|Wilkau-Haßlau||DE|50.68|12.51|11850
+wilkerson|Wilkerson|CA|US|37.28|-118.39|563
+wilkes barre|Wilkes-Barre|PA|US|41.25|-75.88|40780
+wilkes county|Wilkes County|GA|US|33.78|-82.74|9876
+wilkes county|Wilkes County|NC|US|36.21|-81.16|69340
+wilkesboro|Wilkesboro|NC|US|36.15|-81.16|3531
+wilkeson|Wilkeson|WA|US|47.11|-122.05|485
+wilkesville|Wilkesville|OH|US|39.07|-82.33|147
+wilkin county|Wilkin County|MN|US|46.36|-96.47|6395
+wilkinsburg|Wilkinsburg|PA|US|40.44|-79.88|15731
+wilkinson|Wilkinson|IN|US|39.89|-85.61|447
+wilkinson|Wilkinson|WV|US|37.83|-82.00|
+wilkinson county|Wilkinson County|GA|US|32.80|-83.17|9036
+wilkinson county|Wilkinson County|MS|US|31.16|-91.31|8792
+wilkinson heights|Wilkinson Heights|SC|US|33.49|-80.83|2493
+wilkowice|Wilkowice||PL|49.76|19.09|6496
+will county|Will County|IL|US|41.45|-87.98|677560
+willacoochee|Willacoochee|GA|US|31.34|-83.05|1393
+willacy county|Willacy County|TX|US|26.48|-97.59|20164
+willamar|Willamar|TX|US|26.46|-97.62|16
+willamina|Willamina|OR|US|45.08|-123.49|2106
+willapa|Willapa|WA|US|46.67|-123.67|210
+willard|Willard|KS|US|39.09|-95.94|92
+willard|Willard|KY|US|38.21|-82.90|
+willard|Willard|MO|US|37.31|-93.43|5454
+willard|Willard|NC|US|34.69|-77.98|
+willard|Willard|WI|US|44.73|-90.72|
+willard|Willard|NY|US|42.68|-76.87|
+willard|Willard|OH|US|41.05|-82.73|6063
+willard|Willard|NM|US|34.60|-106.03|241
+willard|Willard|MT|US|46.19|-104.37|
+willard|Willard|UT|US|41.41|-112.04|1787
+willards|Willards|MD|US|38.39|-75.35|989
+willcox|Willcox|AZ|US|32.25|-109.83|3552
+willebadessen|Willebadessen||DE|51.63|9.04|8821
+willebroek|Willebroek||BE|51.06|4.36|22808
+willemstad|Willemstad||CW|12.12|-68.89|125000
+willenhall|Willenhall||GB|52.59|-2.06|49587
+willernie|Willernie|MN|US|45.05|-92.96|496
+willesden|Willesden||GB|51.53|-0.23|44295
+willet|Willet|NY|US|42.47|-75.91|
+willey|Willey|IA|US|41.98|-94.82|101
+williamnagar|Williamnagar||IN|25.50|90.62|24597
+williams|Williams|IN|US|38.80|-86.65|286
+williams|Williams|SC|US|33.03|-80.84|115
+williams|Williams|IA|US|42.49|-93.54|335
+williams|Williams|MN|US|48.77|-94.96|185
+williams|Williams|AZ|US|35.25|-112.19|3122
+williams|Williams|CA|US|39.15|-122.15|5196
+williams|Williams|OR|US|42.22|-123.27|1072
+williams bay|Williams Bay|WI|US|42.58|-88.54|2600
+williams county|Williams County|OH|US|41.56|-84.59|37102
+williams county|Williams County|ND|US|48.34|-103.48|22398
+williams creek|Williams Creek|IN|US|39.90|-86.15|421
+williams lake|Williams Lake|BC|CA|52.14|-122.14|14168
+williamsburg|Williamsburg|FL|US|28.41|-81.44|7646
+williamsburg|Williamsburg|IN|US|39.95|-85.00|
+williamsburg|Williamsburg|KS|US|38.48|-95.47|384
+williamsburg|Williamsburg|KY|US|36.74|-84.16|5293
+williamsburg|Williamsburg|MO|US|38.92|-91.70|
+williamsburg|Williamsburg|OH|US|39.05|-84.05|2549
+williamsburg|Williamsburg|VA|US|37.27|-76.71|15052
+williamsburg|Williamsburg|WV|US|37.97|-80.49|
+williamsburg|Williamsburg|IA|US|41.66|-92.01|3195
+williamsburg|Williamsburg|MA|US|42.39|-72.73|2469
+williamsburg|Williamsburg|MI|US|44.77|-85.40|
+williamsburg|Williamsburg|NY|US|40.71|-73.95|33000
+williamsburg|Williamsburg|PA|US|40.46|-78.20|1222
+williamsburg|Williamsburg|CO|US|38.38|-105.15|656
+williamsburg|Williamsburg|NM|US|33.12|-107.29|425
+williamsburg county|Williamsburg County|SC|US|33.62|-79.73|34423
+williamsdale|Williamsdale|OH|US|39.44|-84.53|581
+williamsfield|Williamsfield|IL|US|40.92|-90.01|560
+williamsfield|Williamsfield|OH|US|41.53|-80.57|
+williamson|Williamson|GA|US|33.18|-84.36|356
+williamson|Williamson|IL|US|38.99|-89.76|224
+williamson|Williamson|WV|US|37.67|-82.28|3003
+williamson|Williamson|IA|US|41.14|-94.57|160
+williamson|Williamson|NY|US|43.22|-77.19|2495
+williamson|Williamson|AZ|US|34.69|-112.54|5438
+williamson county|Williamson County|IL|US|37.73|-88.93|66357
+williamson county|Williamson County|TN|US|35.89|-86.90|247726
+williamson county|Williamson County|TX|US|30.65|-97.60|422679
+williamsport|Williamsport|KY|US|37.82|-82.73|
+williamsport|Williamsport|MD|US|39.60|-77.82|2162
+williamsport|Williamsport|OH|US|39.59|-83.12|1051
+williamsport|Williamsport|TN|US|35.69|-87.22|
+williamsport|Williamsport|IN|US|40.29|-87.29|1848
+williamsport|Williamsport|PA|US|41.24|-77.00|29201
+williamston|Williamston|NC|US|35.85|-77.06|5508
+williamston|Williamston|SC|US|34.62|-82.48|4124
+williamston|Williamston|MI|US|42.69|-84.28|3883
+williamstown|Williamstown|KY|US|38.64|-84.56|3943
+williamstown|Williamstown|NJ|US|39.69|-75.00|15567
+williamstown|Williamstown|PA|US|40.58|-76.62|1375
+williamstown|Williamstown|WV|US|39.40|-81.45|2965
+williamstown|Williamstown|MA|US|42.71|-73.20|4325
+williamstown|Williamstown|MO|US|40.24|-91.80|
+williamstown|Williamstown|NY|US|43.42|-75.89|
+williamstown|Williamstown|OH|US|41.29|-84.36|
+williamstown|Williamstown|VT|US|44.12|-72.54|1162
+williamsville|Williamsville|IL|US|39.95|-89.55|1496
+williamsville|Williamsville|MO|US|36.97|-90.55|347
+williamsville|Williamsville|VA|US|38.19|-79.57|
+williamsville|Williamsville|NY|US|42.96|-78.74|5254
+willich|Willich||DE|51.26|6.55|51843
+williford|Williford|AR|US|36.25|-91.36|73
+willimantic|Willimantic|CT|US|41.71|-72.21|17737
+willimantic|Willimantic|ME|US|45.31|-69.41|140
+willingboro|Willingboro|NJ|US|40.03|-74.87|31668
+willingen|Willingen||DE|51.29|8.61|5672
+willingshausen|Willingshausen||DE|50.85|9.20|5385
+willington|Willington|SC|US|33.97|-82.47|142
+willington|Willington||GB|54.72|-1.70|6633
+willis|Willis|KS|US|39.73|-95.51|37
+willis|Willis|TX|US|30.42|-95.48|6313
+willis|Willis|VA|US|36.86|-80.48|
+willis|Willis|MI|US|42.16|-83.56|
+willis wharf|Willis Wharf|VA|US|37.52|-75.81|
+willisau|Willisau||CH|47.12|7.99|7780
+willisburg|Willisburg|KY|US|37.81|-85.13|287
+williston|Williston|FL|US|29.39|-82.45|2746
+williston|Williston|MD|US|38.83|-75.85|155
+williston|Williston|NC|US|34.79|-76.51|
+williston|Williston|SC|US|33.40|-81.42|3028
+williston|Williston|TN|US|35.16|-89.37|384
+williston|Williston|OH|US|41.60|-83.34|487
+williston|Williston|VT|US|44.44|-73.07|8314
+williston|Williston|ND|US|48.15|-103.62|26977
+williston highlands|Williston Highlands|FL|US|29.34|-82.54|2275
+williston park|Williston Park|NY|US|40.76|-73.64|7331
+willisville|Willisville|AR|US|33.52|-93.30|145
+willisville|Willisville|IL|US|37.98|-89.59|608
+willits|Willits|CA|US|39.41|-123.36|4861
+willmar|Willmar|MN|US|45.12|-95.04|19638
+willoughby|Willoughby|OH|US|41.64|-81.41|22631
+willoughby hills|Willoughby Hills|OH|US|41.60|-81.42|9382
+willow|Willow|OK|US|35.05|-99.51|145
+willow|Willow|NY|US|42.08|-74.23|
+willow|Willow|AK|US|61.75|-150.04|2102
+willow canyon|Willow Canyon|AZ|US|32.39|-110.70|1
+willow city|Willow City|TX|US|30.40|-98.70|
+willow city|Willow City|ND|US|48.60|-100.29|167
+willow creek|Willow Creek|CA|US|40.94|-123.63|1710
+willow creek|Willow Creek|MT|US|45.83|-111.64|210
+willow creek|Willow Creek|AK|US|61.81|-161.91|212
+willow grove|Willow Grove|PA|US|40.14|-75.12|15726
+willow hill|Willow Hill|IL|US|39.00|-88.02|229
+willow hill|Willow Hill|PA|US|40.11|-77.79|
+willow island|Willow Island|NE|US|40.89|-100.07|26
+willow lake|Willow Lake|SD|US|44.63|-97.64|245
+willow oak|Willow Oak|FL|US|27.92|-82.02|6732
+willow park|Willow Park|TX|US|32.76|-97.65|4922
+willow river|Willow River|MN|US|46.32|-92.84|396
+willow springs|Willow Springs|MO|US|36.99|-91.97|2150
+willow springs|Willow Springs|IL|US|41.74|-87.86|5695
+willow street|Willow Street|PA|US|39.98|-76.28|7578
+willow valley|Willow Valley|AZ|US|34.91|-114.61|1062
+willow wood|Willow Wood|OH|US|38.56|-82.47|
+willowbrook|Willowbrook|KS|US|38.10|-97.99|86
+willowbrook|Willowbrook|IL|US|41.77|-87.94|8613
+willowbrook|Willowbrook|CA|US|33.92|-118.26|35983
+willowdale|Willowdale|ON|CA|43.77|-79.40|79440
+willowdale east|Willowdale East|ON|CA|43.77|-79.40|50434
+willowick|Willowick|OH|US|41.63|-81.47|13957
+willowmore|Willowmore||ZA|-33.29|23.49|9199
+willows|Willows|CA|US|39.52|-122.19|6069
+wills point|Wills Point|TX|US|32.71|-96.01|3547
+willsboro|Willsboro|NY|US|44.36|-73.39|753
+willseyville|Willseyville|NY|US|42.29|-76.38|
+willshire|Willshire|OH|US|40.75|-84.79|387
+willstaett|Willstätt||DE|48.54|7.89|9061
+willstatt|Willstätt||DE|48.54|7.89|9061
+wilmar|Wilmar|AR|US|33.63|-91.93|508
+wilmer|Wilmer|AL|US|30.82|-88.36|597
+wilmer|Wilmer|TX|US|32.59|-96.69|3928
+wilmerding|Wilmerding|PA|US|40.39|-79.81|2156
+wilmersdorf|Wilmersdorf||DE|52.48|13.32|101877
+wilmette|Wilmette|IL|US|42.07|-87.72|27413
+wilmington|Wilmington|DE|US|39.75|-75.55|70898
+wilmington|Wilmington|NC|US|34.24|-77.95|115933
+wilmington|Wilmington|OH|US|39.45|-83.83|12449
+wilmington|Wilmington|IL|US|41.31|-88.15|5694
+wilmington|Wilmington|MA|US|42.55|-71.17|22325
+wilmington|Wilmington|NY|US|44.39|-73.82|937
+wilmington|Wilmington|VT|US|42.87|-72.87|463
+wilmington|Wilmington|CA|US|33.78|-118.26|52000
+wilmington island|Wilmington Island|GA|US|32.00|-80.97|15138
+wilmington manor|Wilmington Manor|DE|US|39.69|-75.58|7889
+wilmont|Wilmont|MN|US|43.76|-95.83|345
+wilmore|Wilmore|KS|US|37.34|-99.21|52
+wilmore|Wilmore|KY|US|37.86|-84.66|6247
+wilmore|Wilmore|PA|US|40.39|-78.72|220
+wilmot|Wilmot|AR|US|33.06|-91.57|518
+wilmot|Wilmot|NH|US|43.45|-71.91|1218
+wilmot|Wilmot|OH|US|40.66|-81.63|303
+wilmot|Wilmot|SD|US|45.41|-96.86|504
+wilmot|Wilmot|WI|US|42.51|-88.18|442
+wilmslow|Wilmslow||GB|53.33|-2.23|25725
+wilna|Vilnius||LT|54.69|25.28|542366
+wilnis|Wilnis||NL|52.20|4.90|5715
+wilnius|Vilnius||LT|54.69|25.28|542366
+wilno|Vilnius||LT|54.69|25.28|542366
+wilnsdorf|Wilnsdorf||DE|50.82|8.10|21505
+wilnus|Vilnius||LT|54.69|25.28|542366
+wilrijk|Wilrijk||BE|51.17|4.40|41403
+wilroads gardens|Wilroads Gardens|KS|US|37.72|-99.93|609
+wilsall|Wilsall|MT|US|45.99|-110.66|178
+wilsden|Wilsden||GB|53.82|-1.86|5524
+wilsdruff|Wilsdruff||DE|51.05|13.54|13772
+wilsele|Wilsele||BE|50.89|4.70|9845
+wilsey|Wilsey|KS|US|38.64|-96.68|147
+wilseyville|Wilseyville|CA|US|38.38|-120.51|
+wilson|Wilson|AR|US|35.57|-90.04|871
+wilson|Wilson|KS|US|38.83|-98.48|760
+wilson|Wilson|LA|US|30.92|-91.12|574
+wilson|Wilson|NC|US|35.72|-77.92|49643
+wilson|Wilson|OH|US|39.86|-81.07|125
+wilson|Wilson|OK|US|34.16|-97.43|1730
+wilson|Wilson|TX|US|33.32|-101.72|475
+wilson|Wilson|MI|US|45.71|-87.44|
+wilson|Wilson|NY|US|43.31|-78.83|1231
+wilson|Wilson|PA|US|40.68|-75.24|7781
+wilson|Wilson|WI|US|44.95|-92.17|186
+wilson|Wilson|WY|US|43.50|-110.88|1482
+wilson city|Wilson City|MO|US|36.92|-89.22|117
+wilson conococheague|Wilson-Conococheague|MD|US|39.65|-77.83|2282
+wilson county|Wilson County|KS|US|37.56|-95.74|8624
+wilson county|Wilson County|NC|US|35.71|-77.92|81234
+wilson county|Wilson County|TN|US|36.15|-86.30|147737
+wilson county|Wilson County|TX|US|29.17|-98.09|49753
+wilson creek|Wilson Creek|WA|US|47.42|-119.12|211
+wilsondale|Wilsondale|WV|US|37.95|-82.33|
+wilsonia|Wilsonia|CA|US|36.73|-118.96|5
+wilsons|Wilsons|VA|US|37.14|-77.87|
+wilsons mills|Wilsons Mills|NC|US|35.58|-78.36|2277
+wilsonville|Wilsonville|AL|US|33.23|-86.48|1980
+wilsonville|Wilsonville|IL|US|39.07|-89.86|566
+wilsonville|Wilsonville|NE|US|40.11|-100.11|91
+wilsonville|Wilsonville|OR|US|45.30|-122.77|22729
+wilthen|Wilthen||DE|51.10|14.39|6304
+wilton|Wilton|AL|US|33.08|-86.88|687
+wilton|Wilton|AR|US|33.74|-94.15|355
+wilton|Wilton|CT|US|41.20|-73.44|18062
+wilton|Wilton|IA|US|41.59|-91.02|2805
+wilton|Wilton|ME|US|44.59|-70.23|2198
+wilton|Wilton|MN|US|47.50|-95.00|273
+wilton|Wilton|NH|US|42.84|-71.74|1163
+wilton|Wilton|NY|US|43.18|-73.74|17361
+wilton|Wilton|WI|US|43.81|-90.53|506
+wilton|Wilton|CA|US|38.41|-121.27|5363
+wilton|Wilton|ND|US|47.16|-100.78|725
+wilton manors|Wilton Manors|FL|US|26.16|-80.14|12385
+wiltz|Wiltz||LU|49.97|5.93|4816
+wimauma|Wimauma|FL|US|27.71|-82.30|6373
+wimberley|Wimberley|TX|US|30.00|-98.10|2670
+wimbledon|Wimbledon|ND|US|47.17|-98.46|213
+wimbledon|Wimbledon||GB|51.42|-0.21|68187
+wimbledon park|Wimbledon Park||GB|51.43|-0.20|11197
+wimborne minster|Wimborne Minster||GB|50.78|-1.98|15552
+wimer|Wimer|OR|US|42.54|-123.15|678
+wimereux|Wimereux||FR|50.77|1.61|7663
+win ni phek|Winnipeg|MB|CA|49.88|-97.15|749607
+winamac|Winamac|IN|US|41.05|-86.60|2402
+winburg|Winburg||ZA|-28.52|27.01|16862
+winburne|Winburne|PA|US|40.97|-78.15|
+wincanton|Wincanton||GB|51.06|-2.41|5435
+winchendon|Winchendon|MA|US|42.69|-72.04|4213
+wincheong si|Yuncheng||CN|35.02|110.99|680036
+winchester|Winchester|AR|US|33.77|-91.47|166
+winchester|Winchester|IL|US|39.63|-90.46|1513
+winchester|Winchester|KS|US|39.32|-95.27|535
+winchester|Winchester|KY|US|37.99|-84.18|18446
+winchester|Winchester|MO|US|38.59|-90.53|1540
+winchester|Winchester|OH|US|38.94|-83.65|1035
+winchester|Winchester|OK|US|35.79|-95.99|506
+winchester|Winchester|TN|US|35.19|-86.11|8539
+winchester|Winchester|VA|US|39.19|-78.16|27284
+winchester|Winchester|IN|US|40.17|-84.98|4769
+winchester|Winchester|MA|US|42.45|-71.14|21374
+winchester|Winchester|NH|US|42.77|-72.38|1733
+winchester|Winchester|WI|US|44.20|-88.66|671
+winchester|Winchester|CA|US|33.71|-117.08|2534
+winchester|Winchester|NV|US|36.13|-115.12|27978
+winchester|Winchester|ID|US|46.24|-116.62|339
+winchester|Winchester|OR|US|43.28|-123.35|
+winchester|Winchester|WY|US|43.86|-108.16|61
+winchester|Winchester||GB|51.07|-1.32|46074
+winchester bay|Winchester Bay|OR|US|43.68|-124.17|382
+winchester center|Winchester Center|CT|US|41.90|-73.13|10830
+wind cave|Wind Cave National Park|SD|US|43.58|-103.44|50000
+wind cave national park|Wind Cave National Park|SD|US|43.58|-103.44|50000
+wind gap|Wind Gap|PA|US|40.85|-75.29|2701
+wind lake|Wind Lake|WI|US|42.83|-88.16|5342
+wind point|Wind Point|WI|US|42.78|-87.77|1710
+wind ridge|Wind Ridge|PA|US|39.91|-80.43|215
+windber|Windber|PA|US|40.24|-78.84|3974
+windcrest|Windcrest|TX|US|29.52|-98.38|5794
+windemere|Windemere|TX|US|30.46|-97.66|1037
+winder|Winder|GA|US|33.99|-83.72|15447
+windermere|Windermere|FL|US|28.50|-81.53|3249
+windermere|Windermere||GB|54.38|-2.91|7765
+windfall|Windfall|IN|US|40.36|-85.96|803
+windham|Windham|CT|US|41.70|-72.16|23072
+windham|Windham|NH|US|42.80|-71.30|13091
+windham|Windham|NY|US|42.31|-74.25|367
+windham|Windham|OH|US|41.24|-81.05|2205
+windham county|Windham County|VT|US|42.99|-72.71|45905
+windhoek|Windhoek||NA|-22.56|17.08|386219
+winding falls|Winding Falls|KY|US|38.28|-85.64|644
+windisch|Windisch||CH|47.48|8.22|6689
+windischeschenbach|Windischeschenbach||DE|49.80|12.16|5659
+windmill|Windmill|NM|US|31.98|-108.63|43
+windom|Windom|KS|US|38.38|-97.91|127
+windom|Windom|TX|US|33.57|-96.00|197
+windom|Windom|MN|US|43.87|-95.12|4550
+window rock|Window Rock|AZ|US|35.68|-109.05|2712
+windsbach|Windsbach||DE|49.25|10.83|6235
+windsor|Windsor|IL|US|39.44|-88.59|1162
+windsor|Windsor|KY|US|37.13|-84.91|
+windsor|Windsor|MO|US|38.53|-93.52|2808
+windsor|Windsor|NC|US|36.00|-76.95|3785
+windsor|Windsor|OH|US|39.28|-84.05|
+windsor|Windsor|PA|US|39.92|-76.58|1480
+windsor|Windsor|SC|US|33.48|-81.51|122
+windsor|Windsor|VA|US|36.81|-76.74|2671
+windsor|Windsor|CT|US|41.85|-72.64|28778
+windsor|Windsor|MA|US|42.51|-73.06|890
+windsor|Windsor|ME|US|44.31|-69.58|2291
+windsor|Windsor|NJ|US|40.24|-74.58|
+windsor|Windsor|NY|US|42.08|-75.64|896
+windsor|Windsor|VT|US|43.48|-72.38|2066
+windsor|Windsor|WI|US|43.22|-89.34|3573
+windsor|Windsor|CA|US|38.55|-122.82|27464
+windsor|Windsor|CO|US|40.48|-104.90|32716
+windsor|Windsor|QC|CA|45.57|-72.00|5408
+windsor|Windsor|ON|CA|42.30|-83.02|229660
+windsor|Windsor||GB|51.48|-0.60|31560
+windsor county|Windsor County|VT|US|43.58|-72.59|57753
+windsor heights|Windsor Heights|IA|US|41.60|-93.71|4889
+windsor heights|Windsor Heights|WV|US|40.19|-80.67|402
+windsor locks|Windsor Locks|CT|US|41.93|-72.63|12498
+windsor mill|Windsor Mill|MD|US|39.33|-76.76|
+windsor place|Windsor Place|MO|US|38.93|-92.69|332
+windthorst|Windthorst|TX|US|33.58|-98.44|390
+windy city|Chicago|IL|US|41.85|-87.65|2664452
+windy hills|Windy Hills|KY|US|38.27|-85.63|2428
+windyville|Windyville|MO|US|37.71|-92.93|
+winejok|Winejok||SS|9.01|27.57|300000
+winesburg|Winesburg|OH|US|40.62|-81.70|352
+winfall|Winfall|NC|US|36.22|-76.46|600
+winfield|Winfield|AL|US|33.93|-87.82|4570
+winfield|Winfield|KS|US|37.24|-97.00|12204
+winfield|Winfield|MO|US|39.00|-90.74|1434
+winfield|Winfield|TN|US|36.56|-84.45|951
+winfield|Winfield|TX|US|33.17|-95.11|524
+winfield|Winfield|WV|US|38.53|-81.89|2354
+winfield|Winfield|IA|US|41.12|-91.44|1142
+winfield|Winfield|IL|US|41.86|-88.16|9657
+winfield|Winfield|IN|US|41.41|-87.28|5406
+winfield|Winfield|NJ|US|40.64|-74.29|1514
+winfield|Winfield|PA|US|40.91|-76.86|900
+winfred|Winfred|SD|US|44.00|-97.36|52
+wing|Wing|AL|US|31.03|-86.61|
+wing|Wing|ND|US|47.14|-100.28|155
+wingate|Wingate|MD|US|38.28|-76.08|
+wingate|Wingate|NC|US|34.98|-80.45|3854
+wingate|Wingate|IN|US|40.17|-87.07|263
+wingate|Wingate|TX|US|32.04|-100.11|
+wingate|Wingate||GB|54.73|-1.38|5134
+wingdale|Wingdale|NY|US|41.65|-73.57|
+wingene|Wingene||BE|51.06|3.27|12887
+winger|Winger|MN|US|47.54|-95.99|218
+wingerworth|Wingerworth||GB|53.20|-1.43|6430
+wingett run|Wingett Run|OH|US|39.54|-81.24|
+wingham|Wingham||AU|-31.87|152.37|5329
+wingina|Wingina|VA|US|37.64|-78.72|
+wingles|Wingles||FR|50.49|2.85|8815
+wingo|Wingo|KY|US|36.64|-88.74|640
+winifred|Winifred|MT|US|47.56|-109.37|205
+winifrede|Winifrede|WV|US|38.19|-81.56|
+winigan|Winigan|MO|US|40.05|-92.90|44
+winipeg|Winnipeg|MB|CA|49.88|-97.15|749607
+wink|Wink|TX|US|31.75|-103.16|1060
+winkelman|Winkelman|AZ|US|32.99|-110.77|346
+winkler|Winkler|MB|CA|49.18|-97.94|12660
+winkler county|Winkler County|TX|US|31.85|-103.05|7791
+winlock|Winlock|WA|US|46.49|-122.94|1320
+winn|Winn|ME|US|45.49|-68.37|437
+winn|Winn|MI|US|43.52|-84.90|
+winn parish|Winn Parish|LA|US|31.94|-92.64|15313
+winnabow|Winnabow|NC|US|34.15|-78.09|
+winneba|Winneba||GH|5.35|-0.62|71288
+winnebago|Winnebago|IL|US|42.27|-89.24|3012
+winnebago|Winnebago|MN|US|43.77|-94.17|1378
+winnebago|Winnebago|NE|US|42.24|-96.47|787
+winnebago|Winnebago|WI|US|44.08|-88.53|
+winnebago county|Winnebago County|IA|US|43.38|-93.73|10679
+winnebago county|Winnebago County|IL|US|42.34|-89.16|295266
+winnebago county|Winnebago County|WI|US|44.07|-88.64|171631
+winneconne|Winneconne|WI|US|44.11|-88.71|2445
+winnemucca|Winnemucca|NV|US|40.97|-117.74|7887
+winnenden|Winnenden||DE|48.88|9.40|29876
+winner|Winner|SD|US|43.38|-99.86|2825
+winneshiek county|Winneshiek County|IA|US|43.29|-91.84|20070
+winnetka|Winnetka|IL|US|42.11|-87.74|12472
+winnetka|Winnetka|CA|US|34.21|-118.57|47000
+winnetoon|Winnetoon|NE|US|42.51|-97.96|66
+winnett|Winnett|MT|US|47.00|-108.35|179
+winnfield|Winnfield|LA|US|31.93|-92.64|4565
+winnie|Winnie|TX|US|29.82|-94.38|3254
+winnie mandela|Winnie Mandela||ZA|-28.70|26.46|15454
+winnipeg|Winnipeg|MB|CA|49.88|-97.15|749607
+winnipeg city|Winnipeg|MB|CA|49.88|-97.15|749607
+winnipesaukee|Milwaukee|WI|US|43.04|-87.91|563531
+winnisquam|Winnisquam|NH|US|43.50|-71.51|
+winnsboro|Winnsboro|LA|US|32.16|-91.72|4762
+winnsboro|Winnsboro|SC|US|34.38|-81.09|3351
+winnsboro|Winnsboro|TX|US|32.96|-95.29|3340
+winnsboro mills|Winnsboro Mills|SC|US|34.36|-81.09|1898
+winona|Winona|MO|US|37.01|-91.32|1310
+winona|Winona|MS|US|33.48|-89.73|4439
+winona|Winona|TX|US|32.49|-95.17|598
+winona|Winona|WV|US|38.05|-80.99|
+winona|Winona|MN|US|44.05|-91.64|27094
+winona|Winona|OH|US|40.83|-80.90|
+winona|Winona|KS|US|39.06|-101.24|166
+winona county|Winona County|MN|US|43.99|-91.78|49630
+winona lake|Winona Lake|IN|US|41.23|-85.82|4951
+winooski|Winooski|VT|US|44.49|-73.19|7193
+winpu si|Yunfu||CN|22.93|112.04|2612800
+winschoten|Winschoten||NL|53.14|7.03|18506
+winsen|Winsen||DE|53.36|10.21|32662
+winsen|Winsen||DE|52.68|9.91|12838
+winsford|Winsford||GB|53.19|-2.52|30259
+winside|Winside|NE|US|42.18|-97.18|409
+winslow|Winslow|AR|US|35.80|-94.13|421
+winslow|Winslow|IN|US|38.38|-87.21|847
+winslow|Winslow|NJ|US|39.66|-74.86|
+winslow|Winslow|IL|US|42.49|-89.79|329
+winslow|Winslow|ME|US|44.55|-69.62|7794
+winslow|Winslow|NE|US|41.61|-96.50|106
+winslow|Winslow|AZ|US|35.02|-110.70|9600
+winslow west|Winslow West|AZ|US|35.03|-110.75|438
+winsted|Winsted|CT|US|41.92|-73.06|7712
+winsted|Winsted|MN|US|44.96|-94.05|2296
+winston|Winston|FL|US|28.03|-82.01|9050
+winston|Winston|GA|US|33.73|-84.82|
+winston|Winston|MO|US|39.87|-94.14|255
+winston|Winston|NM|US|33.35|-107.65|61
+winston|Winston|MT|US|46.48|-111.66|147
+winston|Winston|OR|US|43.12|-123.41|5393
+winston county|Winston County|AL|US|34.15|-87.37|23652
+winston county|Winston County|MS|US|33.09|-89.03|18165
+winston salem|Winston-Salem|NC|US|36.10|-80.24|241218
+winstonville|Winstonville|MS|US|33.91|-90.75|182
+winter|Winter|WI|US|45.82|-91.01|299
+winter beach|Winter Beach|FL|US|27.72|-80.42|2067
+winter garden|Winter Garden|FL|US|28.57|-81.59|40356
+winter gardens|Winter Gardens|CA|US|32.83|-116.93|20631
+winter harbor|Winter Harbor|ME|US|44.40|-68.08|426
+winter haven|Winter Haven|FL|US|28.02|-81.73|37689
+winter hill|Winter Hill|MA|US|42.40|-71.10|12613
+winter park|Winter Park|FL|US|28.60|-81.34|29943
+winter park|Winter Park|CO|US|39.89|-105.76|993
+winter springs|Winter Springs|FL|US|28.70|-81.31|34789
+winterbach|Winterbach||DE|48.80|9.48|7844
+winterberg|Winterberg||DE|51.19|8.53|14601
+wintergreen|Wintergreen|VA|US|37.93|-78.94|165
+winterhaven|Winterhaven|CA|US|32.74|-114.63|394
+winterhude|Winterhude||DE|53.59|10.01|56382
+winterlingen|Winterlingen||DE|48.18|9.12|6722
+winterport|Winterport|ME|US|44.64|-68.85|1340
+winters|Winters|TX|US|31.96|-99.96|2563
+winters|Winters|CA|US|38.52|-121.97|7034
+wintersburg|Wintersburg|AZ|US|33.42|-112.87|136
+winterset|Winterset|IA|US|41.33|-94.01|5176
+winterstown|Winterstown|PA|US|39.84|-76.62|625
+wintersville|Wintersville|OH|US|40.38|-80.70|3795
+winterswijk|Winterswijk||NL|51.97|6.72|29623
+winterthur|Winterthur|DE|US|39.80|-75.59|
+winterthur|Winterthur||CH|47.51|8.72|111840
+winterton|Winterton||ZA|-28.81|29.54|7224
+winterville|Winterville|GA|US|33.97|-83.28|1172
+winterville|Winterville|NC|US|35.53|-77.40|9464
+winterville|Winterville|MS|US|33.50|-91.06|
+winterville|Winterville|ME|US|46.97|-68.57|204
+winthrop|Winthrop|AR|US|33.83|-94.35|182
+winthrop|Winthrop|IA|US|42.47|-91.73|849
+winthrop|Winthrop|MA|US|42.38|-70.98|17618
+winthrop|Winthrop|ME|US|44.31|-69.98|2650
+winthrop|Winthrop|MN|US|44.54|-94.37|1363
+winthrop|Winthrop|NY|US|44.79|-74.79|510
+winthrop|Winthrop|WA|US|48.48|-120.19|420
+winthrop harbor|Winthrop Harbor|IL|US|42.48|-87.82|6818
+winton|Winton|NC|US|36.40|-76.93|745
+winton|Winton|MN|US|47.93|-91.80|172
+winton|Winton|CA|US|37.39|-120.61|10613
+wintzenheim|Wintzenheim||FR|48.07|7.29|7845
+winzerla|Winzerla||DE|50.89|11.58|10605
+wiota|Wiota|IA|US|41.40|-94.89|112
+wipperfuerth|Wipperfürth||DE|51.12|7.40|23723
+wipperfurth|Wipperfürth||DE|51.12|7.40|23723
+wiradesa|Wiradesa||ID|-6.89|109.62|39407
+wirges|Wirges||DE|50.47|7.80|5201
+wirksworth|Wirksworth||GB|53.08|-1.57|5038
+wirt|Wirt|MN|US|47.73|-93.96|
+wirt county|Wirt County|WV|US|39.02|-81.38|5717
+wirtz|Wirtz|VA|US|37.08|-79.89|
+wisakha pat tnam|Visakhapatnam||IN|17.68|83.20|1063178
+wisbech|Wisbech||GB|52.67|0.16|32489
+wiscasset|Wiscasset|ME|US|44.00|-69.67|1097
+wisch|Wisch||NL|51.93|6.42|19496
+wiscon|Wiscon|FL|US|28.54|-82.47|706
+wisconsin dells|Wisconsin Dells|WI|US|43.63|-89.77|2705
+wisconsin rapids|Wisconsin Rapids|WI|US|44.38|-89.82|17897
+wisdom|Wisdom|MT|US|45.62|-113.45|98
+wise|Wise|NC|US|36.49|-78.17|
+wise|Wise|VA|US|36.98|-82.58|3119
+wise county|Wise County|TX|US|33.22|-97.65|68632
+wise county|Wise County|VA|US|36.98|-82.62|41452
+wise river|Wise River|MT|US|45.79|-112.95|
+wiseman|Wiseman|AR|US|36.23|-91.82|
+wiseman|Wiseman|AK|US|67.41|-150.11|14
+wiset chaichan|Wiset Chaichan||TH|14.60|100.34|19129
+wishaw|Wishaw||GB|55.77|-3.92|30050
+wishek|Wishek|ND|US|46.26|-99.56|988
+wishram|Wishram|WA|US|45.66|-120.97|342
+wisla|Wisła||PL|49.66|18.86|11379
+wismar|Wismar||DE|53.89|11.46|45255
+wisner|Wisner|LA|US|31.98|-91.66|931
+wisner|Wisner|NE|US|41.99|-96.91|1184
+wissembourg|Wissembourg||FR|49.04|7.95|8800
+wissen|Wissen||DE|50.78|7.73|8547
+wissinoming|Wissinoming|PA|US|40.02|-75.06|21445
+wister|Wister|OK|US|34.97|-94.72|1069
+witham|Witham||GB|51.80|0.64|25353
+withams|Withams|VA|US|37.95|-75.58|
+withamsville|Withamsville|OH|US|39.06|-84.29|7021
+withee|Withee|WI|US|44.96|-90.60|476
+witherbee|Witherbee|NY|US|44.09|-73.53|347
+withernsea|Withernsea||GB|53.73|0.03|6159
+witkowo|Witkowo||PL|52.44|17.77|7825
+witley|Witley||GB|51.15|-0.65|6437
+witmer|Witmer|PA|US|40.05|-76.21|492
+witney|Witney||GB|51.78|-1.49|29103
+witnica|Witnica||PL|52.67|14.90|6821
+witt|Witt|IL|US|39.26|-89.35|872
+wittelsheim|Wittelsheim||FR|47.81|7.24|10220
+witten|Witten|SD|US|43.44|-100.08|87
+witten|Witten||DE|51.44|7.35|91808
+wittenbach|Wittenbach||CH|47.46|9.39|8542
+wittenberg|Wittenberg|WI|US|44.83|-89.17|1022
+wittenberg|Wittenberg||DE|51.87|12.65|30000
+wittenberge|Wittenberge||DE|53.00|11.75|20171
+wittenburg|Wittenburg||DE|53.51|11.08|5041
+wittenheim|Wittenheim||FR|47.81|7.33|15747
+wittensville|Wittensville|KY|US|37.86|-82.80|
+witter|Witter|AR|US|35.94|-93.68|
+wittichenau|Wittichenau||DE|51.38|14.24|6261
+wittingen|Wittingen||DE|52.73|10.74|12427
+wittlich|Wittlich||DE|49.99|6.89|17887
+wittman|Wittman|MD|US|38.79|-76.29|
+wittmann|Wittmann|AZ|US|33.78|-112.53|763
+wittmund|Wittmund||DE|53.58|7.78|21355
+wittorf|Wittorf||DE|54.06|9.97|5809
+witts springs|Witts Springs|AR|US|35.77|-92.87|
+wittstock|Wittstock||DE|53.16|12.48|17361
+witu|Witu||KE|-2.39|40.44|5380
+witzenhausen|Witzenhausen||DE|51.34|9.86|16055
+wivenhoe|Wivenhoe||GB|51.86|0.96|9567
+wiwili|Wiwilí||NI|13.63|-85.83|6955
+wixom|Wixom|MI|US|42.52|-83.54|13746
+wixon valley|Wixon Valley|TX|US|30.76|-96.32|261
+wjatka|Kirov||RU|58.60|49.66|507155
+wjdh|Oujda||MA|34.68|-1.91|539711
+wjdt|Oujda||MA|34.68|-1.91|539711
+wjdt anjad|Oujda||MA|34.68|-1.91|539711
+wjdt ankad|Oujda||MA|34.68|-1.91|539711
+wjedzyn|Vienna||AT|48.21|16.37|1691468
+wjyawada|Vijayawada||IN|16.51|80.65|1143232
+wladiwostok|Vladivostok||RU|43.11|131.87|604901
+wladyslawowo|Władysławowo||PL|54.79|18.40|14889
+wladywostok|Vladivostok||RU|43.11|131.87|604901
+wladywstwk|Vladivostok||RU|43.11|131.87|604901
+wlayt whran|Oran||DZ|35.70|-0.64|803329
+wldywwstwq|Vladivostok||RU|43.11|131.87|604901
+wlgwgrad|Volgograd||RU|48.71|44.50|1013533
+wlnsyh|Valencia||ES|39.47|-0.38|824340
+wlnsyh|Valencia||VE|10.16|-68.00|1619470
+wlnys|Vilnius||LT|54.69|25.28|542366
+wlochy|Włochy||PL|52.18|20.95|36276
+wloclawek|Włocławek||PL|52.65|19.07|120339
+wlodawa|Włodawa||PL|51.55|23.55|13142
+wloszczowa|Włoszczowa||PL|50.85|19.97|10661
+wnkwwr|Vancouver|BC|CA|49.25|-123.12|662248
+wnkwwr brytysh klmbya|Vancouver|BC|CA|49.25|-123.12|662248
+wnqwbr|Vancouver|BC|CA|49.25|-123.12|662248
+wntshw|Wenzhou||CN|28.00|120.67|2650000
+wny pyg|Winnipeg|MB|CA|49.88|-97.15|749607
+wnypg|Winnipeg|MB|CA|49.88|-97.15|749607
+wnzhw|Wenzhou||CN|28.00|120.67|2650000
+wo che|Wo Che||HK|22.39|114.19|17572
+wo jo|Seoul||KR|37.57|126.98|10349312
+wo si bao|Fort Worth|TX|US|32.73|-97.32|1008106
+wo tai hua|Ottawa|ON|CA|45.41|-75.70|1017449
+wobulenzi|Wobulenzi||UG|0.73|32.51|31000
+woburn|Woburn|MA|US|42.48|-71.15|39555
+woburn|Woburn|ON|CA|43.77|-79.23|53485
+woburn sands|Woburn Sands||GB|52.02|-0.65|5074
+woden|Woden|TX|US|31.50|-94.53|
+woden|Woden|IA|US|43.23|-93.91|223
+wodonga|Wodonga||AU|-36.12|146.89|38949
+wodzislaw slaski|Wodzisław Śląski||PL|50.00|18.47|49521
+woelfnitz|Wölfnitz||AT|46.67|14.26|5316
+woerden|Woerden||NL|52.09|4.88|48431
+woergl|Wörgl||AT|47.49|12.06|14398
+woerth am rhein|Wörth am Rhein||DE|49.05|8.26|17272
+wofford heights|Wofford Heights|CA|US|35.71|-118.46|2200
+wofo|Wofo||CN|29.91|105.79|24209
+wognum|Wognum||NL|52.68|5.02|6315
+wohlen|Wohlen||CH|47.35|8.28|13875
+wohlen|Wohlen||CH|46.97|7.36|9159
+woippy|Woippy||FR|49.15|6.15|13721
+wojkowice|Wojkowice||PL|50.37|19.04|8927
+wokha|Wokha||IN|26.10|94.26|54010
+woking|Woking||GB|51.32|-0.56|103900
+wokingham|Wokingham||GB|51.41|-0.84|41143
+wola|Wola||PL|52.23|20.96|140958
+wola|Wola||PL|50.02|19.12|8508
+wolbach|Wolbach|NE|US|41.40|-98.39|262
+wolbrom|Wolbrom||PL|50.38|19.76|9146
+wolcott|Wolcott|CT|US|41.60|-72.99|16639
+wolcott|Wolcott|IN|US|40.76|-87.04|989
+wolcott|Wolcott|NY|US|43.22|-76.81|1645
+wolcott|Wolcott|VT|US|44.55|-72.46|
+wolcott|Wolcott|CO|US|39.70|-106.68|15
+wolcottville|Wolcottville|IN|US|41.53|-85.37|1015
+wolczyn|Wołczyn||PL|51.02|18.05|6221
+wolf|Wolf|WY|US|44.77|-107.24|
+wolf creek|Wolf Creek|MT|US|47.01|-112.07|
+wolf creek|Wolf Creek|OR|US|42.70|-123.40|
+wolf creek|Wolf Creek|UT|US|41.33|-111.83|1336
+wolf island|Wolf Island|MO|US|36.74|-89.21|
+wolf lake|Wolf Lake|IL|US|37.50|-89.44|
+wolf lake|Wolf Lake|MI|US|43.25|-86.11|4104
+wolf lake|Wolf Lake|MN|US|46.80|-95.35|57
+wolf point|Wolf Point|MT|US|48.09|-105.64|2850
+wolf run|Wolf Run|OH|US|40.47|-80.89|
+wolf summit|Wolf Summit|WV|US|39.28|-80.46|272
+wolf trap|Wolf Trap|VA|US|38.94|-77.29|16131
+wolfach|Wolfach||DE|48.29|8.22|5998
+wolfcreek|Wolfcreek|WV|US|37.67|-80.62|
+wolfdale|Wolfdale|PA|US|40.19|-80.29|2888
+wolfe|Wolfe|WV|US|37.31|-81.33|
+wolfe city|Wolfe City|TX|US|33.37|-96.07|1416
+wolfe county|Wolfe County|KY|US|37.74|-83.49|6562
+wolfeboro|Wolfeboro|NH|US|43.58|-71.21|2838
+wolfeboro falls|Wolfeboro Falls|NH|US|43.59|-71.21|
+wolfen|Wolfen||DE|51.66|12.27|25251
+wolfenbuettel|Wolfenbüttel||DE|52.16|10.54|54740
+wolfenbuttel|Wolfenbüttel||DE|52.16|10.54|54740
+wolfersheim|Wölfersheim||DE|50.40|8.82|9610
+wolfforth|Wolfforth|TX|US|33.51|-102.01|4249
+wolfhagen|Wolfhagen||DE|51.33|9.17|13266
+wolfhurst|Wolfhurst|OH|US|40.07|-80.78|1239
+wolflake|Wolflake|IN|US|41.34|-85.50|
+wolfnitz|Wölfnitz||AT|46.67|14.26|5316
+wolford|Wolford|VA|US|37.36|-81.99|
+wolford|Wolford|ND|US|48.50|-99.70|35
+wolfratshausen|Wolfratshausen||DE|47.91|11.42|17191
+wolfsburg|Wolfsburg||DE|52.42|10.78|123064
+wolfschlugen|Wolfschlugen||DE|48.65|9.28|6108
+wolftown|Wolftown|VA|US|38.36|-78.35|
+wolfurt|Wolfurt||AT|47.47|9.75|9025
+wolgast|Wolgast||DE|54.05|13.77|12664
+wolgograd|Volgograd||RU|48.71|44.50|1013533
+wolin|Wolin||PL|53.84|14.61|12438
+wollerau|Wollerau||CH|47.19|8.72|6883
+wollmatingen|Wollmatingen||DE|47.69|9.15|6775
+wollochet|Wollochet|WA|US|47.27|-122.58|6651
+wollongong|Wollongong||AU|-34.42|150.89|280153
+wolmaransstad|Wolmaransstad||ZA|-27.20|25.98|49366
+wolmirstedt|Wolmirstedt||DE|52.25|11.63|10860
+wolnzach|Wolnzach||DE|48.60|11.63|10973
+wolomin|Wołomin||PL|52.34|21.24|36592
+wolow|Wołów||PL|51.34|16.64|12276
+wolseley|Wolseley||ZA|-33.41|19.20|14533
+wolsey|Wolsey|SD|US|44.41|-98.47|398
+wolsztyn|Wolsztyn||PL|52.12|16.12|13689
+woltersdorf|Woltersdorf||DE|52.46|13.75|7581
+woluwe saint lambert|Woluwe-Saint-Lambert||BE|50.84|4.43|56584
+wolvega|Wolvega||NL|52.88|6.00|13090
+wolverhampton|Wolverhampton||GB|52.59|-2.12|263700
+wolverine|Wolverine|MI|US|45.27|-84.60|237
+wolverine lake|Wolverine Lake|MI|US|42.56|-83.49|4312
+wolvertem|Wolvertem||BE|50.95|4.31|8045
+wolverton|Wolverton|MN|US|46.56|-96.73|138
+wom moon|Jiangmen||CN|22.58|113.08|1795459
+wombourne|Wombourne||GB|52.53|-2.18|13511
+wombwell|Wombwell||GB|53.52|-1.40|15518
+womelsdorf|Womelsdorf|PA|US|40.36|-76.18|2859
+womens bay|Womens Bay|AK|US|57.68|-152.67|719
+wommelgem|Wommelgem||BE|51.20|4.52|11917
+wonalancet|Wonalancet|NH|US|43.91|-71.35|
+wonchang si|Wenchang||CN|19.55|110.80|560894
+wondelgem|Wondelgem||BE|51.09|3.71|23546
+wonder lake|Wonder Lake|IL|US|42.39|-88.35|4026
+wonewoc|Wonewoc|WI|US|43.65|-90.22|796
+wong chuk hang|Wong Chuk Hang||HK|22.24|114.17|16316
+wong tai sin|Wong Tai Sin||HK|22.35|114.18|425235
+wonge|Wongé||CI|8.33|-6.57|6354
+wongsorejo|Wongsorejo||ID|-7.99|114.40|29193
+wonjeou si|Wenzhou||CN|28.00|120.67|2650000
+wonji|Wonji||ET|8.45|39.22|29200
+wonju|Wŏnju||KR|37.35|127.95|332849
+wonopringgo|Wonopringgo||ID|-6.98|109.62|38429
+wonosari|Wonosari||ID|-7.97|110.60|87454
+wonosobo|Wonosobo||ID|-7.36|109.90|92990
+wonsan|Wŏnsan||KP|39.15|127.44|329207
+wonsealy|Wonséaly||CI|6.17|-7.04|8381
+wood|Wood|PA|US|40.17|-78.14|
+wood|Wood|SD|US|43.50|-100.48|63
+wood county|Wood County|TX|US|32.79|-95.38|44843
+wood county|Wood County|WV|US|39.21|-81.51|86956
+wood county|Wood County|OH|US|41.36|-83.62|132248
+wood county|Wood County|WI|US|44.46|-90.04|72560
+wood dale|Wood Dale|IL|US|41.96|-87.98|13917
+wood green|Wood Green||GB|51.60|-0.12|28453
+wood heights|Wood Heights|MO|US|39.34|-94.16|698
+wood lake|Wood Lake|MN|US|44.65|-95.54|405
+wood lake|Wood Lake|NE|US|42.64|-100.24|64
+wood lynne|Wood-Lynne|NJ|US|39.92|-75.10|2978
+wood ridge|Wood-Ridge|NJ|US|40.85|-74.09|8249
+wood river|Wood River|IL|US|38.86|-90.10|10294
+wood river|Wood River|NE|US|40.82|-98.60|1367
+wood river junction|Wood River Junction|RI|US|41.44|-71.69|
+wood village|Wood Village|OR|US|45.53|-122.42|4017
+woodacre|Woodacre|CA|US|38.01|-122.65|1348
+woodall|Woodall|OK|US|35.83|-95.07|823
+woodberry forest|Woodberry Forest|VA|US|38.29|-78.12|112
+woodbine|Woodbine|MD|US|39.36|-77.06|
+woodbine|Woodbine|GA|US|30.96|-81.72|1285
+woodbine|Woodbine|KS|US|38.80|-96.96|171
+woodbine|Woodbine|KY|US|36.90|-84.09|
+woodbine|Woodbine|NJ|US|39.24|-74.82|2482
+woodbine|Woodbine|IA|US|41.74|-95.70|1422
+woodbourne|Woodbourne|NY|US|41.76|-74.59|
+woodbourne|Woodbourne|PA|US|40.19|-74.89|3851
+woodbranch|Woodbranch|TX|US|30.18|-95.19|1377
+woodbridge|Woodbridge|VA|US|38.66|-77.25|4055
+woodbridge|Woodbridge|CT|US|41.35|-73.01|9355
+woodbridge|Woodbridge|NJ|US|40.56|-74.28|19265
+woodbridge|Woodbridge|CA|US|33.68|-117.79|24966
+woodbridge|Woodbridge||GB|52.09|1.32|11200
+woodburn|Woodburn|KY|US|36.84|-86.53|377
+woodburn|Woodburn|IA|US|41.01|-93.60|200
+woodburn|Woodburn|IN|US|41.13|-84.85|1611
+woodburn|Woodburn|OR|US|45.14|-122.86|25173
+woodburn|Woodburn|VA|US|38.85|-77.24|8480
+woodbury|Woodbury|GA|US|32.98|-84.58|909
+woodbury|Woodbury|KY|US|37.18|-86.63|92
+woodbury|Woodbury|NJ|US|39.84|-75.15|10020
+woodbury|Woodbury|TN|US|35.83|-86.07|2762
+woodbury|Woodbury|CT|US|41.54|-73.21|9755
+woodbury|Woodbury|MN|US|44.92|-92.96|67855
+woodbury|Woodbury|NY|US|41.36|-74.11|10879
+woodbury|Woodbury|PA|US|40.23|-78.37|276
+woodbury|Woodbury|VT|US|44.44|-72.42|
+woodbury center|Woodbury Center|CT|US|41.54|-73.20|1294
+woodbury county|Woodbury County|IA|US|42.39|-96.04|105941
+woodbury heights|Woodbury Heights|NJ|US|39.82|-75.16|3010
+woodcliff lake|Woodcliff Lake|NJ|US|41.02|-74.07|5917
+woodcock|Woodcock|PA|US|41.75|-80.09|157
+woodcreek|Woodcreek|TX|US|30.03|-98.11|1528
+woodcrest|Woodcrest|CA|US|33.88|-117.36|14347
+woodend|Woodend||AU|-37.35|144.53|5709
+woodend|Woodend||NZ|-43.32|172.67|5430
+woodfield|Woodfield|SC|US|34.06|-80.93|9303
+woodfin|Woodfin|NC|US|35.63|-82.58|6349
+woodford|Woodford|SC|US|33.67|-81.11|180
+woodford|Woodford|VA|US|38.11|-77.41|
+woodford|Woodford|VT|US|42.88|-73.08|410
+woodford|Woodford|WI|US|42.65|-89.86|69
+woodford county|Woodford County|KY|US|38.04|-84.74|26871
+woodford county|Woodford County|IL|US|40.79|-89.21|38463
+woodford green|Woodford Green||GB|51.61|0.02|22803
+woodgate|Woodgate|NY|US|43.52|-75.15|
+woodhaven|Woodhaven|MI|US|42.14|-83.24|12539
+woodhaven|Woodhaven|NY|US|40.69|-73.86|36555
+woodhull|Woodhull|IL|US|41.18|-90.32|788
+woodhull|Woodhull|NY|US|43.43|-75.20|
+woodinville|Woodinville|WA|US|47.75|-122.16|11782
+woodlake|Woodlake|TX|US|31.03|-95.03|
+woodlake|Woodlake|CA|US|36.41|-119.10|7654
+woodlake|Woodlake|VA|US|37.42|-77.68|7319
+woodland|Woodland|AL|US|32.53|-85.77|202
+woodland|Woodland|GA|US|32.79|-84.56|367
+woodland|Woodland|MD|US|39.61|-78.95|113
+woodland|Woodland|MS|US|33.78|-89.05|123
+woodland|Woodland|NC|US|36.33|-77.21|744
+woodland|Woodland|IL|US|40.71|-87.73|324
+woodland|Woodland|ME|US|45.16|-67.40|952
+woodland|Woodland|MI|US|42.73|-85.13|425
+woodland|Woodland|MN|US|44.95|-93.50|463
+woodland|Woodland|PA|US|41.00|-78.34|
+woodland|Woodland|WI|US|43.37|-88.52|
+woodland|Woodland|CA|US|38.68|-121.77|58567
+woodland|Woodland|UT|US|40.58|-111.23|343
+woodland|Woodland|WA|US|45.90|-122.74|5842
+woodland beach|Woodland Beach|MI|US|41.94|-83.31|2049
+woodland heights|Woodland Heights|PA|US|41.41|-79.71|1261
+woodland hills|Woodland Hills|KY|US|38.24|-85.52|696
+woodland hills|Woodland Hills|CA|US|34.17|-118.61|70000
+woodland hills|Woodland Hills|UT|US|40.02|-111.65|1482
+woodland mills|Woodland Mills|TN|US|36.49|-89.12|366
+woodland park|Woodland Park|NJ|US|40.89|-74.19|12518
+woodland park|Woodland Park|CO|US|38.99|-105.06|7222
+woodlands|Woodlands|CA|US|35.03|-120.55|576
+woodlands|Woodlands||SG|1.44|103.79|254440
+woodlawn|Woodlawn|IL|US|41.78|-87.60|24150
+woodlawn|Woodlawn|KY|US|37.81|-85.37|250
+woodlawn|Woodlawn|MD|US|39.32|-76.73|37879
+woodlawn|Woodlawn|NC|US|36.11|-79.30|900
+woodlawn|Woodlawn|OH|US|39.25|-84.47|3292
+woodlawn|Woodlawn|TN|US|35.98|-85.03|
+woodlawn|Woodlawn|TX|US|31.37|-94.78|
+woodlawn|Woodlawn|VA|US|38.73|-77.12|20804
+woodlawn|Woodlawn|NY|US|40.90|-73.87|7317
+woodlawn beach|Woodlawn Beach|FL|US|30.39|-86.99|1785
+woodlawn heights|Woodlawn Heights|IN|US|40.12|-85.69|78
+woodlawn park|Woodlawn Park|KY|US|38.26|-85.63|974
+woodlawn park|Woodlawn Park|OK|US|35.51|-97.65|153
+woodleaf|Woodleaf|NC|US|35.77|-80.59|
+woodley park|Woodley Park|DC|US|38.93|-77.06|9856
+woodloch|Woodloch|TX|US|30.22|-95.41|214
+woodlyn|Woodlyn|PA|US|39.87|-75.34|9485
+woodman|Woodman|WI|US|43.09|-90.80|130
+woodmere|Woodmere|LA|US|29.86|-90.08|12080
+woodmere|Woodmere|NY|US|40.63|-73.71|17121
+woodmere|Woodmere|OH|US|41.46|-81.48|864
+woodmont|Woodmont|CT|US|41.23|-72.99|1505
+woodmoor|Woodmoor|CO|US|39.10|-104.85|8741
+woodmore|Woodmore|MD|US|38.92|-76.80|3936
+woodridge|Woodridge|DC|US|38.93|-76.97|6671
+woodridge|Woodridge|IL|US|41.75|-88.05|33370
+woodridge|Woodridge|NY|US|41.71|-74.57|797
+woodridge|Woodridge||AU|-27.63|153.10|12579
+woodrow|Woodrow|NY|US|40.54|-74.19|21005
+woodrow|Woodrow|CO|US|39.99|-103.59|
+woodruff|Woodruff|SC|US|34.74|-82.04|4129
+woodruff|Woodruff|WI|US|45.90|-89.70|966
+woodruff|Woodruff|AZ|US|34.78|-110.04|191
+woodruff|Woodruff|UT|US|41.52|-111.16|187
+woodruff county|Woodruff County|AR|US|35.19|-91.24|6320
+woods bay|Woods Bay|MT|US|48.00|-114.05|661
+woods county|Woods County|OK|US|36.77|-98.87|8793
+woods creek|Woods Creek|WA|US|47.88|-121.90|5589
+woods cross|Woods Cross|UT|US|40.87|-111.89|11284
+woods landing jelm|Woods Landing-Jelm|WY|US|41.10|-106.03|97
+woodsboro|Woodsboro|MD|US|39.53|-77.31|1196
+woodsboro|Woodsboro|TX|US|28.24|-97.32|1483
+woodsburgh|Woodsburgh|NY|US|40.62|-73.71|783
+woodsfield|Woodsfield|OH|US|39.76|-81.12|2348
+woodside|Woodside|DE|US|39.07|-75.57|196
+woodside|Woodside|NY|US|40.75|-73.91|41981
+woodside|Woodside|PA|US|40.23|-74.86|2425
+woodside|Woodside|CA|US|37.43|-122.25|5561
+woodside|Woodside||GB|51.69|-0.40|8000
+woodside east|Woodside East|DE|US|39.07|-75.54|2316
+woodson|Woodson|AR|US|34.53|-92.21|403
+woodson|Woodson|IL|US|39.63|-90.22|512
+woodson|Woodson|TX|US|33.01|-99.05|254
+woodson county|Woodson County|KS|US|37.89|-95.74|3115
+woodson terrace|Woodson Terrace|MO|US|38.73|-90.36|4072
+woodstock|Woodstock|AL|US|33.21|-87.15|1547
+woodstock|Woodstock|GA|US|34.10|-84.52|29898
+woodstock|Woodstock|MD|US|39.33|-76.87|
+woodstock|Woodstock|VA|US|38.88|-78.51|5248
+woodstock|Woodstock|CT|US|41.95|-71.97|
+woodstock|Woodstock|IL|US|42.31|-88.45|25189
+woodstock|Woodstock|MN|US|44.01|-96.10|120
+woodstock|Woodstock|NH|US|43.98|-71.69|1213
+woodstock|Woodstock|NY|US|42.04|-74.12|2088
+woodstock|Woodstock|OH|US|40.17|-83.53|301
+woodstock|Woodstock|VT|US|43.62|-72.52|871
+woodstock|Woodstock|ME|US|44.37|-70.61|1352
+woodstock|Woodstock|NB|CA|46.16|-67.58|5553
+woodstock|Woodstock|ON|CA|43.13|-80.75|40404
+woodstock valley|Woodstock Valley|CT|US|41.94|-72.07|
+woodston|Woodston|KS|US|39.46|-99.10|136
+woodstown|Woodstown|NJ|US|39.65|-75.33|3524
+woodsville|Woodsville|NH|US|44.15|-72.04|1126
+woodsville|Woodsville|NY|US|42.58|-77.73|80
+woodville|Woodville|AL|US|34.63|-86.27|735
+woodville|Woodville|FL|US|30.31|-84.25|2978
+woodville|Woodville|GA|US|33.67|-83.11|336
+woodville|Woodville|MS|US|31.10|-91.30|995
+woodville|Woodville|OH|US|41.45|-83.37|2083
+woodville|Woodville|TX|US|30.78|-94.42|2478
+woodville|Woodville|VA|US|38.61|-78.18|
+woodville|Woodville|WV|US|38.16|-81.89|
+woodville|Woodville|MA|US|42.24|-71.56|
+woodville|Woodville|WI|US|44.95|-92.29|1339
+woodville|Woodville|CA|US|36.09|-119.20|1740
+woodward|Woodward|OK|US|36.43|-99.39|12993
+woodward|Woodward|IA|US|41.86|-93.92|1503
+woodward|Woodward|PA|US|40.90|-77.36|110
+woodward county|Woodward County|OK|US|36.42|-99.26|20211
+woodway|Woodway|TX|US|31.51|-97.21|8777
+woodway|Woodway|WA|US|47.80|-122.38|1364
+woodworth|Woodworth|LA|US|31.15|-92.50|1084
+woodworth|Woodworth|ND|US|47.14|-99.30|49
+woodworth|Woodworth|WI|US|42.56|-88.00|
+woody|Woody|CA|US|35.70|-118.83|
+woody creek|Woody Creek|CO|US|39.27|-106.89|263
+wooldridge|Wooldridge|MO|US|38.91|-92.52|61
+woolford|Woolford|MD|US|38.50|-76.18|
+woolgoolga|Woolgoolga||AU|-30.11|153.20|5495
+woolrich|Woolrich|PA|US|41.19|-77.38|
+woolsey|Woolsey|GA|US|33.36|-84.41|166
+woolstock|Woolstock|IA|US|42.57|-93.84|163
+woolton|Woolton||GB|53.37|-2.87|12921
+woolwich|Woolwich|ME|US|43.92|-69.80|2922
+woolwine|Woolwine|VA|US|36.79|-80.28|
+woonsocket|Woonsocket|RI|US|42.00|-71.51|41475
+woonsocket|Woonsocket|SD|US|44.05|-98.28|659
+wooster|Wooster|AR|US|35.20|-92.46|999
+wooster|Wooster|OH|US|40.81|-81.94|26749
+woosung|Woosung|IL|US|41.90|-89.54|
+wooton|Wooton|KY|US|37.18|-83.30|
+wora|Wora||CI|10.08|-6.33|7217
+worabe|Worabe||ET|7.85|38.19|25400
+worb|Worb||CH|46.93|7.56|11053
+worbis|Worbis||DE|51.42|10.36|5371
+worcester|Worcester|MA|US|42.26|-71.80|206518
+worcester|Worcester|NY|US|42.59|-74.75|1113
+worcester|Worcester|PA|US|40.20|-75.35|
+worcester|Worcester|VT|US|44.37|-72.55|112
+worcester|Worcester||GB|52.19|-2.22|101659
+worcester|Worcester||ZA|-33.65|19.45|127597
+worcester county|Worcester County|MD|US|38.22|-75.30|52460
+worcester county|Worcester County|MA|US|42.35|-71.91|862111
+worcester park|Worcester Park||GB|51.38|-0.24|16031
+worden|Worden|IL|US|38.93|-89.84|1028
+worden|Worden|MT|US|45.96|-108.16|577
+worgl|Wörgl||AT|47.49|12.06|14398
+workington|Workington||GB|54.64|-3.54|21275
+worksop|Worksop||GB|53.30|-1.12|44733
+worland|Worland|WY|US|44.02|-107.96|5372
+worley|Worley|ID|US|47.40|-116.92|256
+wormer|Wormer||NL|52.49|4.81|13175
+wormhout|Wormhout||FR|50.88|2.47|5216
+wormleysburg|Wormleysburg|PA|US|40.26|-76.91|3079
+worms|Worms||DE|49.63|8.36|81099
+woronesch|Voronezh||RU|51.67|39.19|1047549
+woronesh|Voronezh||RU|51.67|39.19|1047549
+woronez|Voronezh||RU|51.67|39.19|1047549
+woronoco|Woronoco|MA|US|42.16|-72.83|
+worpswede|Worpswede||DE|53.22|8.93|9417
+worrstadt|Wörrstadt||DE|49.85|8.12|7668
+worth|Worth|IL|US|41.69|-87.80|10784
+worth|Worth|MO|US|40.40|-94.44|60
+worth am rhein|Wörth am Rhein||DE|49.05|8.26|17272
+worth county|Worth County|GA|US|31.55|-83.85|20299
+worth county|Worth County|IA|US|43.38|-93.26|7443
+worth county|Worth County|MO|US|40.48|-94.42|2040
+wortham|Wortham|MO|US|37.84|-90.61|275
+wortham|Wortham|TX|US|31.79|-96.46|1028
+worthi|Worthi||IN|21.24|79.64|13058
+worthing|Worthing|SD|US|43.33|-96.76|942
+worthing|Worthing||GB|50.82|-0.38|113866
+worthington|Worthington|IN|US|39.13|-86.98|1428
+worthington|Worthington|KY|US|38.32|-85.56|1643
+worthington|Worthington|WV|US|39.45|-80.26|160
+worthington|Worthington|IA|US|42.40|-91.12|411
+worthington|Worthington|MA|US|42.40|-72.94|
+worthington|Worthington|MN|US|43.62|-95.60|13090
+worthington|Worthington|MO|US|40.41|-92.69|79
+worthington|Worthington|OH|US|40.09|-83.02|14498
+worthington|Worthington|PA|US|40.84|-79.63|614
+worthington hills|Worthington Hills|KY|US|38.31|-85.53|1496
+worthington springs|Worthington Springs|FL|US|29.93|-82.42|389
+worthville|Worthville|KY|US|38.61|-85.07|184
+worthville|Worthville|PA|US|41.02|-79.14|66
+worton|Worton|MD|US|39.27|-76.09|249
+wosingteon dc|Washington|DC|US|38.90|-77.04|689545
+wote|Wote||KE|-1.78|37.63|19725
+wotho|Wotho||MH|10.17|166.01|160
+wotje|Wotje||MH|9.45|170.24|880
+wotton under edge|Wotton-under-Edge||GB|51.63|-2.35|5627
+woudenberg|Woudenberg||NL|52.08|5.42|11305
+wounded knee|Wounded Knee|SD|US|43.14|-102.37|382
+woxall|Woxall|PA|US|40.31|-75.45|1318
+wrangell|Wrangell|AK|US|56.47|-132.38|2382
+wrangell saint elias|Wrangell-Saint Elias National Park|AK|US|61.07|-142.43|50000
+wrangell saint elias national park|Wrangell-Saint Elias National Park|AK|US|61.07|-142.43|50000
+wray|Wray|GA|US|31.62|-83.05|
+wray|Wray|CO|US|40.08|-102.22|2378
+wren|Wren|OH|US|40.80|-84.78|192
+wrens|Wrens|GA|US|33.21|-82.39|2051
+wrenshall|Wrenshall|MN|US|46.62|-92.38|407
+wrentham|Wrentham|MA|US|42.07|-71.33|11251
+wrexham|Wrexham||GB|53.05|-2.99|65692
+wriezen|Wriezen||DE|52.72|14.13|8213
+wright|Wright|AR|US|34.44|-92.07|
+wright|Wright|FL|US|30.46|-86.64|23127
+wright|Wright|KS|US|37.78|-99.89|163
+wright|Wright|MN|US|46.67|-93.01|126
+wright|Wright|WY|US|43.75|-105.49|1862
+wright city|Wright City|MO|US|38.83|-91.02|3445
+wright city|Wright City|OK|US|34.06|-95.00|745
+wright county|Wright County|MO|US|37.27|-92.47|18378
+wright county|Wright County|IA|US|42.73|-93.74|12943
+wright county|Wright County|MN|US|45.17|-93.96|144845
+wright patterson afb|Wright-Patterson AFB|OH|US|39.81|-84.06|1821
+wrights|Wrights|IL|US|39.38|-90.29|
+wrightsboro|Wrightsboro|NC|US|34.29|-77.92|4896
+wrightsboro|Wrightsboro|TX|US|29.37|-97.56|
+wrightstown|Wrightstown|NJ|US|40.04|-74.62|796
+wrightstown|Wrightstown|WI|US|44.33|-88.16|3325
+wrightsville|Wrightsville|AR|US|34.60|-92.22|2260
+wrightsville|Wrightsville|GA|US|32.73|-82.72|3642
+wrightsville|Wrightsville|PA|US|40.03|-76.53|2290
+wrightsville beach|Wrightsville Beach|NC|US|34.21|-77.80|2564
+wrightwood|Wrightwood|CA|US|34.36|-117.63|4525
+wrigley|Wrigley|KY|US|38.02|-83.27|
+wrigley|Wrigley|TN|US|35.90|-87.35|281
+wrnjl|Warangal||IN|18.00|79.58|704570
+wroclaw|Wrocław||PL|51.10|17.03|672545
+wroclow|Wrocław||PL|51.10|17.03|672545
+wroklaw|Wrocław||PL|51.10|17.03|672545
+wronki|Wronki||PL|52.71|16.38|11462
+wroslaw|Wrocław||PL|51.10|17.03|672545
+wroughton|Wroughton||GB|51.52|-1.80|6474
+wrsh|Warsaw||PL|52.23|21.01|1702139
+wrshlym|Jerusalem||IL|31.77|35.22|971800
+wrshw|Warsaw||PL|52.23|21.01|1702139
+wrsw|Warsaw||PL|52.23|21.01|1702139
+wrwslaf|Wrocław||PL|51.10|17.03|672545
+wrwslaw|Wrocław||PL|51.10|17.03|672545
+wrwtswaf|Wrocław||PL|51.10|17.03|672545
+wrwzlb|Wrocław||PL|51.10|17.03|672545
+wrzesnia|Września||PL|52.33|17.57|28703
+wrzeszcz|Wrzeszcz||PL|54.38|18.61|65000
+wschowa|Wschowa||PL|51.81|16.32|14458
+wshakapatnm|Visakhapatnam||IN|17.68|83.20|1063178
+wtho thra|Vadodara||IN|22.30|73.21|1822221
+wu bei lan di ya|Uberlândia||BR|-18.92|-48.28|754954
+wu chan|Wuhan||CN|30.58|114.27|13739000
+wu chang sheng|Wuchang||CN|30.54|114.30|1102188
+wu chang shih|Wuchang||CN|30.54|114.30|1102188
+wu chin|Changzhou||CN|31.77|119.95|3290918
+wu chin hsien|Changzhou||CN|31.77|119.95|3290918
+wu chou|Wuzhou||CN|23.48|111.29|761948
+wu chou shih|Wuzhou||CN|23.48|111.29|761948
+wu chu|Wuhu||CN|31.35|118.43|1598165
+wu chuan|Wuchuan||CN|21.46|110.77|907354
+wu chung|Wuzhong||CN|37.99|106.20|7202654
+wu chung pao|Wuzhong||CN|37.99|106.20|7202654
+wu chung pu|Wuzhong||CN|37.99|106.20|7202654
+wu chung shih|Wuzhong||CN|37.99|106.20|7202654
+wu cou|Wuzhou||CN|23.48|111.29|761948
+wu du yan na|Ujjain||IN|23.18|75.78|515215
+wu er ha si ne ge er|Ulhasnagar||IN|19.22|73.15|516584
+wu fa|Ufa||RU|54.74|55.97|1120547
+wu gu yin|Ujjain||IN|23.18|75.78|515215
+wu han|Wuhan||CN|30.58|114.27|13739000
+wu han shi|Wuhan||CN|30.58|114.27|13739000
+wu han shih|Wuhan||CN|30.58|114.27|13739000
+wu hsi|Wuxi||CN|31.57|120.29|4396835
+wu hsi hsien|Wuxi||CN|31.57|120.29|4396835
+wu hsi shih|Wuxi||CN|31.57|120.29|4396835
+wu hsien|Suzhou||CN|31.30|120.60|6715559
+wu hsing|Huzhou||CN|30.87|120.09|1015937
+wu hsing hsien|Huzhou||CN|30.87|120.09|1015937
+wu hsing hsien cheng|Huzhou||CN|30.87|120.09|1015937
+wu hu|Wuhu||CN|31.35|118.43|1598165
+wu hu hsien|Wuhu||CN|31.35|118.43|1598165
+wu hu shi|Wuhu||CN|31.35|118.43|1598165
+wu hu shih|Wuhu||CN|31.35|118.43|1598165
+wu ji da|Oujda||MA|34.68|-1.91|539711
+wu jia si|Bekasi||ID|-6.23|106.99|2648272
+wu jiao wei|Jakarta||ID|-6.21|106.85|8540121
+wu kai sha|Wu Kai Sha||HK|22.43|114.24|23511
+wu king|Wu King||HK|22.38|113.97|13070
+wu lan ba tuo|Ulan Bator||MN|47.91|106.88|844818
+wu lan cha bu shi|Ulanqab||CN|40.99|113.13|550231
+wu li yang nuo fu si ke|Ulyanovsk||RU|54.33|48.39|626540
+wu lu mu chi|Ürümqi||CN|43.80|87.60|4054000
+wu lu mu chi shih|Ürümqi||CN|43.80|87.60|4054000
+wu lu mu qi|Ürümqi||CN|43.80|87.60|4054000
+wu lu mu qi shi|Ürümqi||CN|43.80|87.60|4054000
+wu si|Wuxi||CN|31.57|120.29|4396835
+wu wei|Wuwei||CN|37.93|102.63|1010295
+wu wei hsien|Wuwei||CN|37.93|102.63|1010295
+wu wei shi|Wuwei||CN|37.93|102.63|1010295
+wu xi|Wuxi||CN|31.57|120.29|4396835
+wu xi shi|Wuxi||CN|31.57|120.29|4396835
+wu xing|Huzhou||CN|30.87|120.09|1015937
+wu xing qu|Huzhou||CN|30.87|120.09|1015937
+wu zhong|Wuzhong||CN|37.99|106.20|7202654
+wu zhong shi|Wuzhong||CN|37.99|106.20|7202654
+wu zhong zhen|Wuzhong||CN|37.99|106.20|7202654
+wu zhou|Wuzhou||CN|23.48|111.29|761948
+wu zhou shi|Wuzhou||CN|23.48|111.29|761948
+wuch|Łódź||PL|51.77|19.47|639890
+wuchang|Wuchang||CN|30.54|114.30|1102188
+wuchang|Wuchang||CN|44.93|127.16|94786
+wuchang|E’zhou||CN|30.40|114.89|668727
+wuchang fu|Wuchang||CN|30.54|114.30|1102188
+wucheng|Wucheng||CN|29.60|118.17|60212
+wuchow|Wuzhou||CN|23.48|111.29|761948
+wuchuan|Wuchuan||CN|21.46|110.77|907354
+wuda|Wuda||CN|39.50|106.71|122696
+wudalike|Wudalike||CN|38.36|77.13|31525
+wudan|Wūdān||CN|42.93|119.02|138695
+wudil|Wudil||NG|11.81|8.84|23066
+wudong|Wudong||CN|30.21|107.34|17190
+wuduan|Wuduan||CN|34.57|117.10|41803
+wuelflingen kreis 6|Wülflingen (Kreis 6)||CH|47.51|8.68|12598
+wuelfrath|Wülfrath||DE|51.28|7.04|20731
+wuerqi|Wu'erqi||CN|37.32|79.56|16400
+wuerselen|Würselen||DE|50.82|6.13|37074
+wuerzburg|Würzburg||DE|49.79|9.95|133731
+wufeng|Wufeng||TW|24.06|120.70|65567
+wufu|Wufu||CN|29.12|109.12|8410
+wugang|Wugang||CN|26.73|110.63|132457
+wugui|Wugui||CN|29.82|105.76|8341
+wuhai|Wuhai||CN|39.68|106.82|218427
+wuhan|Wuhan||CN|30.58|114.27|13739000
+wuhan shi|Wuhan||CN|30.58|114.27|13739000
+wuhe|Wuhe||CN|24.86|98.67|32858
+wuhing|Huzhou||CN|30.87|120.09|1015937
+wuhu|Wuhu||CN|31.35|118.43|1598165
+wuhu shi|Wuhu||CN|31.35|118.43|1598165
+wujia|Wujia||CN|29.63|105.39|34549
+wujia|Wujia||CN|21.77|109.03|15549
+wujiahe|Wujiahe||CN|34.67|105.24|14679
+wujian|Wujian||CN|29.18|105.83|19861
+wujiaqu|Wujiaqu||CN|44.16|87.52|154400
+wujin|Changzhou||CN|31.77|119.95|3290918
+wujing|Wujing||CN|36.45|118.40|60260
+wukari|Wukari||NG|7.87|9.78|92933
+wuku|Wuku||CN|33.03|105.01|11166
+wukuta|Bogotá||CO|4.61|-74.08|7674366
+wulai|Wulai||TW|24.86|121.55|6182
+wulflingen kreis 6|Wülflingen (Kreis 6)||CH|47.51|8.68|12598
+wulfrath|Wülfrath||DE|51.28|7.04|20731
+wuli|Wuli||CN|29.36|108.88|8010
+wuling|Wuling||CN|30.51|108.26|24632
+wuling|Changde||CN|29.03|111.70|1457419
+wulingshan|Wulingshan||CN|29.53|107.56|6360
+wulingyuan|Wulingyuan||CN|29.35|110.54|52712
+wulong|Wulong||CN|31.65|109.43|5993
+wulong|Wulong||CN|29.32|107.76|78225
+wulumuqi|Ürümqi||CN|43.80|87.60|4054000
+wum|Wum||CM|6.38|10.07|42457
+wuma|Wuma||CN|33.06|105.44|6743
+wuma|Wuma||CN|30.85|109.38|25919
+wundanyi|Wundanyi||KE|-3.40|38.36|12501
+wundwin|Wundwin||MM|21.09|96.03|32558
+wunsiedel|Wunsiedel||DE|50.04|12.00|10295
+wunstorf|Wunstorf||DE|52.42|9.44|41211
+wuping|Wuping||CN|33.63|104.34|5656
+wuping|Wuping||CN|29.80|108.09|10800
+wuppertal|Wuppertal||DE|51.26|7.15|360797
+wuqiao|Wuqiao||CN|30.78|108.46|20672
+wurenlos|Würenlos||CH|47.44|8.36|5497
+wurno|Wurno||NG|13.29|5.42|13087
+wurselen|Würselen||DE|50.82|6.13|37074
+wurtland|Wurtland|KY|US|38.55|-82.78|1043
+wurtsboro|Wurtsboro|NY|US|41.58|-74.49|1173
+wurumchih|Ürümqi||CN|43.80|87.60|4054000
+wurzburg|Würzburg||DE|49.79|9.95|133731
+wurzen|Wurzen||DE|51.37|12.74|15233
+wushan|Wushan||CN|31.08|109.88|117873
+wushan|Wushan||CN|34.72|104.89|68643
+wushan|Wushan||CN|30.94|107.95|19829
+wushan|Wushan||CN|36.25|118.84|33881
+wushipai|Wushipai||CN|22.52|113.91|18400
+wusih|Wuxi||CN|31.57|120.29|4396835
+wusih hsien|Wuxi||CN|31.57|120.29|4396835
+wusihsien|Wuxi||CN|31.57|120.29|4396835
+wustenrot|Wüstenrot||DE|49.08|9.46|6770
+wusterhausen|Wusterhausen||DE|52.89|12.46|6632
+wustermark|Wustermark||DE|52.55|12.94|7729
+wusu|Wusu||CN|44.43|84.68|72587
+wutan|Wutan||CN|29.26|106.06|29206
+wutoeschingen|Wutöschingen||DE|47.66|8.37|6675
+wutong|Wutong||CN|30.89|108.06|5530
+wutongshu|Wutongshu||CN|38.18|106.28|20506
+wutoschingen|Wutöschingen||DE|47.66|8.37|6675
+wutsin|Changzhou||CN|31.77|119.95|3290918
+wuustwezel|Wuustwezel||BE|51.39|4.60|15000
+wuwei|Wuwei||CN|37.93|102.63|1010295
+wuwei shi|Wuwei||CN|37.93|102.63|1010295
+wuwu|Wuwu||CN|22.55|113.96|5623
+wuxi|Wuxi||CN|31.57|120.29|4396835
+wuxi|Wuxi||CN|26.58|111.86|66442
+wuxi shi|Wuxi||CN|31.57|120.29|4396835
+wuxing|Huzhou||CN|30.87|120.09|1015937
+wuxing qu|Huzhou||CN|30.87|120.09|1015937
+wuxue|Wuxue||CN|29.85|115.55|220661
+wuyang|Wuyang||CN|31.99|116.25|79070
+wuying|Wuying||CN|35.01|105.90|34509
+wuyishan|Wuyishan||CN|27.76|118.03|137133
+wuyo|Wuyo||NG|10.39|11.70|9189
+wuzhen|Wuzhen||CN|30.75|120.49|60000
+wuzhishan|Wuzhishan||CN|18.78|109.50|112269
+wuzhong|Wuzhong||CN|37.99|106.20|7202654
+wuzhong xian|Wuzhong||CN|37.99|106.20|7202654
+wuzhong zhen|Wuzhong||CN|37.99|106.20|7202654
+wuzhou|Wuzhou||CN|23.48|111.29|761948
+wwch|Łódź||PL|51.77|19.47|639890
+wwdj|Łódź||PL|51.77|19.47|639890
+wwhan|Wuhan||CN|30.58|114.27|13739000
+wwhw|Wuhu||CN|31.35|118.43|1598165
+wwlgw grad|Volgograd||RU|48.71|44.50|1013533
+wwlgwgrad|Volgograd||RU|48.71|44.50|1013533
+wwlgwgrd|Volgograd||RU|48.71|44.50|1013533
+wwshy|Wuxi||CN|31.57|120.29|4396835
+wwsy|Wuxi||CN|31.57|120.29|4396835
+wwzhww|Wuzhou||CN|23.48|111.29|761948
+wxl kok rad|Volgograd||RU|48.71|44.50|1013533
+wxrsx|Warsaw||PL|52.23|21.01|1702139
+wya nwywa gwatymala|Villa Nueva||GT|14.53|-90.59|618397
+wyaconda|Wyaconda|MO|US|40.39|-91.93|210
+wyalusing|Wyalusing|PA|US|41.67|-76.26|572
+wyalusing|Wyalusing|WI|US|42.94|-91.14|342
+wyandanch|Wyandanch|NY|US|40.75|-73.36|11647
+wyandot county|Wyandot County|OH|US|40.84|-83.30|21900
+wyandotte|Wyandotte|OK|US|36.79|-94.73|333
+wyandotte|Wyandotte|MI|US|42.21|-83.15|25156
+wyandotte county|Wyandotte County|KS|US|39.11|-94.76|169245
+wyanet|Wyanet|IL|US|41.37|-89.58|956
+wyano|Wyano|PA|US|40.20|-79.70|484
+wyarno|Wyarno|WY|US|44.81|-106.77|
+wyatt|Wyatt|MO|US|36.91|-89.22|311
+wyatt|Wyatt|WV|US|39.44|-80.35|
+wyatt|Wyatt|IN|US|41.53|-86.17|
+wyckoff|Wyckoff|NJ|US|41.01|-74.17|17124
+wyco|Wyco|WV|US|37.60|-81.34|
+wycombe|Wycombe|PA|US|40.28|-75.02|
+wye|Wye|MT|US|46.95|-114.12|511
+wye mills|Wye Mills|MD|US|38.94|-76.08|
+wyentyan|Vientiane||LA|17.97|102.60|840940
+wyeville|Wyeville|WI|US|44.03|-90.38|147
+wyfang|Weifang||CN|36.71|119.10|9386705
+wyhay|Weihai||CN|37.51|122.11|844310
+wyjyawada|Vijayawada||IN|16.51|80.65|1143232
+wykagyl|Wykagyl|NY|US|40.94|-73.80|14146
+wykoff|Wykoff|MN|US|43.71|-92.27|431
+wylandville|Wylandville|PA|US|40.21|-80.13|391
+wyldwood|Wyldwood|TX|US|30.13|-97.47|2505
+wylie|Wylie|TX|US|33.02|-96.54|46708
+wylliesburg|Wylliesburg|VA|US|36.86|-78.59|
+wylnh|Vilnius||LT|54.69|25.28|542366
+wylnsya|Valencia||ES|39.47|-0.38|824340
+wylnyws|Vilnius||LT|54.69|25.28|542366
+wyman|Wyman|ME|US|44.51|-67.86|73
+wymore|Wymore|NE|US|40.12|-96.66|1414
+wyn wytnam|Vinh||VN|18.67|105.69|790000
+wynantskill|Wynantskill|NY|US|42.70|-73.64|3276
+wynchang|Wenchang||CN|19.55|110.80|560894
+wyncote|Wyncote|PA|US|40.09|-75.15|3044
+wyndham|Wyndham|VA|US|37.70|-77.61|9785
+wyndmere|Wyndmere|ND|US|46.27|-97.13|418
+wyndmoor|Wyndmoor|PA|US|40.08|-75.19|5498
+wynh|Vienna||AT|48.21|16.37|1691468
+wynh|Vinh||VN|18.67|105.69|790000
+wynkwwr|Vancouver|BC|CA|49.25|-123.12|662248
+wynnburg|Wynnburg|TN|US|36.33|-89.47|
+wynne|Wynne|AR|US|35.22|-90.79|8193
+wynnedale|Wynnedale|IN|US|39.83|-86.20|239
+wynnefield heights|Wynnefield Heights|PA|US|40.00|-75.20|7595
+wynnewood|Wynnewood|OK|US|34.64|-97.16|2223
+wynnewood|Wynnewood|PA|US|40.00|-75.27|
+wynona|Wynona|OK|US|36.55|-96.33|432
+wynot|Wynot|NE|US|42.74|-97.17|170
+wyntyan|Vientiane||LA|17.97|102.60|840940
+wynyard|Wynyard||AU|-40.99|145.73|5820
+wynybygh|Winnipeg|MB|CA|49.88|-97.15|749607
+wynypg|Winnipeg|MB|CA|49.88|-97.15|749607
+wyocena|Wyocena|WI|US|43.50|-89.31|744
+wyola|Wyola|MT|US|45.13|-107.39|215
+wyoming|Wyoming|DE|US|39.12|-75.56|1465
+wyoming|Wyoming|OH|US|39.23|-84.47|8411
+wyoming|Wyoming|WV|US|37.58|-81.60|
+wyoming|Wyoming|IA|US|42.06|-91.01|511
+wyoming|Wyoming|IL|US|41.06|-89.77|1376
+wyoming|Wyoming|MI|US|42.91|-85.71|75275
+wyoming|Wyoming|MN|US|45.34|-93.00|7813
+wyoming|Wyoming|NY|US|42.83|-78.09|425
+wyoming|Wyoming|PA|US|41.31|-75.84|3044
+wyoming|Wyoming|RI|US|41.52|-71.70|270
+wyoming county|Wyoming County|WV|US|37.61|-81.55|23796
+wyoming county|Wyoming County|NY|US|42.70|-78.22|42155
+wyoming county|Wyoming County|PA|US|41.52|-76.02|28276
+wyomissing|Wyomissing|PA|US|40.33|-75.97|10469
+wyomissing hills|Wyomissing Hills|PA|US|40.34|-75.98|2606
+wyrzysk|Wyrzysk||PL|53.15|17.27|5263
+wysakapatnam|Visakhapatnam||IN|17.68|83.20|1063178
+wysokie mazowieckie|Wysokie Mazowieckie||PL|52.92|22.52|9203
+wysox|Wysox|PA|US|41.77|-76.40|
+wyszkow|Wyszków||PL|52.59|21.46|26500
+wythe county|Wythe County|VA|US|36.92|-81.08|28290
+wytheville|Wytheville|VA|US|36.95|-81.08|8115
+wytopitlock|Wytopitlock|ME|US|45.64|-68.08|
+wyynan|Weinan||CN|34.50|109.51|1199290

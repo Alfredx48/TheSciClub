@@ -4,6 +4,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { pageInAddress } from './address';
 import { startAnalytics } from './analytics';
 import { App } from './app';
+import { bring, readWritten } from './bring';
 import { today } from './dates';
 import { elsewhere, startLanguage } from './languages/load';
 
@@ -23,7 +24,9 @@ async function start(root: HTMLElement) {
     return;
   }
   const page = pageInAddress();
-  await startLanguage(page);
+  readWritten();
+  // Without it, as at an address that names no organization, the front page is shown.
+  await Promise.all([startLanguage(page), bring(page)?.catch(() => undefined)]);
   // Written out at build time (scripts/prerender-wiki.mjs), and for which page.
   const { page: ready, day = today() } = root.dataset;
   const app = (

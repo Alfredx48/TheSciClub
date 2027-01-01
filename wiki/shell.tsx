@@ -3,14 +3,18 @@ import { AbleBodiedLogo } from './able-bodied-logo';
 import { hrefOf, type Page } from './address';
 import { CompareBar } from './compare-bar';
 import { CountAgain, CountQuestion } from './count-question';
+import { Feedback } from './feedback';
 import { LanguageMenu } from './languages/language-menu';
 import { languageNow } from './languages/words';
+import { PRIVACY } from './privacy';
+import { SocialLinks } from './social-links';
 import { HANDCYCLING_ONLY } from './sports';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
-export const SUGGEST = 'https://ablebodied.org/update/';
+/** worker.ts in cloudflare/wiki/ brings it from ablebodied.org. */
+export const SUGGEST = 'https://wiki.ablebodied.org/update';
 /** In the form these ids open another organization's name, so only the name is sent. */
 const NAMED_OTHERWISE = ['ORG-083', 'ORG-511'];
 /** The form with an organization filled in, by name too: it does not know every id. */
@@ -24,6 +28,9 @@ export const suggestForHandcycle = ({ slug, name }: { slug: string; name: string
 export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;
 /** The form with a piece of equipment filled in, whoever has one. */
 export const suggestForItem = (name: string) => `${SUGGEST}?item=${encodeURIComponent(name)}`;
+/** The form with a camp, or with an organization's grants, filled in. */
+export const suggestForCamp = (id: string) => `${SUGGEST}?camp=${id}`;
+export const suggestForGrants = (id: string) => `${SUGGEST}?grant=${id}`;
 /** The form about a page's translation: what to correct goes in its own words. */
 const suggestForWords = (page: Page) =>
   `${SUGGEST}?name=${encodeURIComponent(`Translation of ${hrefOf(page)}`)}`;
@@ -65,13 +72,19 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
   );
 }
 
-const NAV: readonly { page?: Page; part?: string; label: string }[] = [
+const NAV: readonly {
+  page?: Page;
+  part?: string;
+  label: string;
+  /** On a phone, where the whole name would push the menu onto one more row. */
+  short?: string;
+}[] = [
   { part: '#map', label: 'Map' },
   ...(HANDCYCLING_ONLY
     ? [{ page: 'sport=cycling' as const, label: 'Handcycles' }]
     : [
         { part: '#sports', label: 'Sports' },
-        { page: 'equipment=' as const, label: 'Equipment' },
+        { page: 'equipment=' as const, label: 'Sports equipment', short: 'Equipment' },
       ]),
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
@@ -99,9 +112,10 @@ function Header({ page }: { page: Page }) {
           <LanguageMenu page={page} />
         </div>
         <nav aria-label="Main" className="-mx-1.5 flex flex-wrap sm:-mx-2 lg:ml-auto">
-          {NAV.map(({ page = '', part = '', label }) => (
+          {NAV.map(({ page = '', part = '', label, short }) => (
             <PageLink key={label} page={page} part={part} className={ENTRY}>
-              {label}
+              {short && <span className="md:hidden">{short}</span>}
+              <span className={short && 'max-md:hidden'}>{label}</span>
             </PageLink>
           ))}
           <PageLink page="" part="#join" className={`${ENTRY} max-lg:hidden`}>
@@ -131,6 +145,40 @@ export function SkipTo({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
+/** Who is behind the wiki, as at the foot of ablebodied.org (src/lib/site.ts there): change both. */
+function AboutUs() {
+  return (
+    <div className={`${WIDTH} pb-6 text-[0.9375rem] text-ink2`}>
+      <div className="border-line border-t pt-4">
+        <p className="max-w-[60rem]">
+          Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number
+          99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are
+          tax-deductible as allowed by law.
+        </p>
+        <p className="mt-2">
+          Mailing address:{' '}
+          <span translate="no">
+            Able Bodied Inc., 1968 S. Coast Hwy #3742, Laguna Beach, CA 92651
+          </span>
+        </p>
+        <p className="mt-2">Lessons in San Jose and Sebastopol, California, by appointment only</p>
+        <div className="mt-1 flex flex-wrap gap-x-6">
+          <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
+            About Able Bodied
+          </a>
+          <a href="mailto:info@ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
+            Email us
+          </a>
+          <a href={PRIVACY} className={`${LINK} flex min-h-11 items-center`}>
+            Privacy policy
+          </a>
+          <SocialLinks />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** What every page has around it. */
 export function Shell({
   page,
@@ -151,16 +199,14 @@ export function Shell({
       </div>
       <footer className="border-line border-t bg-paper">
         <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
-          <p>Know a place or a product?</p>
+          <p>Is anything missing? Help us fill it in.</p>
           <a href={suggest} className={`${LINK} flex min-h-11 items-center`}>
             Add photos or details
           </a>
-          <PageLink page="sport=cycling" className={`${LINK} flex min-h-11 items-center`}>
-            Cycling guide
+          <PageLink page="" part="#sports" className={`${LINK} flex min-h-11 items-center`}>
+            All sport guides
           </PageLink>
-          <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
-            About Able Bodied
-          </a>
+          <Feedback className={`${LINK} flex min-h-11 items-center gap-2`} />
           <CountAgain className={`${LINK} flex min-h-11 items-center`} />
           {languageNow() !== 'en' && (
             <p className="w-full text-ink2">
@@ -171,6 +217,7 @@ export function Shell({
             </p>
           )}
         </div>
+        <AboutUs />
       </footer>
       <CompareBar />
       <CountQuestion />

@@ -1,9 +1,6 @@
-import data from './data/news.json';
+import { toldOf } from './known';
+import type { Organization } from './organization';
 import type { Details } from './organization-pages';
-import type { Organization } from './organizations';
-
-/** Where Facebook or Instagram shows the latest posts of the pages linked here to everybody. */
-const SHOWN = data as Readonly<Partial<Record<string, readonly string[]>>>;
 
 export interface Posts {
   network: 'Facebook' | 'Instagram';
@@ -38,10 +35,14 @@ function framed(network: Posts['network'], link: string): Posts['frame'] | null 
   });
 }
 
-/** The networks whose latest posts can be shown on an organization's page. */
-export function postsOf({ id }: Organization, { social = [] }: Details): Posts[] {
+/**
+ * The networks whose latest posts can be shown on an organization's page: those that show them to
+ * everybody (data/news.json).
+ */
+export function postsOf(organization: Organization, { social = [] }: Details): Posts[] {
+  const shown = toldOf(organization)?.posts;
   return (['Instagram', 'Facebook'] as const).flatMap((network) => {
-    const link = SHOWN[id]?.includes(network) && social.find(({ name }) => name === network)?.link;
+    const link = shown?.includes(network) && social.find(({ name }) => name === network)?.link;
     const frame = link && framed(network, link);
     return frame ? [{ network, link, frame }] : [];
   });

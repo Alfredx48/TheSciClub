@@ -1,13 +1,9 @@
 import { ArrowRight } from 'lucide-react';
-import { Find } from './find';
+import { COUNTED_SPORTS } from './counted-sports';
+import { COUNTS } from './counts';
 import { inUse } from './guides';
-import {
-  COUNTED_SPORTS,
-  type Kind,
-  MAKER_COUNT,
-  ORGANIZATIONS,
-  PLACE_COUNT,
-} from './organizations';
+import { Find } from './lazy-find';
+import { type Kind, MAKER_COUNT } from './organization';
 import trail from './pictures/trail.webp';
 import { Camps, Grants, Join } from './sections';
 import { HEADING, PageLink, SUGGEST, WIDTH } from './shell';
@@ -137,11 +133,11 @@ export function LandingPage({ day, kind }: { day: string; kind: Kind }) {
     <main className={`${WIDTH} pt-4 pb-14 sm:pt-5`}>
       <About />
       <h2 className="mt-7 font-bold font-display text-[1.625rem] text-emphasis leading-[1.1] sm:mt-9 sm:text-[2rem]">
-        Find {HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you
+        Find {HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you or when you travel
       </h2>
       <p className="mt-1.5 hidden max-w-[42rem] sm:block">
-        {PLACE_COUNT.toLocaleString('en-US')} places to {HANDCYCLING_ONLY ? 'ride' : 'go'}, from{' '}
-        {ORGANIZATIONS.length.toLocaleString('en-US')} organizations, and {MAKER_COUNT}{' '}
+        {COUNTS.places.toLocaleString('en-US')} places to {HANDCYCLING_ONLY ? 'ride' : 'go'}, from{' '}
+        {COUNTS.organizations.toLocaleString('en-US')} organizations, and {MAKER_COUNT}{' '}
         {HANDCYCLING_ONLY ? 'handcycle' : 'equipment'} makers.
       </p>
       <div className="mt-4">

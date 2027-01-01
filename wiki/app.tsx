@@ -2,6 +2,7 @@ import {
   lazy,
   type ReactNode,
   Suspense,
+  startTransition,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -9,23 +10,36 @@ import {
   useState,
 } from 'react';
 import { type Page, pageInAddress, putInAddress } from './address';
+import { bring } from './bring';
 import { CampPage } from './camp-page';
 import { campOf } from './camps';
 import { CampsPage } from './camps-page';
 import { today } from './dates';
 import { EquipmentPage } from './equipment-page';
 import { FunderPage } from './funder-page';
+import { gameOf } from './games';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
+import { organizationOf } from './known';
 import { LandingPage } from './landing-page';
 import { wordsFor } from './languages/load';
 import { translate } from './languages/words';
 import { MakersPage } from './makers-page';
-import { makerOf, organizationOf } from './organizations';
+import { makerOf } from './organization';
 import { startRemembering } from './remembered';
-import { type Open, OpenContext, Shell, suggestFor, suggestForHandcycle, WIDTH } from './shell';
+import {
+  type Open,
+  OpenContext,
+  Shell,
+  suggestFor,
+  suggestForCamp,
+  suggestForGrants,
+  suggestForHandcycle,
+  suggestForItem,
+  WIDTH,
+} from './shell';
 import { SportPage } from './sport-page';
 import { HANDCYCLING_ONLY, isSport, sportName } from './sports';
 
@@ -46,6 +60,7 @@ const HandcyclePage = lazy(() =>
 const GuidePage = lazy(() =>
   import('./guide-pages').then(({ GuidePage }) => ({ default: GuidePage })),
 );
+const GamePage = lazy(() => import('./game-page').then(({ GamePage }) => ({ default: GamePage })));
 const TypePage = lazy(() =>
   import('./guide-pages').then(({ TypePage }) => ({ default: TypePage })),
 );
@@ -87,15 +102,27 @@ function pageFor(
           later(<GuidePage key={value} sport={value} day={day} />)
         ),
     };
+  const game = kind === 'sport' && gameOf(value);
+  if (game)
+    return {
+      title: game.name,
+      body: later(<GamePage key={value} sport={game.sport} game={game} day={day} />),
+    };
   const type = kind === 'equipment' && typeNamed(value);
   if (type)
     return {
       title: type.name,
       body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
+      suggest: suggestForItem(type.name),
     };
-  if (kind === 'equipment') return { title: 'Equipment', body: <EquipmentPage /> };
+  if (kind === 'equipment') return { title: 'Sports equipment', body: <EquipmentPage /> };
   const item = kind === 'item' && itemName(value);
-  if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
+  if (item)
+    return {
+      title: item,
+      body: later(<ItemPage key={value} slug={value} day={day} />),
+      suggest: suggestForItem(item),
+    };
   if (kind === 'map' && (isSport(value) || value === 'makers' || value === 'grants')) {
     const names = { makers: MAKERS_TITLE, grants: 'Grant organizations' };
     return {
@@ -114,7 +141,12 @@ function pageFor(
     };
   if (kind === 'camp') {
     const camp = campOf(value);
-    if (camp) return { title: camp.name, body: <CampPage key={value} camp={camp} day={day} /> };
+    if (camp)
+      return {
+        title: camp.name,
+        body: <CampPage key={value} camp={camp} day={day} />,
+        suggest: suggestForCamp(camp.id),
+      };
   }
   if (kind === 'org') {
     const organization = organizationOf(value);
@@ -151,6 +183,7 @@ function pageFor(
     return {
       title: `${funder.name} grants`,
       body: <FunderPage key={value} funder={funder} day={day} />,
+      suggest: suggestForGrants(funder.id),
     };
   return { title: null, body: <LandingPage day={day} kind={null} /> };
 }
@@ -173,25 +206,35 @@ export function App({ page, part = '', written }: AppProps) {
   const [shown, setShown] = useState<Shown>({ page, part, back: !part });
   const [day, setDay] = useState(written);
   useEffect(() => {
-    setDay(today());
+    // Not at once: what is still on its way would be taken off the screen.
+    startTransition(() => {
+      setDay(today());
+    });
     startRemembering();
   }, []);
   const { body, suggest } = pageFor(shown.page, day);
   const title = titleOf(shown.page, day);
 
-  // In another language a page's words come first. Only the page asked for last is shown.
+  // An organization's page, and in another language a page's words, come first. Only the page asked for last is shown.
   const asked = useRef(0);
   const show = useCallback((next: Shown) => {
     asked.current += 1;
     const turn = asked.current;
     const words = wordsFor(next.page);
-    if (!words) {
+    const organization = bring(next.page);
+    if (!words && !organization) {
       setShown(next);
       return;
     }
-    void words.then(() => {
-      if (turn === asked.current) setShown(next);
-    });
+    Promise.all([words, organization]).then(
+      () => {
+        if (turn === asked.current) setShown(next);
+      },
+      () => {
+        // The address is already the new one, whose HTML has it all.
+        if (turn === asked.current) window.location.reload();
+      },
+    );
   }, []);
   const open = useCallback<Open>(
     (page, part) => {

@@ -2,8 +2,8 @@ import { Camera, Zap } from 'lucide-react';
 import type { Page } from './address';
 import { TagNote } from './facts';
 import { QuadFriendly } from './icons';
+import type { Organization } from './organization';
 import type { Equipment } from './organization-pages';
-import type { Organization } from './organizations';
 import { Caption } from './rich-text';
 import type { SentPhoto } from './sent';
 import { LINK, PageLink, suggestFor } from './shell';
@@ -64,7 +64,15 @@ function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
       ) : (
         <p className="grid h-40 place-items-center bg-tint text-ink2">No picture yet</p>
       )}
-      <div className="flex grow flex-col border-line border-t p-4">
+      <a
+        href={photoForm(organization, name)}
+        aria-label={`Add a photo of their ${name}`}
+        className="flex min-h-12 items-center justify-center gap-2 bg-navy px-3 font-bold text-white hover:underline"
+      >
+        <Camera aria-hidden="true" className="h-5 w-5 shrink-0" />
+        Add a photo
+      </a>
+      <div className="flex grow flex-col p-4">
         <h3 className="font-bold text-[1.0625rem] leading-snug">
           {page ? (
             <PageLink page={page} className={LINK}>
@@ -97,13 +105,6 @@ function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
             )}
           </ul>
         )}
-        <a
-          href={photoForm(organization, name)}
-          className={`${LINK} mt-auto inline-flex min-h-11 items-end gap-2 self-start pt-3`}
-        >
-          <Camera aria-hidden="true" className="h-5 w-5" />
-          Add a photo
-        </a>
       </div>
     </li>
   );

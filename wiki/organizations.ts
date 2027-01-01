@@ -1,104 +1,37 @@
-import { US_STATES } from '@/types/domain';
-import makerData from './data/makers.json';
+import type { ActivityId } from './activities';
 import data from './data/organizations.json';
-import { type FunderId, funderBehind, GIVERS } from './grants';
+import { GIVERS } from './grants';
 import { HANDCYCLES } from './handcycles';
 import { inEnglish } from './languages/words';
+import {
+  byName,
+  isPlaced,
+  type Kind,
+  listed,
+  MAKERS,
+  madeFor,
+  type Organization,
+  organizationFrom,
+  type Place,
+  type Row,
+  regionNames,
+  regionOf,
+  shownPlaces,
+} from './organization';
+import { SAID } from './said';
 import { plain, sportIn } from './sport-words';
-import { isOpen, SPORTS, type SportId } from './sports';
 
-/** Somewhere an organization can be found, as the public sees it: public facts only (README.md). */
-export interface Place {
-  id: string;
-  /** Its own name, where it has one besides the organization's and the town's. */
-  name?: string;
-  sports: SportId[];
-  /** What the organization runs here, where that is known: several can share one place. */
-  programs?: {
-    name: string;
-    link?: string;
-    /** What to know before going, such as that the chair is kept somewhere else. */
-    note?: string;
-  }[];
-  street?: string;
-  city?: string;
-  region?: string;
-  country?: string;
-  latitude?: number;
-  longitude?: number;
-  /** Where equipment is made, not somewhere to go. */
-  maker?: true;
-  /** Somebody who gives grants, with its own pin. */
-  grants?: true;
-  /** It only gives grants: not somewhere to go. */
-  office?: true;
-  organization: Organization;
-}
+/*
+ * Every organization, to be searched and put on the map: as big as the rest of the wiki's code
+ * together, so only what comes with the map (lazy-find.tsx) reads this. What others need of it is
+ * worked out when the wiki is built: counts.ts, equipped.ts and linked.ts.
+ */
 
-/** An organization is listed once, however many places it has. */
-export interface Organization {
-  id: string;
-  /** Its page's name in the address. */
-  slug: string;
-  name: string;
-  website?: string;
-  /** What a maker of equipment makes. Only a maker has it, empty where it is not known. */
-  makes?: readonly string[];
-  /** What to know about a maker: that it has closed, or changed its name. */
-  note?: string;
-  /** It gives grants, and does nothing else: its page is that of its grants. */
-  gives?: FunderId;
-  /** A local sports club or team, of which there are so many that the map can leave them out. */
-  club?: true;
-  /** Sports its own website does not bear out: not listed for them until somebody knows. */
-  unsure?: readonly SportId[];
-  places: Place[];
-}
-
-export type Placed = Place & { latitude: number; longitude: number };
-
-export const isPlaced = (place: Place): place is Placed =>
-  place.latitude !== undefined && place.longitude !== undefined;
-
-type Row = Omit<Organization, 'places'> & { places: Omit<Place, 'organization'>[] };
+const ROWS = data as Row[];
 
 /** All we know of, also those with only sports that are not shown yet: they have a page, and are not listed. */
-export const EVERY_ORGANIZATION: readonly Organization[] = (data as Row[])
-  .map((row) => {
-    const organization: Organization = { ...row, places: [] };
-    const grants = funderBehind(row) && ({ grants: true } as const);
-    // What is not sure is neither listed nor counted.
-    organization.places = row.places.map((place) => ({
-      ...place,
-      ...grants,
-      sports: place.sports.filter((sport) => !row.unsure?.includes(sport)),
-      organization,
-    }));
-    return organization;
-  })
-  .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
-
-interface MakerRow extends Omit<Place, 'organization' | 'sports'> {
-  slug: string;
-  name: string;
-  website?: string;
-  makes?: string[];
-  note?: string;
-}
-
-/** The companies that make equipment, each at one place: not somewhere to ride or ski. */
-export const EVERY_MAKER: readonly Organization[] = (makerData as MakerRow[])
-  .map(({ slug, name, website, makes = [], note, ...at }) => {
-    const maker: Organization = { id: at.id, slug, name, makes, places: [] };
-    if (website) maker.website = website;
-    if (note) maker.note = note;
-    maker.places = [{ ...at, maker: true, sports: [], organization: maker }];
-    return maker;
-  })
-  .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
-
-export const makerOf = (slug: string): Organization | undefined =>
-  EVERY_MAKER.find((maker) => maker.slug === slug);
+export const EVERY_ORGANIZATION: readonly Organization[] =
+  ROWS.map(organizationFrom).toSorted(byName);
 
 /** Those that only give grants, each at its office. The others are among the organizations. */
 const EVERY_FUNDER: readonly Organization[] = GIVERS.flatMap(({ id, name, website, at }) => {
@@ -125,62 +58,18 @@ const EVERY_FUNDER: readonly Organization[] = GIVERS.flatMap(({ id, name, websit
   return [funder];
 });
 
-/** Its page here. */
-export const pageOf = ({
-  slug,
-  makes,
-  gives,
-}: Organization): `maker=${string}` | `org=${string}` | `grant=${string}` => {
-  if (gives) return `grant=${gives}`;
-  return makes ? `maker=${slug}` : `org=${slug}`;
-};
-
-export const organizationOf = (slug: string): Organization | undefined =>
-  EVERY_ORGANIZATION.find((organization) => organization.slug === slug);
-
-/** What a maker makes, by the sport it is for. Trikes and tandems wait: the guide is about handcycles. */
-const MADE_FOR: Readonly<Record<string, SportId>> = {
-  Handcycles: 'cycling',
-  'Sit-skis': 'snow',
-  'Cross-country sit-skis': 'snow',
-  'Paddling equipment': 'paddling',
-  'Surfing and water equipment': 'surf',
-  'Beach wheelchairs': 'beach',
-  'Off-road wheelchairs': 'trails',
-  'Track chairs': 'trails',
-  'Hiking chairs': 'trails',
-  'Sport wheelchairs': 'court',
-  'Racing wheelchairs': 'running',
-  'Ice sleds': 'ice',
-  'Climbing equipment': 'climbing',
-  'Fishing and hunting equipment': 'fishing',
-};
-const madeFor = ({ makes = [] }: Organization): SportId[] =>
-  makes.flatMap((what) => MADE_FOR[what] ?? []);
-
-const isShown = ({ maker, office, sports, organization }: Place) =>
-  office === true || (maker ? madeFor(organization) : sports).some(isOpen);
-/** Its places on the map: those with a sport that is shown. */
-export const shownPlaces = ({ places }: Organization): Place[] => places.filter(isShown);
-const listed = (one: Organization) => shownPlaces(one).length > 0;
-
 /** Those the wiki lists. */
 export const ORGANIZATIONS = EVERY_ORGANIZATION.filter(listed);
-export const MAKERS = EVERY_MAKER.filter(listed);
 export const ONLY_FUNDERS = EVERY_FUNDER;
 
-const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(shownPlaces);
+export const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(shownPlaces);
 
 /** Those with an address: an organization without one is listed, and is not counted as a place. */
 export const PLACE_COUNT = PLACES.filter(isPlaced).length;
-export const MAKER_COUNT = MAKERS.length;
 
 const MAKER_PLACES: readonly Place[] = MAKERS.flatMap(({ places }) => places);
 const OFFICES: readonly Place[] = EVERY_FUNDER.flatMap(({ places }) => places);
 const EVERYWHERE: readonly Place[] = [...PLACES, ...MAKER_PLACES, ...OFFICES];
-
-/** What the map shows: one sport's places, the makers of equipment, who gives grants, or, with null, everything. */
-export type Kind = SportId | 'makers' | 'grants' | null;
 
 const offering = (kind: Kind): readonly Place[] => {
   if (kind === null) return EVERYWHERE;
@@ -192,44 +81,6 @@ const offering = (kind: Kind): readonly Place[] => {
     ...MAKER_PLACES.filter(({ organization }) => madeFor(organization).includes(kind)),
   ];
 };
-
-/** The sports with at least one place to go, most places first: one with none is not offered. */
-export const COUNTED_SPORTS = SPORTS.filter(({ id }) => isOpen(id))
-  .map((sport) => ({
-    ...sport,
-    count: PLACES.filter((place) => isPlaced(place) && place.sports.includes(sport.id)).length,
-  }))
-  .filter(({ count }) => count > 0)
-  .toSorted((a, b) => b.count - a.count);
-
-/** These places, under the organization each belongs to. */
-export function byOrganization(places: readonly Place[]): [Organization, Place[]][] {
-  const found = new Map<Organization, Place[]>();
-  for (const place of places) {
-    const others = found.get(place.organization);
-    if (others) others.push(place);
-    else found.set(place.organization, [place]);
-  }
-  return [...found];
-}
-
-/** Regions are kept as codes: "CO" is read, and searched for, as "Colorado". */
-const regionNames: Readonly<Record<string, Readonly<Record<string, string>>>> = {
-  USA: Object.fromEntries(US_STATES),
-  Canada: { AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', ON: 'Ontario', QC: 'Quebec' },
-  Australia: {
-    NSW: 'New South Wales',
-    QLD: 'Queensland',
-    VIC: 'Victoria',
-    WA: 'Western Australia',
-  },
-};
-const regionOf = ({ country = '', region = '' }: Place) => regionNames[country]?.[region] ?? region;
-
-/** "Denver, Colorado", or "Leeds, UK": the country is left out for the United States. */
-export const townOf = (o: Place): string =>
-  [o.city, regionOf(o), o.country === 'USA' ? '' : o.country].filter(Boolean).join(', ') ||
-  (o.country === 'USA' ? 'United States' : '');
 
 const COUNTRY_WORDS: Readonly<Record<string, string>> = {
   USA: 'United States America US',
@@ -262,8 +113,25 @@ const searched = new Map(
   ]),
 );
 
-/** What is shown and has every one of these words, or offers the sport they name where they say. */
-export function matching(kind: Kind, words: string): Place[] {
+const HAVE = new Map(Object.entries(SAID).map(([activity, ids]) => [activity, new Set(ids)]));
+
+/** The states and countries by their names: "Washington" is the state, not everybody of that name. */
+const AREAS = new Map<string, (place: Place) => boolean>();
+for (const [country, regions] of Object.entries(regionNames))
+  for (const [code, name] of Object.entries(regions))
+    AREAS.set(plain(name), (place) => place.country === country && place.region === code);
+const ALSO_CALLED: Readonly<Record<string, readonly string[]>> = {
+  USA: ['us', 'united states', 'america'],
+  UK: ['united kingdom'],
+};
+for (const country of new Set(EVERYWHERE.flatMap((place) => place.country ?? [])))
+  for (const name of [plain(country), ...(ALSO_CALLED[country] ?? [])])
+    if (!AREAS.has(name)) AREAS.set(name, (place) => place.country === country);
+/** Whether this is the name of a state or a country, and nothing else. */
+export const isArea = (words: string): boolean => AREAS.has(plain(words));
+
+/** What is shown and has every one of these words, or offers the sport they name where they say. With an activity, only those that say they have it, and not who makes chairs for it. */
+export function matching(kind: Kind, words: string, activity?: ActivityId): Place[] {
   // Each word from its beginning, so that "co" finds Colorado and not Moscow.
   const has = (id: string, each: readonly string[]) => {
     const text = ` ${searched.get(id) ?? ''}`;
@@ -274,12 +142,26 @@ export function matching(kind: Kind, words: string): Place[] {
   // "Kayak Colorado" is not only what has kayak in its name.
   const meant = kind === 'makers' || kind === 'grants' ? null : sportIn(words);
   const others = meant?.rest.split(' ').filter(Boolean) ?? [];
-  return offering(kind).filter(
-    ({ id, maker, organization, sports }) =>
-      has(id, each) ||
-      has(id, english) ||
+  // "Tennis" is in the name of each table tennis club too.
+  const only = meant?.activity === 'tennis' && meant.rest === '';
+  const otherTennis = (id: string) =>
+    only && HAVE.get('table-tennis')?.has(id) === true && !HAVE.get('tennis')?.has(id);
+  const those = activity
+    ? offering(kind).filter(({ id, maker }) => !maker && HAVE.get(activity)?.has(id) === true)
+    : offering(kind);
+  const whole = AREAS.get(english.join(' '));
+  if (whole) return those.filter(whole);
+  const within = AREAS.get(others.join(' '));
+  return those.filter((place) => {
+    const { id, maker, organization, sports } = place;
+    return (
+      ((has(id, each) || has(id, english)) && !otherTennis(id)) ||
       (meant !== null &&
-        (maker ? madeFor(organization) : sports).includes(meant.sport) &&
-        has(id, others)),
-  );
+        (meant.activity
+          ? // Only clubs that say they have tennis, not whoever has a ball game. Nor who makes chairs for one.
+            !maker && HAVE.get(meant.activity)?.has(id) === true
+          : (maker ? madeFor(organization) : sports).includes(meant.sport)) &&
+        (within ? within(place) : has(id, others)))
+    );
+  });
 }

@@ -1,0 +1,3000 @@
+e chicago|Chicago|IL|US|41.85|-87.65|2664452
+e er duo si shi|Ordos||CN|39.61|109.78|2153638
+e ke la he ma cheng|Oklahoma City|OK|US|35.47|-97.52|681054
+e mng chhi|Xiamen||CN|24.48|118.08|4617251
+e mu si ke|Omsk||RU|54.99|73.37|1172070
+e pitoli|Pretoria||ZA|-25.74|28.19|2112693
+e zhou|E’zhou||CN|30.40|114.89|668727
+e zhou shi|E’zhou||CN|30.40|114.89|668727
+ea drang|Ea Drăng||VN|13.20|108.21|20600
+ea hiao|Ea Hiao||VN|13.21|108.32|12259
+ea hleo|Ea H'Leo||VN|13.20|108.19|10942
+ea kar|Ea Kar||VN|12.81|108.45|12446
+ea na|Ea Na||VN|12.54|107.99|12780
+ea po|Ea Pô||VN|12.70|107.88|11575
+ea poc|Ea Pốc||VN|12.78|108.07|16033
+ea sup|Ea Súp||VN|13.07|107.89|7484
+ea tling|Ea T’ling||VN|12.59|107.90|15342
+eabhraig nuadh|New York City|NY|US|40.71|-74.01|8804190
+eadestown|Eadestown||IE|53.20|-6.58|5346
+eads|Eads|TN|US|35.20|-89.65|
+eads|Eads|CO|US|38.48|-102.78|608
+eagan|Eagan|TN|US|36.55|-83.98|
+eagan|Eagan|MN|US|44.80|-93.17|66286
+eagar|Eagar|AZ|US|34.11|-109.29|4869
+eagerville|Eagerville|IL|US|39.11|-89.78|127
+eagle|Eagle|MI|US|42.81|-84.79|123
+eagle|Eagle|NE|US|40.82|-96.43|1047
+eagle|Eagle|WI|US|42.88|-88.47|1974
+eagle|Eagle|CO|US|39.66|-106.83|6678
+eagle|Eagle|ID|US|43.70|-116.35|23612
+eagle|Eagle|AK|US|64.79|-141.20|86
+eagle bay|Eagle Bay|NY|US|43.77|-74.82|
+eagle bend|Eagle Bend|MN|US|46.16|-95.04|510
+eagle bridge|Eagle Bridge|NY|US|42.95|-73.40|
+eagle butte|Eagle Butte|SD|US|45.00|-101.23|1318
+eagle county|Eagle County|CO|US|39.63|-106.70|55731
+eagle creek|Eagle Creek|OR|US|45.36|-122.36|
+eagle foothills|Eagle Foothills|ID|US|43.74|-116.39|30000
+eagle grove|Eagle Grove|GA|US|34.30|-83.01|164
+eagle grove|Eagle Grove|IA|US|42.66|-93.90|3419
+eagle harbor|Eagle Harbor|MD|US|38.57|-76.69|66
+eagle harbor|Eagle Harbor|MI|US|47.46|-88.16|76
+eagle lake|Eagle Lake|FL|US|27.98|-81.76|2474
+eagle lake|Eagle Lake|TX|US|29.59|-96.33|3650
+eagle lake|Eagle Lake|ME|US|47.04|-68.59|625
+eagle lake|Eagle Lake|MN|US|44.16|-93.88|2841
+eagle lake|Eagle Lake|WI|US|42.71|-88.13|1192
+eagle lake|Eagle Lake|PA|US|41.28|-75.49|12
+eagle mountain|Eagle Mountain|TX|US|32.89|-97.44|7003
+eagle mountain|Eagle Mountain|UT|US|40.31|-112.01|27332
+eagle nest|Eagle Nest|NM|US|35.44|-107.32|295
+eagle pass|Eagle Pass|TX|US|28.71|-100.50|28765
+eagle point|Eagle Point|OR|US|42.47|-122.80|8902
+eagle river|Eagle River|MI|US|47.41|-88.30|71
+eagle river|Eagle River|WI|US|45.92|-89.24|1363
+eagle river|Eagle River|AK|US|61.32|-149.57|24793
+eagle rock|Eagle Rock|MO|US|36.55|-93.75|199
+eagle rock|Eagle Rock|VA|US|37.64|-79.80|
+eagle springs|Eagle Springs|NC|US|35.29|-79.65|
+eagle village|Eagle Village|AK|US|64.78|-141.11|67
+eagles mere|Eagles Mere|PA|US|41.41|-76.58|118
+eaglescliffe|Eaglescliffe||GB|54.53|-1.35|7900
+eagleton village|Eagleton Village|TN|US|35.80|-83.93|5052
+eagletown|Eagletown|OK|US|34.03|-94.57|528
+eagleview|Eagleview|PA|US|40.06|-75.68|1644
+eagleville|Eagleville|TN|US|35.74|-86.65|651
+eagleville|Eagleville|MO|US|40.47|-93.99|305
+eagleville|Eagleville|PA|US|40.16|-75.41|4800
+eagleville|Eagleville|CA|US|41.32|-120.12|59
+eakly|Eakly|OK|US|35.31|-98.56|334
+earl|Earl|NC|US|35.19|-81.53|257
+earl park|Earl Park|IN|US|40.68|-87.41|334
+earl shilton|Earl Shilton||GB|52.58|-1.32|19578
+earle|Earle|AR|US|35.28|-90.47|2282
+earleton|Earleton|FL|US|29.74|-82.10|
+earleville|Earleville|MD|US|39.42|-75.92|
+earlham|Earlham|IA|US|41.49|-94.12|1405
+earlimart|Earlimart|CA|US|35.88|-119.27|8537
+earling|Earling|IA|US|41.78|-95.42|425
+earlington|Earlington|KY|US|37.27|-87.51|1395
+earlington|Earlington|PA|US|40.32|-75.37|
+earls barton|Earls Barton||GB|52.27|-0.75|5387
+earlsboro|Earlsboro|OK|US|35.27|-96.80|639
+earlsfield|Earlsfield||GB|51.44|-0.19|15562
+earlston|Earlston|PA|US|40.01|-78.37|1122
+earlton|Earlton|KS|US|37.59|-95.47|53
+earlton|Earlton|NY|US|42.36|-73.90|
+earlville|Earlville|IA|US|42.48|-91.27|790
+earlville|Earlville|IL|US|41.59|-88.92|1632
+earlville|Earlville|NY|US|42.74|-75.55|830
+earlville|Earlville|PA|US|40.32|-75.74|
+early|Early|TX|US|31.74|-98.95|2833
+early|Early|IA|US|42.46|-95.15|532
+early branch|Early Branch|SC|US|32.75|-80.93|
+early county|Early County|GA|US|31.32|-84.90|10190
+earlysville|Earlysville|VA|US|38.16|-78.48|
+earp|Earp|CA|US|34.16|-114.30|
+earth|Earth|TX|US|34.23|-102.41|1012
+earth city|Earth City|MO|US|38.77|-90.47|
+easington|Easington||GB|54.79|-1.36|7193
+easley|Easley|SC|US|34.83|-82.60|20765
+east alton|East Alton|IL|US|38.88|-90.11|6176
+east amana|East Amana|IA|US|41.81|-91.85|56
+east amherst|East Amherst|NY|US|43.02|-78.70|24914
+east andover|East Andover|ME|US|44.62|-70.71|
+east andover|East Andover|NH|US|43.46|-71.75|
+east arcadia|East Arcadia|NC|US|34.38|-78.32|477
+east arlington|East Arlington|VT|US|43.06|-73.14|
+east atlantic beach|East Atlantic Beach|NY|US|40.79|-73.75|2049
+east aurora|East Aurora|NY|US|42.77|-78.61|6236
+east avon|East Avon|NY|US|42.91|-77.71|608
+east baldwin|East Baldwin|ME|US|43.80|-70.68|
+east ballina|East Ballina||AU|-28.86|153.59|5587
+east bangor|East Bangor|PA|US|40.88|-75.18|1566
+east bank|East Bank|WV|US|38.22|-81.44|932
+east barre|East Barre|VT|US|44.16|-72.45|826
+east baton rouge parish|East Baton Rouge Parish|LA|US|30.54|-91.10|440171
+east bend|East Bend|NC|US|36.22|-80.51|600
+east berkshire|East Berkshire|VT|US|44.94|-72.71|
+east berlin|East Berlin|PA|US|39.94|-76.98|1534
+east berlin|East Berlin|CT|US|41.62|-72.71|
+east bernard|East Bernard|TX|US|29.53|-96.07|2304
+east berne|East Berne|NY|US|42.62|-74.07|
+east bernstadt|East Bernstadt|KY|US|37.19|-84.12|716
+east berwick|East Berwick|PA|US|41.06|-76.22|2007
+east bethany|East Bethany|NY|US|42.93|-78.10|
+east bethel|East Bethel|MN|US|45.32|-93.20|11692
+east bloomfield|East Bloomfield|NY|US|42.90|-77.43|
+east blue hill|East Blue Hill|ME|US|44.42|-68.52|
+east blythe|East Blythe|CA|US|33.61|-114.57|3
+east boldon|East Boldon||GB|54.94|-1.43|5001
+east boothbay|East Boothbay|ME|US|43.87|-69.59|
+east boston|East Boston|MA|US|42.38|-71.04|43066
+east brady|East Brady|PA|US|40.99|-79.61|911
+east brainerd|East Brainerd|TN|US|35.00|-85.15|15114
+east branch|East Branch|NY|US|41.99|-75.13|
+east brewton|East Brewton|AL|US|31.09|-87.06|2419
+east bridgewater|East Bridgewater|MA|US|42.03|-70.96|14021
+east bronson|East Bronson|FL|US|29.46|-82.59|1945
+east brookfield|East Brookfield|MA|US|42.23|-72.05|1323
+east brooklyn|East Brooklyn|CT|US|41.80|-71.90|1638
+east brooklyn|East Brooklyn|IL|US|41.17|-88.26|104
+east brunswick|East Brunswick|NJ|US|40.43|-74.42|48495
+east burke|East Burke|VT|US|44.59|-71.94|132
+east butler|East Butler|PA|US|40.88|-79.85|706
+east calais|East Calais|VT|US|44.37|-72.43|
+east cambridge|East Cambridge|MA|US|42.37|-71.08|13122
+east camden|East Camden|AR|US|33.61|-92.74|862
+east canaan|East Canaan|CT|US|42.01|-73.28|
+east candia|East Candia|NH|US|43.05|-71.25|
+east canton|East Canton|OH|US|40.79|-81.28|1600
+east cape girardeau|East Cape Girardeau|IL|US|37.30|-89.50|331
+east carbon city|East Carbon City|UT|US|39.55|-110.41|1270
+east carondelet|East Carondelet|IL|US|38.54|-90.23|473
+east carroll parish|East Carroll Parish|LA|US|32.73|-91.24|7759
+east cathlamet|East Cathlamet|WA|US|46.20|-123.37|491
+east charleston|East Charleston|VT|US|44.84|-71.99|
+east chatham|East Chatham|NY|US|42.41|-73.52|
+east chattanooga|East Chattanooga|TN|US|35.07|-85.25|154024
+east chicago|East Chicago|IN|US|41.64|-87.45|28699
+east claridon|East Claridon|OH|US|41.53|-81.12|
+east cleveland|East Cleveland|TN|US|35.16|-84.86|1608
+east cleveland|East Cleveland|OH|US|41.53|-81.58|17344
+east concord|East Concord|NH|US|43.24|-71.54|42605
+east concord|East Concord|NY|US|42.55|-78.64|
+east conemaugh|East Conemaugh|PA|US|40.35|-78.88|1159
+east corinth|East Corinth|VT|US|44.06|-72.22|
+east cowes|East Cowes||GB|50.76|-1.29|8428
+east dailey|East Dailey|WV|US|38.78|-79.89|557
+east dennis|East Dennis|MA|US|41.74|-70.16|2753
+east dereham|East Dereham||GB|52.68|0.93|19256
+east derry|East Derry|NH|US|42.89|-71.29|
+east dixfield|East Dixfield|ME|US|44.57|-70.30|
+east dorset|East Dorset|VT|US|43.24|-73.01|
+east douglas|East Douglas|MA|US|42.07|-71.71|2557
+east dover|East Dover|VT|US|42.95|-72.77|
+east dublin|East Dublin|GA|US|32.55|-82.87|2392
+east dubuque|East Dubuque|IL|US|42.49|-90.64|1658
+east dundee|East Dundee|IL|US|42.10|-88.27|3200
+east dunseith|East Dunseith|ND|US|48.87|-100.02|500
+east durham|East Durham|NY|US|42.37|-74.10|
+east earl|East Earl|PA|US|40.11|-76.03|1144
+east ellijay|East Ellijay|GA|US|34.68|-84.47|556
+east ellsworth|East Ellsworth|WI|US|44.73|-92.47|
+east elmhurst|East Elmhurst|NY|US|40.76|-73.87|23150
+east end|East End|AR|US|34.55|-92.34|6998
+east end|East End||KY|19.30|-81.12|1846
+east end village|East End Village||AI|18.23|-63.00|671
+east enterprise|East Enterprise|IN|US|38.87|-84.99|148
+east fairfield|East Fairfield|VT|US|44.78|-72.86|
+east fairview|East Fairview|ND|US|47.85|-104.04|76
+east falls|East Falls|PA|US|40.01|-75.19|9631
+east falmouth|East Falmouth|MA|US|41.58|-70.56|6038
+east farmingdale|East Farmingdale|NY|US|40.73|-73.42|6484
+east feliciana parish|East Feliciana Parish|LA|US|30.85|-91.05|20267
+east flat rock|East Flat Rock|NC|US|35.28|-82.42|4995
+east flatbush|East Flatbush|NY|US|40.65|-73.93|178464
+east florence|East Florence|AL|US|34.81|-87.65|35733
+east foothills|East Foothills|CA|US|37.38|-121.82|8269
+east fork|East Fork|AZ|US|33.80|-109.93|699
+east franklin|East Franklin|NJ|US|40.49|-74.47|8669
+east freedom|East Freedom|PA|US|40.36|-78.43|972
+east freehold|East Freehold|NJ|US|40.28|-74.25|4894
+east freetown|East Freetown|MA|US|41.78|-70.96|
+east fremantle|East Fremantle||AU|-32.04|115.77|7209
+east fultonham|East Fultonham|OH|US|39.85|-82.12|335
+east gaffney|East Gaffney|SC|US|35.08|-81.63|3085
+east galesburg|East Galesburg|IL|US|40.95|-90.31|796
+east garden city|East Garden City|NY|US|40.73|-73.60|6208
+east garfield park|East Garfield Park|IL|US|41.88|-87.70|20656
+east germantown|East Germantown|IN|US|39.81|-85.14|373
+east gillespie|East Gillespie|IL|US|39.14|-89.81|270
+east glacier park|East Glacier Park|MT|US|48.44|-113.22|
+east glacier park village|East Glacier Park Village|MT|US|48.45|-113.22|363
+east glastonbury|East Glastonbury|CT|US|41.69|-72.53|
+east glenville|East Glenville|NY|US|42.89|-73.93|6616
+east granby|East Granby|CT|US|41.94|-72.73|
+east grand forks|East Grand Forks|MN|US|47.93|-97.02|8643
+east grand rapids|East Grand Rapids|MI|US|42.94|-85.61|11311
+east greenbush|East Greenbush|NY|US|42.59|-73.70|4487
+east greenville|East Greenville|PA|US|40.41|-75.50|2985
+east greenwich|East Greenwich|RI|US|41.66|-71.46|13682
+east griffin|East Griffin|GA|US|33.24|-84.23|1451
+east grinstead|East Grinstead||GB|51.12|-0.01|26523
+east gull lake|East Gull Lake|MN|US|46.41|-94.36|1011
+east gwillimbury|East Gwillimbury|ON|CA|44.10|-79.44|23991
+east haddam|East Haddam|CT|US|41.45|-72.46|9042
+east hampstead|East Hampstead|NH|US|42.89|-71.14|
+east hampton|East Hampton|VA|US|37.04|-76.33|147993
+east hampton|East Hampton|CT|US|41.58|-72.50|2691
+east hampton|East Hampton|NY|US|40.96|-72.18|1122
+east hampton north|East Hampton North|NY|US|40.97|-72.19|4142
+east hanover|East Hanover|NJ|US|40.82|-74.36|12194
+east hardwick|East Hardwick|VT|US|44.52|-72.31|
+east harlem|East Harlem|NY|US|40.79|-73.94|115921
+east hartford|East Hartford|CT|US|41.78|-72.61|51252
+east hartland|East Hartland|CT|US|42.00|-72.91|
+east harwich|East Harwich|MA|US|41.70|-70.03|4872
+east hastings|East Hastings|BC|CA|49.27|-123.06|80740
+east haven|East Haven|CT|US|41.28|-72.87|29257
+east haven|East Haven|VT|US|44.66|-71.89|288
+east hazel crest|East Hazel Crest|IL|US|41.57|-87.65|1545
+east helena|East Helena|MT|US|46.59|-111.92|2057
+east helsinki|East Helsinki||FI|60.21|25.08|170557
+east hemet|East Hemet|CA|US|33.74|-116.94|17418
+east hickory|East Hickory|PA|US|41.58|-79.40|
+east highland park|East Highland Park|VA|US|37.58|-77.41|14796
+east hill meridian|East Hill-Meridian|WA|US|47.41|-122.17|29878
+east hills|East Hills|NY|US|40.79|-73.63|7155
+east hodge|East Hodge|LA|US|32.28|-92.71|278
+east homer|East Homer|NY|US|42.67|-76.10|
+east honolulu|East Honolulu|HI|US|21.29|-157.72|49914
+east hope|East Hope|ID|US|48.24|-116.30|216
+east horsley|East Horsley||GB|51.27|-0.43|5866
+east independence|East Independence|MO|US|39.10|-94.36|110675
+east islip|East Islip|NY|US|40.73|-73.19|14475
+east ithaca|East Ithaca|NY|US|42.43|-76.46|2231
+east jerusalem|East Jerusalem||PS|31.78|35.23|428304
+east jewett|East Jewett|NY|US|42.24|-74.15|
+east jordan|East Jordan|MI|US|45.16|-85.12|2371
+east kapolei|East Kapolei|HI|US|21.36|-158.05|5299
+east kilbride|East Kilbride||GB|55.76|-4.18|75310
+east killingly|East Killingly|CT|US|41.85|-71.82|
+east kingston|East Kingston|NH|US|42.93|-71.02|1900
+east kingston|East Kingston|NY|US|41.95|-73.97|276
+east la mirada|East La Mirada|CA|US|33.92|-117.99|9757
+east lake|East Lake|FL|US|28.11|-82.69|30962
+east lake|East Lake|MI|US|44.24|-86.30|466
+east lake orient park|East Lake-Orient Park|FL|US|27.98|-82.38|22753
+east lansdowne|East Lansdowne|PA|US|39.95|-75.26|2665
+east lansing|East Lansing|MI|US|42.74|-84.48|48471
+east laurinburg|East Laurinburg|NC|US|34.77|-79.44|300
+east leake|East Leake||GB|52.83|-1.18|6337
+east leroy|East Leroy|MI|US|42.17|-85.22|
+east lexington|East Lexington|VA|US|37.79|-79.43|1463
+east liberty|East Liberty|OH|US|40.33|-83.58|366
+east lismore|East Lismore||AU|-28.83|153.29|5029
+east livermore|East Livermore|ME|US|44.41|-70.14|
+east liverpool|East Liverpool|OH|US|40.62|-80.58|10846
+east london|East London||ZA|-33.02|27.91|478676
+east longmeadow|East Longmeadow|MA|US|42.06|-72.51|15102
+east lopez|East Lopez|TX|US|26.31|-98.64|166
+east los angeles|East Los Angeles|CA|US|34.02|-118.17|126496
+east lynn|East Lynn|WV|US|38.17|-82.38|
+east lynn|East Lynn|IL|US|40.47|-87.80|
+east lynne|East Lynne|MO|US|38.67|-94.23|304
+east machias|East Machias|ME|US|44.74|-67.39|1350
+east marion|East Marion|NY|US|41.13|-72.34|926
+east massapequa|East Massapequa|NY|US|40.67|-73.44|19069
+east mckeesport|East McKeesport|PA|US|40.38|-79.81|2108
+east meadow|East Meadow|NY|US|40.71|-73.56|38132
+east meredith|East Meredith|NY|US|42.42|-74.89|
+east merrimack|East Merrimack|NH|US|42.87|-71.48|4197
+east middlebury|East Middlebury|VT|US|43.97|-73.11|425
+east millcreek|East Millcreek|UT|US|40.70|-111.81|20816
+east millinocket|East Millinocket|ME|US|45.63|-68.57|1567
+east millsboro|East Millsboro|PA|US|39.98|-79.99|
+east millstone|East Millstone|NJ|US|40.50|-74.58|579
+east milton|East Milton|FL|US|30.62|-87.02|11074
+east missoula|East Missoula|MT|US|46.87|-113.94|2157
+east molesey|East Molesey||GB|51.40|-0.35|18565
+east moline|East Moline|IL|US|41.50|-90.44|21350
+east montpelier|East Montpelier|VT|US|44.27|-72.49|80
+east moriches|East Moriches|NY|US|40.81|-72.76|5249
+east mount airy|East Mount Airy|PA|US|40.06|-75.19|18516
+east mountain|East Mountain|TX|US|32.59|-94.86|814
+east naples|East Naples|FL|US|26.14|-81.77|22951
+east nassau|East Nassau|NY|US|42.51|-73.51|570
+east new market|East New Market|MD|US|38.60|-75.93|390
+east new york|East New York|NY|US|40.67|-73.88|173198
+east newark|East Newark|NJ|US|40.75|-74.16|2406
+east newnan|East Newnan|GA|US|33.35|-84.78|1321
+east newport|East Newport|ME|US|44.82|-69.22|
+east nicolaus|East Nicolaus|CA|US|38.91|-121.54|225
+east norriton|East Norriton|PA|US|40.15|-75.34|13590
+east northport|East Northport|NY|US|40.88|-73.32|20217
+east norwalk|East Norwalk|CT|US|41.11|-73.40|84530
+east norwich|East Norwich|NY|US|40.85|-73.54|2709
+east oak lane|East Oak Lane|PA|US|40.05|-75.13|9941
+east oakdale|East Oakdale|CA|US|37.79|-120.80|2762
+east olympia|East Olympia|WA|US|46.97|-122.84|
+east orange|East Orange|NJ|US|40.77|-74.20|64949
+east orland|East Orland|ME|US|44.57|-68.68|
+east orleans|East Orleans|MA|US|41.79|-69.97|
+east orosi|East Orosi|CA|US|36.55|-119.26|495
+east otis|East Otis|MA|US|42.17|-73.03|
+east otto|East Otto|NY|US|42.39|-78.75|
+east palatka|East Palatka|FL|US|29.66|-81.60|1654
+east palestine|East Palestine|OH|US|40.83|-80.54|4576
+east palo alto|East Palo Alto|CA|US|37.47|-122.14|29662
+east parsonsfield|East Parsonsfield|ME|US|43.73|-70.84|
+east pasadena|East Pasadena|CA|US|34.14|-118.07|6144
+east patchogue|East Patchogue|NY|US|40.77|-73.00|22469
+east pecos|East Pecos|NM|US|35.57|-105.66|757
+east pembroke|East Pembroke|NY|US|43.00|-78.31|
+east pensacola heights|East Pensacola Heights|FL|US|30.43|-87.18|54104
+east peoria|East Peoria|IL|US|40.67|-89.58|23080
+east pepperell|East Pepperell|MA|US|42.67|-71.57|2059
+east perrine|East Perrine|FL|US|25.61|-80.34|7156
+east peru|East Peru|IA|US|41.23|-93.93|122
+east petersburg|East Petersburg|PA|US|40.10|-76.35|4525
+east pharsalia|East Pharsalia|NY|US|42.56|-75.72|
+east phoenix|Phoenix|AZ|US|33.45|-112.07|1650070
+east pierron|East Pierron|IL|US|38.78|-89.52|200
+east pittsburgh|East Pittsburgh|PA|US|40.40|-79.84|1794
+east pleasant plain|East Pleasant Plain|IA|US|41.14|-91.85|129
+east pleasant view|East Pleasant View|CO|US|39.73|-105.16|356
+east point|East Point|AL|US|34.18|-86.79|201
+east point|East Point|GA|US|33.68|-84.44|35467
+east point|East Point|KY|US|37.75|-82.79|
+east poland|East Poland|ME|US|44.07|-70.33|
+east port orchard|East Port Orchard|WA|US|47.52|-122.62|5919
+east porterville|East Porterville|CA|US|36.06|-118.98|6767
+east poultney|East Poultney|VT|US|43.53|-73.20|
+east prairie|East Prairie|MO|US|36.78|-89.39|3155
+east prospect|East Prospect|PA|US|39.97|-76.52|936
+east providence|East Providence|RI|US|41.81|-71.37|47408
+east quincy|East Quincy|CA|US|39.93|-120.90|2489
+east quogue|East Quogue|NY|US|40.84|-72.58|4757
+east rancho dominguez|East Rancho Dominguez|CA|US|33.90|-118.20|15135
+east randolph|East Randolph|NY|US|42.17|-78.95|620
+east randolph|East Randolph|VT|US|43.94|-72.56|
+east renton highlands|East Renton Highlands|WA|US|47.48|-122.11|11140
+east richmond heights|East Richmond Heights|CA|US|37.94|-122.31|3280
+east ridge|East Ridge|TN|US|35.01|-85.25|20979
+east riverdale|East Riverdale|MD|US|38.96|-76.91|15509
+east rochester|East Rochester|NY|US|43.11|-77.49|6666
+east rochester|East Rochester|OH|US|40.75|-81.04|231
+east rochester|East Rochester|PA|US|40.70|-80.27|550
+east rockaway|East Rockaway|NY|US|40.64|-73.67|9894
+east rockingham|East Rockingham|NC|US|34.91|-79.76|3736
+east rocky hill|East Rocky Hill|NJ|US|40.40|-74.62|469
+east rutherford|East Rutherford|NJ|US|40.83|-74.10|9164
+east rutherford|East Rutherford|PA|US|40.37|-77.60|196
+east ryegate|East Ryegate|VT|US|44.21|-72.06|
+east sahuarita|East Sahuarita|AZ|US|31.94|-110.93|1622
+east saint johnsbury|East Saint Johnsbury|VT|US|44.44|-71.95|
+east saint louis|East Saint Louis|IL|US|38.62|-90.15|27006
+east salem|East Salem|PA|US|40.61|-77.24|186
+east san gabriel|East San Gabriel|CA|US|34.11|-118.08|14874
+east sandwich|East Sandwich|MA|US|41.74|-70.45|3940
+east schodack|East Schodack|NY|US|42.56|-73.63|
+east setauket|East Setauket|NY|US|40.94|-73.10|17006
+east sheen|East Sheen||GB|51.46|-0.27|10348
+east shore|East Shore|CA|US|40.24|-121.08|156
+east shoreham|East Shoreham|NY|US|40.94|-72.88|6666
+east side|East Side|PA|US|41.06|-75.77|303
+east smethport|East Smethport|PA|US|41.81|-78.42|
+east smithfield|East Smithfield|PA|US|41.86|-76.63|
+east somerville|East Somerville|MA|US|42.39|-71.08|8170
+east sonora|East Sonora|CA|US|37.98|-120.36|2266
+east sparta|East Sparta|OH|US|40.67|-81.35|804
+east spencer|East Spencer|NC|US|35.68|-80.43|1549
+east springfield|East Springfield|NY|US|42.83|-74.82|
+east springfield|East Springfield|OH|US|40.45|-80.86|
+east springfield|East Springfield|PA|US|41.97|-80.41|
+east stone gap|East Stone Gap|VA|US|36.87|-82.74|
+east stroudsburg|East Stroudsburg|PA|US|41.00|-75.18|10140
+east sumter|East Sumter|SC|US|33.93|-80.30|1343
+east syracuse|East Syracuse|NY|US|43.07|-76.08|3010
+east taunton|East Taunton|MA|US|41.88|-71.03|
+east tawakoni|East Tawakoni|TX|US|32.88|-95.93|901
+east tawas|East Tawas|MI|US|44.28|-83.49|2747
+east templeton|East Templeton|MA|US|42.56|-72.04|
+east texas|East Texas|PA|US|40.55|-75.56|
+east thermopolis|East Thermopolis|WY|US|43.65|-108.20|248
+east thetford|East Thetford|VT|US|43.81|-72.19|
+east tilbury|East Tilbury||GB|51.48|0.42|5471
+east tremont|East Tremont|NY|US|40.85|-73.89|22886
+east troy|East Troy|WI|US|42.79|-88.41|4295
+east tulare villa|East Tulare Villa|CA|US|36.20|-119.28|778
+east uniontown|East Uniontown|PA|US|39.90|-79.70|2419
+east valley|East Valley|NV|US|38.94|-119.70|1474
+east vandergrift|East Vandergrift|PA|US|40.60|-79.56|652
+east vassalboro|East Vassalboro|ME|US|44.45|-69.61|
+east verde estates|East Verde Estates|AZ|US|34.30|-111.36|170
+east village|East Village|NY|US|40.73|-73.99|62832
+east wakefield|East Wakefield|NH|US|43.61|-71.01|
+east wallingford|East Wallingford|VT|US|43.45|-72.88|
+east walpole|East Walpole|MA|US|42.16|-71.21|
+east wareham|East Wareham|MA|US|41.76|-70.67|
+east washington|East Washington|PA|US|40.17|-80.24|1966
+east waterboro|East Waterboro|ME|US|43.57|-70.68|
+east waterford|East Waterford|PA|US|40.37|-77.60|
+east wenatchee|East Wenatchee|WA|US|47.42|-120.29|13659
+east wenatchee bench|East Wenatchee Bench|WA|US|47.43|-120.28|8856
+east weymouth|East Weymouth|MA|US|42.21|-70.92|
+east williamson|East Williamson|NY|US|43.23|-77.15|
+east williston|East Williston|NY|US|40.76|-73.63|2578
+east williston|East Williston|FL|US|29.39|-82.42|694
+east wilton|East Wilton|ME|US|44.62|-70.19|
+east windsor|East Windsor|CT|US|41.91|-72.55|4069
+east windsor hill|East Windsor Hill|CT|US|41.86|-72.60|
+east winthrop|East Winthrop|ME|US|44.32|-69.90|
+east wittering|East Wittering||GB|50.77|-0.87|5647
+east woodstock|East Woodstock|CT|US|41.98|-71.98|
+east worcester|East Worcester|NY|US|42.62|-74.67|
+east york|East York|PA|US|39.97|-76.69|8777
+eastaboga|Eastaboga|AL|US|33.61|-86.02|
+eastabuchie|Eastabuchie|MS|US|31.44|-89.28|
+eastanollee|Eastanollee|GA|US|34.52|-83.26|
+eastborough|Eastborough|KS|US|37.69|-97.26|768
+eastbourne|Eastbourne||GB|50.77|0.28|101689
+eastbrook|Eastbrook|ME|US|44.68|-68.26|385
+eastchester|Eastchester|NY|US|40.96|-73.81|19554
+eastern|Eastern|KY|US|37.52|-82.81|
+eastern charlotte|Eastern Charlotte|NB|CA|45.10|-66.79|7325
+eastern passage|Eastern Passage|NS|CA|44.62|-63.48|11738
+eastford|Eastford|CT|US|41.90|-72.08|
+eastgate|Eastgate|WA|US|47.57|-122.15|4958
+eastham|Eastham|MA|US|41.83|-69.97|5548
+easthampton|Easthampton|MA|US|42.27|-72.67|16611
+eastlake|Eastlake|OH|US|41.65|-81.45|18232
+eastlake|Eastlake|CO|US|39.92|-104.96|
+eastland|Eastland|TX|US|32.40|-98.82|3825
+eastland county|Eastland County|TX|US|32.33|-98.83|17725
+eastlawn gardens|Eastlawn Gardens|PA|US|40.75|-75.30|3307
+eastleigh|Eastleigh||GB|50.97|-1.35|54225
+eastman|Eastman|GA|US|32.20|-83.18|5285
+eastman|Eastman|WI|US|43.17|-91.02|410
+eastmont|Eastmont|WA|US|47.90|-122.18|20101
+easton|Easton|KS|US|39.34|-95.12|256
+easton|Easton|MD|US|38.77|-76.08|16617
+easton|Easton|MO|US|39.72|-94.64|238
+easton|Easton|TX|US|32.39|-94.58|501
+easton|Easton|CT|US|41.25|-73.30|7625
+easton|Easton|IL|US|40.23|-89.84|302
+easton|Easton|MA|US|42.02|-71.13|23459
+easton|Easton|ME|US|46.64|-67.91|1299
+easton|Easton|MN|US|43.77|-93.90|193
+easton|Easton|NH|US|44.15|-71.79|273
+easton|Easton|PA|US|40.69|-75.22|26915
+easton|Easton|WI|US|43.84|-89.81|1085
+easton|Easton|CA|US|36.65|-119.79|2083
+easton|Easton|WA|US|47.24|-121.18|478
+easton|Easton||GB|50.53|-2.45|7800
+eastover|Eastover|NC|US|35.10|-78.80|3677
+eastover|Eastover|SC|US|33.88|-80.69|817
+eastpoint|Eastpoint|FL|US|29.74|-84.88|2337
+eastpointe|Eastpointe|MI|US|42.47|-82.96|32657
+eastport|Eastport|ME|US|44.90|-66.98|1266
+eastport|Eastport|MI|US|45.11|-85.35|218
+eastport|Eastport|NY|US|40.83|-72.73|1831
+eastport|Eastport|ID|US|49.00|-116.18|
+eastsound|Eastsound|WA|US|48.70|-122.91|
+eastvale|Eastvale|PA|US|40.77|-80.31|222
+eastvale|Eastvale|CA|US|33.96|-117.56|59039
+eastview|Eastview|KY|US|37.59|-86.06|
+eastview|Eastview|TN|US|35.08|-88.55|697
+eastville|Eastville|VA|US|37.35|-75.95|167
+eastwick|Eastwick|PA|US|39.89|-75.24|5398
+eastwood|Eastwood|KY|US|38.23|-85.46|
+eastwood|Eastwood|LA|US|32.56|-93.57|4093
+eastwood|Eastwood|MI|US|42.30|-85.55|6340
+eastwood|Eastwood||GB|53.00|-1.30|18612
+eaton|Eaton|OH|US|39.74|-84.64|8217
+eaton|Eaton|TN|US|35.97|-89.13|
+eaton|Eaton|IN|US|40.34|-85.35|1748
+eaton|Eaton|NY|US|42.85|-75.61|
+eaton|Eaton|CO|US|40.53|-104.71|4928
+eaton center|Eaton Center|NH|US|43.91|-71.08|
+eaton county|Eaton County|MI|US|42.60|-84.84|109175
+eaton estates|Eaton Estates|OH|US|41.31|-82.01|1222
+eaton park|Eaton Park|FL|US|28.01|-81.91|
+eaton rapids|Eaton Rapids|MI|US|42.51|-84.66|5225
+eaton socon|Eaton Socon||GB|52.22|-0.29|5704
+eatons neck|Eatons Neck|NY|US|40.93|-73.40|1406
+eatonton|Eatonton|GA|US|33.33|-83.39|6520
+eatontown|Eatontown|NJ|US|40.30|-74.05|12301
+eatonville|Eatonville|FL|US|28.61|-81.38|2271
+eatonville|Eatonville|WA|US|46.87|-122.27|2900
+eau claire|Eau Claire|MI|US|41.99|-86.30|618
+eau claire|Eau Claire|PA|US|41.14|-79.80|299
+eau claire|Eau Claire|WI|US|44.81|-91.50|67778
+eau claire county|Eau Claire County|WI|US|44.73|-91.29|98736
+eau galle|Eau Galle|WI|US|44.69|-92.01|
+eaubonne|Eaubonne||FR|49.00|2.28|24096
+ebano|Ébano||MX|22.22|-98.38|24296
+ebara|Ebara||JP|35.61|139.70|21232
+ebaye|Ebaye||MH|8.77|167.74|15000
+ebbw vale|Ebbw Vale||GB|51.78|-3.21|33068
+ebebiyin|Ebebiyin||GQ|2.15|11.33|24831
+ebejico|Ebéjico||CO|6.33|-75.77|10338
+ebeltoft|Ebeltoft||DK|56.19|10.68|7437
+eben junction|Eben Junction|MI|US|46.35|-86.97|
+ebensburg|Ebensburg|PA|US|40.49|-78.72|3203
+ebensfeld|Ebensfeld||DE|50.07|10.96|5721
+eberbach|Eberbach||DE|49.47|8.99|15624
+eberdingen|Eberdingen||DE|48.88|8.97|6518
+ebermannstadt|Ebermannstadt||DE|49.78|11.18|6864
+ebersbach|Ebersbach||DE|51.01|14.59|8952
+ebersbach|Ebersbach||DE|51.23|13.65|5077
+ebersbach an der fils|Ebersbach an der Fils||DE|48.72|9.52|15919
+ebersberg|Ebersberg||DE|48.08|11.97|11041
+ebersdorf|Ebersdorf||DE|50.33|11.15|6378
+eberswalde|Eberswalde||DE|52.83|13.82|41980
+ebervale|Ebervale|PA|US|40.99|-75.94|
+ebetsu|Ebetsu||JP|43.11|141.55|133953
+ebikon|Ebikon||CH|47.08|8.34|11471
+ebikro ndakro|Ebikro-Ndakro||CI|5.72|-3.11|6966
+ebilassokro|Ebilassokro||CI|6.38|-3.35|18530
+ebimpe|Ebimpe||CI|5.50|-4.08|5119
+ebina|Ebina||JP|35.38|139.40|136516
+ebino|Ebino||JP|32.05|130.84|17638
+eblana|Dublin||IE|53.33|-6.25|1024027
+ebloemfontein|Bloemfontein||ZA|-29.12|26.21|556637
+ebo|Ebo||AO|-11.05|14.72|10000
+eboli|Eboli||IT|40.62|15.06|26183
+ebolowa|Ébolowa||CM|2.90|11.15|101363
+ebon|Ebon||MH|4.58|168.70|714
+ebony|Ebony|VA|US|36.58|-77.99|161
+ebora|Edinburgh||GB|55.95|-3.20|514990
+eboue|Eboué||CI|5.34|-3.13|5296
+ebreichsdorf|Ebreichsdorf||AT|47.96|16.41|5601
+ebro|Ebro|FL|US|30.45|-85.87|270
+ebro|Ebro|MN|US|47.50|-95.53|64
+ebstorf|Ebstorf||DE|53.03|10.42|5471
+ebu dabi|Abu Dhabi||AE|24.45|54.40|1807000
+ebu dhabi|Abu Dhabi||AE|24.45|54.40|1807000
+ebute egga|Ebute Ikorodu||NG|6.60|3.49|535619
+ebute ikorodu|Ebute Ikorodu||NG|6.60|3.49|535619
+ecan|Essen||DE|51.46|7.01|593085
+ecatepec|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ecatepec de morelos|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ecatepec morelos|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ecatzingo de hidalgo|Ecatzingo de Hidalgo||MX|18.96|-98.75|7058
+ecaussinnes denghien|Écaussinnes-d'Enghien||BE|50.57|4.17|9802
+ecbatana|Hamadān||IR|34.80|48.51|528256
+eccles|Eccles|WV|US|37.78|-81.27|362
+eccles|Eccles||GB|53.48|-2.33|37275
+eceabat|Eceabat||TR|40.18|26.36|5120
+ech chettia|Ech Chettia||DZ|36.20|1.26|60170
+echague|Echague||PH|16.71|121.68|8058
+echallens|Echallens||CH|46.64|6.63|5740
+echapora|Echaporã||BR|-22.43|-50.20|6205
+echelon|Echelon|NJ|US|39.85|-75.00|10743
+echemmaia est|Echemmaia Est||MA|32.08|-8.62|26538
+echi|Echi||CN|29.14|108.59|8581
+echigawa|Echigawa||JP|35.17|136.20|20893
+eching|Eching||DE|48.30|11.62|12804
+echirolles|Échirolles||FR|45.15|5.71|33088
+echizen|Echizen||JP|35.89|136.17|83078
+echo|Echo|LA|US|31.11|-92.24|
+echo|Echo|MN|US|44.62|-95.42|263
+echo|Echo|OR|US|45.74|-119.20|702
+echo|Echo|UT|US|40.98|-111.44|56
+echo lake|Echo Lake|CA|US|38.83|-120.04|
+echo lake|Echo Lake|WA|US|47.78|-122.05|849
+echo park|Echo Park|CA|US|34.08|-118.26|43832
+echola|Echola|AL|US|33.34|-87.79|
+echols county|Echols County|GA|US|30.71|-82.89|4006
+echt|Echt||NL|51.11|5.87|7760
+echuca|Echuca||AU|-36.14|144.75|15056
+echzell|Echzell||DE|50.39|8.89|5951
+ecija|Écija||ES|37.54|-5.08|39882
+ecka|Ečka||RS|45.32|20.44|5293
+eckbolsheim|Eckbolsheim||FR|48.58|7.69|6253
+eckerman|Eckerman|MI|US|46.37|-85.04|
+eckernfoerde|Eckernförde||DE|54.47|9.84|21563
+eckernforde|Eckernförde||DE|54.47|9.84|21563
+eckersdorf|Eckersdorf||DE|50.03|11.40|5071
+eckert|Eckert|CO|US|38.84|-107.96|
+eckerty|Eckerty|IN|US|38.32|-86.61|
+eckhart mines|Eckhart Mines|MD|US|39.65|-78.90|932
+eckley|Eckley|CO|US|40.11|-102.49|251
+eckman|Eckman|WV|US|37.40|-81.46|
+eclectic|Eclectic|AL|US|32.64|-86.03|1029
+ecleto|Ecleto|TX|US|29.05|-97.75|
+eco sanctuary|Eco Sanctuary||MY|2.94|101.54|5827
+economy|Economy|IN|US|39.98|-85.09|180
+economy|Economy|PA|US|40.60|-80.22|9363
+ecopark|Ecopark||VN|20.96|105.93|25000
+ecoporanga|Ecoporanga||BR|-18.37|-40.83|21992
+ecorse|Ecorse|MI|US|42.24|-83.15|9257
+ecouen|Écouen||FR|49.02|2.38|7583
+ecroignard|Ecroignard||MU|-20.23|57.74|5952
+ecru|Ecru|MS|US|34.35|-89.02|966
+ector|Ector|TX|US|33.58|-96.27|693
+ector county|Ector County|TX|US|31.87|-102.54|165171
+ecublens|Ecublens||CH|46.53|6.56|10262
+ecully|Écully||FR|45.77|4.78|19437
+ecunna|Ecunna||AO|-12.68|15.51|82541
+ed dammam|Dammam||SA|26.43|50.10|1252523
+ed dar el baida|Casablanca||MA|33.59|-7.61|3665954
+edaccheri|Edacchēri||IN|11.68|75.62|26819
+edaicode|Edaicode||IN|8.38|77.20|25378
+edakkalathur|Edakkalathur||IN|10.59|76.12|8039
+edakkazhiyur|Edakkazhiyūr||IN|10.62|76.00|17335
+edakkode|Edakkode||IN|8.68|76.85|12994
+edam|Edam||NL|52.51|5.05|7380
+edamantana|Edmonton|AB|CA|53.55|-113.47|1010899
+edamontana|Edmonton|AB|CA|53.55|-113.47|1010899
+edana|Aden||YE|12.78|45.04|1079670
+edappal|Edappāl||IN|10.78|76.01|32550
+edattala|Edattala||IN|10.06|76.38|77811
+edattirutti|Edattirutti||IN|10.36|76.17|12921
+edavai|Edavai||IN|8.76|76.69|25994
+edavilangu|Edavilangu||IN|10.24|76.17|20363
+edcouch|Edcouch|TX|US|26.29|-97.96|3316
+edd|Edd||ER|13.93|41.69|11259
+eddington|Eddington|ME|US|44.83|-68.69|2133
+eddington|Eddington|PA|US|40.08|-74.94|1906
+eddy|Eddy|TX|US|31.29|-97.25|
+eddy county|Eddy County|ND|US|47.72|-98.90|2385
+eddy county|Eddy County|NM|US|32.47|-104.30|53829
+eddystone|Eddystone|PA|US|39.86|-75.34|2407
+eddyville|Eddyville|IL|US|37.50|-88.59|95
+eddyville|Eddyville|KY|US|37.09|-88.08|2577
+eddyville|Eddyville|IA|US|41.16|-92.64|1012
+eddyville|Eddyville|NE|US|41.01|-99.62|95
+eddyville|Eddyville|OR|US|44.63|-123.78|
+ede|Ede||NG|7.74|4.44|159866
+ede|Ede||NL|52.03|5.66|67670
+edea|Edéa||CM|3.80|10.13|103861
+edegem|Edegem||BE|51.16|4.45|21839
+edeia|Edéia||BR|-17.34|-49.93|11747
+edelaid|Adelaide||AU|-34.93|138.60|1469163
+edeleny|Edelény||HU|48.30|20.73|11037
+edelstein|Edelstein|IL|US|40.94|-89.63|
+eden|Eden|GA|US|32.17|-81.39|
+eden|Eden|MD|US|38.28|-75.65|823
+eden|Eden|MS|US|32.98|-90.32|100
+eden|Eden|NC|US|36.49|-79.77|15403
+eden|Eden|TX|US|31.22|-99.85|2786
+eden|Eden|NY|US|41.29|-74.49|3806
+eden|Eden|SD|US|45.62|-97.42|91
+eden|Eden|VT|US|44.71|-72.55|
+eden|Eden|WI|US|43.69|-88.36|862
+eden|Eden|AZ|US|32.96|-109.90|
+eden|Eden|ID|US|42.61|-114.21|405
+eden|Eden|UT|US|41.30|-111.81|600
+eden|Eden|WY|US|42.05|-109.44|281
+eden isle|Eden Isle|LA|US|30.23|-89.80|7041
+eden mills|Eden Mills|VT|US|44.71|-72.53|
+eden prairie|Eden Prairie|MN|US|44.85|-93.47|63496
+eden roc|Eden Roc|HI|US|19.49|-155.10|1386
+eden valley|Eden Valley|MN|US|45.33|-94.55|1036
+edenborn|Edenborn|PA|US|39.88|-79.88|294
+edenbridge|Edenbridge||GB|51.19|0.07|8172
+edenburg|Edenburg|PA|US|40.57|-75.96|681
+edenburg|Edenburg||ZA|-29.74|25.94|7739
+edenderry|Edenderry||IE|53.34|-7.05|7359
+edene|Adana||TR|36.99|35.33|1816750
+edenkoben|Edenkoben||DE|49.28|8.13|6668
+edenton|Edenton|NC|US|36.06|-76.61|4849
+edenvale|Edenvale||ZA|-26.14|28.15|49292
+edenville|Edenville|MI|US|43.80|-84.38|
+edenville|Edenville||ZA|-27.55|27.68|7540
+edertal|Edertal||DE|51.17|9.08|6223
+edessa|Édessa||GR|40.80|22.05|18669
+edesville|Edesville|MD|US|39.16|-76.21|169
+edeumeonteon|Edmonton|AB|CA|53.55|-113.47|1010899
+edeunbeoleo|Edinburgh||GB|55.95|-3.20|514990
+edewecht|Edewecht||DE|53.13|7.98|20658
+edfu|Edfu||EG|24.98|32.88|79510
+edgar|Edgar|NE|US|40.37|-97.97|481
+edgar|Edgar|WI|US|44.93|-89.96|1462
+edgar|Edgar|MT|US|45.46|-108.85|114
+edgar county|Edgar County|IL|US|39.68|-87.75|16866
+edgar springs|Edgar Springs|MO|US|37.70|-91.87|203
+edgard|Edgard|LA|US|30.04|-90.56|2441
+edgartown|Edgartown|MA|US|41.39|-70.51|4306
+edgecliff village|Edgecliff Village|TX|US|32.66|-97.34|2970
+edgecomb|Edgecomb|ME|US|43.96|-69.63|1133
+edgecombe county|Edgecombe County|NC|US|35.91|-77.60|56552
+edgefield|Edgefield|LA|US|32.05|-93.33|206
+edgefield|Edgefield|SC|US|33.79|-81.93|4760
+edgefield county|Edgefield County|SC|US|33.77|-81.97|26985
+edgehill|Edgehill|GA|US|33.15|-82.62|24
+edgeley|Edgeley|ND|US|46.36|-98.72|552
+edgemere|Edgemere|MD|US|39.24|-76.45|8669
+edgemere|Edgemere|NY|US|40.60|-73.77|9646
+edgemont|Edgemont|AR|US|35.60|-92.20|
+edgemont|Edgemont|MD|US|39.68|-77.54|231
+edgemont|Edgemont|PA|US|40.29|-76.85|
+edgemont|Edgemont|SD|US|43.30|-103.83|739
+edgemont park|Edgemont Park|MI|US|42.75|-84.59|2358
+edgemoor|Edgemoor|DE|US|39.75|-75.50|5677
+edgemoor|Edgemoor|SC|US|34.81|-81.01|
+edgerton|Edgerton|KS|US|38.76|-95.01|1736
+edgerton|Edgerton|MO|US|39.51|-94.63|575
+edgerton|Edgerton|MN|US|43.87|-96.13|1139
+edgerton|Edgerton|OH|US|41.45|-84.75|1982
+edgerton|Edgerton|WI|US|42.84|-89.07|5532
+edgerton|Edgerton|WY|US|43.41|-106.25|201
+edgewater|Edgewater|AL|US|33.53|-86.96|883
+edgewater|Edgewater|FL|US|28.99|-80.90|21566
+edgewater|Edgewater|MD|US|38.94|-76.56|9023
+edgewater|Edgewater|IL|US|41.98|-87.66|54873
+edgewater|Edgewater|NJ|US|40.83|-73.98|12034
+edgewater|Edgewater|WI|US|45.74|-91.48|
+edgewater|Edgewater|CO|US|39.75|-105.06|5302
+edgewater estates|Edgewater Estates|TX|US|28.10|-97.86|72
+edgewater paisano|Edgewater-Paisano|TX|US|28.10|-97.86|200
+edgewater park|Edgewater Park|NJ|US|40.07|-74.90|7387
+edgewood|Edgewood|FL|US|28.49|-81.37|2795
+edgewood|Edgewood|IL|US|42.24|-88.92|531
+edgewood|Edgewood|KY|US|39.02|-84.58|8769
+edgewood|Edgewood|MD|US|39.42|-76.29|25562
+edgewood|Edgewood|TX|US|32.70|-95.89|1450
+edgewood|Edgewood|IA|US|42.64|-91.40|867
+edgewood|Edgewood|IN|US|40.10|-85.73|1878
+edgewood|Edgewood|OH|US|41.87|-80.77|4432
+edgewood|Edgewood|PA|US|40.43|-79.88|3069
+edgewood|Edgewood|NM|US|35.06|-106.19|3805
+edgewood|Edgewood|CA|US|41.46|-122.43|43
+edgewood|Edgewood|WA|US|47.25|-122.29|9826
+edgeworth|Edgeworth|PA|US|40.55|-80.19|1670
+edgware|Edgware||GB|51.61|-0.28|9832
+edie|Edie|PA|US|40.09|-79.13|83
+edileda|Adelaide||AU|-34.93|138.60|1469163
+edileida|Adelaide||AU|-34.93|138.60|1469163
+edimborg|Edinburgh||GB|55.95|-3.20|514990
+edimborgh|Edinburgh||GB|55.95|-3.20|514990
+edimbourg|Edinburgh||GB|55.95|-3.20|514990
+edimbourgo|Edinburgh||GB|55.95|-3.20|514990
+edimburg|Edinburgh||GB|55.95|-3.20|514990
+edimburgh|Edinburgh||GB|55.95|-3.20|514990
+edimburgo|Edinburgh||GB|55.95|-3.20|514990
+edimburgu|Edinburgh||GB|55.95|-3.20|514990
+edimburgum|Edinburgh||GB|55.95|-3.20|514990
+edina|Edina|MO|US|40.17|-92.17|1108
+edina|Edina|MN|US|44.89|-93.35|50138
+edinabara|Edinburgh||GB|55.95|-3.20|514990
+edinbara|Edinburgh||GB|55.95|-3.20|514990
+edinbo|Edinburgh||GB|55.95|-3.20|514990
+edinboarch|Edinburgh||GB|55.95|-3.20|514990
+edinborg|Edinburgh||GB|55.95|-3.20|514990
+edinboro|Edinboro|PA|US|41.87|-80.13|6335
+edinburc|Edinburgh||GB|55.95|-3.20|514990
+edinburg|Edinburg|IL|US|39.66|-89.39|1051
+edinburg|Edinburg|TX|US|26.30|-98.16|84497
+edinburg|Edinburg|VA|US|38.82|-78.57|1069
+edinburg|Edinburg|MO|US|40.08|-93.69|92
+edinburg|Edinburg|ND|US|48.50|-97.86|189
+edinburg|Edinburg|NY|US|43.22|-74.10|1220
+edinburg|Edinburg|PA|US|41.01|-80.44|
+edinburg|Edinburgh||GB|55.95|-3.20|514990
+edinburga|Edinburgh||GB|55.95|-3.20|514990
+edinburgas|Edinburgh||GB|55.95|-3.20|514990
+edinburgh|Edinburgh|IN|US|39.35|-85.97|4546
+edinburgh|Edinburgh||GB|55.95|-3.20|514990
+edinburgh a|Edinburgh A||ZA|-24.69|31.18|7305
+edinburgh of the seven seas|Edinburgh of the Seven Seas||SH|-37.07|-12.31|2860
+edinburgi|Edinburgh||GB|55.95|-3.20|514990
+edinburgo|Edinburgh||GB|55.95|-3.20|514990
+edinburq|Edinburgh||GB|55.95|-3.20|514990
+edinburrie|Edinburgh||GB|55.95|-3.20|514990
+edinet|Edineţ||MD|48.17|27.30|22872
+edingen neckarhausen|Edingen-Neckarhausen||DE|49.46|8.61|14009
+edirne|Edirne||TR|41.68|26.56|180002
+edison|Edison|GA|US|31.56|-84.74|1478
+edison|Edison|NE|US|40.28|-99.78|131
+edison|Edison|NJ|US|40.52|-74.41|102548
+edison|Edison|OH|US|40.56|-82.86|435
+edison|Edison|CA|US|35.35|-118.87|
+edison|Edison|WA|US|48.56|-122.44|133
+edissiya|Edissiya||RU|44.05|44.54|5775
+edisto|Edisto|SC|US|33.48|-80.90|2559
+edisto beach|Edisto Beach|SC|US|32.48|-80.33|415
+edisto island|Edisto Island|SC|US|32.56|-80.28|
+edith endave|Edith Endave|NM|US|35.21|-106.58|211
+edmeston|Edmeston|NY|US|42.70|-75.24|657
+edmond|Edmond|KS|US|39.63|-99.82|48
+edmond|Edmond|OK|US|35.65|-97.48|90092
+edmond|Edmond|WV|US|38.06|-81.03|
+edmonds|Edmonds|WA|US|47.81|-122.38|41375
+edmondson|Edmondson|AR|US|35.11|-90.31|404
+edmondson village|Edmondson Village|MD|US|39.30|-76.68|3642
+edmonson|Edmonson|TX|US|34.28|-101.90|105
+edmonson county|Edmonson County|KY|US|37.21|-86.24|12126
+edmonston|Edmonston|MD|US|38.95|-76.93|1518
+edmonton|Edmonton|KY|US|36.98|-85.61|1568
+edmonton|Edmonton|AB|CA|53.55|-113.47|1010899
+edmonton|Edmonton||GB|51.63|-0.06|82000
+edmontona|Edmonton|AB|CA|53.55|-113.47|1010899
+edmontonas|Edmonton|AB|CA|53.55|-113.47|1010899
+edmontono|Edmonton|AB|CA|53.55|-113.47|1010899
+edmore|Edmore|MI|US|43.41|-85.04|1196
+edmore|Edmore|ND|US|48.41|-98.45|177
+edmund|Edmund|WI|US|42.97|-90.26|173
+edmundopolis|Edmonton|AB|CA|53.55|-113.47|1010899
+edmunds county|Edmunds County|SD|US|45.42|-99.22|4071
+edmundson|Edmundson|MO|US|38.74|-90.36|837
+edmundson acres|Edmundson Acres|CA|US|35.23|-118.82|279
+edmundston|Edmundston|NB|CA|47.37|-68.33|16580
+edmuntun|Edmonton|AB|CA|53.55|-113.47|1010899
+edna|Edna|TX|US|28.98|-96.65|5792
+edna|Edna|KS|US|37.06|-95.36|428
+edna|Edna|CA|US|35.20|-120.61|193
+edna bay|Edna Bay|AK|US|55.95|-133.66|44
+edneyville|Edneyville|NC|US|35.39|-82.34|2367
+edogave|Edogawe||JP|35.69|139.87|697932
+edogawa|Edogawe||JP|35.69|139.87|697932
+edogawa city|Edogawe||JP|35.69|139.87|697932
+edogawe|Edogawe||JP|35.69|139.87|697932
+edom|Edom|TX|US|32.37|-95.61|378
+edomonton|Edmonton|AB|CA|53.55|-113.47|1010899
+edon|Edon|OH|US|41.56|-84.77|818
+edosaki|Edosaki||JP|35.95|140.32|20800
+edremit|Edremit||TR|38.42|43.26|7464
+edremit|Edremit||TR|39.60|27.02|40777
+edroy|Edroy|TX|US|27.97|-97.68|331
+edson|Edson|KS|US|39.34|-101.54|
+edson|Edson|AB|CA|53.58|-116.44|7975
+eduardo castex|Eduardo Castex||AR|-35.92|-64.30|10125
+edwall|Edwall|WA|US|47.50|-117.95|
+edward|Edward|NC|US|35.32|-76.88|
+edwards|Edwards|MO|US|38.14|-93.17|
+edwards|Edwards|MS|US|32.33|-90.61|1019
+edwards|Edwards|IL|US|40.75|-89.74|
+edwards|Edwards|NY|US|44.32|-75.25|439
+edwards|Edwards|CA|US|34.93|-117.94|
+edwards|Edwards|CO|US|39.64|-106.59|10266
+edwards air force base|Edwards Air Force Base|CA|US|34.92|-117.94|2063
+edwards county|Edwards County|IL|US|38.42|-88.05|6721
+edwards county|Edwards County|KS|US|37.89|-99.31|2907
+edwards county|Edwards County|TX|US|29.98|-100.30|1422
+edwardsburg|Edwardsburg|MI|US|41.80|-86.08|1227
+edwardsport|Edwardsport|IN|US|38.81|-87.25|300
+edwardsville|Edwardsville|AL|US|33.71|-85.51|204
+edwardsville|Edwardsville|IL|US|38.81|-89.95|24992
+edwardsville|Edwardsville|KS|US|39.06|-94.82|4390
+edwardsville|Edwardsville|VA|US|38.83|-77.81|
+edwardsville|Edwardsville|PA|US|41.27|-75.92|4732
+edwinstowe|Edwinstowe||GB|53.19|-1.06|5188
+edynburg|Edinburgh||GB|55.95|-3.20|514990
+eek|Eek|AK|US|60.22|-162.02|312
+eeklo|Eeklo||BE|51.19|3.56|19116
+eelde|Eelde||NL|53.14|6.56|6450
+eenhana|Eenhana||NA|-17.49|16.33|6551
+eerbeek|Eerbeek||NL|52.10|6.06|10103
+eerguna|E’erguna||CN|50.22|120.17|42435
+eernegem|Eernegem||BE|51.13|3.03|7040
+eersel|Eersel||NL|51.36|5.32|18185
+effiduase|Effiduase||GH|6.85|-1.40|30486
+effie|Effie|LA|US|31.22|-92.16|
+effie|Effie|MN|US|47.84|-93.64|123
+effingham|Effingham|IL|US|39.12|-88.54|12604
+effingham|Effingham|KS|US|39.52|-95.40|521
+effingham|Effingham|SC|US|34.06|-79.75|
+effingham|Effingham|NH|US|43.76|-71.00|1356
+effingham county|Effingham County|GA|US|32.37|-81.34|64296
+effingham county|Effingham County|IL|US|39.06|-88.59|34242
+effium|Effium||NG|6.63|8.06|86945
+effort|Effort|PA|US|40.94|-75.43|2269
+efkarpia|Efkarpía||GR|40.69|22.95|15416
+efland|Efland|NC|US|36.08|-79.17|734
+efon alaaye|Efon-Alaaye||NG|7.66|4.92|279319
+eforie|Eforie||RO|44.04|28.65|8630
+efpalio|Efpálio||GR|38.42|21.93|5508
+efrata|Efrata||PS|31.65|35.15|10088
+efringen kirchen|Efringen-Kirchen||DE|47.65|7.57|8235
+efrog newydd|New York City|NY|US|40.71|-74.01|8804190
+eft|Eft||DE|49.48|6.45|9405
+egan|Egan|LA|US|30.24|-92.51|631
+egan|Egan|SD|US|44.00|-96.65|274
+egarkunr|Egarkunr||IN|23.75|86.77|11829
+egbe|Egbe||NG|8.22|5.51|17612
+egegik|Egegik|AK|US|58.22|-157.38|106
+egeland|Egeland|ND|US|48.63|-99.10|28
+egelsbach|Egelsbach||DE|49.97|8.66|9645
+eger|Eger||HU|47.90|20.37|53876
+egersund|Egersund||NO|58.45|6.00|11433
+egestorf|Egestorf||DE|52.29|9.52|7959
+egg|Egg||CH|47.30|8.69|8829
+egg harbor|Egg Harbor|WI|US|45.05|-87.30|202
+egg harbor city|Egg Harbor City|NJ|US|39.53|-74.65|4239
+eggendorf|Eggendorf||AT|47.86|16.32|5110
+eggenfelden|Eggenfelden||DE|48.41|12.76|12860
+eggenstein leopoldshafen|Eggenstein-Leopoldshafen||DE|49.09|8.40|15189
+eggertsville|Eggertsville|NY|US|42.96|-78.80|15019
+eggesin|Eggesin||DE|53.68|14.09|5598
+eggleston|Eggleston|VA|US|37.29|-80.62|
+eggolsheim|Eggolsheim||DE|49.77|11.06|6313
+egham|Egham||GB|51.43|-0.55|29663
+eghezee|Éghezée||BE|50.59|4.91|14352
+egilsstadir|Egilsstaðir||IS|65.27|-14.39|2572
+egilsstaðir|Egilsstaðir||IS|65.27|-14.39|2572
+egirdir|Eğirdir||TR|37.87|30.85|16891
+egkomi|Égkomi||CY|35.16|33.88|20502
+egletons|Égletons||FR|45.41|2.05|5316
+eglin air force base|Eglin Air Force Base|FL|US|30.46|-86.55|2274
+eglin village|Eglin Village|FL|US|30.46|-86.54|7000
+egling|Egling||DE|47.92|11.51|5061
+eglon|Eglon|WV|US|39.30|-79.52|
+egly|Égly||FR|48.58|2.22|5259
+egnar|Egnar|CO|US|37.92|-108.94|
+egoli|Johannesburg||ZA|-26.20|28.04|9418183
+egra|Egra||IN|21.90|87.54|32832
+egremont|Egremont||GB|54.48|-3.53|6222
+eguilles|Éguilles||FR|43.57|5.36|7480
+egyek|Egyek||HU|47.63|20.90|5573
+egypt|Egypt|AL|US|34.07|-86.16|932
+egypt|Egypt|AR|US|35.87|-90.95|112
+egypt|Egypt|TX|US|30.22|-95.56|
+egypt|Egypt|PA|US|40.68|-75.53|2391
+egypt lake leto|Egypt Lake-Leto|FL|US|28.02|-82.51|35282
+eha amufu|Eha Amufu||NG|6.66|7.76|70779
+ehdinburg|Edinburgh||GB|55.95|-3.20|514990
+ehdmantan|Edmonton|AB|CA|53.55|-113.47|1010899
+ehdmonton|Edmonton|AB|CA|53.55|-113.47|1010899
+ehdynburg|Edinburgh||GB|55.95|-3.20|514990
+ehen hudag|Ehen Hudag||CN|39.21|101.67|16798
+ehingen|Ehingen||DE|48.28|9.73|27764
+ehkatehpek deh marehlas|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ehkatepek de morelos|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ehl ajn|Al Ain City||AE|24.19|55.76|846747
+ehl akhmadi|Al Aḩmadī||KW|29.08|48.08|637411
+ehl khudajda|Al Ḩudaydah||YE|14.80|42.95|734699
+ehl makhalla ehl kubra|Al Maḩallah al Kubrá||EG|30.97|31.17|592573
+ehl mansura|Al Mansurah||EG|31.04|31.38|621953
+ehl pasa|El Paso|TX|US|31.76|-106.49|678815
+ehl paso|El Paso|TX|US|31.76|-106.49|678815
+ehningen|Ehningen||DE|48.66|8.94|7652
+ehnugu|Enugu||NG|6.44|7.50|950000
+ehr rijad|Riyadh||SA|24.69|46.72|4205961
+ehr ryjad|Riyadh||SA|24.69|46.72|4205961
+ehrak|Arāk||IR|34.09|49.70|503647
+ehrang|Ehrang||DE|49.82|6.70|9175
+ehrbil|Erbil||IQ|36.19|44.01|1612700
+ehrenberg|Ehrenberg|AZ|US|33.60|-114.53|1470
+ehrenfeld|Ehrenfeld|PA|US|40.37|-78.78|220
+ehrenfriedersdorf|Ehrenfriedersdorf||DE|50.65|12.97|5360
+ehrhardt|Ehrhardt|SC|US|33.10|-81.01|507
+ehringsdorf|Ehringsdorf||DE|50.96|11.34|6000
+ehringshausen|Ehringshausen||DE|50.60|8.38|9505
+ehrivan|Yerevan||AM|40.18|44.51|1144700
+ehrkhүү khot|Irkutsk||RU|52.30|104.29|623869
+ehrkhүү khoto|Irkutsk||RU|52.30|104.29|623869
+ehrmosilo|Hermosillo||MX|29.09|-110.97|812229
+ehroika puehbla deh saragosa|Puebla||MX|19.05|-98.21|1692181
+ehrzorum|Erzurum||TR|39.91|41.28|767848
+ehrzurum|Erzurum||TR|39.91|41.28|767848
+ehsehn|Essen||DE|51.46|7.01|593085
+ehsenler|Esenler||TR|41.04|28.88|520235
+ehskishehkhir|Eskişehir||TR|39.78|30.52|921630
+ehskishekhir|Eskişehir||TR|39.78|30.52|921630
+ehssen|Essen||DE|51.46|7.01|593085
+eht taif|Ta’if||SA|21.27|40.42|688693
+ehuasso|Ehuasso||CI|6.33|-3.44|5750
+ehvaz|Ahvaz||IR|31.32|48.68|841145
+ehz zarka|Zarqa||JO|32.07|36.09|792665
+eibar|Eibar||ES|43.18|-2.47|27406
+eibau|Eibau||DE|50.98|14.66|5103
+eibenstock|Eibenstock||DE|50.49|12.60|6706
+eibergen|Eibergen||NL|52.10|6.65|16493
+eichenau|Eichenau||DE|48.17|11.32|11637
+eichendorf|Eichendorf||DE|48.63|12.86|6617
+eichenzell|Eichenzell||DE|50.50|9.70|11042
+eichlinghofen|Eichlinghofen||DE|51.48|7.41|8170
+eichstaett|Eichstätt||DE|48.89|11.20|13125
+eichstatt|Eichstätt||DE|48.89|11.20|13125
+eichwalde|Eichwalde||DE|52.37|13.62|5849
+eidson|Eidson|TN|US|36.51|-83.03|
+eidson road|Eidson Road|TX|US|28.68|-100.49|8960
+eielson air force base|Eielson Air Force Base|AK|US|64.66|-147.05|2647
+eight mile|Eight Mile|AL|US|30.76|-88.13|
+eight mile rock|Eight Mile Rock||BS|26.52|-78.78|9640
+eighty eight|Eighty Eight|KY|US|36.92|-85.79|
+eighty four|Eighty Four|PA|US|40.18|-80.13|657
+eijsden|Eijsden||NL|50.78|5.72|11795
+eiko|Yingkou||CN|40.66|122.23|591159
+eil|Eil||DE|50.89|7.08|8849
+eilabun|‘Eilabun||IL|32.84|35.40|5849
+eilat|Eilat||IL|29.56|34.95|56004
+eilenburg|Eilenburg||DE|51.46|12.63|16539
+eimsbuettel|Eimsbüttel||DE|53.57|9.96|269118
+eimsbuttel|Eimsbüttel||DE|53.57|9.96|269118
+ein mahil|‘Ein Māhil||IL|32.72|35.35|14029
+einbeck|Einbeck||DE|51.82|9.87|29751
+eindhoven|Eindhoven||NL|51.44|5.48|235691
+einfeld|Einfeld||DE|54.12|9.99|6117
+einhausen|Einhausen||DE|49.68|8.55|5933
+einsiedeln|Einsiedeln||CH|47.13|8.75|15867
+eiras|Eiras||PT|40.25|-8.42|17154
+eireavan|Yerevan||AM|40.18|44.51|1144700
+eirol|Eirol||PT|40.61|-8.54|6190
+eirunepe|Eirunepé||BR|-6.66|-69.87|35700
+eisden|Eisden||BE|50.98|5.71|10152
+eisen|Eisen||KR|35.97|128.93|56006
+eisenach|Eisenach||DE|50.98|10.32|40747
+eisenberg|Eisenberg||DE|50.97|11.90|11438
+eisenberg|Eisenberg||DE|49.56|8.07|10006
+eisenhuettenstadt|Eisenhüttenstadt||DE|52.15|14.65|32052
+eisenhuttenstadt|Eisenhüttenstadt||DE|52.15|14.65|32052
+eisenstadt|Eisenstadt||AT|47.85|16.52|10492
+eisfeld|Eisfeld||DE|50.43|10.91|5855
+eisleben lutherstadt|Eisleben Lutherstadt||DE|51.53|11.55|22505
+eislingen|Eislingen||DE|48.70|9.71|22325
+eiterfeld|Eiterfeld||DE|50.77|9.80|7613
+eitorf|Eitorf||DE|50.77|7.45|19761
+eitzen|Eitzen|MN|US|43.51|-91.46|242
+eixample|Eixample||ES|41.39|2.16|266477
+eixo|Eixo||PT|40.63|-8.57|5978
+ejea de los caballeros|Ejea de los Caballeros||ES|42.13|-1.14|17331
+ejido|Ejido||VE|8.55|-71.24|120978
+ejido benito juarez|Ejido Benito Juárez||MX|30.15|-106.88|5778
+ejido de tequisistlan primero|Ejido de Tequisistlán Primero||MX|19.60|-98.96|9640
+ejido hermosillo|Ejido Hermosillo||MX|32.51|-114.92|5101
+ejido san lorenzo cuauhtenco|Ejido San Lorenzo Cuauhtenco||MX|19.30|-99.75|8024
+ejigbo|Ejigbo||NG|7.90|4.31|138357
+ejirin|Ejirin||NG|6.61|3.90|9204
+ejura|Ejura||GH|7.39|-1.36|70807
+ekalaka|Ekalaka|MT|US|45.89|-104.55|345
+ekali|Ekáli||GR|38.11|23.84|5574
+ekamra kshetra|Bhubaneswar||IN|20.27|85.83|885363
+ekangala|Ekangala||ZA|-25.67|28.73|58099
+ekangar sarai|Ekangar Sarai||IN|25.22|85.23|6672
+ekasila nagaram|Warangal||IN|18.00|79.58|704570
+ekatepek de morelos|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ekatepeko|Ecatepec de Morelos||MX|19.60|-99.05|1645352
+ekaterimburgo|Yekaterinburg||RU|56.86|60.62|1495066
+ekaterinbourg|Yekaterinburg||RU|56.86|60.62|1495066
+ekaterinburg|Yekaterinburg||RU|56.86|60.62|1495066
+ekaterinburgo|Yekaterinburg||RU|56.86|60.62|1495066
+ekaterinburuku|Yekaterinburg||RU|56.86|60.62|1495066
+ekaterineslaw|Dnipro||UA|48.47|35.04|975000
+ekaterinodar|Krasnodar||RU|45.05|38.98|899541
+ekaterinoslav|Dnipro||UA|48.47|35.04|975000
+ekazhevo|Ekazhevo||RU|43.21|44.82|25549
+eke|Eke||BE|50.96|3.64|5168
+ekenaes|Ekenäs||FI|59.97|23.43|14377
+ekenas|Ekenäs||FI|59.97|23.43|14377
+ekeren|Ekeren||BE|51.28|4.42|23300
+ekero|Ekerö||SE|59.29|17.81|11505
+ekeroe|Ekerö||SE|59.29|17.81|11505
+eket|Eket||NG|4.64|7.92|25569
+ekhtiarabad|Ekhtīārābād||IR|30.33|56.92|9840
+ekibastuz|Ekibastuz||KZ|51.72|75.32|121470
+ekinoezue|Ekinözü||TR|38.06|37.19|6298
+ekinozu|Ekinözü||TR|38.06|37.19|6298
+eklahare|Eklahare||IN|19.98|73.88|9376
+eklahra|Eklahra||IN|22.20|78.69|7975
+ekma|Ekma||IN|26.05|86.61|10072
+ekondo titi|Ekondo Titi||CM|4.60|9.04|23975
+ekpe|Ekpé||BJ|6.39|2.54|75313
+ekpoma|Ekpoma||NG|6.74|6.14|59618
+ekron|Ekron|KY|US|37.93|-86.18|146
+eksaarde|Eksaarde||BE|51.15|3.97|6005
+eksel|Eksel||BE|51.15|5.39|5804
+eksinoz|Esenyurt||TR|41.03|28.68|983571
+eksjo|Eksjö||SE|57.67|14.97|10157
+eksjoe|Eksjö||SE|57.67|14.97|10157
+ekulindeni|Ekulindeni||ZA|-26.05|31.02|5416
+ekuvukeni|Ekuvukeni||ZA|-28.47|30.16|14331
+ekwok|Ekwok|AK|US|59.35|-157.48|118
+el aargub|El Aargub||EH|23.61|-15.87|5020
+el abadia|El Abadia||DZ|36.27|1.69|27185
+el abiodh sidi cheikh|El Abiodh Sidi Cheikh||DZ|32.89|0.55|39283
+el achir|El Achir||DZ|36.06|4.63|158333
+el ad|El‘ad||IL|32.05|34.96|50846
+el affroun|El Affroun||DZ|36.47|2.63|35074
+el aguila|El Águila||CO|4.91|-76.04|7393
+el ahmedi|Al Aḩmadī||KW|29.08|48.08|637411
+el ain|Al Ain City||AE|24.19|55.76|846747
+el ain|El Ain||TN|34.80|10.78|43333
+el aioun|El Aïoun||MA|34.58|-2.51|45679
+el ajn|Al Ain City||AE|24.19|55.76|846747
+el alamo|El Álamo||ES|40.23|-3.99|9353
+el alia|El Alia||TN|37.17|10.03|18410
+el altet|El Altet||ES|38.27|-0.54|5323
+el alto|El Alto||BO|-16.50|-68.16|885035
+el alto|El Alto||PE|-4.27|-81.22|9303
+el amria|El Amria||DZ|35.52|-1.02|26407
+el aouinet|El Aouinet||DZ|35.87|7.89|32971
+el arahal|El Arahal||ES|37.26|-5.55|19565
+el arenal|El Arenal||MX|20.78|-103.69|11610
+el arrouch|El Arrouch||DZ|36.65|6.84|33085
+el asintal|El Asintal||GT|14.60|-91.73|17388
+el astillero|El Astillero||ES|43.40|-3.82|18108
+el attaf|El Attaf||DZ|36.22|1.67|33349
+el ayoun|El ’Ayoûn||MR|15.56|-11.18|22896
+el bagre|El Bagre||CO|7.60|-74.81|51150
+el bahay|El Bahay||ET|6.35|45.48|23000
+el bahira|El Bahira||TN|35.33|11.00|7412
+el banco|El Banco||CO|9.00|-73.98|54522
+el battan|El Battan||TN|36.80|9.84|6458
+el bauga|El Bauga||SD|18.26|33.91|19141
+el baul|El Baúl||VE|8.96|-68.30|10760
+el bayadh|El Bayadh||DZ|33.68|1.02|85577
+el bolson|El Bolsón||AR|-41.96|-71.53|21287
+el bordo|El Bordo||AR|-24.66|-65.11|7213
+el bordo|El Bordo||CO|2.12|-76.98|12072
+el bosque|El Bosque||MX|17.06|-92.72|5155
+el brazil|El Brazil|TX|US|26.47|-98.73|47
+el burgo de osma|El Burgo de Osma||ES|41.59|-3.07|5054
+el cabo|Cape Town||ZA|-33.93|18.42|4772846
+el cafetal|El Cafetal||VE|10.47|-66.83|80029
+el caire|Cairo||EG|30.06|31.25|9606916
+el cairo|Cairo||EG|30.06|31.25|9606916
+el cajon|El Cajon|CA|US|32.79|-116.96|103679
+el calafate|El Calafate||AR|-50.34|-72.28|22844
+el callao|Callao||PE|-12.05|-77.13|1226200
+el camino angosto|El Camino Angosto|TX|US|26.11|-97.64|253
+el camino real|El Camino Real|CA|US|33.70|-117.78|15999
+el campanario y oradel|El Campanario y Oradel||MX|27.47|-99.62|6951
+el campello|El Campello||ES|38.43|-0.40|27893
+el campo|El Campo|TX|US|29.20|-96.27|11604
+el carmen|El Carmen||CL|-36.90|-72.03|12277
+el carmen|El Carmen||CL|-36.29|-72.04|12277
+el carmen|El Carmen||CO|8.51|-73.45|12001
+el carmen de bolivar|El Carmen de Bolívar||CO|9.72|-75.12|47957
+el carmen de chucuri|El Carmen de Chucurí||CO|6.70|-73.51|17638
+el carril|El Carril||AR|-25.07|-65.49|13124
+el casar|El Casar||ES|38.53|-5.93|10031
+el castillo|El Castillo||MX|19.55|-96.87|5154
+el cenizo|El Cenizo|TX|US|27.35|-99.49|3273
+el cenizo colonia|El Cenizo Colonia|TX|US|26.41|-98.92|249
+el centro|El Centro|CA|US|32.79|-115.56|43956
+el cerrillo vista hermosa|El Cerrillo Vista Hermosa||MX|19.32|-99.54|8699
+el cerrito|El Cerrito|CA|US|37.92|-122.31|23549
+el cerrito|El Cerrito||CO|3.69|-76.31|38390
+el cerrito corona|El Cerrito Corona|CA|US|33.84|-117.52|5100
+el cerro|El Cerro|NM|US|34.77|-106.70|2953
+el cerro mission|El Cerro Mission|NM|US|34.76|-106.64|4657
+el charco|El Charco||CO|2.48|-78.11|28673
+el coacoyul|El Coacoyul||MX|17.64|-101.48|6850
+el coco|El Coco||PA|8.88|-79.81|11935
+el colomo|El Colomo||MX|19.06|-104.26|10255
+el colorado|El Colorado||AR|-26.31|-59.37|12780
+el congo|El Congo||SV|13.91|-89.50|8905
+el copey|El Copey||CO|10.15|-73.96|28550
+el coporo|El Cóporo||MX|19.28|-99.84|6068
+el coronil|El Coronil||ES|37.08|-5.63|5011
+el crucero|El Crucero||NI|11.99|-86.31|16469
+el cuervo|El Cuervo||ES|36.85|-6.04|7745
+el dabaa|El Dabaa||EG|31.03|28.44|27697
+el daein|El Daein||SD|11.46|26.13|264734
+el dara|El Dara|IL|US|39.62|-90.99|76
+el dibir|El Dibir||SO|11.77|51.22|200000
+el diez|El Diez||MX|24.72|-107.45|6939
+el dividive|El Dividive||VE|9.48|-70.73|19243
+el doncello|El Doncello||CO|1.68|-75.28|17775
+el dorado|El Dorado|AR|US|33.21|-92.67|18386
+el dorado|El Dorado|KS|US|37.82|-96.86|12931
+el dorado|El Dorado||VE|6.72|-61.64|16100
+el dorado county|El Dorado County|CA|US|38.78|-120.52|181058
+el dorado hills|El Dorado Hills|CA|US|38.69|-121.08|42108
+el dorado springs|El Dorado Springs|MO|US|37.88|-94.02|3564
+el dovio|El Dovio||CO|4.51|-76.24|7942
+el duende|El Duende|NM|US|36.07|-106.12|707
+el ei|Los Angeles|CA|US|34.05|-118.24|3820914
+el ejido|El Ejido||ES|36.78|-2.81|84710
+el empalme|El Empalme||EC|-1.04|-79.64|48754
+el empalme|El Empalme||PA|9.41|-82.52|11035
+el escorial|El Escorial||ES|40.58|-4.13|15842
+el espinal|El Espinal||MX|16.49|-95.04|7823
+el espinal|El Espinal||MX|16.37|-94.10|7616
+el estor|El Estor||GT|15.53|-89.33|20489
+el eulma|El Eulma||DZ|36.15|5.69|145380
+el factor|El Factor||DO|19.32|-69.89|7014
+el fahs|El Fahs||TN|36.37|9.91|25100
+el faiyum|Al Fayyum||EG|29.31|30.84|519047
+el fasher|El Fasher||SD|13.63|25.35|252609
+el fayum|Al Fayyum||EG|29.31|30.84|519047
+el fuerte|El Fuerte||MX|26.42|-108.62|12566
+el galpon|El Galpón||AR|-25.38|-64.65|8357
+el gara|El Gara||MA|33.28|-7.23|22773
+el geneina fort|El Geneina Fort||SD|13.47|22.46|134264
+el ghayra|El Ghayra||MR|17.20|-12.24|7240
+el giza|Giza||EG|30.01|31.21|4367343
+el gizeh|Giza||EG|30.01|31.21|4367343
+el golaa|El Golaa||TN|33.48|9.01|7912
+el goloso|El Goloso||ES|40.55|-3.70|19036
+el gouna|El Gouna||EG|27.39|33.68|15000
+el granada|El Granada|CA|US|37.50|-122.47|5467
+el grao|El Grao||ES|39.97|0.01|16026
+el grullo|El Grullo||MX|19.81|-104.22|20924
+el guerdane|El Guerdane||MA|30.38|-9.02|13445
+el guetar|El Guetar||TN|34.34|8.95|14088
+el hadjar|El Hadjar||DZ|36.80|7.74|26060
+el hadjira|El Hadjira||DZ|32.61|5.51|39744
+el hajeb|El Hajeb||MA|33.69|-5.37|38527
+el hamma|El Hamma||TN|33.89|9.80|47000
+el hamma djerid|El-Hamma-Djerid||TN|34.01|8.15|6467
+el haouaria|El Haouaria||TN|37.05|11.01|9508
+el harhoura|El Harhoura||MA|33.94|-6.93|16773
+el hatillo|El Hatillo||VE|10.42|-66.83|57591
+el hed|el hed||DZ|36.65|4.77|31890
+el hermel|El Hermel||LB|34.39|36.38|22250
+el higo|El Higo||MX|21.77|-98.45|8459
+el hodeidah|Al Ḩudaydah||YE|14.80|42.95|734699
+el hudeyda|Al Ḩudaydah||YE|14.80|42.95|734699
+el idrissia|El Idrissia||DZ|34.45|2.53|29856
+el indio|El Indio|TX|US|28.51|-100.31|190
+el iskandariya|Alexandria||EG|31.20|29.92|5263542
+el jadida|El Jadida||MA|33.26|-8.51|212863
+el jebel|El Jebel|CO|US|39.39|-107.09|3801
+el jem|El Jem||TN|35.30|10.72|21544
+el jobean|El Jobean|FL|US|26.96|-82.21|
+el kahira|Cairo||EG|30.06|31.25|9606916
+el kahirah|Cairo||EG|30.06|31.25|9606916
+el kala|El Kala||DZ|36.90|8.44|35449
+el kef|El Kef||TN|36.17|8.70|53596
+el kelaa des srarhna|El Kelaa des Srarhna||MA|32.05|-7.41|103982
+el khroub|El Khroub||DZ|36.26|6.69|90122
+el kseur|El Kseur||DZ|36.68|4.86|26050
+el ksiba|El Ksiba||MA|32.57|-6.02|21840
+el ksour|El Ksour||TN|35.90|8.88|5576
+el kuds|Jerusalem||IL|31.77|35.22|971800
+el ladhaqiye|Latakia||SY|35.53|35.79|709000
+el ladhiqiya|Latakia||SY|35.53|35.79|709000
+el lago|El Lago|TX|US|29.56|-95.05|2706
+el limon|El Limón||VE|10.31|-67.63|148247
+el llano|El Llano||MX|20.06|-99.32|14559
+el maamoura|El Maamoura||TN|36.46|10.81|8039
+el mahalla|Al Maḩallah al Kubrá||EG|30.97|31.17|592573
+el mahalla el kubra|Al Maḩallah al Kubrá||EG|30.97|31.17|592573
+el maknassi|El Maknassi||TN|34.60|9.61|14773
+el malah|El Malah||DZ|35.39|-1.09|19415
+el mansouria|El Mansouria||MA|33.75|-7.30|21679
+el mansura|Al Mansurah||EG|31.04|31.38|621953
+el marsa|El Marsa||EH|27.10|-13.42|28848
+el masnou|El Masnou||ES|41.48|2.32|23340
+el masura|Al Mansurah||EG|31.04|31.38|621953
+el matama|El Matama||SD|16.71|33.36|11366
+el medina|Madinah||SA|24.47|39.61|1300000
+el meghaier|El Meghaïer||DZ|33.95|5.92|39106
+el mehalla el kubra|Al Maḩallah al Kubrá||EG|30.97|31.17|592573
+el menia|El Menia||DZ|30.58|2.88|57344
+el menzel|El Menzel||MA|33.84|-4.54|13803
+el mgarsa|El Mgarsa||TN|33.82|10.99|63528
+el milia|El Milia||DZ|36.75|6.27|45945
+el mirage|El Mirage|AZ|US|33.61|-112.32|33935
+el molar|El Molar||ES|40.73|-3.58|8666
+el molino|El Molino||CO|10.65|-72.92|5265
+el monte|El Monte|CA|US|34.07|-118.03|116732
+el monte|El Monte||CL|-33.68|-70.98|26459
+el moro|El Moro|CO|US|37.22|-104.47|221
+el mourouj|El Mourouj||TN|36.71|10.21|120732
+el mukalla|Mukalla||YE|14.54|49.12|594951
+el naranjito|El Naranjito||MX|18.00|-94.61|7574
+el naranjo|El Naranjo||MX|22.53|-99.33|10562
+el nasr city|Madīnat an Naşr||EG|30.07|31.30|668413
+el negrito|El Negrito||HN|15.32|-87.70|50550
+el nido|El Nido|CA|US|37.13|-120.49|330
+el nido|El Nido||PH|11.19|119.40|51367
+el nino|El Niño||MX|32.51|-116.79|8999
+el obeid|El Obeid||SD|13.18|30.22|393311
+el oro de hidalgo|El Oro de Hidalgo||MX|19.80|-100.13|5776
+el ouatia|El Ouatia||MA|28.50|-11.33|10149
+el oued|El Oued||DZ|33.36|6.86|186525
+el palmar|El Palmar||ES|37.94|-1.16|23361
+el palmar|El Palmar||GT|14.65|-91.58|15167
+el palomar|El Palomar||AR|-34.62|-58.60|59031
+el pao|El Pao||VE|9.64|-68.13|18520
+el paraiso|El Paraíso||HN|13.87|-86.55|18779
+el parral|El Parral||MX|16.37|-93.00|10865
+el pasas|El Paso|TX|US|31.76|-106.49|678815
+el paso|El Paso|AR|US|35.13|-92.10|267
+el paso|El Paso|IL|US|40.74|-89.02|2798
+el paso|El Paso|WI|US|44.77|-92.34|680
+el paso|El Paso|TX|US|31.76|-106.49|678815
+el paso|El Paso||CO|9.66|-73.75|6367
+el paso|El Paso||ES|28.65|-17.88|7543
+el paso county|El Paso County|CO|US|38.83|-104.53|622263
+el paso county|El Paso County|TX|US|31.77|-106.23|800647
+el paso del norte|Ciudad Juárez||MX|31.72|-106.46|1512450
+el paujil|El Paujíl||CO|1.57|-75.33|7618
+el pedregal|El Pedregal||PE|-16.36|-72.19|20063
+el penon|El Peñón||CO|8.99|-73.95|7234
+el pino|El Pino||MX|19.35|-98.95|8332
+el pinon|El Piñón||CO|10.40|-74.82|7481
+el plan|El Plan||ES|37.65|-1.02|7497
+el playon|El Playón||CO|7.47|-73.20|12966
+el portal|El Portal|FL|US|25.86|-80.19|2491
+el portal|El Portal|CA|US|37.67|-119.78|474
+el porvenir|El Porvenir||MX|20.75|-105.24|6046
+el porvenir|El Porvenir||PA|9.55|-78.95|10
+el prado|El Prado|NM|US|36.43|-105.57|
+el prado estates|El Prado Estates|AZ|US|32.71|-114.52|504
+el prat de llobregat|El Prat de Llobregat||ES|41.33|2.09|63418
+el progreso|El Progreso||GT|14.36|-89.85|7350
+el progreso|El Progreso||HN|15.40|-87.80|100810
+el pueblito|El Pueblito||MX|20.54|-100.44|71254
+el pueblo de nuestra senora de los angeles de porciuncula|Los Angeles|CA|US|34.05|-118.24|3820914
+el pueblo de nuestra senora la reina de los angeles de porcivncula|Los Angeles|CA|US|34.05|-118.24|3820914
+el pueblo del rio de nuestra senora|Los Angeles|CA|US|34.05|-118.24|3820914
+el puerto de santa maria|El Puerto de Santa María||ES|36.59|-6.23|88364
+el qahira|Cairo||EG|30.06|31.25|9606916
+el quds esh sherif|Jerusalem||IL|31.77|35.22|971800
+el quebachal|El Quebachal||AR|-25.33|-64.02|8445
+el quebrachal|El Quebrachal||AR|-25.28|-64.07|10243
+el quetzal|El Quetzal||GT|14.77|-91.82|12122
+el quisco|El Quisco||CL|-33.40|-71.69|16967
+el qulzum|Suez||EG|29.97|32.53|699541
+el rancho|El Rancho|NM|US|35.89|-106.08|1199
+el rancho|El Rancho|CA|US|36.22|-119.07|124
+el realejo|El Realejo||NI|12.54|-87.17|6208
+el refugio|El Refugio|TX|US|26.34|-98.76|331
+el refugio|El Refugio||MX|20.67|-103.74|6262
+el refugio colonia|El Refugio Colonia|TX|US|26.34|-98.76|242
+el reno|El Reno|OK|US|35.53|-97.96|18516
+el reten|El Retén||CO|10.61|-74.27|19345
+el retorno|El Retorno||CO|2.33|-72.63|11340
+el rincon citlaltepetl|El Rincón Citlaltépetl||MX|19.16|-97.89|5326
+el rio|El Rio|CA|US|34.24|-119.16|7198
+el rito|El Rito|NM|US|36.34|-106.19|808
+el rosal|El Rosal||CO|4.85|-74.26|5552
+el rosario|El Rosario||CO|1.74|-77.33|6498
+el rosario|El Rosario||HN|14.58|-87.73|30042
+el rosario|El Rosario||MX|17.04|-96.69|11707
+el rosario|El Rosario||MX|22.99|-105.85|16001
+el rosario|El Rosario||MX|24.26|-107.18|14577
+el rosario|El Rosario||SV|13.50|-89.03|5620
+el salto|El Salto||MX|23.78|-105.36|24241
+el salto|El Salto||MX|20.52|-103.18|21644
+el salto|El Salto||MX|20.33|-104.50|22550
+el salvador|El Salvador||PH|8.56|124.52|6904
+el sauce|El Sauce||NI|12.89|-86.54|11898
+el sauz|El Sauz||MX|20.48|-100.12|6569
+el sauzal de rodriguez|El Sauzal de Rodríguez||MX|31.89|-116.69|8832
+el segundo|El Segundo|CA|US|33.92|-118.42|17037
+el seweis|Suez||EG|29.97|32.53|699541
+el shorouk|El Shorouk||EG|30.14|31.62|91899
+el soberbio|El Soberbio||AR|-27.30|-54.20|19571
+el sobrante|El Sobrante|CA|US|37.98|-122.30|12669
+el sombrero|El Sombrero||VE|9.39|-67.06|31788
+el suchil|El Súchil||MX|17.23|-100.64|6962
+el suweis|Suez||EG|29.97|32.53|699541
+el tabo|El Tabo||CL|-33.46|-71.67|9133
+el tambo|El Tambo||CO|2.45|-76.81|6355
+el tambo|El Tambo||CO|1.41|-77.39|12457
+el tarf|El Tarf||DZ|36.77|8.31|13346
+el tejar|El Tejar||GT|14.65|-90.79|15639
+el tejar|El Tejar||MX|19.07|-96.16|11168
+el tigre|El Tigre||VE|8.89|-64.25|222450
+el tocuyo|El Tocuyo||VE|9.79|-69.79|74829
+el tor|El-Tor||EG|28.24|33.62|38285
+el torno|El Torno||BO|-18.00|-63.39|15543
+el transito|El Tránsito||SV|13.35|-88.35|9485
+el trebol|El Trébol||AR|-32.20|-61.70|10871
+el triunfo|El Triunfo||EC|-1.93|-79.97|32282
+el triunfo|El Triunfo||HN|13.12|-87.00|7182
+el triunfo|El Triunfo||MX|17.92|-91.17|5627
+el triunfo|El Triunfo||MX|16.20|-91.86|5478
+el triunfo el cruce|El Triunfo ( El Cruce)||PE|-16.49|-71.85|6386
+el tumbador|El Tumbador||GT|14.86|-91.93|8856
+el valle|El Valle||DO|18.98|-69.38|5666
+el valle de arroyo seco|El Valle de Arroyo Seco|NM|US|35.96|-106.03|1440
+el vendrell|El Vendrell||ES|41.22|1.53|35821
+el verano|El Verano|CA|US|38.30|-122.49|4123
+el viejo|El Viejo||NI|12.66|-87.17|53504
+el vigia|El Vigía||VE|8.61|-71.66|162289
+el viso del alcor|El Viso del Alcor||ES|37.39|-5.72|19191
+el wak|El Wak||KE|2.81|40.93|60732
+el zulia|El Zulia||CO|7.93|-72.60|26019
+ela ena|Al Ain City||AE|24.19|55.76|846747
+ela peso|El Paso|TX|US|31.76|-106.49|678815
+ela pyaso|El Paso|TX|US|31.76|-106.49|678815
+elad|El‘ad||IL|32.05|34.96|50846
+elahabada|Prayagraj||IN|25.44|81.84|1073438
+elaine|Elaine|AR|US|34.31|-90.85|556
+elamanchili|Elamanchili||IN|17.55|82.86|27265
+elamkunnapuzha|Elamkunnapuzha||IN|10.03|76.22|26997
+elampalloor|Elampalloor||IN|8.96|76.67|33959
+elancourt|Élancourt||FR|48.78|1.96|30831
+eland|Eland|WI|US|44.87|-89.22|201
+elandacheri|Elandacheri||IN|13.19|80.27|12119
+elandakuttai|Elandakuttai||IN|11.41|77.78|16160
+elandskraal|Elandskraal||ZA|-24.72|29.41|7621
+elassona|Elassóna||GR|39.89|22.19|7060
+elattur|Elattūr||IN|11.39|77.31|7827
+elavagnon|Elavagnon||TG|7.28|0.72|6680
+elavalli|Elavalli||IN|10.57|76.09|12819
+elayavur|Elayavur||IN|11.89|75.41|33853
+elayirampannai|Elāyirampannai||IN|9.27|77.82|6814
+elazig|Elazığ||TR|38.67|39.22|443363
+elba|Elba|AL|US|31.41|-86.07|3903
+elba|Elba|MN|US|44.09|-92.02|155
+elba|Elba|NE|US|41.29|-98.57|215
+elba|Elba|NY|US|43.08|-78.19|663
+elban|El’ban||RU|50.10|136.50|10155
+elbasan|Elbasan||AL|41.11|20.08|100903
+elbe|Elbe|WA|US|46.76|-122.19|29
+elberfeld|Elberfeld|IN|US|38.16|-87.45|642
+elberon|Elberon|VA|US|37.07|-76.88|
+elberon|Elberon|IA|US|42.01|-92.32|193
+elbert|Elbert|TX|US|33.27|-98.99|30
+elbert|Elbert|WV|US|37.34|-81.54|
+elbert|Elbert|CO|US|39.22|-104.54|230
+elbert county|Elbert County|GA|US|34.12|-82.84|19194
+elbert county|Elbert County|CO|US|39.29|-104.14|26062
+elberta|Elberta|AL|US|30.41|-87.60|1652
+elberta|Elberta|MI|US|44.62|-86.23|369
+elberta|Elberta|UT|US|39.97|-111.96|256
+elberton|Elberton|GA|US|34.11|-82.87|4453
+elbeuf|Elbeuf||FR|49.29|1.00|17231
+elbing|Elbing|KS|US|38.05|-97.13|228
+elbistan|Elbistan||TR|38.21|37.20|80456
+elblag|Elbląg||PL|54.15|19.41|127558
+elbow lake|Elbow Lake|MN|US|45.99|-95.98|1144
+elbridge|Elbridge|NY|US|43.03|-76.45|1035
+elburg|Elburg||NL|52.45|5.84|21844
+elburgon|Elburgon||KE|-0.30|35.81|28359
+elburn|Elburn|IL|US|41.89|-88.47|5748
+elche|Elche||ES|38.26|-0.70|234765
+elcho|Elcho|WI|US|45.44|-89.18|339
+elcinki|Helsinki||FI|60.17|24.94|658864
+elco|Elco|PA|US|40.08|-79.87|323
+elda|Elda||ES|38.48|-0.79|55168
+eldama ravine|Eldama Ravine||KE|0.05|35.73|21385
+eldas|Eldas||KE|2.49|39.57|12270
+eldena|Eldena|IL|US|41.77|-89.41|
+elderon|Elderon|WI|US|44.78|-89.24|181
+eldersburg|Eldersburg|MD|US|39.40|-76.95|30531
+elderslie|Elderslie||GB|55.83|-4.49|5690
+elderton|Elderton|PA|US|40.70|-79.34|348
+eldivan|Eldivan||TR|40.53|33.50|6397
+eldon|Eldon|MO|US|38.35|-92.58|4632
+eldon|Eldon|OK|US|35.93|-94.84|368
+eldon|Eldon|IA|US|40.92|-92.22|915
+eldora|Eldora|IA|US|42.36|-93.10|2702
+eldora|Eldora|CO|US|39.95|-105.56|142
+eldorado|Eldorado|IL|US|37.81|-88.44|4064
+eldorado|Eldorado|MD|US|38.58|-75.79|58
+eldorado|Eldorado|OH|US|39.90|-84.67|499
+eldorado|Eldorado|OK|US|34.47|-99.65|428
+eldorado|Eldorado|WI|US|43.82|-88.62|1445
+eldorado|Eldorado|TX|US|30.86|-100.60|1810
+eldorado|Eldorado||AR|-26.40|-54.62|54189
+eldorado|Eldorado||BR|-24.52|-48.11|13069
+eldorado|Eldorado||BR|-23.79|-54.28|11386
+eldorado|Eldorado||MX|24.32|-107.37|13197
+eldorado at santa fe|Eldorado at Santa Fe|NM|US|35.53|-105.93|6130
+eldorado do sul|Eldorado do Sul||BR|-30.08|-51.62|41902
+eldorado dos carajas|Eldorado dos Carajás||BR|-6.10|-49.36|33940
+eldorado springs|Eldorado Springs|CO|US|39.93|-105.28|585
+eldoret|Eldoret||KE|0.52|35.27|475716
+eldred|Eldred|IL|US|39.29|-90.55|194
+eldred|Eldred|NY|US|41.53|-74.88|
+eldred|Eldred|PA|US|41.96|-78.39|808
+eldridge|Eldridge|AL|US|33.92|-87.62|128
+eldridge|Eldridge|MO|US|37.83|-92.75|
+eldridge|Eldridge|IA|US|41.66|-90.58|6232
+eldridge|Eldridge|CA|US|38.34|-122.51|1233
+ele ele|‘Ele‘ele|HI|US|21.91|-159.58|2390
+eleanor|Eleanor|WV|US|38.54|-81.93|1586
+eleanor roosevelt|Eleanor Roosevelt||PR|18.42|-66.06|5075
+electra|Electra|TX|US|34.03|-98.92|2711
+electric city|Electric City|WA|US|47.93|-119.04|1012
+electronic city phase i|Electronic City Phase I||IN|12.85|77.66|76348
+elefsina|Elefsína||GR|38.04|23.54|24910
+eleftheres|Eleftherés||GR|40.85|24.25|8647
+elek|Elek||HU|46.53|21.25|5465
+elekjhandriya|Alexandria||EG|31.20|29.92|5263542
+elektrenai|Elektrėnai||LT|54.79|24.66|13501
+elektrogorsk|Elektrogorsk||RU|55.88|38.79|20724
+elektrostal|Elektrostal’||RU|55.79|38.46|144387
+elektrougli|Elektrougli||RU|55.72|38.21|20000
+elele|Elele||NG|5.10|6.81|20620
+elelim|Elelim||ID|-3.76|139.71|5946
+elena|Elena||BG|42.93|25.88|6042
+elenzue|Elenzué||CI|6.81|-4.10|5161
+elephant butte|Elephant Butte|NM|US|33.15|-107.18|1431
+eleroy|Eleroy|IL|US|42.33|-89.76|
+elesbao veloso|Elesbão Veloso||BR|-6.20|-42.14|13607
+eleskirt|Eleşkirt||TR|39.80|42.68|9788
+eleujulum|Erzurum||TR|39.91|41.28|767848
+eleumosiyo|Hermosillo||MX|29.09|-110.97|812229
+eleva|Eleva|WI|US|44.58|-91.47|675
+elewijt|Elewijt||BE|50.96|4.50|5172
+elexalde|Elexalde||ES|43.41|-2.94|5683
+elfers|Elfers|FL|US|28.22|-82.72|13986
+elfin cove|Elfin Cove|AK|US|58.19|-136.34|20
+elfrida|Elfrida|AZ|US|31.69|-109.69|459
+elghabra|Elghabra||MR|16.65|-12.67|15480
+elgin|Elgin|KS|US|37.00|-96.28|89
+elgin|Elgin|OK|US|34.78|-98.29|2969
+elgin|Elgin|SC|US|34.67|-80.72|2607
+elgin|Elgin|TN|US|36.33|-84.61|282
+elgin|Elgin|TX|US|30.35|-97.37|9039
+elgin|Elgin|IA|US|42.96|-91.63|649
+elgin|Elgin|IL|US|42.04|-88.28|112111
+elgin|Elgin|MN|US|44.13|-92.25|1055
+elgin|Elgin|NE|US|41.98|-98.08|632
+elgin|Elgin|OH|US|40.74|-84.48|56
+elgin|Elgin|PA|US|41.90|-79.74|214
+elgin|Elgin|AZ|US|31.66|-110.53|161
+elgin|Elgin|ND|US|46.40|-101.85|633
+elgin|Elgin|OR|US|45.56|-117.92|1732
+elgin|Elgin||GB|57.65|-3.32|25040
+elgoibar|Elgoibar||ES|43.22|-2.41|11220
+elhayi|Elhāyī||IR|31.65|48.60|7651
+elhovo|Elhovo||BG|42.17|26.57|10424
+elhudayda|Al Ḩudaydah||YE|14.80|42.95|734699
+elias fausto|Elias Fausto||BR|-23.04|-47.37|17699
+elias fela solis|Elias-Fela Solis|TX|US|26.39|-98.62|30
+elida|Elida|OH|US|40.79|-84.20|1858
+elida|Elida|NM|US|33.95|-103.66|186
+elim|Elim|PA|US|40.30|-78.94|3727
+elim|Elim|AK|US|64.62|-162.26|340
+elimaeki|Elimäki||FI|60.72|26.47|8751
+elimaki|Elimäki||FI|60.72|26.47|8751
+elin pelin|Elin Pelin||BG|42.67|23.60|7373
+elin yurt|Elin-Yurt||RU|43.67|44.96|7200
+eliot|Eliot|ME|US|43.15|-70.80|6528
+elisabethville|Lubumbashi||CD|-11.66|27.48|2221925
+elisio medrado|Elísio Medrado||BR|-12.95|-39.52|7808
+elista|Elista||RU|46.31|44.26|106971
+elivala|Elivāla||IN|12.36|76.54|9826
+elixku|Elixku||CN|38.71|77.37|36793
+elizabeth|Elizabeth|AR|US|36.33|-92.10|
+elizabeth|Elizabeth|IN|US|38.12|-85.97|161
+elizabeth|Elizabeth|LA|US|30.87|-92.79|553
+elizabeth|Elizabeth|WV|US|39.06|-81.40|839
+elizabeth|Elizabeth|IL|US|42.32|-90.22|749
+elizabeth|Elizabeth|MN|US|46.38|-96.13|173
+elizabeth|Elizabeth|NJ|US|40.66|-74.21|129007
+elizabeth|Elizabeth|PA|US|40.27|-79.89|1499
+elizabeth|Elizabeth|CO|US|39.36|-104.60|1402
+elizabeth city|Elizabeth City|NC|US|36.29|-76.25|17988
+elizabethport|Elizabethport|NJ|US|40.65|-74.19|
+elizabethstad|Lubumbashi||CD|-11.66|27.48|2221925
+elizabethton|Elizabethton|TN|US|36.35|-82.21|13772
+elizabethtown|Elizabethtown|IL|US|37.45|-88.31|287
+elizabethtown|Elizabethtown|IN|US|39.14|-85.81|518
+elizabethtown|Elizabethtown|KY|US|37.69|-85.86|29678
+elizabethtown|Elizabethtown|NC|US|34.63|-78.61|3586
+elizabethtown|Elizabethtown|OH|US|39.16|-84.80|350
+elizabethtown|Elizabethtown|NY|US|44.22|-73.59|754
+elizabethtown|Elizabethtown|PA|US|40.15|-76.60|11586
+elizabethville|Elizabethville|PA|US|40.55|-76.81|1493
+elizabethville|Lubumbashi||CD|-11.66|27.48|2221925
+elizaville|Elizaville|KY|US|38.42|-83.83|181
+elizaville|Elizaville|NY|US|42.05|-73.79|
+elk|Elk|CA|US|36.75|-119.49|
+elk|Elk|WA|US|48.02|-117.28|
+elk|Ełk||PL|53.83|22.36|55769
+elk city|Elk City|KS|US|37.29|-95.91|308
+elk city|Elk City|OK|US|35.41|-99.40|12717
+elk city|Elk City|ID|US|45.83|-115.44|202
+elk county|Elk County|KS|US|37.45|-96.24|2483
+elk county|Elk County|PA|US|41.43|-78.65|31946
+elk creek|Elk Creek|KY|US|38.10|-85.37|1539
+elk creek|Elk Creek|MO|US|37.19|-92.00|
+elk creek|Elk Creek|VA|US|36.72|-81.18|
+elk creek|Elk Creek|NE|US|40.29|-96.13|97
+elk creek|Elk Creek|CA|US|39.61|-122.54|163
+elk falls|Elk Falls|KS|US|37.37|-96.19|97
+elk garden|Elk Garden|WV|US|39.38|-79.15|224
+elk grove|Elk Grove|CA|US|38.41|-121.37|166913
+elk grove village|Elk Grove Village|IL|US|42.00|-87.97|33238
+elk horn|Elk Horn|KY|US|37.32|-85.29|
+elk horn|Elk Horn|IA|US|41.59|-95.06|638
+elk mills|Elk Mills|MD|US|39.66|-75.83|
+elk mound|Elk Mound|WI|US|44.87|-91.69|875
+elk mountain|Elk Mountain|WY|US|41.69|-106.41|196
+elk park|Elk Park|NC|US|36.16|-81.98|442
+elk plain|Elk Plain|WA|US|47.05|-122.40|14205
+elk point|Elk Point|SD|US|42.68|-96.68|2075
+elk rapids|Elk Rapids|MI|US|44.90|-85.42|1615
+elk ridge|Elk Ridge|UT|US|40.01|-111.68|3183
+elk river|Elk River|MN|US|45.30|-93.57|23963
+elk river|Elk River|ID|US|46.78|-116.18|119
+elk run heights|Elk Run Heights|IA|US|42.47|-92.26|1134
+elka park|Elka Park|NY|US|42.16|-74.16|
+elkader|Elkader|IA|US|42.85|-91.41|1213
+elkfork|Elkfork|KY|US|37.96|-83.13|1539
+elkhart|Elkhart|TX|US|31.63|-95.58|1317
+elkhart|Elkhart|IA|US|41.79|-93.52|742
+elkhart|Elkhart|IL|US|40.02|-89.48|396
+elkhart|Elkhart|IN|US|41.68|-85.98|52348
+elkhart|Elkhart|KS|US|37.01|-101.89|2042
+elkhart county|Elkhart County|IN|US|41.60|-85.86|207047
+elkhart lake|Elkhart Lake|WI|US|43.83|-88.02|963
+elkhorn|Elkhorn|WV|US|37.39|-81.41|
+elkhorn|Elkhorn|NE|US|41.34|-96.26|8251
+elkhorn|Elkhorn|WI|US|42.67|-88.54|9895
+elkhorn|Elkhorn|CA|US|36.82|-121.74|1565
+elkhorn|Elkhorn|MT|US|46.27|-111.95|10
+elkhorn city|Elkhorn City|KY|US|37.30|-82.35|937
+elkin|Elkin|NC|US|36.24|-80.85|4060
+elkins|Elkins|AR|US|36.00|-94.01|2946
+elkins|Elkins|WV|US|38.93|-79.85|7226
+elkins|Elkins|NH|US|43.42|-71.94|
+elkins park|Elkins Park|PA|US|40.08|-75.13|6901
+elkland|Elkland|MO|US|37.44|-93.03|
+elkland|Elkland|PA|US|41.99|-77.31|1779
+elkmont|Elkmont|AL|US|34.93|-86.97|466
+elko|Elko|GA|US|32.33|-83.71|
+elko|Elko|SC|US|33.38|-81.38|187
+elko|Elko|MN|US|44.56|-93.33|542
+elko|Elko|NV|US|40.83|-115.76|20279
+elko county|Elko County|NV|US|41.15|-115.36|52778
+elko new market|Elko New Market|MN|US|44.56|-93.33|4705
+elkport|Elkport|IA|US|42.74|-91.28|36
+elkridge|Elkridge|MD|US|39.21|-76.71|15593
+elkton|Elkton|FL|US|29.78|-81.43|
+elkton|Elkton|KY|US|36.81|-87.15|2175
+elkton|Elkton|MD|US|39.61|-75.83|15782
+elkton|Elkton|TN|US|35.05|-86.89|565
+elkton|Elkton|VA|US|38.41|-78.62|2809
+elkton|Elkton|MI|US|43.82|-83.18|779
+elkton|Elkton|MN|US|43.66|-92.71|141
+elkton|Elkton|OH|US|40.76|-80.70|
+elkton|Elkton|SD|US|44.24|-96.48|731
+elkton|Elkton|OR|US|43.64|-123.57|199
+elkview|Elkview|WV|US|38.44|-81.48|1222
+elkville|Elkville|IL|US|37.91|-89.24|904
+elkwood|Elkwood|VA|US|38.51|-77.86|
+ellabell|Ellabell|GA|US|32.12|-81.49|
+ellakkudi|Ellakkudi||IN|10.81|78.75|16244
+ellamore|Ellamore|WV|US|38.92|-80.09|
+elland|Elland||GB|53.69|-1.84|15625
+ellaville|Ellaville|GA|US|32.24|-84.31|1879
+ellenabad|Ellenabad||IN|29.45|74.66|37680
+ellenboro|Ellenboro|NC|US|35.33|-81.76|854
+ellenboro|Ellenboro|WV|US|39.26|-81.06|347
+ellenburg|Ellenburg|NY|US|44.89|-73.84|
+ellenburg center|Ellenburg Center|NY|US|44.86|-73.90|
+ellenburg depot|Ellenburg Depot|NY|US|44.91|-73.80|
+ellendale|Ellendale|DE|US|38.81|-75.42|415
+ellendale|Ellendale|TN|US|35.23|-89.83|25882
+ellendale|Ellendale|MN|US|43.87|-93.30|691
+ellendale|Ellendale|ND|US|46.00|-98.53|1299
+ellensburg|Ellensburg|WA|US|47.00|-120.55|19001
+ellenton|Ellenton|FL|US|27.52|-82.53|4275
+ellenton|Ellenton|GA|US|31.18|-83.59|279
+ellenville|Ellenville|NY|US|41.72|-74.40|4081
+ellenwood|Ellenwood|GA|US|33.61|-84.29|
+ellerau|Ellerau||DE|53.76|9.93|5500
+ellerbe|Ellerbe|NC|US|35.07|-79.76|1005
+ellerslie|Ellerslie|GA|US|32.63|-84.80|
+ellerslie|Ellerslie|MD|US|39.72|-78.77|572
+ellery|Ellery|IL|US|38.35|-88.15|
+ellesmere port town|Ellesmere Port Town||GB|53.28|-2.90|65430
+ellettsville|Ellettsville|IN|US|39.23|-86.63|6544
+ellezelles|Ellezelles||BE|50.74|3.68|5566
+ellibou|Ellibou||CI|5.69|-4.51|7615
+ellicott|Ellicott|CO|US|38.84|-104.39|1131
+ellicott city|Ellicott City|MD|US|39.27|-76.80|65834
+ellicottville|Ellicottville|NY|US|42.28|-78.67|388
+ellijay|Ellijay|GA|US|34.69|-84.48|1680
+ellinger|Ellinger|TX|US|29.84|-96.71|203
+ellington|Ellington|MO|US|37.24|-90.97|960
+ellington|Ellington|CT|US|41.90|-72.47|14693
+ellington|Ellington|NY|US|42.22|-79.11|
+elliniko|Ellinikó||GR|37.89|23.74|16715
+ellinwood|Ellinwood|KS|US|38.36|-98.58|2066
+elliot lake|Elliot Lake|ON|CA|46.38|-82.63|12508
+elliott|Elliott|MD|US|38.31|-76.00|52
+elliott|Elliott|MS|US|33.68|-89.75|990
+elliott|Elliott|SC|US|34.11|-80.16|
+elliott|Elliott|IA|US|41.15|-95.16|328
+elliott|Elliott|IL|US|40.46|-88.27|285
+elliott|Elliott|ND|US|46.40|-97.81|25
+elliott county|Elliott County|KY|US|38.12|-83.10|7354
+elliottsburg|Elliottsburg|PA|US|40.39|-77.29|
+elliottville|Elliottville|KY|US|38.18|-83.28|
+ellis|Ellis|KS|US|38.94|-99.56|2064
+ellis|Ellis|ID|US|44.69|-114.05|
+ellis county|Ellis County|KS|US|38.91|-99.32|28934
+ellis county|Ellis County|OK|US|36.22|-99.75|3859
+ellis county|Ellis County|TX|US|32.35|-96.79|149610
+ellis grove|Ellis Grove|IL|US|38.01|-89.91|353
+ellisburg|Ellisburg|NJ|US|39.91|-75.01|4413
+ellisburg|Ellisburg|NY|US|43.73|-76.14|247
+ellison bay|Ellison Bay|WI|US|45.25|-87.07|165
+elliston|Elliston|VA|US|37.22|-80.23|902
+elliston|Elliston|MT|US|46.56|-112.43|219
+ellisville|Ellisville|MO|US|38.59|-90.59|9284
+ellisville|Ellisville|MS|US|31.60|-89.20|4573
+ellisville|Ellisville|IL|US|40.63|-90.31|92
+ellon|Ellon||GB|57.36|-2.07|10070
+elloree|Elloree|SC|US|33.53|-80.57|681
+ellport|Ellport|PA|US|40.86|-80.26|1141
+ellrich|Ellrich||DE|51.59|10.66|6423
+ellsinore|Ellsinore|MO|US|36.93|-90.75|449
+ellston|Ellston|IA|US|40.84|-94.11|42
+ellsworth|Ellsworth|KS|US|38.73|-98.23|3057
+ellsworth|Ellsworth|IA|US|42.31|-93.58|509
+ellsworth|Ellsworth|IL|US|40.45|-88.72|194
+ellsworth|Ellsworth|ME|US|44.54|-68.42|7857
+ellsworth|Ellsworth|MI|US|45.17|-85.25|342
+ellsworth|Ellsworth|MN|US|43.52|-96.02|460
+ellsworth|Ellsworth|NH|US|43.87|-71.74|93
+ellsworth|Ellsworth|OH|US|41.02|-80.86|
+ellsworth|Ellsworth|PA|US|40.11|-80.02|998
+ellsworth|Ellsworth|WI|US|44.73|-92.49|3197
+ellsworth|Ellsworth|NE|US|42.06|-102.28|
+ellsworth air force base|Ellsworth Air Force Base|SD|US|44.14|-103.08|8000
+ellsworth county|Ellsworth County|KS|US|38.70|-98.20|6376
+ellwangen|Ellwangen||DE|48.96|10.13|25001
+ellwood city|Ellwood City|PA|US|40.86|-80.29|7617
+elm|Elm|PA|US|40.20|-76.35|
+elm city|Elm City|NC|US|35.81|-77.86|1350
+elm creek|Elm Creek|NE|US|40.72|-99.37|958
+elm creek|Elm Creek|TX|US|28.77|-100.49|2469
+elm grove|Elm Grove|LA|US|32.35|-93.55|
+elm grove|Elm Grove|WI|US|43.04|-88.08|6172
+elm hall|Elm Hall|MI|US|43.37|-84.84|
+elm mott|Elm Mott|TX|US|31.67|-97.10|
+elm springs|Elm Springs|AR|US|36.21|-94.23|2147
+elma|Elma|IA|US|43.25|-92.44|539
+elma|Elma|NY|US|42.85|-78.64|
+elma|Elma|WA|US|47.00|-123.41|3034
+elma center|Elma Center|NY|US|42.83|-78.64|2571
+elmadag|Elmadağ||TR|39.92|33.23|25394
+elmali|Elmalı||TR|36.74|29.92|16587
+elmas|Elmas||IT|39.27|9.05|8025
+elmaton|Elmaton|TX|US|28.89|-96.14|
+elmdale|Elmdale|KS|US|38.37|-96.64|53
+elmdale|Elmdale|MN|US|45.83|-94.49|113
+elmendorf|Elmendorf|TX|US|29.26|-98.33|1688
+elmendorf air force base|Elmendorf Air Force Base|AK|US|61.26|-149.63|6621
+elmer|Elmer|LA|US|29.82|-90.87|
+elmer|Elmer|MO|US|39.96|-92.65|79
+elmer|Elmer|NJ|US|39.60|-75.17|1343
+elmer|Elmer|OK|US|34.48|-99.35|92
+elmer city|Elmer City|WA|US|48.00|-118.95|240
+elmhurst|Elmhurst|IL|US|41.90|-87.94|45957
+elmhurst|Elmhurst|NY|US|40.74|-73.88|113364
+elmhurst|Elmhurst|PA|US|41.38|-75.54|
+elmina|Elmina||GH|5.08|-1.35|34403
+elmina|Elmina||MY|3.19|101.52|45000
+elmira|Elmira|MO|US|39.51|-94.15|49
+elmira|Elmira|MI|US|45.06|-84.86|
+elmira|Elmira|NY|US|42.09|-76.81|28213
+elmira|Elmira|CA|US|38.35|-121.91|188
+elmira|Elmira|OR|US|44.07|-123.36|
+elmira|Elmira|ON|CA|43.60|-80.55|10790
+elmira heights|Elmira Heights|NY|US|42.13|-76.82|3982
+elmo|Elmo|TX|US|32.72|-96.16|768
+elmo|Elmo|MO|US|40.52|-95.12|161
+elmo|Elmo|UT|US|39.39|-110.82|413
+elmo|Elmo|MT|US|47.83|-114.35|180
+elmont|Elmont|NY|US|40.70|-73.71|33198
+elmora|Elmora|PA|US|40.60|-78.75|
+elmore|Elmore|AL|US|32.54|-86.31|1271
+elmore|Elmore|MN|US|43.50|-94.09|637
+elmore|Elmore|OH|US|41.48|-83.30|1393
+elmore city|Elmore City|OK|US|34.62|-97.40|706
+elmore county|Elmore County|AL|US|32.60|-86.15|89304
+elmore county|Elmore County|ID|US|43.35|-115.47|27448
+elmpt|Elmpt||DE|51.21|6.15|5310
+elmschenhagen|Elmschenhagen||DE|54.29|10.19|17097
+elmsford|Elmsford|NY|US|41.06|-73.82|4810
+elmshorn|Elmshorn||DE|53.75|9.66|48703
+elmwood|Elmwood|LA|US|29.96|-90.19|4635
+elmwood|Elmwood|PA|US|39.92|-75.23|16988
+elmwood|Elmwood|TN|US|36.23|-85.88|
+elmwood|Elmwood|IL|US|40.78|-89.97|2089
+elmwood|Elmwood|MA|US|42.20|-72.62|
+elmwood|Elmwood|NE|US|40.84|-96.29|639
+elmwood|Elmwood|WI|US|44.78|-92.15|808
+elmwood park|Elmwood Park|IL|US|41.92|-87.81|24840
+elmwood park|Elmwood Park|NJ|US|40.90|-74.12|20279
+elmwood park|Elmwood Park|WI|US|42.69|-87.82|496
+elmwood place|Elmwood Place|OH|US|39.19|-84.49|2164
+elne|Elne||FR|42.60|2.97|7007
+elnora|Elnora|IN|US|38.88|-87.09|656
+elodeu|Erode||IN|11.34|77.73|521891
+eloi mendes|Elói Mendes||BR|-21.61|-45.57|26336
+eloise|Eloise|FL|US|27.99|-81.74|23366
+elon|Elon|NC|US|36.10|-79.51|10024
+elora|Elora|TN|US|35.01|-86.36|
+elora|Elora|ON|CA|43.68|-80.43|7800
+elorrio|Elorrio||ES|43.13|-2.54|7041
+elorza|Elorza||VE|7.06|-69.50|27795
+eloy|Eloy|AZ|US|32.76|-111.55|17059
+eloy alfaro|Eloy Alfaro||EC|-2.17|-79.84|315724
+elpaeso|El Paso|TX|US|31.76|-106.49|678815
+elpaso|El Paso|TX|US|31.76|-106.49|678815
+elrama|Elrama|PA|US|40.25|-79.93|307
+elrod|Elrod|AL|US|33.26|-87.79|
+elrod|Elrod|NC|US|34.61|-79.24|417
+elrosa|Elrosa|MN|US|45.56|-94.95|213
+elroy|Elroy|NC|US|35.34|-77.91|3869
+elroy|Elroy|WI|US|43.74|-90.27|1372
+elsa|Elsa|TX|US|26.29|-97.99|6647
+elsah|Elsah|IL|US|38.96|-90.36|632
+elsberry|Elsberry|MO|US|39.17|-90.78|1986
+elsdorf|Elsdorf||DE|50.94|6.57|21967
+elsenfeld|Elsenfeld||DE|49.84|9.16|8727
+elsfleth|Elsfleth||DE|53.24|8.46|9310
+elsie|Elsie|MI|US|43.09|-84.39|971
+elsie|Elsie|NE|US|40.85|-101.39|106
+elsinki|Helsinki||FI|60.17|24.94|658864
+elsinore|Elsinore|UT|US|38.68|-112.15|857
+elsloo|Elsloo||NL|50.95|5.77|7220
+elsmere|Elsmere|DE|US|39.74|-75.60|6146
+elsmere|Elsmere|KY|US|39.01|-84.60|8536
+elsmere|Elsmere|NE|US|42.17|-100.19|
+elsmore|Elsmore|KS|US|37.79|-95.15|73
+elst|Elst||NL|51.92|5.84|20488
+elsterberg|Elsterberg||DE|50.61|12.17|5153
+elsternwick|Elsternwick||AU|-37.89|145.00|10887
+elsterwerda|Elsterwerda||DE|51.46|13.52|9694
+eltham|Eltham||GB|51.45|0.05|48964
+eltingville|Eltingville|NY|US|40.55|-74.17|10573
+eltmann|Eltmann||DE|49.97|10.67|5614
+elton|Elton|LA|US|30.48|-92.70|1127
+elton|Elton|PA|US|40.28|-78.80|
+elton|Elton|WI|US|45.17|-88.89|
+eltopia|Eltopia|WA|US|46.46|-119.02|
+eltville|Eltville||DE|50.03|8.12|16845
+elubo|Elubo||GH|5.29|-2.77|23952
+elumalai|Elumalai||IN|9.87|77.70|15746
+elur|Elūr||IN|10.07|76.28|31468
+eluru|Eluru||IN|16.71|81.10|218020
+elva|Elva||EE|58.22|26.42|5616
+elvas|Elvas||PT|38.88|-7.16|9904
+elvaston|Elvaston|IL|US|40.40|-91.25|161
+elverson|Elverson|PA|US|40.16|-75.83|1314
+elverta|Elverta|CA|US|38.71|-121.46|5492
+elverum|Elverum||NO|60.88|11.56|12490
+elvins|Elvins|MO|US|37.84|-90.53|1480
+elwell|Elwell|MI|US|43.39|-84.75|
+elwin|Elwin|IL|US|39.78|-88.98|
+elwood|Elwood|KS|US|39.76|-94.87|1188
+elwood|Elwood|NJ|US|39.58|-74.72|1437
+elwood|Elwood|IL|US|41.40|-88.11|2258
+elwood|Elwood|IN|US|40.28|-85.84|8455
+elwood|Elwood|NE|US|40.59|-99.86|682
+elwood|Elwood|NY|US|40.85|-73.34|11177
+elwood|Elwood|UT|US|41.69|-112.14|1070
+ely|Ely|IA|US|41.87|-91.59|2074
+ely|Ely|MN|US|47.90|-91.87|3408
+ely|Ely|NV|US|39.25|-114.89|4134
+ely|Ely||GB|52.40|0.26|20574
+elyria|Elyria|NE|US|41.68|-99.01|50
+elyria|Elyria|OH|US|41.37|-82.11|53775
+elysburg|Elysburg|PA|US|40.86|-76.55|2194
+elysian|Elysian|MN|US|44.20|-93.67|669
+elysian fields|Elysian Fields|TX|US|32.37|-94.18|
+elz|Elz||DE|50.42|8.03|7972
+elzach|Elzach||DE|48.17|8.07|7088
+elze|Elze||DE|52.12|9.74|9582
+elzinki|Helsinki||FI|60.17|24.94|658864
+emabuji mayi|Mbuji-Mayi||CD|-6.14|23.59|2101332
+emakhazeni b|eMakhazeni B||ZA|-24.95|31.37|6118
+emalahleni|Emalahleni||ZA|-25.87|29.23|373403
+emali|Emali||KE|-2.08|37.47|18325
+emam shahr|Emām Shahr||IR|28.45|53.15|5803
+emamzadeh abdollah|Emāmzādeh ‘Abdollāh||IR|36.41|52.31|5768
+eman|Eman||CN|19.86|109.26|17317
+emanuel county|Emanuel County|GA|US|32.59|-82.30|22646
+emanzana|eManzana||ZA|-25.95|30.56|8293
+emanzimtoti|eManzimtoti||ZA|-30.05|30.89|13813
+emba|Emba||CY|34.81|32.42|5505
+embalenhle|eMbalenhle||ZA|-26.53|29.07|142443
+embalse|Embalse||AR|-32.21|-64.40|15900
+embarcacion|Embarcación||AR|-23.21|-64.10|23961
+embarrass|Embarrass|MN|US|47.66|-92.20|
+embarrass|Embarrass|WI|US|44.67|-88.71|390
+embden|Embden|ND|US|46.80|-97.43|59
+embden|Embden|ME|US|44.92|-69.87|916
+embhojeni|Embhojeni||ZA|-25.72|31.48|12589
+embi|Embi||KZ|48.83|58.15|18760
+emblem|Emblem|WY|US|44.51|-108.39|
+emboscada|Emboscada||PY|-25.12|-57.35|5911
+embourg|Embourg||BE|50.59|5.61|6124
+embra|Edinburgh||GB|55.95|-3.20|514990
+embrach|Embrach||CH|47.51|8.59|7088
+embrun|Embrun|ON|CA|45.28|-75.27|8680
+embrun|Embrun||FR|44.56|6.50|7069
+embu|Embu||KE|-0.54|37.46|64979
+embu das artes|Embu das Artes||BR|-23.65|-46.85|259788
+embu guacu|Embu-Guaçu||BR|-23.83|-46.81|66970
+embudo|Embudo|NM|US|36.21|-105.96|
+emden|Emden|MO|US|39.80|-91.86|
+emden|Emden|IL|US|40.30|-89.49|474
+emden|Emden||DE|53.37|7.21|51526
+emei|Emei||TW|24.69|121.02|5312
+emeigh|Emeigh|PA|US|40.69|-78.79|
+emelle|Emelle|AL|US|32.73|-88.31|50
+emerado|Emerado|ND|US|47.92|-97.37|431
+emerainville|Émerainville||FR|48.81|2.62|7002
+emerald|Emerald|WI|US|45.08|-92.26|161
+emerald|Emerald||AU|-23.52|148.16|14906
+emerald beach|Emerald Beach|MO|US|36.58|-93.67|231
+emerald isle|Emerald Isle|NC|US|34.68|-76.95|3720
+emerald lake hills|Emerald Lake Hills|CA|US|37.46|-122.27|4278
+emerald lakes|Emerald Lakes|PA|US|41.09|-75.42|2886
+emerald mountain|Emerald Mountain|AL|US|32.45|-86.09|2561
+emerita|Mérida||MX|20.97|-89.62|1201000
+emerson|Emerson|AR|US|33.10|-93.19|354
+emerson|Emerson|GA|US|34.13|-84.76|1535
+emerson|Emerson|KY|US|38.35|-83.25|
+emerson|Emerson|IA|US|41.02|-95.40|425
+emerson|Emerson|NE|US|42.28|-96.73|818
+emerson|Emerson|NJ|US|40.98|-74.03|7697
+emerson hill|Emerson Hill|NY|US|40.61|-74.10|15412
+emery|Emery|SD|US|43.60|-97.62|454
+emery|Emery|UT|US|38.92|-111.25|272
+emery county|Emery County|UT|US|39.00|-110.70|9825
+emeryville|Emeryville|CA|US|37.83|-122.29|11694
+emesa|Homs||SY|34.72|36.73|775404
+emet|Emet||TR|39.34|29.26|23812
+emgwenya|Emgwenya||ZA|-25.64|30.32|7410
+emhouse|Emhouse|TX|US|32.16|-96.58|135
+emigrant|Emigrant|MT|US|45.37|-110.73|488
+emigrant gap|Emigrant Gap|CA|US|39.30|-120.67|
+emigsville|Emigsville|PA|US|40.01|-76.73|2672
+emiliano zapata|Emiliano Zapata||MX|19.65|-98.54|8722
+emiliano zapata|Emiliano Zapata||MX|18.84|-99.18|49193
+emiliano zapata|Emiliano Zapata||MX|17.74|-91.77|20030
+emiliano zapata|Emiliano Zapata||MX|19.34|-98.97|25309
+emiliano zapata|Emiliano Zapata||MX|25.91|-100.28|6174
+emiliano zapata|Emiliano Zapata||MX|30.75|-116.00|5756
+emiliano zapata santo domingo|Emiliano Zapata (Santo Domingo)||MX|19.58|-99.79|7331
+emily|Emily|MN|US|46.73|-93.96|829
+emin|Emin||CN|46.53|83.63|57782
+eminabad|Eminabad||PK|32.04|74.26|150646
+eminence|Eminence|IN|US|39.52|-86.64|
+eminence|Eminence|KY|US|38.37|-85.18|2535
+eminence|Eminence|MO|US|37.15|-91.36|587
+emington|Emington|IL|US|40.97|-88.36|113
+eminoenue|Eminönü||TR|41.02|28.97|55548
+eminonu|Eminönü||TR|41.02|28.97|55548
+emirdag|Emirdağ||TR|39.02|31.15|20063
+emirgazi|Emirgazi||TR|37.90|33.84|8466
+emison|Emison|IN|US|38.81|-87.46|154
+emkhomazi|eMkhomazi||ZA|-30.21|30.80|20410
+emkhuze|eMkhuze||ZA|-27.62|32.03|5288
+emlenton|Emlenton|PA|US|41.18|-79.71|600
+emlichheim|Emlichheim||DE|52.61|6.85|6820
+emlyn|Emlyn|KY|US|36.70|-84.14|427
+emma|Emma|IL|US|37.97|-88.12|
+emma|Emma|MO|US|38.97|-93.49|238
+emmalena|Emmalena|KY|US|37.33|-83.07|
+emmaus|Emmaus|PA|US|40.54|-75.50|11368
+emmeloord|Emmeloord||NL|52.71|5.75|46409
+emmen|Emmen||CH|47.08|8.27|30926
+emmen|Emmen||NL|52.78|6.91|57010
+emmendingen|Emmendingen||DE|48.12|7.85|27383
+emmer compascuum|Emmer-Compascuum||NL|52.81|7.05|8130
+emmerich|Emmerich||DE|51.84|6.25|31829
+emmering|Emmering||DE|48.18|11.28|6081
+emmet|Emmet|AR|US|33.73|-93.47|486
+emmet|Emmet|NE|US|42.48|-98.81|47
+emmet county|Emmet County|IA|US|43.38|-94.68|9388
+emmet county|Emmet County|MI|US|45.59|-84.98|34112
+emmetsburg|Emmetsburg|IA|US|43.11|-94.68|3811
+emmett|Emmett|KS|US|39.31|-96.06|190
+emmett|Emmett|MI|US|42.99|-82.76|263
+emmett|Emmett|ID|US|43.87|-116.50|6604
+emmiganur|Emmiganūr||IN|15.77|77.48|95149
+emmitsburg|Emmitsburg|MD|US|39.70|-77.33|3021
+emmonak|Emmonak|AK|US|62.78|-164.52|849
+emmons|Emmons|MN|US|43.50|-93.49|383
+emmons county|Emmons County|ND|US|46.29|-100.24|3550
+emod|Emőd||HU|47.93|20.82|5382
+emory|Emory|TX|US|32.87|-95.77|1253
+emory|Emory|VA|US|36.77|-81.84|1251
+empalme|Empalme||MX|27.96|-110.81|42516
+empalme escobedo|Empalme Escobedo||MX|20.67|-100.75|13384
+empangeni|Empangeni||ZA|-28.76|31.89|33075
+empire|Empire|AL|US|33.81|-87.01|
+empire|Empire|GA|US|32.34|-83.30|393
+empire|Empire|LA|US|29.39|-89.60|993
+empire|Empire|MI|US|44.81|-86.06|379
+empire|Empire|OH|US|40.51|-80.62|283
+empire|Empire|CA|US|37.64|-120.90|4189
+empire|Empire|CO|US|39.76|-105.68|287
+empire|Empire|NV|US|40.58|-119.34|217
+empire city|Empire City|OK|US|34.42|-98.03|923
+empoli|Empoli||IT|43.72|10.95|34394
+emporia|Emporia|KS|US|38.40|-96.18|24649
+emporia|Emporia|VA|US|36.69|-77.54|5496
+emporium|Emporium|PA|US|41.51|-78.24|1934
+empuluzu|Empuluzu||ZA|-26.30|30.77|15008
+empuriabrava|Empuriabrava||ES|42.25|3.12|8000
+emsburen|Emsbüren||DE|52.39|7.30|9623
+emsdetten|Emsdetten||DE|52.17|7.53|35582
+emskirchen|Emskirchen||DE|49.55|10.71|6197
+emstaradyama|Amsterdam||NL|52.37|4.89|741636
+emstek|Emstek||DE|52.83|8.16|11257
+emsworth|Emsworth|PA|US|40.51|-80.09|2419
+emsworth|Emsworth||GB|50.85|-0.94|18777
+emtfuntini|Emtfuntini||ZA|-25.68|31.64|11323
+emure ekiti|Emure-Ekiti||NG|7.44|5.46|90645
+emuziwezinto|eMuziwezinto||ZA|-30.31|30.66|19415
+emvelo|eMvelo||ZA|-26.62|30.66|8110
+en an|Zhaotong||CN|27.32|103.72|787845
+en an hsien|Zhaotong||CN|27.32|103.72|787845
+en duo la|Ndola||ZM|-12.96|28.64|627503
+en jia mei na|N'Djamena||TD|12.11|15.04|1359526
+en naqoura|En Nâqoûra||LB|33.12|35.14|24910
+en nedjma|En Nedjma||DZ|35.65|-0.57|51665
+en tu man|Omdurman||SD|15.64|32.48|1849659
+ena|Ena||JP|35.45|137.38|48777
+enadola|Ndola||ZM|-12.96|28.64|627503
+encamp|Encamp||AD|42.53|1.58|11223
+encampment|Encampment|WY|US|41.21|-106.79|438
+encantada ranchito el calaboz|Encantada-Ranchito-El Calaboz|TX|US|26.03|-97.63|2255
+encantado|Encantado||BR|-29.24|-51.87|22962
+encanto|Encanto|AZ|US|33.48|-112.08|54614
+encanto|Encanto||BR|-6.11|-38.31|6016
+encarnacion|Encarnación||PY|-27.33|-55.87|74983
+encarnacion de diaz|Encarnación de Díaz||MX|21.53|-102.24|25010
+enchanted hills|Enchanted Hills|NM|US|35.34|-106.59|87521
+enchanted lake|Enchanted Lake|HI|US|21.38|-157.74|5089
+enchanted oaks|Enchanted Oaks|TX|US|32.27|-96.11|334
+encheng|Encheng||CN|22.19|112.30|110921
+encinal|Encinal|TX|US|28.04|-99.35|592
+encinal|Encinal|NM|US|35.12|-107.46|210
+encinitas|Encinitas|CA|US|33.04|-117.29|62930
+encino|Encino|TX|US|26.94|-98.14|143
+encino|Encino|CA|US|34.16|-118.50|44581
+encino|Encino|NM|US|34.65|-105.46|78
+encontrados|Encontrados||VE|9.06|-72.23|26121
+encrucijada|Encrucijada||CU|22.62|-79.86|26155
+encruzilhada|Encruzilhada||BR|-15.53|-40.91|19107
+encruzilhada do sul|Encruzilhada do Sul||BR|-30.54|-52.52|25960
+encs|Encs||HU|48.33|21.11|6886
+endasak|Endasak||TZ|-4.42|35.52|14576
+ende|Ende||ID|-8.84|121.66|87269
+endeavor|Endeavor|PA|US|41.59|-79.39|
+endeavor|Endeavor|WI|US|43.72|-89.47|460
+enderby|Enderby||GB|52.59|-1.21|8113
+enderlin|Enderlin|ND|US|46.62|-97.60|872
+enders|Enders|NE|US|40.46|-101.53|42
+endicott|Endicott|NE|US|40.08|-97.10|128
+endicott|Endicott|NY|US|42.10|-76.05|13014
+endicott|Endicott|WA|US|46.93|-117.68|290
+endingen|Endingen||DE|48.14|7.70|9034
+endirey|Endirey||RU|43.16|46.65|6927
+enduli|eNduli||ZA|-33.36|19.34|11203
+endwell|Endwell|NY|US|42.11|-76.02|11446
+eneas marques|Enéas Marques||BR|-25.94|-53.16|5999
+enem|Enem||RU|44.93|38.91|17665
+energetik|Energetik||RU|51.74|58.79|9136
+energy|Energy|IL|US|37.77|-89.03|1145
+energy|Energy|TX|US|31.76|-98.37|
+enerhodar|Enerhodar||UA|47.49|34.66|52887
+enetai|Enetai|WA|US|47.58|-122.60|2286
+enewetak|Enewetak||MH|11.35|162.34|
+enfidha|Enfidha||TN|36.14|10.38|11138
+enfield|Enfield|IL|US|38.10|-88.34|580
+enfield|Enfield|NC|US|36.18|-77.67|2427
+enfield|Enfield|CT|US|41.98|-72.59|45212
+enfield|Enfield|ME|US|45.25|-68.57|1680
+enfield|Enfield|NH|US|43.64|-72.14|1540
+enfield|Enfield|NS|CA|44.94|-63.54|6583
+enfield center|Enfield Center|NH|US|43.59|-72.11|
+enfield lock|Enfield Lock||GB|51.67|-0.03|16469
+enfield town|Enfield Town||GB|51.65|-0.08|156858
+engadine|Engadine|MI|US|46.12|-85.57|
+engaru|Engaru||JP|44.05|143.55|19241
+engel yurt|Engel’-Yurt||RU|43.33|46.36|5508
+engelhard|Engelhard|NC|US|35.51|-76.00|445
+engels|Engels||RU|51.48|46.11|196011
+engelskirchen|Engelskirchen||DE|50.99|7.41|20786
+engen|Engen||DE|47.86|8.77|6787
+engenheiro beltrao|Engenheiro Beltrão||BR|-23.80|-52.27|13981
+engenheiro caldas|Engenheiro Caldas||BR|-19.20|-42.05|13622
+engenheiro coelho|Engenheiro Coelho||BR|-22.49|-47.21|19566
+engenheiro navarro|Engenheiro Navarro||BR|-17.28|-43.95|6354
+engenheiro paulo de frontin|Engenheiro Paulo de Frontin||BR|-22.55|-43.68|12648
+enger|Enger||DE|52.14|8.56|19852
+enghien|Enghien||BE|50.69|4.04|11367
+enghien les bains|Enghien-les-Bains||FR|48.97|2.32|10951
+engineer|Engineer||KE|-0.61|36.58|5324
+engis|Engis||BE|50.58|5.40|5737
+engkilili|Engkilili||MY|1.14|111.67|15031
+england|England|AR|US|34.54|-91.97|2765
+englevale|Englevale|ND|US|46.39|-97.91|40
+englewood|Englewood|FL|US|26.96|-82.35|14863
+englewood|Englewood|KS|US|37.04|-99.98|73
+englewood|Englewood|OH|US|39.88|-84.30|13460
+englewood|Englewood|TN|US|36.37|-89.15|1611
+englewood|Englewood|IL|US|41.78|-87.65|26121
+englewood|Englewood|NJ|US|40.89|-73.97|28539
+englewood|Englewood|PA|US|40.78|-76.24|532
+englewood|Englewood|CO|US|39.65|-104.99|33082
+englewood cliffs|Englewood Cliffs|NJ|US|40.89|-73.95|5403
+english|English|IN|US|38.33|-86.46|630
+englishtown|Englishtown|NJ|US|40.30|-74.36|1955
+enguera|Enguera||ES|38.98|-0.69|5484
+enguri|Ankara||TR|39.92|32.85|3517182
+enhaut|Enhaut|PA|US|40.23|-76.83|1007
+enid|Enid|MS|US|34.12|-89.94|
+enid|Enid|OK|US|36.40|-97.88|51776
+enigma|Enigma|GA|US|31.41|-83.33|1293
+eningen unter achalm|Eningen unter Achalm||DE|48.49|9.26|10715
+eniwa|Eniwa||JP|42.89|141.58|70331
+enka|Enka|NC|US|35.55|-82.65|
+enkakad|Enkakād||IN|10.66|76.26|9584
+enkenbach alsenborn|Enkenbach-Alsenborn||DE|49.48|7.90|7189
+enkhuizen|Enkhuizen||NL|52.70|5.29|18738
+enkiwriw|Ankara||TR|39.92|32.85|3517182
+enkoeping|Enköping||SE|59.64|17.08|22553
+enkoping|Enköping||SE|59.64|17.08|22553
+enloe|Enloe|TX|US|33.43|-95.66|
+enlow|Enlow|PA|US|40.45|-80.23|1013
+enna|Enna||IT|37.57|14.27|22998
+ennepetal|Ennepetal||DE|51.30|7.36|32607
+ennice|Ennice|NC|US|36.55|-81.00|
+ennigerloh|Ennigerloh||DE|51.84|8.03|20713
+enning|Enning|SD|US|44.58|-102.56|
+ennis|Ennis|TX|US|32.33|-96.63|19007
+ennis|Ennis|MT|US|45.35|-111.73|884
+ennis|Ennis||IE|52.84|-8.99|27923
+enniscorthy|Enniscorthy||IE|52.50|-6.56|9709
+enniskillen|Enniskillen||GB|54.35|-7.64|14472
+enns|Enns||AT|48.21|14.48|9621
+eno|Eno||FI|62.81|30.15|6891
+enoch|Enoch|UT|US|37.77|-113.02|6265
+enochs|Enochs|TX|US|33.87|-102.76|
+enochville|Enochville|NC|US|35.53|-80.67|2925
+enola|Enola|AR|US|35.20|-92.20|344
+enola|Enola|PA|US|40.29|-76.93|6111
+enon|Enon|OH|US|39.88|-83.94|2393
+enon|Enon|VA|US|37.33|-77.32|3466
+enon valley|Enon Valley|PA|US|40.85|-80.46|298
+enoree|Enoree|SC|US|34.66|-81.97|665
+enosburg falls|Enosburg Falls|VT|US|44.91|-72.81|1305
+enqere|Ankara||TR|39.92|32.85|3517182
+enrile|Enrile||PH|17.56|121.70|9650
+enrique b magalona|Enrique B. Magalona||PH|10.88|122.98|64290
+enrique villanueva|Enrique Villanueva||PH|9.28|123.65|6104
+enriquillo|Enriquillo||DO|17.90|-71.23|5423
+enschede|Enschede||NL|52.22|6.90|153655
+ensdorf|Ensdorf||DE|49.30|6.78|6631
+ensenada|Ensenada|NM|US|36.73|-106.53|107
+ensenada|Ensenada||AR|-34.86|-57.91|63978
+ensenada|Ensenada||MX|31.87|-116.60|443807
+enshi|Enshi||CN|30.30|109.48|279185
+ensign|Ensign|KS|US|37.65|-100.23|185
+ensisheim|Ensisheim||FR|47.87|7.35|6940
+ensley|Ensley|FL|US|30.52|-87.27|20602
+entablado|Entablado||PH|15.29|120.86|5202
+entebbe|Entebbe||UG|0.06|32.48|102600
+enter|Enter||NL|52.29|6.58|7545
+enterprise|Enterprise|AL|US|31.32|-85.86|27978
+enterprise|Enterprise|KS|US|38.90|-97.12|820
+enterprise|Enterprise|LA|US|30.97|-92.10|
+enterprise|Enterprise|MS|US|32.17|-88.83|503
+enterprise|Enterprise|WV|US|39.42|-80.28|961
+enterprise|Enterprise|NV|US|36.03|-115.24|108481
+enterprise|Enterprise|UT|US|37.57|-113.72|1799
+enterprise|Enterprise|OR|US|45.43|-117.28|1893
+entiat|Entiat|WA|US|47.68|-120.21|1182
+entmonton|Edmonton|AB|CA|53.55|-113.47|1010899
+entraigues sur la sorgue|Entraigues-sur-la-Sorgue||FR|44.00|4.93|7206
+entre deux|Entre-Deux||RE|-21.23|55.47|7105
+entre folhas|Entre Folhas||BR|-19.63|-42.23|5179
+entre ijuis|Entre-Ijuís||BR|-28.36|-54.27|9158
+entre rios|Ribeirão Preto||BR|-21.18|-47.81|698642
+entre rios|Entre Rios||BR|-11.94|-38.08|38098
+entre rios de minas|Entre Rios de Minas||BR|-20.67|-44.07|14746
+entrerrios|Entrerríos||CO|6.57|-75.52|8820
+entriken|Entriken|PA|US|40.33|-78.20|
+entroncamento|Entroncamento||PT|39.47|-8.47|19887
+enuga|Enugu||NG|6.44|7.50|950000
+enugu|Enugu||NG|6.44|7.50|950000
+enugu ezike|Enugu-Ezike||NG|6.98|7.46|18989
+enugu ukwu|Enugu-Ukwu||NG|6.17|7.01|68785
+enugwu|Enugu||NG|6.44|7.50|950000
+enumclaw|Enumclaw|WA|US|47.20|-121.99|11609
+envigado|Envigado||CO|6.18|-75.59|163007
+enville|Enville|TN|US|35.38|-88.43|191
+envira|Envira||BR|-7.44|-70.02|9956
+enyelle|Enyellé||CG|2.81|18.01|8697
+enying|Enying||HU|46.93|18.24|7171
+enzan|Enzan||JP|35.70|138.73|25142
+eoeoldwosseu si|Ordos||CN|39.61|109.78|2153638
+eola|Eola|IL|US|41.78|-88.24|
+eola|Eola|TX|US|31.40|-100.09|
+eola|Eola|OR|US|44.93|-123.12|45
+eolia|Eolia|KY|US|37.05|-82.79|
+eolia|Eolia|MO|US|39.24|-91.01|512
+epalinges|Epalinges||CH|46.55|6.67|7706
+epanomi|Epanomí||GR|40.43|22.93|9910
+epe|Epe||NG|6.58|3.98|84711
+epe|Epe||NL|52.35|5.98|33385
+epernay|Épernay||FR|49.04|3.96|27082
+epernon|Épernon||FR|48.61|1.67|5266
+epes|Epes|AL|US|32.69|-88.13|183
+ephesus|Ephesus|GA|US|33.41|-85.25|420
+ephraim|Ephraim|WI|US|45.16|-87.17|285
+ephraim|Ephraim|UT|US|39.36|-111.59|6857
+ephrata|Ephrata|PA|US|40.18|-76.18|13861
+ephrata|Ephrata|WA|US|47.32|-119.55|8047
+ephu|Ufa||RU|54.74|55.97|1120547
+epinal|Épinal||FR|48.18|6.45|39518
+epinay sous senart|Épinay-sous-Sénart||FR|48.69|2.51|12826
+epinay sur orge|Épinay-sur-Orge||FR|48.67|2.31|9507
+epinay sur seine|Épinay-sur-Seine||FR|48.95|2.32|46145
+epitaciolandia|Epitaciolândia||BR|-11.03|-68.74|18757
+epone|Épône||FR|48.95|1.82|6770
+eppelborn|Eppelborn||DE|49.40|6.97|18079
+eppelheim|Eppelheim||DE|49.40|8.64|14190
+eppertshausen|Eppertshausen||DE|49.95|8.85|5838
+epping|Epping|NH|US|43.03|-71.07|1681
+epping|Epping|ND|US|48.28|-103.36|85
+epping|Epping||GB|51.70|0.11|10695
+eppingen|Eppingen||DE|49.14|8.91|21179
+epps|Epps|LA|US|32.60|-91.48|837
+eppstein|Eppstein||DE|50.14|8.39|13374
+epsom|Epsom|NH|US|43.22|-71.33|4590
+epsom|Epsom||GB|51.33|-0.27|31489
+epworth|Epworth|GA|US|34.95|-84.38|480
+epworth|Epworth|IA|US|42.45|-90.93|1955
+epworth|Epworth||ZW|-17.89|31.15|206365
+eqbaliyeh|Eqbāliyeh||IR|36.23|49.92|55066
+eqbaliyeh|Eqbālīyeh||IR|35.30|51.54|36709
+eqlid|Eqlīd||IR|30.90|52.70|44341
+equador|Equador||BR|-6.95|-36.72|5360
+equality|Equality|AL|US|32.76|-86.10|
+equality|Equality|IL|US|37.73|-88.34|556
+equeurdreville hainneville|Équeurdreville-Hainneville||FR|49.65|-1.65|18862
+equinunk|Equinunk|PA|US|41.86|-75.22|
+er regueb|Er Regueb||TN|34.86|9.79|11420
+er riadi|Riyadh||SA|24.69|46.72|4205961
+er rijad|Riyadh||SA|24.69|46.72|4205961
+er riyad|Riyadh||SA|24.69|46.72|4205961
+er roseires|Er Roseires||SD|11.87|34.39|58712
+era|Era|TX|US|33.50|-97.29|
+eraan|Eraan||PH|9.06|117.70|5262
+eragny|Éragny||FR|49.02|2.10|15385
+erajuruma|Erzurum||TR|39.91|41.28|767848
+eral|Eral||IN|8.63|78.02|9478
+eramala|Erāmala||IN|11.69|75.59|34658
+eranapuram|Eranāpuram||IN|11.56|77.99|8871
+erandio|Erandio||ES|43.30|-2.97|24262
+erandique|Erandique||HN|14.24|-88.46|15633
+erandol|Erandol||IN|20.92|75.33|31071
+eraniel|Eraniel||IN|8.21|77.32|10375
+erannoli|Erannoli||IN|11.77|75.52|25818
+eratap|Eratap||VU|-17.79|168.36|7648
+erath|Erath|LA|US|29.96|-92.04|2107
+erath county|Erath County|TX|US|32.24|-98.22|42545
+erattupetta|Erāttupetta||IN|9.69|76.78|34814
+eravattur|Eravattūr||IN|11.58|75.74|17016
+eravur town|Eravur Town||LK|7.78|81.60|22982
+erawan|Erawan||TH|17.30|101.95|15137
+erba|Erba||IT|45.81|9.23|16431
+erbaa|Erbaa||TR|40.67|36.57|52185
+erbach|Erbach||DE|49.66|8.99|13771
+erbach|Erbach||DE|48.33|9.89|13331
+erbacon|Erbacon|WV|US|38.52|-80.59|
+erbendorf|Erbendorf||DE|49.84|12.05|5364
+erbiceni|Erbiceni||RO|47.27|27.23|5655
+erbil|Erbil||IQ|36.19|44.01|1612700
+erchie|Erchie||IT|40.44|17.74|8468
+ercilla|Ercilla||CL|-38.06|-72.37|8466
+ercis|Erciş||TR|39.03|43.36|91915
+ercolano|Ercolano||IT|40.81|14.35|53576
+ercsi|Ercsi||HU|47.25|18.90|8383
+erd|Érd||HU|47.39|18.91|71613
+erda|Erda|UT|US|40.61|-112.30|4642
+erdaojiang|Erdaojiang||CN|41.78|126.03|60831
+erdek|Erdek||TR|40.40|27.79|22678
+erdemli|Erdemli||TR|36.60|34.31|46570
+erdenet|Erdenet||MN|49.03|104.08|97814
+erding|Erding||DE|48.31|11.91|33519
+erdokertes|Erdőkertes||HU|47.67|19.31|10068
+erdos|Ordos||CN|39.61|109.78|2153638
+erdweg|Erdweg||DE|48.33|11.30|5629
+ereban|Yerevan||AM|40.18|44.51|1144700
+erebuni|Yerevan||AM|40.18|44.51|1144700
+erebuni|Erebuni||AM|40.13|44.53|129700
+erechim|Erechim||BR|-27.63|-52.28|96087
+eregli|Ereğli||TR|37.51|34.05|156253
+eregli|Ereğli||TR|41.28|31.42|88848
+erehvan|Yerevan||AM|40.18|44.51|1144700
+erei|Erei||IN|21.09|86.53|7890
+eremankono|Erémankono||CI|5.93|-5.02|18428
+erembodegem|Erembodegem||BE|50.92|4.05|12152
+eremo|Eremo||IT|45.13|10.74|5232
+erenhot|Erenhot||CN|43.65|111.98|16427
+erere|Ereré||BR|-6.03|-38.35|6474
+ereun|Yerevan||AM|40.18|44.51|1144700
+erevan|Yerevan||AM|40.18|44.51|1144700
+erevan osh|Yerevan||AM|40.18|44.51|1144700
+erevana|Yerevan||AM|40.18|44.51|1144700
+erevani|Yerevan||AM|40.18|44.51|1144700
+erevano|Yerevan||AM|40.18|44.51|1144700
+erevanum|Yerevan||AM|40.18|44.51|1144700
+erewan|Yerevan||AM|40.18|44.51|1144700
+erftstadt|Erftstadt||DE|50.81|6.79|51207
+erfurt|Erfurt||DE|50.98|11.04|218793
+ergani|Ergani||TR|38.27|39.75|52684
+ergolding|Ergolding||DE|48.58|12.17|11438
+ergoldsbach|Ergoldsbach||DE|48.69|12.20|7482
+ergue gaberic|Ergué-Gabéric||FR|48.00|-4.02|7326
+erhard|Erhard|MN|US|46.49|-96.10|148
+ericeira|Ericeira||PT|38.96|-9.42|7538
+erick|Erick|OK|US|35.22|-99.87|1093
+erico cardoso|Érico Cardoso||BR|-13.42|-42.14|10604
+ericson|Ericson|NE|US|41.78|-98.68|87
+erie|Erie|KS|US|37.57|-95.24|1105
+erie|Erie|IL|US|41.66|-90.08|1553
+erie|Erie|MI|US|41.79|-83.50|
+erie|Erie|ND|US|47.12|-97.39|50
+erie|Erie|PA|US|42.13|-80.09|99475
+erie|Erie|CO|US|40.05|-105.05|21420
+erie county|Erie County|NY|US|42.76|-78.78|919040
+erie county|Erie County|OH|US|41.43|-82.70|75622
+erie county|Erie County|PA|US|42.12|-80.10|280566
+erieville|Erieville|NY|US|42.85|-75.76|
+erin|Erin|TN|US|36.32|-87.69|1295
+erin|Erin|NY|US|42.19|-76.67|483
+erin|Erin|ON|CA|43.77|-80.06|11981
+erin springs|Erin Springs|OK|US|34.81|-97.61|87
+erith|Erith||GB|51.48|0.17|9811
+erivan|Yerevan||AM|40.18|44.51|1144700
+eriwan|Yerevan||AM|40.18|44.51|1144700
+eriyodu|Eriyodu||IN|10.52|78.06|8890
+erkelenz|Erkelenz||DE|51.08|6.32|44650
+erkner|Erkner||DE|52.42|13.75|11741
+erkrath|Erkrath||DE|51.22|6.91|47815
+erlands point kitsap lake|Erlands Point-Kitsap Lake|WA|US|47.60|-122.70|2935
+erlang|Erlang||CN|30.36|105.99|17295
+erlangen|Erlangen||DE|49.59|11.01|102675
+erlanger|Erlanger|KY|US|39.02|-84.60|18797
+erlenbach am main|Erlenbach am Main||DE|49.80|9.16|9717
+erlensee|Erlensee||DE|50.16|8.98|12663
+erlin|Erlin||TW|23.90|120.37|43652
+erlun|Erlun||TW|23.77|120.41|25183
+erma|Erma|NJ|US|38.99|-74.90|2134
+ermelino matarazzo|Ermelino Matarazzo||BR|-23.49|-46.47|112333
+ermelo|Ermelo||NL|52.30|5.62|10255
+ermelo|Ermelo||ZA|-26.53|29.98|100324
+ermenek|Ermenek||TR|36.64|32.89|16986
+ermesinde|Ermesinde||PT|41.22|-8.55|39420
+ermine|Ermine|KY|US|37.12|-82.79|
+ermont|Ermont||FR|48.99|2.26|28117
+ermosijo|Hermosillo||MX|29.09|-110.97|812229
+ermosilio|Hermosillo||MX|29.09|-110.97|812229
+ermosilo|Hermosillo||MX|29.09|-110.97|812229
+ermoupolis|Ermoúpolis||GR|37.44|24.94|11351
+ermpil|Erbil||IQ|36.19|44.01|1612700
+ermua|Ermua||ES|43.19|-2.50|16252
+ernakulam|Kochi||IN|9.94|76.26|633553
+erndtebruck|Erndtebrück||DE|50.99|8.25|7685
+erndtebrueck|Erndtebrück||DE|50.99|8.25|7685
+ernee|Ernée||FR|48.30|-0.93|6127
+ernei|Ernei||RO|46.61|24.64|5141
+ernest|Ernest|PA|US|40.68|-79.16|448
+ernstville|Ernstville|MD|US|39.63|-78.03|56
+ernul|Ernul|NC|US|35.25|-77.08|
+eroda|Erode||IN|11.34|77.73|521891
+erode|Erode||IN|11.34|77.73|521891
+erong|Erong||CN|28.57|109.29|18260
+eros|Eros|LA|US|32.39|-92.42|149
+erpe|Erpe||BE|50.94|3.97|5056
+erping|Erping||CN|29.90|106.16|7806
+erps kwerps|Erps-Kwerps||BE|50.90|4.56|6213
+erquelinnes|Erquelinnes||BE|50.31|4.11|9396
+errachidia|Errachidia||MA|31.93|-4.43|100870
+erraguntla|Erraguntla||IN|14.64|78.54|32574
+errenteria|Errenteria||ES|43.31|-1.90|38767
+erriadh|Erriadh||TN|33.82|10.85|14426
+errol|Errol|NH|US|44.78|-71.14|317
+erroma|Rome||IT|41.89|12.51|2318895
+erseke|Ersekë||AL|40.34|20.68|7890
+erserum|Erzurum||TR|39.91|41.28|767848
+ersheng|Ersheng||CN|29.47|106.77|16461
+ershui|Ershui||TW|23.81|120.62|14080
+erskine|Erskine|MN|US|47.67|-96.01|487
+erskine|Erskine||GB|55.90|-4.45|15530
+erstein|Erstein||FR|48.42|7.66|9647
+ertil|Ertil’||RU|51.84|40.80|12622
+ertingen|Ertingen||DE|48.10|9.47|5516
+ertvelde|Ertvelde||BE|51.18|3.75|10730
+eruandawan|Yerevan||AM|40.18|44.51|1144700
+erucalem|Jerusalem||IL|31.77|35.22|971800
+eruh|Eruh||TR|37.75|42.18|7868
+erumaippatti|Erumaippatti||IN|11.15|78.29|12085
+erumapalaiyam|Erumāpālaiyam||IN|11.63|78.17|10220
+erumoshijo|Hermosillo||MX|29.09|-110.97|812229
+erusagem|Jerusalem||IL|31.77|35.22|971800
+erusalim|Jerusalem||IL|31.77|35.22|971800
+erusaremu|Jerusalem||IL|31.77|35.22|971800
+eruvadi|Eruvādi||IN|8.44|77.60|18067
+eruvatti|Eruvatti||IN|11.81|75.53|16905
+eruwa|Eruwa||NG|7.54|3.42|34802
+eruzurumu|Erzurum||TR|39.91|41.28|767848
+erval seco|Erval Seco||BR|-27.55|-53.50|6787
+ervalia|Ervália||BR|-20.84|-42.66|20255
+ervandavan|Yerevan||AM|40.18|44.51|1144700
+erving|Erving|MA|US|42.60|-72.40|1493
+erwin|Erwin|NC|US|35.33|-78.68|4679
+erwin|Erwin|TN|US|36.15|-82.42|5979
+erwin|Erwin|SD|US|44.49|-97.45|43
+erwinna|Erwinna|PA|US|40.50|-75.07|
+erwinville|Erwinville|LA|US|30.53|-91.41|2192
+erwitte|Erwitte||DE|51.61|8.34|16081
+erywan|Yerevan||AM|40.18|44.51|1144700
+erzeroum|Erzurum||TR|39.91|41.28|767848
+erzerum|Erzurum||TR|39.91|41.28|767848
+erzhausen|Erzhausen||DE|49.96|8.65|7297
+erzin|Erzin||TR|36.95|36.20|26316
+erzincan|Erzincan||TR|39.74|39.49|150714
+erzirom|Erzurum||TR|39.91|41.28|767848
+erzirum|Erzurum||TR|39.91|41.28|767848
+erzsebetvaros|Erzsébetváros||HU|47.50|19.07|62000
+erzurum|Erzurum||TR|39.91|41.28|767848
+erzuruma|Erzurum||TR|39.91|41.28|767848
+erzurumas|Erzurum||TR|39.91|41.28|767848
+erzurumi|Erzurum||TR|39.91|41.28|767848
+es castell|Es Castell||ES|39.88|4.29|7440
+es senia|Es Senia||DZ|35.65|-0.62|39064
+es somaa|Es Somaa||TN|36.54|10.78|7019
+es suweis|Suez||EG|29.97|32.53|699541
+esakisehara|Eskişehir||TR|39.78|30.52|921630
+esaphahana|Isfahan||IR|32.65|51.67|1547164
+esashi|Esashi||JP|44.94|142.58|8578
+esashi|Esashi||JP|41.86|140.13|8117
+esbjerg|Esbjerg||DK|55.47|8.45|71698
+esbly|Esbly||FR|48.91|2.81|5609
+esbon|Esbon|KS|US|39.82|-98.44|96
+escada|Escada||BR|-8.36|-35.22|62174
+escalante|Escalante|UT|US|37.77|-111.60|790
+escalante|Escalante||PH|10.84|123.50|97050
+escalon|Escalon|CA|US|37.80|-121.00|7523
+escalquens|Escalquens||FR|43.52|1.56|6162
+escambia county|Escambia County|AL|US|31.13|-87.16|36699
+escambia county|Escambia County|FL|US|30.61|-87.34|321905
+escanaba|Escanaba|MI|US|45.75|-87.06|12334
+escarcega|Escárcega||MX|18.61|-90.75|29477
+escatawpa|Escatawpa|MS|US|30.49|-88.55|3722
+escaudain|Escaudain||FR|50.33|3.34|9479
+escazu|Escazú||CR|9.92|-84.14|12071
+esch sur alzette|Esch-sur-Alzette||LU|49.50|5.98|36625
+eschbach|Eschbach|WA|US|46.67|-120.63|415
+eschborn|Eschborn||DE|50.14|8.57|22403
+eschen|Eschen||LI|47.21|9.52|4459
+eschenbach|Eschenbach||CH|47.24|8.92|9175
+eschwege|Eschwege||DE|51.18|10.05|21191
+eschweiler|Eschweiler||DE|50.82|6.27|55778
+escobar i|Escobar I|TX|US|26.41|-98.97|324
+escobares|Escobares|TX|US|26.41|-98.96|2451
+escondida|Escondida|NM|US|34.10|-106.90|47
+escondido|Escondido|CA|US|33.12|-117.09|151038
+escudilla bonita|Escudilla Bonita|NM|US|34.11|-109.02|119
+escuinapa de hidalgo|Escuinapa de Hidalgo||MX|22.83|-105.78|30790
+escuintla|Escuintla||GT|14.30|-90.79|156313
+escuintla|Escuintla||MX|15.32|-92.66|9570
+escuque|Escuque||VE|9.30|-70.67|18128
+eseka|Eséka||CM|3.65|10.77|27928
+eselsberg|Eselsberg||DE|48.41|9.95|19075
+esen|Essen||DE|51.46|7.01|593085
+esena|Essen||DE|51.46|7.01|593085
+esenas|Essen||DE|51.46|7.01|593085
+esene|Essen||DE|51.46|7.01|593085
+esenguly|Esenguly||TM|37.47|53.98|12918
+eseni|Essen||DE|51.46|7.01|593085
+esenjurt|Esenyurt||TR|41.03|28.68|983571
+esenler|Esenler||TR|41.04|28.88|520235
+eseno|Essen||DE|51.46|7.01|593085
+esens|Esens||DE|53.65|7.61|6856
+esenyurt|Esenyurt||TR|41.03|28.68|983571
+eseukisyehileu|Eskişehir||TR|39.78|30.52|921630
+esfahan|Isfahan||IR|32.65|51.67|1547164
+esfahano|Isfahan||IR|32.65|51.67|1547164
+esfarayen|Esfarāyen||IR|37.08|57.51|59490
+esfehan|Isfahan||IR|32.65|51.67|1547164
+esgueira|Esgueira||PT|40.65|-8.63|13431
+esh sham|Damascus||SY|33.51|36.29|1569394
+esher|Esher||GB|51.37|-0.37|52392
+eshkanan|Eshkanān||IR|27.23|53.61|9115
+eshogbo|Osogbo||NG|7.77|4.56|645000
+eshowe|Eshowe||ZA|-28.89|31.47|17663
+eshtehard|Eshtehārd||IR|35.73|50.37|29993
+esik|Esik||KZ|43.36|77.45|32995
+esikhaleni|eSikhaleni||ZA|-28.87|31.90|49265
+esil|Esil||KZ|51.95|66.41|13504
+esim|Esim||GH|4.87|-2.24|35487
+eskdale|Eskdale|WV|US|38.09|-81.44|
+eskhar|Eskhar||UA|49.80|36.59|5349
+eski chehir|Eskişehir||TR|39.78|30.52|921630
+eski shahr|Eskişehir||TR|39.78|30.52|921630
+eski shehir|Eskişehir||TR|39.78|30.52|921630
+eski shehr|Eskişehir||TR|39.78|30.52|921630
+eskiarab|Eskiarab||UZ|40.37|71.42|8781
+eskilstuna|Eskilstuna||SE|59.37|16.51|67359
+eskischehir|Eskişehir||TR|39.78|30.52|921630
+eskisechir|Eskişehir||TR|39.78|30.52|921630
+eskisechiras|Eskişehir||TR|39.78|30.52|921630
+eskiseher|Eskişehir||TR|39.78|30.52|921630
+eskisehir|Eskişehir||TR|39.78|30.52|921630
+eskisehira|Eskişehir||TR|39.78|30.52|921630
+eskisheher|Eskişehir||TR|39.78|30.52|921630
+eskishehiri|Eskişehir||TR|39.78|30.52|921630
+eskishekhir|Eskişehir||TR|39.78|30.52|921630
+eskiyuz|Esenyurt||TR|41.03|28.68|983571
+esko|Esko|MN|US|46.71|-92.36|1869
+eskridge|Eskridge|KS|US|38.86|-96.11|512
+eslam qaleh|Eslam Qaleh||AF|34.67|61.07|18086
+eslamabad|Eslāmābād||IR|32.30|48.52|5298
+eslamabad|Eslāmābād||IR|35.56|51.52|9999
+eslamabad|Eslāmābād||IR|27.38|57.16|5618
+eslamabad e gharb|Eslāmābād-e Gharb||IR|34.11|46.53|90559
+eslamiyeh|Eslāmīyeh||IR|34.05|58.22|7108
+eslamshahr|Eslamshahr||IR|35.55|51.24|450000
+esloev|Eslöv||SE|55.84|13.30|18592
+eslohe|Eslohe||DE|51.25|8.17|9304
+eslov|Eslöv||SE|55.84|13.30|18592
+esme|Eşme||TR|38.40|28.97|11000
+esmeralda|Esmeralda||CU|21.85|-78.12|20274
+esmeralda county|Esmeralda County|NV|US|37.78|-117.63|729
+esmeraldas|Esmeraldas||BR|-19.76|-44.31|85598
+esmeraldas|Esmeraldas||EC|0.96|-79.65|218727
+esmirna|İzmir||TR|38.41|27.14|2938292
+esmond|Esmond|IL|US|42.03|-88.94|
+esmond|Esmond|ND|US|48.04|-99.76|99
+esmont|Esmont|VA|US|37.83|-78.61|528
+esmoriz|Esmoriz||PT|40.96|-8.63|11393
+esna|Esna||EG|25.29|32.55|462787
+esneux|Esneux||BE|50.54|5.57|13497
+esom hill|Esom Hill|GA|US|33.95|-85.39|
+esopus|Esopus|NY|US|41.83|-73.97|
+espahan|Isfahan||IR|32.65|51.67|1547164
+espanola|Española|NM|US|35.99|-106.08|10224
+espargos|Espargos||CV|16.76|-22.94|24500
+esparragal|Esparragal||ES|38.03|-1.08|6420
+esparreguera|Esparreguera||ES|41.54|1.87|21855
+espartinas|Espartinas||ES|37.38|-6.13|12648
+esparto|Esparto|CA|US|38.69|-122.02|3108
+esparza|Esparza||CR|9.99|-84.67|15575
+espelkamp|Espelkamp||DE|52.38|8.62|26378
+espera feliz|Espera Feliz||BR|-20.65|-41.91|24102
+esperalvillo|Esperalvillo||DO|18.82|-70.04|5445
+esperanca|Esperança||BR|-7.03|-35.86|31231
+esperance|Esperance|NY|US|42.76|-74.26|331
+esperance|Esperance|WA|US|47.79|-122.36|3601
+esperance|Esperance||AU|-33.86|121.89|13883
+esperantina|Esperantina||BR|-3.90|-42.23|40970
+esperantina|Esperantina||BR|-5.34|-48.51|7493
+esperantinopolis|Esperantinópolis||BR|-4.88|-44.88|18311
+esperanza|Esperanza||AR|-31.45|-60.93|35885
+esperanza|Esperanza||CU|22.45|-80.10|10462
+esperanza|Esperanza||DO|19.58|-70.98|42169
+esperanza|Esperanza||MX|18.86|-97.38|7833
+esperanza|Esperanza||MX|27.58|-109.93|38969
+esperanza|Esperanza||PH|11.74|124.04|17534
+esperanza|Esperanza||PH|10.70|124.31|5257
+esperanza|Esperanza||PH|8.68|125.65|6193
+esperanza|Esperanza||PH|6.72|124.52|6009
+espergaerde|Espergærde||DK|55.99|12.55|11524
+espigao doeste|Espigão dOeste||BR|-11.52|-61.01|29414
+espinal|Espinal||CO|4.15|-74.88|56213
+espinho|Espinho||PT|41.01|-8.64|32786
+espinosa|Espinosa||BR|-14.93|-42.82|30443
+espirito santo|Espírito Santo||BR|-6.33|-35.31|10620
+espirito santo do dourado|Espírito Santo do Dourado||BR|-22.05|-45.95|6611
+espirito santo do pinhal|Espírito Santo do Pinhal||BR|-22.20|-46.75|39816
+espita|Espita||MX|21.01|-88.31|11551
+espiye|Espiye||TR|40.95|38.70|15058
+esplanada|Esplanada||BR|-11.80|-37.95|37578
+esplugues de llobregat|Esplugues de Llobregat||ES|41.38|2.09|46355
+espoo|Espoo||FI|60.21|24.65|323910
+esposende|Esposende||PT|41.54|-8.78|34625
+espumoso|Espumoso||BR|-28.72|-52.85|15594
+espy|Espy|PA|US|41.01|-76.41|1642
+esqueda|Esqueda||MX|30.73|-109.59|6749
+esquel|Esquel||AR|-42.91|-71.32|28486
+esquias|Esquías||HN|14.74|-87.37|21009
+esquimalt|Esquimalt|BC|CA|48.44|-123.41|17655
+esquina|Esquina||AR|-30.01|-59.53|26399
+esquipulas|Esquipulas||GT|14.57|-89.35|20674
+esquipulas del norte|Esquipulas del Norte||HN|15.30|-86.53|10781
+essaouira|Essaouira||MA|31.51|-9.77|85137
+essau|Essau||GM|13.48|-16.53|11758
+esse|Essen||DE|51.46|7.01|593085
+essen|Essen||BE|51.47|4.47|10000
+essen|Essen||DE|52.72|7.94|8185
+essen|Essen||DE|51.46|7.01|593085
+essenbach|Essenbach||DE|48.61|12.22|11070
+essex|Essex|MD|US|39.31|-76.47|39262
+essex|Essex|MO|US|36.81|-89.86|460
+essex|Essex|CT|US|41.35|-72.39|
+essex|Essex|IA|US|40.83|-95.31|770
+essex|Essex|IL|US|41.18|-88.19|770
+essex|Essex|MA|US|42.63|-70.78|1471
+essex|Essex|NY|US|44.31|-73.35|
+essex|Essex|CA|US|34.73|-115.24|
+essex|Essex|MT|US|48.28|-113.61|
+essex|Essex|ON|CA|42.18|-82.82|8233
+essex county|Essex County|VA|US|37.94|-76.94|11151
+essex county|Essex County|MA|US|42.64|-70.87|809829
+essex county|Essex County|NJ|US|40.79|-74.25|783969
+essex county|Essex County|NY|US|44.12|-73.77|39370
+essex county|Essex County|VT|US|44.73|-71.74|5920
+essex fells|Essex Fells|NJ|US|40.82|-74.28|2159
+essex junction|Essex Junction|VT|US|44.49|-73.11|10111
+essex village|Essex Village|CT|US|41.36|-72.39|2495
+essexville|Essexville|MI|US|43.62|-83.84|3396
+essey les nancy|Essey-lès-Nancy||FR|48.70|6.23|8090
+essie|Essie|KY|US|37.06|-83.45|
+essig|Essig|MN|US|44.32|-94.60|
+essingen|Essingen||DE|48.81|10.03|6383
+essington|Essington|PA|US|39.86|-75.30|
+esslingen|Esslingen||DE|48.74|9.30|92390
+estacada|Estacada|OR|US|45.29|-122.33|3152
+estacao|Estação||BR|-27.91|-52.26|5582
+estacio|Estácio||BR|-22.92|-43.20|23260
+estacion bamoa|Estación Bamoa||MX|25.71|-108.31|6733
+estacion camet|Estación Camet||AR|-37.89|-57.61|5241
+estacion manuel|Estación Manuel||MX|22.73|-98.32|12077
+estacion naranjo|Estación Naranjo||MX|25.81|-108.48|6307
+estacion santa engracia|Estación Santa Engracia||MX|24.02|-99.20|6606
+estahban|Estahbān||IR|29.13|54.04|36410
+estaimpuis|Estaimpuis||BE|50.70|3.27|9340
+estaires|Estaires||FR|50.65|2.73|5979
+estalingrado|Volgograd||RU|48.71|44.50|1013533
+estambul|Istanbul||TR|41.01|28.95|15701602
+estancia|Estancia|NM|US|34.76|-106.06|1597
+estancia|Estância||BR|-11.27|-37.44|65078
+estancia|Estancia||PH|11.46|123.15|54882
+estancia velha|Estância Velha||BR|-29.65|-51.17|50672
+estancias de florida|Estancias de Florida||PR|18.37|-66.57|5972
+estanzuela|Estanzuela||GT|15.00|-89.57|8937
+estat de berlin|Berlin||DE|52.52|13.41|3426354
+estates of fort lauderdale historical|Estates of Fort Lauderdale (historical)|FL|US|26.05|-80.18|1791
+estavayer le lac|Estavayer-le-Lac||CH|46.85|6.85|5061
+estcourt|Estcourt||ZA|-29.01|29.87|26444
+estcourt station|Estcourt Station|ME|US|47.46|-69.22|4
+este|Este||IT|45.22|11.66|16963
+estebania|Estebanía||DO|18.46|-70.64|5591
+esteio|Esteio||BR|-29.86|-51.18|76137
+esteli|Estelí||NI|13.09|-86.36|96422
+estell manor|Estell Manor|NJ|US|39.41|-74.74|1731
+estella lizarra|Estella-Lizarra||ES|42.67|-2.03|14238
+estelle|Estelle|LA|US|29.85|-90.11|16377
+estelline|Estelline|SD|US|44.57|-96.90|756
+estelline|Estelline|TX|US|34.55|-100.44|136
+estepa|Estepa||ES|37.29|-4.88|12632
+estepona|Estepona||ES|36.43|-5.15|67012
+ester|Ester|AK|US|64.85|-148.01|2422
+esterbrook|Esterbrook|WY|US|42.41|-105.36|52
+estero|Estero|FL|US|26.44|-81.81|30799
+esterwegen|Esterwegen||DE|52.99|7.63|5208
+estes park|Estes Park|CO|US|40.38|-105.52|6257
+estevan|Estevan|SK|CA|49.13|-102.98|11258
+esther|Esther|MO|US|37.85|-90.50|1161
+estherville|Estherville|IA|US|43.40|-94.83|6011
+estherwood|Estherwood|LA|US|30.18|-92.46|959
+estill|Estill|SC|US|32.75|-81.24|1950
+estill county|Estill County|KY|US|37.69|-83.96|14163
+estill springs|Estill Springs|TN|US|35.27|-86.13|2044
+estillfork|Estillfork|AL|US|34.91|-86.17|
+estinnes au val|Estinnes-au-Val||BE|50.41|4.10|7573
+estiva|Estiva||BR|-22.46|-46.02|11502
+estiva gerbi|Estiva Gerbi||BR|-22.27|-46.94|11295
+esto|Esto|FL|US|30.99|-85.65|354
+estocolm|Stockholm||SE|59.33|18.07|1515017
+estocolme|Stockholm||SE|59.33|18.07|1515017
+estocolmo|Stockholm||SE|59.33|18.07|1515017
+estocolmu|Stockholm||SE|59.33|18.07|1515017
+estoi|Estói||PT|37.10|-7.89|8331
+estokolma|Stockholm||SE|59.33|18.07|1515017
+estokolmo|Stockholm||SE|59.33|18.07|1515017
+estombar|Estômbar||PT|37.15|-8.49|8590
+eston|Eston||GB|54.56|-1.14|7005
+estoril|Estoril||PT|38.71|-9.40|23700
+estral beach|Estral Beach|MI|US|41.98|-83.24|408
+estreito|Estreito||BR|-6.56|-47.44|33294
+estreito|Estreito||BR|-5.78|-43.25|17647
+estreito de camara de lobos|Estreito de Câmara de Lobos||PT|32.66|-17.00|9348
+estrela|Estrela||BR|-29.50|-51.97|32183
+estrela|Estrela||BR|-28.06|-50.94|24200
+estrela de alagoas|Estrela de Alagoas||BR|-9.39|-36.76|15701
+estrela do sul|Estrela do Sul||BR|-18.75|-47.69|6840
+estrela doeste|Estrela d'Oeste||BR|-20.29|-50.40|9417
+estremoz|Estremoz||PT|38.84|-7.59|9350
+estugarda|Stuttgart||DE|48.78|9.18|612663
+esufahan|Isfahan||IR|32.65|51.67|1547164
+esuk oron|Esuk Oron||NG|4.80|8.25|112033
+esukishehiru|Eskişehir||TR|39.78|30.52|921630
+esztergom|Esztergom||HU|47.79|18.74|28785
+et taiyiba|Eṭ Ṭaiyiba||IL|32.27|35.01|46870
+et tira|Eṭ Ṭīra||IL|32.23|34.95|27680
+etah|Etah||IN|27.56|78.66|131023
+etajima|Etajima||JP|34.24|132.48|24596
+etalanta|Atlanta|GA|US|33.75|-84.39|510823
+etalle|Étalle||BE|49.67|5.60|5228
+etampes|Étampes||FR|48.44|2.16|23012
+etaples|Étaples||FR|50.52|1.63|11397
+etawa|Etāwa||IN|24.18|78.20|55185
+etawah|Etāwah||IN|26.78|79.02|257448
+etchojoa|Etchojoa||MX|26.91|-109.63|9710
+etchujima|Etchūjima||JP|35.67|139.79|7025
+ete|Ete||NG|7.09|7.45|9805
+eten|Eten||PE|-6.91|-79.86|13693
+etens|Athens||GR|37.98|23.73|664046
+ethan|Ethan|SD|US|43.55|-97.99|331
+ethekwini|Durban||ZA|-29.86|31.03|3338026
+ethel|Ethel|AR|US|34.29|-91.16|
+ethel|Ethel|LA|US|30.79|-91.13|
+ethel|Ethel|MO|US|39.89|-92.74|61
+ethel|Ethel|MS|US|33.12|-89.47|407
+ethel|Ethel|WV|US|37.87|-81.91|
+ethel|Ethel|WA|US|46.58|-119.60|
+ethelsville|Ethelsville|AL|US|33.42|-88.22|73
+ether|Ether|NC|US|35.44|-79.78|
+ethete|Ethete|WY|US|43.02|-108.77|1553
+ethridge|Ethridge|TN|US|35.32|-87.30|474
+ethridge|Ethridge|MT|US|48.56|-112.12|
+etikoppaka|Etikoppāka||IN|17.50|82.73|12000
+etinan|Etinan||NG|4.84|7.85|10318
+etinparo|Edinburgh||GB|55.95|-3.20|514990
+etinpurk|Edinburgh||GB|55.95|-3.20|514990
+etlan|Etlan|VA|US|38.53|-78.26|
+etlanta|Atlanta|GA|US|33.75|-84.39|510823
+etmadpur|Etmadpur||IN|27.24|78.20|22697
+etmantan|Edmonton|AB|CA|53.55|-113.47|1010899
+etna|Etna|OH|US|39.96|-82.68|1215
+etna|Etna|ME|US|44.82|-69.11|1052
+etna|Etna|NH|US|43.69|-72.22|
+etna|Etna|NY|US|42.49|-76.38|
+etna|Etna|PA|US|40.50|-79.95|3401
+etna|Etna|CA|US|41.46|-122.89|716
+etna|Etna|WY|US|43.03|-111.01|164
+etna green|Etna Green|IN|US|41.28|-86.05|585
+etobicoke|Etobicoke|ON|CA|43.64|-79.57|365000
+etoile|Etoile|KY|US|36.84|-85.90|
+etoile|Etoile|TX|US|31.39|-94.44|
+eton|Eton|GA|US|34.83|-84.76|902
+etoumbi|Etoumbi||CG|0.03|14.91|11139
+etowah|Etowah|AR|US|35.73|-90.23|240
+etowah|Etowah|NC|US|35.32|-82.59|6944
+etowah|Etowah|OK|US|35.13|-97.17|92
+etowah|Etowah|TN|US|35.32|-84.52|3500
+etowah county|Etowah County|AL|US|34.05|-86.03|103162
+etrechy|Étréchy||FR|48.49|2.19|6461
+etrek|Etrek||TM|37.66|54.76|12508
+etropole|Etropole||BG|42.83|24.00|11031
+etta|Etta|MS|US|34.47|-89.23|
+ettadhamen|Ettadhamen||TN|36.83|10.11|84312
+ettaiyapuram|Ettaiyapuram||IN|9.14|77.99|12956
+ettapur|Ettāpur||IN|11.66|78.48|10968
+ettelbruck|Ettelbruck||LU|49.85|6.10|6364
+etten leur|Etten-Leur||NL|51.57|4.64|43869
+ettenheim|Ettenheim||DE|48.26|7.81|11995
+etterbeek|Etterbeek||BE|50.83|4.39|48344
+etters|Etters|PA|US|40.15|-76.82|
+ettimadai|Ettimadai||IN|10.89|76.91|9352
+ettlingen|Ettlingen||DE|48.94|8.41|38578
+ettrick|Ettrick|VA|US|37.24|-77.43|6682
+ettrick|Ettrick|WI|US|44.17|-91.27|518
+ettumanoor|Ettumanoor||IN|9.67|76.57|26993
+ettumanur|Ettumānūr||IN|9.67|76.56|40438
+etwatwa|Etwatwa||ZA|-26.13|28.45|151866
+etzatlan|Etzatlán||MX|20.77|-104.08|13513
+eu|Eu||FR|50.05|1.42|8425
+eubank|Eubank|KY|US|37.28|-84.66|324
+eucalyptus hills|Eucalyptus Hills|CA|US|32.88|-116.95|5313
+eucha|Eucha|OK|US|36.39|-94.88|
+euclid|Euclid|MN|US|47.97|-96.64|
+euclid|Euclid|OH|US|41.59|-81.53|47676
+euclides da cunha|Euclides da Cunha||BR|-10.51|-39.02|61456
+euclides da cunha paulista|Euclides da Cunha Paulista||BR|-22.56|-52.59|7924
+eudora|Eudora|AR|US|33.11|-91.26|2102
+eudora|Eudora|KS|US|38.94|-95.10|6378
+eudora|Eudora|MO|US|37.48|-93.54|
+eufaula|Eufaula|AL|US|31.89|-85.15|12596
+eufaula|Eufaula|OK|US|35.29|-95.58|2936
+eugendorf|Eugendorf||AT|47.87|13.13|7175
+eugene|Eugene|MO|US|38.35|-92.40|156
+eugene|Eugene|OR|US|44.05|-123.09|176654
+eugenopolis|Eugenópolis||BR|-21.10|-42.19|10801
+euharlee|Euharlee|GA|US|34.14|-84.93|4261
+euless|Euless|TX|US|32.84|-97.08|54219
+eunapolis|Eunápolis||BR|-16.38|-39.58|121067
+eundolla|Ndola||ZM|-12.96|28.64|627503
+eunice|Eunice|MO|US|37.25|-91.78|
+eunice|Eunice|LA|US|30.49|-92.42|10310
+eunice|Eunice|NM|US|32.44|-103.16|3136
+eunjamena|N'Djamena||TD|12.11|15.04|1359526
+eunola|Eunola|AL|US|31.04|-85.85|243
+eunos|Eunos||SG|1.32|103.90|32820
+eupen|Eupen||BE|50.63|6.04|18029
+eupora|Eupora|MS|US|33.54|-89.27|2106
+eura|Eura||FI|61.13|22.13|11093
+eurajoki|Eurajoki||FI|61.20|21.73|9000
+eure|Eure|NC|US|36.43|-76.85|
+eureka|Eureka|KS|US|37.82|-96.29|2450
+eureka|Eureka|MO|US|38.50|-90.63|10602
+eureka|Eureka|NC|US|35.54|-77.88|199
+eureka|Eureka|TX|US|32.01|-96.30|311
+eureka|Eureka|IL|US|40.72|-89.27|5377
+eureka|Eureka|MI|US|43.10|-84.51|
+eureka|Eureka|SD|US|45.77|-99.62|844
+eureka|Eureka|WI|US|44.00|-88.84|220
+eureka|Eureka|NV|US|39.51|-115.96|610
+eureka|Eureka|UT|US|39.95|-112.12|666
+eureka|Eureka|CA|US|40.80|-124.16|27017
+eureka|Eureka|MT|US|48.88|-115.05|1074
+eureka county|Eureka County|NV|US|39.98|-116.27|2029
+eureka mill|Eureka Mill|SC|US|34.72|-81.19|1476
+eureka roadhouse|Eureka Roadhouse|AK|US|61.94|-147.17|29
+eureka springs|Eureka Springs|AR|US|36.40|-93.74|2083
+eusebeia|Kayseri||TR|38.73|35.49|1452458
+eusebio|Eusébio||BR|-3.89|-38.45|74170
+eusebio ayala|Eusebio Ayala||PY|-25.38|-56.96|8253
+euskirchen|Euskirchen||DE|50.66|6.79|54889
+eustace|Eustace|TX|US|32.31|-96.01|988
+eustaquio lopez|Eustaquio Lopez||PH|10.82|123.04|14408
+eustis|Eustis|FL|US|28.85|-81.69|19986
+eustis|Eustis|ME|US|45.22|-70.48|712
+eustis|Eustis|NE|US|40.66|-100.03|374
+eutaw|Eutaw|AL|US|32.84|-87.89|2766
+eutawville|Eutawville|SC|US|33.39|-80.35|306
+eutin|Eutin||DE|54.14|10.61|16984
+eutingen an der enz|Eutingen an der Enz||DE|48.91|8.75|5583
+euxton|Euxton||GB|53.67|-2.68|7863
+eva|Eva|AL|US|34.33|-86.76|511
+eva|Eva|TN|US|36.06|-88.00|293
+evadale|Evadale|TX|US|30.35|-94.07|1483
+evan|Evan|MN|US|44.35|-94.84|83
+evander|Evander||ZA|-26.47|29.11|12180
+evangeline|Evangeline|LA|US|30.26|-92.57|
+evangeline parish|Evangeline Parish|LA|US|30.73|-92.41|33984
+evans|Evans|GA|US|33.53|-82.13|29011
+evans|Evans|LA|US|30.99|-93.50|
+evans|Evans|WV|US|38.82|-81.78|
+evans|Evans|CO|US|40.38|-104.69|21383
+evans|Evans|WA|US|48.71|-118.03|
+evans city|Evans City|PA|US|40.77|-80.06|1773
+evans county|Evans County|GA|US|32.16|-81.89|10654
+evans mills|Evans Mills|NY|US|44.09|-75.81|598
+evansburg|Evansburg|PA|US|40.18|-75.43|2129
+evansdale|Evansdale|IA|US|42.47|-92.28|4812
+evansport|Evansport|OH|US|41.43|-84.40|
+evanston|Evanston|IN|US|38.04|-86.84|
+evanston|Evanston|IL|US|42.04|-87.69|75527
+evanston|Evanston|WY|US|41.27|-110.96|12133
+evansville|Evansville|AR|US|35.80|-94.50|
+evansville|Evansville|IL|US|38.09|-89.94|675
+evansville|Evansville|IN|US|37.97|-87.56|119943
+evansville|Evansville|MN|US|46.00|-95.68|601
+evansville|Evansville|WI|US|42.78|-89.30|5228
+evansville|Evansville|WY|US|42.86|-106.27|2931
+evansville|Evansville|AK|US|66.92|-151.50|15
+evant|Evant|TX|US|31.48|-98.15|411
+evaro|Evaro|MT|US|47.09|-114.04|322
+evart|Evart|MI|US|43.90|-85.26|1861
+evarts|Evarts|KY|US|36.87|-83.19|962
+evaton|Evaton||ZA|-26.53|27.85|725468
+evaz|Evaz||IR|27.76|54.00|19987
+eveleth|Eveleth|MN|US|47.46|-92.54|3673
+even yehuda|Even Yehuda||IL|32.27|34.89|15370
+evendale|Evendale|OH|US|39.26|-84.42|2767
+evening shade|Evening Shade|AR|US|36.07|-91.62|421
+evening shade|Evening Shade|OK|US|35.62|-94.93|359
+evensville|Evensville|TN|US|35.56|-84.95|
+evere|Evere||BE|50.87|4.40|41667
+everest|Everest|KS|US|39.68|-95.42|280
+everett|Everett|GA|US|31.39|-81.64|158
+everett|Everett|MA|US|42.41|-71.05|46050
+everett|Everett|PA|US|40.01|-78.37|1759
+everett|Everett|WA|US|47.98|-122.20|108010
+everetts|Everetts|NC|US|35.83|-77.17|159
+evergem|Evergem||BE|51.11|3.71|31615
+everglades|Everglades National Park|FL|US|25.37|-80.88|50000
+everglades city|Everglades City|FL|US|25.86|-81.38|379
+everglades national park|Everglades National Park|FL|US|25.37|-80.88|50000
+evergreen|Evergreen|AL|US|31.43|-86.96|3774
+evergreen|Evergreen|LA|US|30.95|-92.11|301
+evergreen|Evergreen|MD|US|39.35|-76.63|355
+evergreen|Evergreen|MO|US|37.54|-92.60|28
+evergreen|Evergreen|NC|US|34.30|-78.22|420
+evergreen|Evergreen|VA|US|37.32|-78.77|
+evergreen|Evergreen|WI|US|44.84|-89.64|3669
+evergreen|Evergreen|CO|US|39.63|-105.32|9038
+evergreen|Evergreen|MT|US|48.23|-114.28|7616
+evergreen colonia|Evergreen Colonia|TX|US|26.43|-99.02|73
+evergreen park|Evergreen Park|IL|US|41.72|-87.70|19841
+everly|Everly|IA|US|43.16|-95.33|581
+everman|Everman|TX|US|32.63|-97.29|6352
+everson|Everson|PA|US|40.09|-79.59|779
+everson|Everson|WA|US|48.92|-122.34|2600
+everswinkel|Everswinkel||DE|51.93|7.85|9576
+everton|Everton|AR|US|36.16|-92.91|134
+everton|Everton|MO|US|37.34|-93.70|303
+evesham|Evesham||GB|52.09|-1.95|27684
+evian les bains|Évian-les-Bains||FR|46.40|6.59|8207
+eville|Lubumbashi||CD|-11.66|27.48|2221925
+evinayong|Evinayong||GQ|1.44|10.55|8462
+evington|Evington|VA|US|37.23|-79.29|
+evington|Evington||GB|52.60|-1.07|17268
+evinston|Evinston|FL|US|29.49|-82.23|
+evora|Évora||PT|38.57|-7.90|53591
+evosmos|Évosmos||GR|40.67|22.91|74686
+evrek nowydh|New York City|NY|US|40.71|-74.01|8804190
+evreux|Évreux||FR|49.02|1.15|57795
+evron|Évron||FR|48.16|-0.40|7808
+evry|Évry||FR|48.63|2.44|51900
+ewa beach|‘Ewa Beach|HI|US|21.32|-158.01|16415
+ewa beach iroquois point|ʻEwa Beach-Iroquois Point|HI|US|21.32|-157.99|21088
+ewa gentry|‘Ewa Gentry|HI|US|21.34|-158.03|22690
+ewa gentry west loch|ʻEwa Gentry-West Loch|HI|US|21.35|-158.03|35828
+ewa villages|‘Ewa Villages|HI|US|21.34|-158.04|6108
+ewan|Ewan|NJ|US|39.70|-75.19|
+ewarton|Ewarton||JM|18.18|-77.09|12797
+ewell|Ewell|MD|US|38.00|-76.03|
+ewen|Ewen|MI|US|46.54|-89.28|
+ewing|Ewing|IL|US|38.09|-88.85|304
+ewing|Ewing|KY|US|38.43|-83.86|266
+ewing|Ewing|VA|US|36.64|-83.43|439
+ewing|Ewing|MO|US|40.01|-91.71|454
+ewing|Ewing|NE|US|42.26|-98.35|377
+ewing|Ewing|NJ|US|40.27|-74.80|36559
+ewo|Ewo||CG|-0.87|14.82|11750
+ex hacienda de xalpa|Ex-Hacienda de Xalpa||MX|19.82|-99.18|9105
+ex hacienda santa ines|Ex-Hacienda Santa Inés||MX|19.71|-99.07|5013
+ex rancho san dimas|Ex-Rancho San Dimas||MX|19.17|-99.57|8371
+exaplatanos|Exaplátanos||GR|40.98|22.13|6105
+excel|Excel|AL|US|31.43|-87.34|672
+excello|Excello|MO|US|39.64|-92.48|49
+excelsior|Excelsior|MN|US|44.90|-93.57|2279
+excelsior|Excelsior||ZA|-28.94|27.06|7594
+excelsior estates|Excelsior Estates|MO|US|39.39|-94.21|135
+excelsior springs|Excelsior Springs|MO|US|39.34|-94.23|11486
+excursion inlet|Excursion Inlet|AK|US|58.42|-135.44|11
+exeland|Exeland|WI|US|45.67|-91.24|196
+exeter|Exeter|IL|US|39.72|-90.50|62
+exeter|Exeter|MO|US|36.67|-93.94|775
+exeter|Exeter|NE|US|40.64|-97.45|538
+exeter|Exeter|NH|US|42.98|-70.95|9242
+exeter|Exeter|PA|US|41.32|-75.82|5596
+exeter|Exeter|RI|US|41.58|-71.54|6426
+exeter|Exeter|CA|US|36.30|-119.14|10548
+exeter|Exeter||GB|50.72|-3.53|130709
+exira|Exira|IA|US|41.59|-94.88|788
+exline|Exline|IA|US|40.65|-92.84|157
+exmetabad|Ahmedabad||IN|23.03|72.59|6357693
+exmore|Exmore|VA|US|37.53|-75.82|1447
+exmouth|Exmouth||GB|50.62|-3.40|36204
+experiment|Experiment|GA|US|33.27|-84.28|2894
+export|Export|PA|US|40.42|-79.63|883
+exton|Exton|PA|US|40.03|-75.62|4842
+extrema|Extrema||BR|-22.85|-46.32|53482
+extrema|Extrema||BR|-9.77|-66.36|6176
+extremoz|Extremoz||BR|-5.71|-35.31|61635
+exu|Exu||BR|-7.51|-39.72|33436
+eybens|Eybens||FR|45.15|5.75|10195
+eydhafushi|Eydhafushi||MV|5.10|73.07|2808
+eyers grove|Eyers Grove|PA|US|41.09|-76.52|105
+eyguieres|Eyguières||FR|43.69|5.03|6475
+eyl|Eyl||SO|7.98|49.82|18904
+eyn e do|‘Eyn-e Do||IR|31.35|48.60|17653
+eynesil|Eynesil||TR|41.06|39.14|13133
+eyota|Eyota|MN|US|43.99|-92.23|2032
+eysines|Eysines||FR|44.88|-0.65|21394
+eyvan|Eyvān||IR|33.83|46.31|31299
+eyyal|Eyyāl||IN|10.66|76.12|6727
+ez zahra|Ez Zahra||TN|36.75|10.31|34962
+ezanville|Ézanville||FR|49.03|2.37|8950
+ezeiza|Ezeiza||AR|-34.85|-58.52|115021
+ezel|Ezel|KY|US|37.89|-83.44|235
+ezequiel montes|Ezequiel Montes||MX|20.67|-99.90|14053
+ezhome|Ezhome||IN|12.03|75.28|19261
+ezhou|Ezhou||CN|30.40|114.83|193652
+ezhou|E’zhou||CN|30.40|114.89|668727
+ezhou shi|E’zhou||CN|30.40|114.89|668727
+ezhudesam|Ezhudesam||IN|8.27|77.14|24657
+ezhupunna|Ezhupunna||IN|9.82|76.30|27528
+ezhva|Ezhva||RU|61.81|50.73|56000
+ezine|Ezine||TR|39.79|26.34|15677
+ezza ohu|Ezza-Ohu||NG|6.44|8.08|67414
+ezzouhour|Ezzouhour||TN|35.79|10.58|17348
+eпху|Ufa||RU|54.74|55.97|1120547

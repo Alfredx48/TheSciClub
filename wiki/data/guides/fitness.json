@@ -548,7 +548,7 @@
       "name": "Wheelchair dance",
       "about": "Ballroom, Latin, line dance, ballet and more.",
       "who": "Everybody. Often a wheelchair user with a standing partner.",
-      "how": "In “combi” dance one partner stands. It is a competition sport in some 40 countries.",
+      "how": "With a standing partner it is called combi, and with two wheelchair users duo. You can also dance alone or in a group. It is a competition sport too.",
       "start": "Follow a beginner’s video, then look for a class.",
       "sources": ["da"]
     },
@@ -557,16 +557,16 @@
       "name": "Adaptive boxing",
       "about": "Boxing with the chair locked in place, so it is all timing and hands.",
       "who": "Wheelchair users with spinal cord injuries and related disabilities.",
-      "how": "A board holds your chair. Headgear, mouthpiece and gloves are a must. Rounds are two or three minutes.",
+      "how": "You learn punches and blocks on pads and bags, and may box a partner later. Rounds are two or three minutes.",
       "start": "Ask a coach first how they will keep you safe.",
       "sources": ["bx"]
     },
     {
       "id": "martial-arts",
-      "name": "Martial arts and self-defense",
+      "name": "Martial arts",
       "about": "Karate, tai chi and others, with the chair as part of the move.",
       "who": "Everybody who finds the right teacher.",
-      "how": "Kicks become strikes or throws. Wheelchair tai chi has 13 movements.",
+      "how": "Your arms do the work, and kicks become strikes or throws. Tai chi has a short form made for wheelchairs.",
       "start": "Try a class and see how the teacher takes it on. Shop around.",
       "sources": ["mt"]
     }

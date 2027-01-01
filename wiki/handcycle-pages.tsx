@@ -4,6 +4,7 @@ import { ContactCard, FillIn, hostOf } from './contact-card';
 import makerPhotos from './data/maker-photos.json';
 import products from './data/maker-products.json';
 import { Dealers, Sources } from './dealers';
+import { EQUIPPED, type Equipped } from './equipped';
 import { ItemCards, KEY_FACTS, KeyFacts } from './guide-cards';
 import {
   HandcycleCards,
@@ -30,19 +31,19 @@ import { WikiMap } from './lazy-map';
 import { makerDetailsOf } from './maker-details';
 import { MapCredit } from './map-credit';
 import { byKind, inOrder, othersNear } from './order';
-import { detailsOf, type Equipment } from './organization-pages';
 import {
   byOrganization,
   isPlaced,
   makerOf,
-  ORGANIZATIONS,
   type Organization,
+  organizationFrom,
   type Place,
   pageOf,
   townOf,
-} from './organizations';
+} from './organization';
 import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
+import { About } from './rich-text';
 import { Join, Paying } from './sections';
 import { photosSentOf } from './sent';
 import {
@@ -64,12 +65,12 @@ const nameOf = ({ organization }: Place) => organization.name;
 const nothing = () => undefined;
 const PHOTOS: Readonly<Record<string, readonly Photo[]>> = makerPhotos;
 
+const WHO_HAS = EQUIPPED.map(({ row, has }) => ({ places: organizationFrom(row).places, has }));
+
 /** The places that have one of these: those named, else where the organization takes people cycling. */
-function having(is: (item: Equipment) => boolean): Place[] {
-  return ORGANIZATIONS.flatMap((organization) => {
-    const { places } = organization;
-    const theirs =
-      detailsOf(organization).equipment?.filter((item) => !item.unsure && is(item)) ?? [];
+function having(is: (item: Equipped['has'][number]) => boolean): Place[] {
+  return WHO_HAS.flatMap(({ places, has }) => {
+    const theirs = has.filter(is);
     if (theirs.length === 0) return [];
     if (theirs.every(({ at }) => at))
       return places.filter(({ id }) => theirs.some(({ at }) => at?.includes(id)));
@@ -340,7 +341,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
             <Tags handcycle={handcycle} explain />
           </div>
           {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
-          {about && <p className="mt-4">{about}</p>}
+          <About of={`handcycle-${slug}`} words={about} className="mt-4" />
           <div className="mt-5 flex flex-wrap gap-3">
             {link && (
               <a

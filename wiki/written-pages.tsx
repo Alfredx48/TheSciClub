@@ -3,11 +3,16 @@ import { prerender } from 'react-dom/static.edge';
 import { hrefOf, type Page } from './address';
 import { App, titleOf } from './app';
 import { CAMPS, campOf } from './camps';
+import { COUNTED_SPORTS, countsOfActivity } from './counted-sports';
+import GAME_PAGES from './data/games.json';
 import { today } from './dates';
+import { EVERYTHING_TOLD } from './everything-told';
+import { GAMES, gameOf } from './games';
 import { FUNDERS, funderOf, NEEDS } from './grants';
 import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
 import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
 import { ITEMS } from './items';
+import { detailsOf, know, organizationOf, type ToldShare, toldIn, toldOf } from './known';
 import { LANGUAGE_IDS, type LanguageId } from './languages/languages';
 import { packed, packOf } from './languages/packs';
 import {
@@ -18,22 +23,19 @@ import {
   type Words,
   watching,
 } from './languages/words';
-import { detailsOf } from './organization-pages';
-import {
-  COUNTED_SPORTS,
-  EVERY_MAKER,
-  EVERY_ORGANIZATION,
-  MAKERS,
-  ORGANIZATIONS,
-  organizationOf,
-} from './organizations';
+import { EVERY_MAKER, MAKERS } from './organization';
+import { EVERY_ORGANIZATION, ORGANIZATIONS } from './organizations';
+import { previewOf, type SizeOf } from './preview';
 import { robotsTxt } from './robots';
-import { HANDCYCLING_ONLY, SPORTS } from './sports';
+import { SUGGEST } from './shell';
+import { HANDCYCLING_ONLY, isOpen, SPORTS } from './sports';
 
 /**
  * Every page of the wiki as HTML with its words in it, for search engines and for whoever
  * waits on a slow connection. scripts/prerender-wiki.mjs writes them at build time.
  */
+for (const told of EVERYTHING_TOLD) know(told);
+
 const SITE = 'https://wiki.ablebodied.org';
 const DAY = today();
 const TITLE = /<title>[^<]*<\/title>/;
@@ -43,6 +45,12 @@ const ROOT = '<div id="root"></div>';
 const FRONT = HANDCYCLING_ONLY
   ? 'Find handcycling near you: places to ride, handcycles and what they cost, multi-day camps, and grants that help pay for equipment.'
   : 'Find adaptive sports near you: places to go, equipment and what it costs, multi-day camps, and grants that help pay for it.';
+/** What a link to the front page says in a message, under its picture. */
+const FRONT_SHARED = {
+  title: `Find ${HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you or when you travel`,
+  about:
+    'Places to go, equipment and what it costs, multi-day camps, and grants that help pay for it.',
+};
 const MAKERS_ABOUT = `Companies that make ${HANDCYCLING_ONLY ? 'handcycles' : 'adaptive sports equipment'}, what they sell and for how much.`;
 
 interface Written {
@@ -75,6 +83,12 @@ export const PAGES: readonly Written[] = [
     },
     { page: `map=${id}`, about: `${name}: adaptive programs on a map.` },
   ]),
+  ...GAMES.filter(({ sport }) => isOpen(sport)).map(
+    ({ slug, name, activity }): Written => ({
+      page: `sport=${slug}`,
+      about: `${name}: ${countsOfActivity(activity).organizations} organizations on a map, equipment and how to start.`,
+    }),
+  ),
   ...SPORTS.map(
     ({ id, name }): Written => ({
       page: `camps=${id}`,
@@ -147,7 +161,12 @@ function dataOf(page: Page): unknown {
       organization && [detailsOf(organization), CAMPS.filter(({ org }) => org === organization.id)]
     );
   }
-  if (kind === 'sport') return guide(value);
+  if (kind === 'sport') {
+    const game = gameOf(value);
+    if (!game) return guide(value);
+    const { sports, accessories } = guide(game.sport) ?? {};
+    return [GAME_PAGES[game.slug], sports?.find(({ id }) => id === game.id), accessories];
+  }
   if (kind === 'equipment') {
     const type = typeNamed(value);
     return type && guide(type.sport)?.types.find(({ id }) => id === type.id);
@@ -194,8 +213,51 @@ export { hrefOf, LANGUAGE_IDS, packed, packOf };
 const escaped = (words: string) =>
   words.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/** What the organizations' pages need, in files that each have some of them (bring.ts). */
+export function toldShares(): [file: string, json: string][] {
+  const shares: Record<string, Record<string, ToldShare[string]>> = {};
+  for (const told of EVERYTHING_TOLD) {
+    const file = toldIn(told.row.slug);
+    shares[file] ??= {};
+    shares[file][told.row.slug] = told;
+  }
+  return Object.entries(shares).map(([file, share]) => [file, JSON.stringify(share)]);
+}
+
+/** Data in a page's HTML. Not a script that runs, so the site's rules allow it. */
+const dataIn = (id: string, data: unknown) =>
+  `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+/** What Messenger, WhatsApp, iMessage and the like show of a link to it. */
+function sharedAs(page: Page, title: string, words: string, sizeOf: SizeOf): string {
+  const { src, width, height } = previewOf(page, sizeOf);
+  const name = translate(': Able Bodied Wiki');
+  const tags = {
+    'og:site_name': 'Able Bodied Wiki',
+    'og:type': 'website',
+    'og:url': `${SITE}${hrefOf(page)}`,
+    'og:title': page ? title.replace(name, '') : translate(FRONT_SHARED.title),
+    'og:description': page ? words : translate(FRONT_SHARED.about),
+    'og:image': `${SITE}${src}`,
+    'og:image:width': width,
+    'og:image:height': height,
+  };
+  return [
+    ...Object.entries(tags).map(
+      ([property, content]) =>
+        `<meta property="${property}" content="${escaped(String(content))}" />`,
+    ),
+    '<meta name="twitter:card" content="summary_large_image" />',
+  ].join('');
+}
+
 /** Its HTML, in the built index.html, whose scripts then take over. */
-export async function write(shell: string, { page, about, hidden }: Written, live: boolean) {
+export async function write(
+  shell: string,
+  { page, about, hidden }: Written,
+  live: boolean,
+  sizeOf: SizeOf,
+) {
   const seen = { used: new Set<string>(), missed: new Set<string>() };
   watching(seen);
   const { prelude } = await prerender(
@@ -206,9 +268,11 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
     { progressiveChunkSize: Number.POSITIVE_INFINITY },
   );
   const markup = await new Response(prelude).text();
-  const title = escaped(titleOf(page, DAY));
+  const title = titleOf(page, DAY);
   const said = translate(about);
-  const words = escaped(said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said);
+  const short = said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said;
+  const words = escaped(short);
+  const shared = sharedAs(page, title, short, sizeOf);
   for (const text of textsIn(dataOf(page))) if (Object.hasOwn(own, text)) seen.used.add(text);
   watching(null);
   for (const text of seen.used) used.add(text);
@@ -217,16 +281,15 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
   const itsOwn = Object.fromEntries(
     [...seen.used].flatMap((key) => (own[key] === undefined ? [] : [[key, own[key]]])),
   );
-  // Read by languages/load.ts. Not a script that runs, so the site's rules allow it.
-  const ownWords =
-    language === 'en'
-      ? ''
-      : `<script type="application/json" id="words">${JSON.stringify(itsOwn).replace(/</g, '\\u003c')}</script>`;
+  // Read by languages/load.ts and by bring.ts.
+  const ownWords = language === 'en' ? '' : dataIn('words', itsOwn);
+  const organization = page.startsWith('org=') && organizationOf(page.slice('org='.length));
+  const told = organization ? dataIn('organization', toldOf(organization)) : '';
   const others = LANGUAGE_IDS.map(
     (id) => `<link rel="alternate" hreflang="${id}" href="${SITE}${hrefOf(page, '', id)}" />`,
   );
   const written = shell
-    .replace(TITLE, () => `<title>${title}</title>`)
+    .replace(TITLE, () => `<title>${escaped(title)}</title>${shared}`)
     .replace(ABOUT, () => `<meta name="description" content="${words}" />`)
     .replace(ROBOTS, (meta) =>
       live && !hidden
@@ -236,7 +299,8 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
     .replace('<html lang="en">', () => `<html lang="${language}">`)
     .replace(
       ROOT,
-      () => `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>${ownWords}`,
+      () =>
+        `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>${ownWords}${told}`,
     );
   if (!written.includes('data-page=') || !written.includes(words))
     throw new Error('wiki/index.html no longer has the title, description and root this expects');
@@ -259,9 +323,13 @@ export const sitemaps = (): [name: string, xml: string][] => [
     `sitemap-${language}.xml`,
     xml(
       'urlset',
-      PAGES.filter(({ hidden }) => !hidden).map(
-        ({ page }) => `<url><loc>${SITE}${hrefOf(page, '', language)}</loc></url>`,
-      ),
+      [
+        ...PAGES.filter(({ hidden }) => !hidden).map(
+          ({ page }) => `${SITE}${hrefOf(page, '', language)}`,
+        ),
+        // The form for updates, in English only: cloudflare/wiki/worker.ts answers it.
+        ...(language === 'en' ? [SUGGEST] : []),
+      ].map((address) => `<url><loc>${address}</loc></url>`),
     ),
   ]),
   [

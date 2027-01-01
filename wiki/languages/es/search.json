@@ -85,5 +85,18 @@
   "Londres": "London",
   "París": "Paris",
   "Berlín": "Berlin",
-  "Varsovia": "Warsaw"
+  "Varsovia": "Warsaw",
+  "pickleball en silla de ruedas": "wheelchair pickleball",
+  "softbol en silla de ruedas": "wheelchair softball",
+  "lacrosse en silla de ruedas": "wheelchair lacrosse",
+  "fútbol americano en silla de ruedas": "wheelchair football",
+  "esgrima en silla de ruedas": "wheelchair fencing",
+  "bolos": "bowling",
+  "bádminton en silla de ruedas": "wheelchair badminton",
+  "balonmano en silla de ruedas": "wheelchair handball",
+  "hockey en silla eléctrica": "power hockey",
+  "boxeo": "boxing",
+  "paddle surf": "paddleboarding",
+  "artes marciales": "martial arts",
+  "wakeboard": "wakeboarding"
 }

@@ -1,0 +1,4489 @@
+46711|Berne|IN|US|40.67|-84.93|
+46733|Decatur|IN|US|40.83|-84.93|
+46740|Geneva|IN|US|40.61|-84.96|
+46769|Linn Grove|IN|US|40.65|-85.03|
+46772|Monroe|IN|US|40.70|-84.84|
+46780|Pleasant Mills|IN|US|40.78|-84.84|
+46782|Preble|IN|US|40.83|-85.01|
+46704|Arcola|IN|US|41.10|-85.29|
+46741|Grabill|IN|US|41.21|-84.94|
+46743|Harlan|IN|US|41.23|-84.84|
+46745|Hoagland|IN|US|40.95|-85.01|
+46748|Huntertown|IN|US|41.24|-85.17|
+46765|Leo|IN|US|41.22|-85.03|
+46773|Monroeville|IN|US|40.99|-84.89|
+46774|New Haven|IN|US|41.07|-85.01|
+46797|Woodburn|IN|US|41.13|-84.85|
+46798|Yoder|IN|US|40.94|-85.20|
+46799|Zanesville|IN|US|40.92|-85.28|
+46801|Fort Wayne|IN|US|41.09|-85.07|
+46802|Fort Wayne|IN|US|41.07|-85.15|
+46803|Fort Wayne|IN|US|41.07|-85.11|
+46804|Fort Wayne|IN|US|41.05|-85.26|
+46805|Fort Wayne|IN|US|41.10|-85.12|
+46806|Fort Wayne|IN|US|41.05|-85.11|
+46807|Fort Wayne|IN|US|41.05|-85.15|
+46808|Fort Wayne|IN|US|41.09|-85.16|
+46809|Fort Wayne|IN|US|41.03|-85.18|
+46814|Fort Wayne|IN|US|41.05|-85.31|
+46815|Fort Wayne|IN|US|41.11|-85.06|
+46816|Fort Wayne|IN|US|41.02|-85.10|
+46818|Fort Wayne|IN|US|41.15|-85.21|
+46819|Fort Wayne|IN|US|41.01|-85.15|
+46825|Fort Wayne|IN|US|41.15|-85.12|
+46835|Fort Wayne|IN|US|41.14|-85.07|
+46845|Fort Wayne|IN|US|41.20|-85.12|
+46850|Fort Wayne|IN|US|41.09|-85.07|
+46851|Fort Wayne|IN|US|41.09|-85.07|
+46852|Fort Wayne|IN|US|41.09|-85.07|
+46853|Fort Wayne|IN|US|41.09|-85.07|
+46854|Fort Wayne|IN|US|41.09|-85.07|
+46855|Fort Wayne|IN|US|41.09|-85.07|
+46856|Fort Wayne|IN|US|41.09|-85.07|
+46857|Fort Wayne|IN|US|41.09|-85.07|
+46858|Fort Wayne|IN|US|41.09|-85.07|
+46859|Fort Wayne|IN|US|41.09|-85.07|
+46860|Fort Wayne|IN|US|41.09|-85.07|
+46861|Fort Wayne|IN|US|41.09|-85.07|
+46862|Fort Wayne|IN|US|41.09|-85.07|
+46863|Fort Wayne|IN|US|41.09|-85.07|
+46864|Fort Wayne|IN|US|41.09|-85.07|
+46865|Fort Wayne|IN|US|41.13|-85.09|
+46866|Fort Wayne|IN|US|41.09|-85.07|
+46867|Fort Wayne|IN|US|41.09|-85.07|
+46868|Fort Wayne|IN|US|41.09|-85.07|
+46869|Fort Wayne|IN|US|41.09|-85.07|
+46885|Fort Wayne|IN|US|41.09|-85.07|
+46895|Fort Wayne|IN|US|41.09|-85.07|
+46896|Fort Wayne|IN|US|41.09|-85.07|
+46897|Fort Wayne|IN|US|41.09|-85.07|
+46898|Fort Wayne|IN|US|41.09|-85.07|
+46899|Fort Wayne|IN|US|41.09|-85.07|
+47201|Columbus|IN|US|39.21|-85.93|
+47202|Columbus|IN|US|39.20|-85.92|
+47203|Columbus|IN|US|39.23|-85.89|
+47226|Clifford|IN|US|39.28|-85.87|
+47232|Elizabethtown|IN|US|39.12|-85.82|
+47236|Grammer|IN|US|39.15|-85.73|
+47244|Hartsville|IN|US|39.27|-85.70|
+47246|Hope|IN|US|39.30|-85.77|
+47247|Jonesville|IN|US|39.06|-85.89|
+47280|Taylorsville|IN|US|39.30|-85.95|
+47917|Ambia|IN|US|40.48|-87.48|
+47921|Boswell|IN|US|40.52|-87.38|
+47942|Earl Park|IN|US|40.69|-87.42|
+47944|Fowler|IN|US|40.63|-87.31|
+47970|Otterbein|IN|US|40.52|-87.12|
+47971|Oxford|IN|US|40.52|-87.25|
+47984|Talbot|IN|US|40.51|-87.45|
+47986|Templeton|IN|US|40.51|-87.21|
+47348|Hartford City|IN|US|40.45|-85.38|
+47359|Montpelier|IN|US|40.56|-85.25|
+46052|Lebanon|IN|US|40.04|-86.46|
+46071|Thorntown|IN|US|40.11|-86.59|
+46075|Whitestown|IN|US|40.00|-86.35|
+46077|Zionsville|IN|US|39.96|-86.28|
+46102|Advance|IN|US|40.00|-86.62|
+46147|Jamestown|IN|US|39.96|-86.62|
+46160|Morgantown|IN|US|39.36|-86.28|
+47435|Helmsburg|IN|US|39.20|-86.23|
+47448|Nashville|IN|US|39.24|-86.22|
+46913|Bringhurst|IN|US|40.52|-86.52|
+46915|Burlington|IN|US|40.48|-86.39|
+46916|Burrows|IN|US|40.68|-86.51|
+46917|Camden|IN|US|40.60|-86.52|
+46920|Cutler|IN|US|40.48|-86.45|
+46923|Delphi|IN|US|40.57|-86.68|
+46929|Flora|IN|US|40.54|-86.50|
+46977|Rockfield|IN|US|40.64|-86.57|
+47997|Yeoman|IN|US|40.67|-86.72|
+46932|Galveston|IN|US|40.59|-86.20|
+46942|Lake Cicott|IN|US|40.74|-86.37|
+46947|Logansport|IN|US|40.76|-86.36|
+46950|Lucerne|IN|US|40.86|-86.41|
+46961|New Waverly|IN|US|40.76|-86.19|
+46967|Onward|IN|US|40.69|-86.20|
+46978|Royal Center|IN|US|40.86|-86.51|
+46988|Twelve Mile|IN|US|40.85|-86.21|
+46994|Walton|IN|US|40.68|-86.28|
+46998|Young America|IN|US|40.57|-86.35|
+47104|Bethlehem|IN|US|38.54|-85.42|
+47106|Borden|IN|US|38.44|-85.92|
+47111|Charlestown|IN|US|38.46|-85.66|
+47126|Henryville|IN|US|38.54|-85.77|
+47129|Clarksville|IN|US|38.31|-85.76|
+47130|Jeffersonville|IN|US|38.31|-85.74|
+47131|Jeffersonville|IN|US|38.44|-85.70|
+47132|Jeffersonville|IN|US|38.29|-85.73|
+47133|Jeffersonville|IN|US|38.29|-85.73|
+47134|Jeffersonville|IN|US|38.29|-85.73|
+47141|Marysville|IN|US|38.59|-85.64|
+47143|Memphis|IN|US|38.46|-85.78|
+47144|Jeffersonville|IN|US|38.29|-85.73|
+47147|Nabb|IN|US|38.61|-85.52|
+47162|New Washington|IN|US|38.56|-85.46|
+47163|Otisco|IN|US|38.54|-85.66|
+47172|Sellersburg|IN|US|38.40|-85.79|
+47177|Underwood|IN|US|38.60|-85.77|
+47190|Jeffersonville|IN|US|38.44|-85.70|
+47199|Jeffersonville|IN|US|38.29|-85.73|
+47833|Bowling Green|IN|US|39.38|-87.01|
+47834|Brazil|IN|US|39.52|-87.13|
+47837|Carbon|IN|US|39.59|-87.11|
+47840|Centerpoint|IN|US|39.39|-87.09|
+47841|Clay City|IN|US|39.27|-87.11|
+47845|Coalmont|IN|US|39.19|-87.23|
+47846|Cory|IN|US|39.34|-87.20|
+47853|Harmony|IN|US|39.54|-87.07|
+47857|Knightsville|IN|US|39.53|-87.09|
+47868|Poland|IN|US|39.45|-86.96|
+47881|Staunton|IN|US|39.49|-87.19|
+46035|Colfax|IN|US|40.20|-86.66|
+46039|Forest|IN|US|40.38|-86.32|
+46041|Frankfort|IN|US|40.30|-86.47|
+46050|Kirklin|IN|US|40.20|-86.33|
+46057|Michigantown|IN|US|40.31|-86.38|
+46058|Mulberry|IN|US|40.34|-86.66|
+46065|Rossville|IN|US|40.41|-86.61|
+46067|Sedalia|IN|US|40.42|-86.51|
+47116|Eckerty|IN|US|38.32|-86.61|
+47118|English|IN|US|38.33|-86.44|
+47123|Grantsburg|IN|US|38.28|-86.48|
+47137|Leavenworth|IN|US|38.19|-86.38|
+47140|Marengo|IN|US|38.37|-86.36|
+47145|Milltown|IN|US|38.34|-86.30|
+47174|Sulphur|IN|US|38.23|-86.49|
+47175|Taswell|IN|US|38.35|-86.54|
+47501|Washington|IN|US|38.65|-87.17|
+47519|Cannelburg|IN|US|38.67|-87.00|
+47529|Elnora|IN|US|38.88|-87.08|
+47558|Montgomery|IN|US|38.65|-87.05|
+47562|Odon|IN|US|38.82|-86.98|
+47568|Plainville|IN|US|38.81|-87.15|
+47001|Aurora|IN|US|39.07|-84.95|
+47018|Dillsboro|IN|US|39.00|-85.06|
+47022|Guilford|IN|US|39.21|-84.96|
+47025|Lawrenceburg|IN|US|39.14|-84.87|
+47032|Moores Hill|IN|US|39.09|-85.06|
+47060|West Harrison|IN|US|39.30|-84.88|
+47225|Clarksburg|IN|US|39.42|-85.35|
+47240|Greensburg|IN|US|39.30|-85.49|
+47261|Millhousen|IN|US|39.29|-85.49|
+47263|New Point|IN|US|39.31|-85.33|
+47272|Saint Paul|IN|US|39.43|-85.60|
+47283|Westport|IN|US|39.17|-85.59|
+46705|Ashley|IN|US|41.53|-85.05|
+46706|Auburn|IN|US|41.36|-85.05|
+46721|Butler|IN|US|41.43|-84.88|
+46730|Corunna|IN|US|41.45|-85.14|
+46738|Garrett|IN|US|41.35|-85.13|
+46785|Saint Joe|IN|US|41.32|-84.90|
+46788|Spencerville|IN|US|41.27|-84.94|
+46793|Waterloo|IN|US|41.44|-85.02|
+47302|Muncie|IN|US|40.17|-85.38|
+47303|Muncie|IN|US|40.22|-85.38|
+47304|Muncie|IN|US|40.21|-85.43|
+47305|Muncie|IN|US|40.19|-85.39|
+47306|Muncie|IN|US|40.20|-85.41|
+47307|Muncie|IN|US|40.16|-85.44|
+47308|Muncie|IN|US|40.23|-85.40|
+47320|Albany|IN|US|40.29|-85.26|
+47334|Daleville|IN|US|40.13|-85.51|
+47338|Eaton|IN|US|40.34|-85.35|
+47342|Gaston|IN|US|40.29|-85.49|
+47367|Oakville|IN|US|40.08|-85.39|
+47383|Selma|IN|US|40.17|-85.27|
+47396|Yorktown|IN|US|40.18|-85.50|
+47513|Birdseye|IN|US|38.30|-86.71|
+47521|Celestine|IN|US|38.39|-86.76|
+47527|Dubois|IN|US|38.47|-86.78|
+47532|Ferdinand|IN|US|38.23|-86.86|
+47541|Holland|IN|US|38.25|-87.04|
+47542|Huntingburg|IN|US|38.30|-86.95|
+47545|Ireland|IN|US|38.41|-87.00|
+47546|Jasper|IN|US|38.36|-86.93|
+47547|Jasper|IN|US|38.36|-86.88|
+47549|Jasper|IN|US|38.36|-86.88|
+47575|Saint Anthony|IN|US|38.32|-86.82|
+47580|Schnellville|IN|US|38.34|-86.76|
+46507|Bristol|IN|US|41.72|-85.83|
+46514|Elkhart|IN|US|41.71|-85.97|
+46515|Elkhart|IN|US|41.68|-85.98|
+46516|Elkhart|IN|US|41.68|-85.96|
+46517|Elkhart|IN|US|41.65|-85.97|
+46526|Goshen|IN|US|41.58|-85.86|
+46527|Goshen|IN|US|41.60|-85.86|
+46528|Goshen|IN|US|41.62|-85.84|
+46540|Middlebury|IN|US|41.68|-85.71|
+46543|Millersburg|IN|US|41.53|-85.71|
+46550|Nappanee|IN|US|41.45|-85.99|
+46553|New Paris|IN|US|41.49|-85.83|
+46573|Wakarusa|IN|US|41.54|-86.02|
+46133|Glenwood|IN|US|39.61|-85.27|
+47322|Bentonville|IN|US|39.66|-85.17|
+47331|Connersville|IN|US|39.64|-85.15|
+47119|Floyds Knobs|IN|US|38.35|-85.90|
+47122|Georgetown|IN|US|38.30|-85.96|
+47124|Greenville|IN|US|38.35|-86.01|
+47146|Mount Saint Francis|IN|US|38.30|-85.90|
+47150|New Albany|IN|US|38.31|-85.82|
+47151|New Albany|IN|US|38.29|-85.82|
+47918|Attica|IN|US|40.28|-87.22|
+47932|Covington|IN|US|40.13|-87.38|
+47949|Hillsboro|IN|US|40.08|-87.15|
+47952|Kingman|IN|US|40.02|-87.26|
+47958|Mellott|IN|US|40.16|-87.15|
+47969|Newtown|IN|US|40.20|-87.15|
+47987|Veedersburg|IN|US|40.12|-87.26|
+47988|Wallace|IN|US|39.99|-87.15|
+47003|West College Corner|IN|US|39.57|-84.82|
+47010|Bath|IN|US|39.50|-84.84|
+47012|Brookville|IN|US|39.42|-85.00|
+47016|Cedar Grove|IN|US|39.35|-84.89|
+47024|Laurel|IN|US|39.49|-85.21|
+47030|Metamora|IN|US|39.43|-85.15|
+47035|New Trenton|IN|US|39.31|-84.90|
+47036|Oldenburg|IN|US|39.39|-85.24|
+46910|Akron|IN|US|41.04|-86.04|
+46912|Athens|IN|US|41.05|-86.13|
+46922|Delong|IN|US|41.14|-86.42|
+46931|Fulton|IN|US|40.95|-86.26|
+46935|Grass Creek|IN|US|40.95|-86.40|
+46939|Kewanna|IN|US|41.01|-86.41|
+46945|Leiters Ford|IN|US|41.12|-86.39|
+46975|Rochester|IN|US|41.07|-86.23|
+47639|Haubstadt|IN|US|38.19|-87.58|
+47640|Hazleton|IN|US|38.46|-87.50|
+47647|Buckskin|IN|US|38.23|-87.41|
+47648|Fort Branch|IN|US|38.25|-87.57|
+47649|Francisco|IN|US|38.33|-87.45|
+47654|Mackey|IN|US|38.25|-87.39|
+47660|Oakland City|IN|US|38.34|-87.35|
+47665|Owensville|IN|US|38.27|-87.71|
+47666|Patoka|IN|US|38.41|-87.60|
+47670|Princeton|IN|US|38.35|-87.57|
+47683|Somerville|IN|US|38.28|-87.38|
+46928|Fairmount|IN|US|40.42|-85.67|
+46930|Fowlerton|IN|US|40.41|-85.57|
+46933|Gas City|IN|US|40.49|-85.61|
+46938|Jonesboro|IN|US|40.48|-85.64|
+46952|Marion|IN|US|40.57|-85.67|
+46953|Marion|IN|US|40.54|-85.66|
+46957|Matthews|IN|US|40.39|-85.50|
+46986|Swayzee|IN|US|40.51|-85.83|
+46987|Sweetser|IN|US|40.56|-85.77|
+46989|Upland|IN|US|40.45|-85.50|
+46991|Van Buren|IN|US|40.62|-85.51|
+47424|Bloomfield|IN|US|39.03|-86.87|
+47438|Jasonville|IN|US|39.17|-87.20|
+47439|Koleen|IN|US|39.04|-86.96|
+47441|Linton|IN|US|39.05|-87.17|
+47443|Lyons|IN|US|38.97|-87.10|
+47445|Midland|IN|US|39.12|-87.19|
+47449|Newberry|IN|US|38.92|-87.01|
+47453|Owensburg|IN|US|38.93|-86.77|
+47457|Scotland|IN|US|38.91|-86.90|
+47459|Solsberry|IN|US|39.12|-86.74|
+47465|Switz City|IN|US|39.04|-87.05|
+47471|Worthington|IN|US|39.12|-87.00|
+46030|Arcadia|IN|US|40.18|-86.04|
+46031|Atlanta|IN|US|40.21|-86.02|
+46032|Carmel|IN|US|39.97|-86.12|
+46033|Carmel|IN|US|39.97|-86.08|
+46034|Cicero|IN|US|40.13|-86.04|
+46037|Fishers|IN|US|39.96|-85.96|
+46038|Fishers|IN|US|39.96|-86.02|
+46060|Noblesville|IN|US|40.06|-86.02|
+46061|Noblesville|IN|US|40.07|-86.05|
+46062|Noblesville|IN|US|40.06|-86.06|
+46069|Sheridan|IN|US|40.13|-86.22|
+46074|Westfield|IN|US|40.05|-86.15|
+46082|Carmel|IN|US|40.07|-86.05|
+46085|Fishers|IN|US|39.96|-86.01|
+46262|Indianapolis|IN|US|39.77|-86.16|
+46280|Indianapolis|IN|US|39.94|-86.12|
+46288|Indianapolis|IN|US|39.93|-86.16|
+46290|Indianapolis|IN|US|39.93|-86.16|
+46040|Fortville|IN|US|39.93|-85.85|
+46055|Mccordsville|IN|US|39.91|-85.92|
+46117|Charlottesville|IN|US|39.84|-85.63|
+46129|Finly|IN|US|39.82|-85.77|
+46140|Greenfield|IN|US|39.79|-85.81|
+46154|Maxwell|IN|US|39.86|-85.77|
+46163|New Palestine|IN|US|39.72|-85.91|
+46186|Wilkinson|IN|US|39.90|-85.61|
+47107|Bradford|IN|US|38.37|-86.06|
+47110|Central|IN|US|38.10|-86.17|
+47112|Corydon|IN|US|38.22|-86.11|
+47114|Crandall|IN|US|38.29|-86.07|
+47115|Depauw|IN|US|38.34|-86.21|
+47117|Elizabeth|IN|US|38.12|-85.96|
+47135|Laconia|IN|US|38.05|-86.08|
+47136|Lanesville|IN|US|38.24|-85.96|
+47142|Mauckport|IN|US|38.04|-86.18|
+47160|New Middletown|IN|US|38.16|-86.05|
+47161|New Salisbury|IN|US|38.34|-86.09|
+47164|Palmyra|IN|US|38.41|-86.09|
+47166|Ramsey|IN|US|38.30|-86.17|
+46103|Amo|IN|US|39.69|-86.61|
+46112|Brownsburg|IN|US|39.85|-86.39|
+46118|Clayton|IN|US|39.67|-86.50|
+46121|Coatesville|IN|US|39.69|-86.67|
+46122|Danville|IN|US|39.76|-86.53|
+46123|Avon|IN|US|39.76|-86.40|
+46149|Lizton|IN|US|39.88|-86.54|
+46165|North Salem|IN|US|39.87|-86.64|
+46167|Pittsboro|IN|US|39.86|-86.46|
+46168|Plainfield|IN|US|39.69|-86.39|
+46180|Stilesville|IN|US|39.64|-86.62|
+46148|Knightstown|IN|US|39.81|-85.53|
+47337|Dunreith|IN|US|39.80|-85.44|
+47344|Greensboro|IN|US|39.88|-85.46|
+47351|Kennard|IN|US|39.90|-85.52|
+47352|Lewisville|IN|US|39.83|-85.36|
+47356|Middletown|IN|US|40.05|-85.54|
+47360|Mooreland|IN|US|39.99|-85.26|
+47361|Mount Summit|IN|US|40.00|-85.39|
+47362|New Castle|IN|US|39.92|-85.37|
+47366|New Lisbon|IN|US|39.86|-85.26|
+47384|Shirley|IN|US|39.92|-85.52|
+47385|Spiceland|IN|US|39.83|-85.44|
+47386|Springport|IN|US|40.05|-85.38|
+47387|Straughn|IN|US|39.83|-85.27|
+47388|Sulphur Springs|IN|US|40.01|-85.44|
+46901|Kokomo|IN|US|40.50|-86.15|
+46902|Kokomo|IN|US|40.45|-86.14|
+46903|Kokomo|IN|US|40.47|-86.12|
+46904|Kokomo|IN|US|40.47|-86.12|
+46936|Greentown|IN|US|40.48|-85.96|
+46937|Hemlock|IN|US|40.42|-86.02|
+46965|Oakford|IN|US|40.41|-86.10|
+46979|Russiaville|IN|US|40.42|-86.27|
+46995|West Middleton|IN|US|40.44|-86.22|
+46702|Andrews|IN|US|40.86|-85.61|
+46713|Bippus|IN|US|40.94|-85.62|
+46750|Huntington|IN|US|40.88|-85.51|
+46770|Markle|IN|US|40.83|-85.32|
+46783|Roanoke|IN|US|40.96|-85.35|
+46792|Warren|IN|US|40.69|-85.42|
+47220|Brownstown|IN|US|38.88|-86.05|
+47228|Cortland|IN|US|38.97|-85.96|
+47229|Crothersville|IN|US|38.81|-85.85|
+47235|Freetown|IN|US|39.00|-86.12|
+47249|Kurtz|IN|US|38.96|-86.20|
+47260|Medora|IN|US|38.83|-86.19|
+47264|Norman|IN|US|38.95|-86.28|
+47274|Seymour|IN|US|38.96|-85.88|
+47281|Vallonia|IN|US|38.82|-86.07|
+46310|Demotte|IN|US|41.17|-87.25|
+46380|Tefft|IN|US|41.19|-86.97|
+46392|Wheatfield|IN|US|41.18|-87.07|
+47943|Fair Oaks|IN|US|41.08|-87.26|
+47977|Remington|IN|US|40.77|-87.16|
+47978|Rensselaer|IN|US|40.99|-87.10|
+47326|Bryant|IN|US|40.54|-84.91|
+47336|Dunkirk|IN|US|40.39|-85.23|
+47369|Pennville|IN|US|40.51|-85.15|
+47371|Portland|IN|US|40.43|-84.99|
+47373|Redkey|IN|US|40.33|-85.16|
+47381|Salamonia|IN|US|40.38|-84.87|
+47224|Canaan|IN|US|38.89|-85.22|
+47230|Deputy|IN|US|38.78|-85.63|
+47231|Dupont|IN|US|38.89|-85.51|
+47243|Hanover|IN|US|38.71|-85.48|
+47250|Madison|IN|US|38.76|-85.41|
+47223|Butlerville|IN|US|39.05|-85.48|
+47227|Commiskey|IN|US|38.85|-85.64|
+47245|Hayden|IN|US|38.98|-85.74|
+47265|North Vernon|IN|US|39.00|-85.63|
+47270|Paris Crossing|IN|US|38.86|-85.75|
+47273|Scipio|IN|US|39.07|-85.71|
+47282|Vernon|IN|US|38.98|-85.61|
+46106|Bargersville|IN|US|39.50|-86.18|
+46124|Edinburgh|IN|US|39.36|-85.97|
+46131|Franklin|IN|US|39.49|-86.06|
+46142|Greenwood|IN|US|39.62|-86.15|
+46143|Greenwood|IN|US|39.60|-86.13|
+46162|Needham|IN|US|39.56|-85.97|
+46164|Nineveh|IN|US|39.37|-86.10|
+46181|Trafalgar|IN|US|39.37|-86.18|
+46184|Whiteland|IN|US|39.56|-86.07|
+47512|Bicknell|IN|US|38.77|-87.31|
+47516|Bruceville|IN|US|38.76|-87.43|
+47524|Decker|IN|US|38.51|-87.55|
+47528|Edwardsport|IN|US|38.81|-87.25|
+47535|Freelandville|IN|US|38.86|-87.31|
+47557|Monroe City|IN|US|38.60|-87.36|
+47561|Oaktown|IN|US|38.86|-87.39|
+47573|Ragsdale|IN|US|38.74|-87.32|
+47578|Sandborn|IN|US|38.88|-87.20|
+47591|Vincennes|IN|US|38.67|-87.51|
+47596|Westphalia|IN|US|38.86|-87.23|
+47597|Wheatland|IN|US|38.67|-87.31|
+46502|Atwood|IN|US|41.25|-85.97|
+46508|Burket|IN|US|41.15|-85.97|
+46510|Claypool|IN|US|41.12|-85.87|
+46524|Etna Green|IN|US|41.29|-86.03|
+46538|Leesburg|IN|US|41.33|-85.82|
+46539|Mentone|IN|US|41.16|-86.03|
+46542|Milford|IN|US|41.40|-85.86|
+46555|North Webster|IN|US|41.33|-85.71|
+46562|Pierceton|IN|US|41.21|-85.71|
+46567|Syracuse|IN|US|41.41|-85.72|
+46580|Warsaw|IN|US|41.24|-85.85|
+46581|Warsaw|IN|US|41.24|-85.86|
+46582|Warsaw|IN|US|41.28|-85.85|
+46590|Winona Lake|IN|US|41.21|-85.83|
+46982|Silver Lake|IN|US|41.07|-85.88|
+46565|Shipshewana|IN|US|41.66|-85.59|
+46571|Topeka|IN|US|41.56|-85.53|
+46746|Howe|IN|US|41.73|-85.47|
+46761|Lagrange|IN|US|41.65|-85.40|
+46771|Mongo|IN|US|41.68|-85.28|
+46786|South Milford|IN|US|41.53|-85.27|
+46789|Stroh|IN|US|41.58|-85.20|
+46795|Wolcottville|IN|US|41.56|-85.31|
+46303|Cedar Lake|IN|US|41.37|-87.48|
+46307|Crown Point|IN|US|41.42|-87.36|
+46308|Crown Point|IN|US|41.42|-87.37|
+46311|Dyer|IN|US|41.49|-87.51|
+46312|East Chicago|IN|US|41.63|-87.46|
+46319|Griffith|IN|US|41.53|-87.42|
+46320|Hammond|IN|US|41.61|-87.51|
+46321|Munster|IN|US|41.55|-87.50|
+46322|Highland|IN|US|41.55|-87.46|
+46323|Hammond|IN|US|41.59|-87.45|
+46324|Hammond|IN|US|41.58|-87.50|
+46325|Hammond|IN|US|41.46|-87.37|
+46327|Hammond|IN|US|41.63|-87.51|
+46342|Hobart|IN|US|41.53|-87.25|
+46355|Leroy|IN|US|41.36|-87.27|
+46356|Lowell|IN|US|41.28|-87.42|
+46373|Saint John|IN|US|41.45|-87.48|
+46375|Schererville|IN|US|41.49|-87.46|
+46376|Schneider|IN|US|41.19|-87.48|
+46377|Shelby|IN|US|41.19|-87.34|
+46394|Whiting|IN|US|41.68|-87.50|
+46401|Gary|IN|US|41.59|-87.32|
+46402|Gary|IN|US|41.60|-87.34|
+46403|Gary|IN|US|41.60|-87.26|
+46404|Gary|IN|US|41.59|-87.37|
+46405|Lake Station|IN|US|41.57|-87.26|
+46406|Gary|IN|US|41.59|-87.41|
+46407|Gary|IN|US|41.58|-87.33|
+46408|Gary|IN|US|41.54|-87.36|
+46409|Gary|IN|US|41.54|-87.33|
+46410|Merrillville|IN|US|41.50|-87.35|
+46411|Merrillville|IN|US|41.46|-87.37|
+46340|Hanna|IN|US|41.41|-86.78|
+46345|Kingsbury|IN|US|41.53|-86.70|
+46346|Kingsford Heights|IN|US|41.48|-86.69|
+46348|La Crosse|IN|US|41.32|-86.87|
+46350|La Porte|IN|US|41.60|-86.71|
+46352|La Porte|IN|US|41.50|-86.71|
+46360|Michigan City|IN|US|41.70|-86.87|
+46361|Michigan City|IN|US|41.70|-86.92|
+46365|Mill Creek|IN|US|41.61|-86.54|
+46371|Rolling Prairie|IN|US|41.72|-86.58|
+46382|Union Mills|IN|US|41.46|-86.84|
+46390|Wanatah|IN|US|41.38|-86.88|
+46391|Westville|IN|US|41.54|-86.90|
+47420|Avoca|IN|US|38.91|-86.55|
+47421|Bedford|IN|US|38.87|-86.49|
+47436|Heltonville|IN|US|38.95|-86.37|
+47437|Huron|IN|US|38.72|-86.67|
+47446|Mitchell|IN|US|38.74|-86.48|
+47451|Oolitic|IN|US|38.89|-86.52|
+47462|Springville|IN|US|38.95|-86.61|
+47467|Tunnelton|IN|US|38.77|-86.34|
+47470|Williams|IN|US|38.77|-86.63|
+46001|Alexandria|IN|US|40.26|-85.67|
+46011|Anderson|IN|US|40.11|-85.73|
+46012|Anderson|IN|US|40.13|-85.65|
+46013|Anderson|IN|US|40.06|-85.68|
+46014|Anderson|IN|US|40.16|-85.72|
+46015|Anderson|IN|US|40.09|-85.66|
+46016|Anderson|IN|US|40.10|-85.68|
+46017|Anderson|IN|US|40.07|-85.61|
+46018|Anderson|IN|US|40.16|-85.72|
+46036|Elwood|IN|US|40.28|-85.84|
+46044|Frankton|IN|US|40.23|-85.78|
+46048|Ingalls|IN|US|39.96|-85.80|
+46051|Lapel|IN|US|40.09|-85.84|
+46056|Markleville|IN|US|39.99|-85.62|
+46063|Orestes|IN|US|40.27|-85.73|
+46064|Pendleton|IN|US|40.00|-85.75|
+46070|Summitville|IN|US|40.34|-85.64|
+46107|Beech Grove|IN|US|39.72|-86.09|
+46113|Camby|IN|US|39.64|-86.31|
+46183|West Newton|IN|US|39.65|-86.28|
+46201|Indianapolis|IN|US|39.77|-86.11|
+46202|Indianapolis|IN|US|39.79|-86.16|
+46203|Indianapolis|IN|US|39.74|-86.12|
+46204|Indianapolis|IN|US|39.77|-86.15|
+46205|Indianapolis|IN|US|39.83|-86.14|
+46206|Indianapolis|IN|US|39.76|-86.16|
+46207|Indianapolis|IN|US|39.77|-86.16|
+46208|Indianapolis|IN|US|39.83|-86.18|
+46209|Indianapolis|IN|US|39.78|-86.13|
+46211|Indianapolis|IN|US|39.78|-86.13|
+46213|Indianapolis|IN|US|39.92|-86.03|
+46214|Indianapolis|IN|US|39.79|-86.29|
+46216|Indianapolis|IN|US|39.86|-86.01|
+46217|Indianapolis|IN|US|39.68|-86.20|
+46218|Indianapolis|IN|US|39.81|-86.10|
+46219|Indianapolis|IN|US|39.78|-86.05|
+46220|Indianapolis|IN|US|39.86|-86.12|
+46221|Indianapolis|IN|US|39.75|-86.19|
+46222|Indianapolis|IN|US|39.79|-86.21|
+46224|Indianapolis|IN|US|39.79|-86.27|
+46225|Indianapolis|IN|US|39.74|-86.16|
+46226|Indianapolis|IN|US|39.83|-86.08|
+46227|Indianapolis|IN|US|39.68|-86.13|
+46228|Indianapolis|IN|US|39.85|-86.20|
+46229|Indianapolis|IN|US|39.79|-85.98|
+46230|Indianapolis|IN|US|39.78|-86.13|
+46231|Indianapolis|IN|US|39.70|-86.30|
+46234|Indianapolis|IN|US|39.81|-86.32|
+46235|Indianapolis|IN|US|39.85|-85.97|
+46236|Indianapolis|IN|US|39.87|-85.98|
+46237|Indianapolis|IN|US|39.67|-86.08|
+46239|Indianapolis|IN|US|39.73|-86.00|
+46240|Indianapolis|IN|US|39.91|-86.12|
+46241|Indianapolis|IN|US|39.71|-86.26|
+46242|Indianapolis|IN|US|39.78|-86.13|
+46244|Indianapolis|IN|US|39.78|-86.13|
+46247|Indianapolis|IN|US|39.78|-86.13|
+46249|Indianapolis|IN|US|39.86|-86.01|
+46250|Indianapolis|IN|US|39.90|-86.07|
+46251|Indianapolis|IN|US|39.78|-86.13|
+46253|Indianapolis|IN|US|39.78|-86.13|
+46254|Indianapolis|IN|US|39.85|-86.27|
+46255|Indianapolis|IN|US|39.77|-86.16|
+46256|Indianapolis|IN|US|39.90|-86.01|
+46259|Indianapolis|IN|US|39.67|-86.00|
+46260|Indianapolis|IN|US|39.90|-86.18|
+46266|Indianapolis|IN|US|39.77|-86.16|
+46268|Indianapolis|IN|US|39.87|-86.21|
+46274|Indianapolis|IN|US|39.78|-86.13|
+46275|Indianapolis|IN|US|39.78|-86.13|
+46277|Indianapolis|IN|US|39.78|-86.13|
+46278|Indianapolis|IN|US|39.87|-86.28|
+46282|Indianapolis|IN|US|39.78|-86.13|
+46283|Indianapolis|IN|US|39.78|-86.13|
+46285|Indianapolis|IN|US|39.78|-86.13|
+46291|Indianapolis|IN|US|39.78|-86.13|
+46295|Indianapolis|IN|US|39.78|-86.13|
+46296|Indianapolis|IN|US|39.80|-86.15|
+46298|Indianapolis|IN|US|39.78|-86.13|
+46501|Argos|IN|US|41.23|-86.25|
+46504|Bourbon|IN|US|41.31|-86.12|
+46506|Bremen|IN|US|41.45|-86.19|
+46511|Culver|IN|US|41.22|-86.43|
+46513|Donaldson|IN|US|41.36|-86.44|
+46537|Lapaz|IN|US|41.46|-86.31|
+46563|Plymouth|IN|US|41.35|-86.30|
+46570|Tippecanoe|IN|US|41.22|-86.11|
+46572|Tyner|IN|US|41.41|-86.40|
+47522|Crane|IN|US|38.89|-86.90|
+47553|Loogootee|IN|US|38.66|-86.91|
+47581|Shoals|IN|US|38.68|-86.78|
+46911|Amboy|IN|US|40.61|-85.95|
+46914|Bunker Hill|IN|US|40.64|-86.10|
+46919|Converse|IN|US|40.58|-85.88|
+46921|Deedsville|IN|US|40.91|-86.10|
+46926|Denver|IN|US|40.87|-86.08|
+46951|Macy|IN|US|40.96|-86.13|
+46958|Mexico|IN|US|40.82|-86.12|
+46959|Miami|IN|US|40.61|-86.11|
+46970|Peru|IN|US|40.75|-86.07|
+46971|Grissom Arb|IN|US|40.67|-86.14|
+47401|Bloomington|IN|US|39.14|-86.51|
+47402|Bloomington|IN|US|39.17|-86.50|
+47403|Bloomington|IN|US|39.13|-86.58|
+47404|Bloomington|IN|US|39.20|-86.58|
+47405|Bloomington|IN|US|39.17|-86.52|
+47406|Bloomington|IN|US|39.17|-86.52|
+47407|Bloomington|IN|US|39.17|-86.50|
+47408|Bloomington|IN|US|39.23|-86.47|
+47426|Clear Creek|IN|US|39.17|-86.50|
+47429|Ellettsville|IN|US|39.25|-86.62|
+47434|Harrodsburg|IN|US|39.01|-86.55|
+47458|Smithville|IN|US|39.07|-86.51|
+47463|Stanford|IN|US|39.09|-86.67|
+47464|Stinesville|IN|US|39.30|-86.65|
+47468|Unionville|IN|US|39.25|-86.42|
+47916|Alamo|IN|US|39.98|-87.06|
+47933|Crawfordsville|IN|US|40.03|-86.91|
+47940|Darlington|IN|US|40.11|-86.76|
+47954|Ladoga|IN|US|39.91|-86.80|
+47955|Linden|IN|US|40.18|-86.89|
+47965|New Market|IN|US|39.95|-86.92|
+47967|New Richmond|IN|US|40.18|-86.98|
+47968|New Ross|IN|US|39.99|-86.75|
+47989|Waveland|IN|US|39.90|-87.02|
+47990|Waynetown|IN|US|40.09|-87.05|
+47994|Wingate|IN|US|40.17|-87.07|
+46111|Brooklyn|IN|US|39.54|-86.37|
+46125|Eminence|IN|US|39.52|-86.64|
+46151|Martinsville|IN|US|39.48|-86.47|
+46157|Monrovia|IN|US|39.57|-86.49|
+46158|Mooresville|IN|US|39.59|-86.36|
+46166|Paragon|IN|US|39.40|-86.58|
+46349|Lake Village|IN|US|41.14|-87.45|
+46372|Roselawn|IN|US|41.14|-87.32|
+46379|Sumava Resorts|IN|US|41.17|-87.43|
+46381|Thayer|IN|US|41.17|-87.33|
+47922|Brook|IN|US|40.87|-87.35|
+47948|Goodland|IN|US|40.77|-87.30|
+47951|Kentland|IN|US|40.79|-87.45|
+47963|Morocco|IN|US|40.96|-87.42|
+47964|Mount Ayr|IN|US|40.95|-87.30|
+46701|Albion|IN|US|41.35|-85.41|
+46710|Avilla|IN|US|41.37|-85.24|
+46732|Cromwell|IN|US|41.38|-85.60|
+46755|Kendallville|IN|US|41.45|-85.26|
+46760|Kimmell|IN|US|41.40|-85.55|
+46763|Laotto|IN|US|41.30|-85.19|
+46767|Ligonier|IN|US|41.47|-85.59|
+46784|Rome City|IN|US|41.48|-85.37|
+46794|Wawaka|IN|US|41.46|-85.48|
+46796|Wolflake|IN|US|41.34|-85.50|
+47040|Rising Sun|IN|US|38.96|-84.88|
+47432|French Lick|IN|US|38.53|-86.62|
+47452|Orleans|IN|US|38.65|-86.45|
+47454|Paoli|IN|US|38.55|-86.45|
+47469|West Baden Springs|IN|US|38.62|-86.59|
+47427|Coal City|IN|US|39.23|-87.05|
+47431|Freedom|IN|US|39.22|-86.85|
+47433|Gosport|IN|US|39.34|-86.66|
+47455|Patricksburg|IN|US|39.32|-86.96|
+47456|Quincy|IN|US|39.44|-86.67|
+47460|Spencer|IN|US|39.29|-86.78|
+47830|Bellmore|IN|US|39.78|-87.22|
+47832|Bloomingdale|IN|US|39.83|-87.26|
+47836|Bridgeton|IN|US|39.65|-87.18|
+47859|Marshall|IN|US|39.91|-87.18|
+47860|Mecca|IN|US|39.72|-87.33|
+47862|Montezuma|IN|US|39.80|-87.36|
+47872|Rockville|IN|US|39.77|-87.20|
+47874|Rosedale|IN|US|39.62|-87.31|
+47514|Branchville|IN|US|38.16|-86.59|
+47515|Bristow|IN|US|38.20|-86.68|
+47520|Cannelton|IN|US|37.95|-86.72|
+47525|Derby|IN|US|38.02|-86.58|
+47551|Leopold|IN|US|38.10|-86.60|
+47574|Rome|IN|US|37.94|-86.53|
+47576|Saint Croix|IN|US|38.18|-86.61|
+47586|Tell City|IN|US|37.97|-86.75|
+47564|Otwell|IN|US|38.47|-87.10|
+47567|Petersburg|IN|US|38.48|-87.29|
+47584|Spurgeon|IN|US|38.25|-87.26|
+47585|Stendal|IN|US|38.28|-87.12|
+47590|Velpen|IN|US|38.37|-87.10|
+47598|Winslow|IN|US|38.36|-87.22|
+46301|Beverly Shores|IN|US|41.69|-86.98|
+46302|Boone Grove|IN|US|41.35|-87.13|
+46304|Chesterton|IN|US|41.61|-87.05|
+46341|Hebron|IN|US|41.32|-87.21|
+46347|Kouts|IN|US|41.31|-87.02|
+46368|Portage|IN|US|41.57|-87.18|
+46383|Valparaiso|IN|US|41.45|-87.07|
+46384|Valparaiso|IN|US|41.49|-87.08|
+46385|Valparaiso|IN|US|41.47|-87.08|
+46393|Wheeler|IN|US|41.51|-87.18|
+47612|Cynthiana|IN|US|38.19|-87.70|
+47616|Griffin|IN|US|38.21|-87.92|
+47620|Mount Vernon|IN|US|37.95|-87.86|
+47631|New Harmony|IN|US|38.12|-87.92|
+47633|Poseyville|IN|US|38.17|-87.80|
+47638|Wadesville|IN|US|38.08|-87.75|
+46960|Monterey|IN|US|41.14|-86.52|
+46985|Star City|IN|US|40.96|-86.54|
+46996|Winamac|IN|US|41.06|-86.63|
+47946|Francesville|IN|US|40.97|-86.86|
+47957|Medaryville|IN|US|41.09|-86.88|
+46105|Bainbridge|IN|US|39.76|-86.81|
+46120|Cloverdale|IN|US|39.51|-86.79|
+46128|Fillmore|IN|US|39.65|-86.75|
+46135|Greencastle|IN|US|39.65|-86.87|
+46170|Putnamville|IN|US|39.57|-86.87|
+46171|Reelsville|IN|US|39.55|-86.95|
+46172|Roachdale|IN|US|39.83|-86.79|
+46175|Russellville|IN|US|39.84|-86.97|
+47340|Farmland|IN|US|40.19|-85.13|
+47354|Losantville|IN|US|40.05|-85.21|
+47355|Lynn|IN|US|40.05|-84.93|
+47358|Modoc|IN|US|40.06|-85.09|
+47368|Parker City|IN|US|40.19|-85.20|
+47380|Ridgeville|IN|US|40.28|-85.04|
+47382|Saratoga|IN|US|40.23|-84.92|
+47390|Union City|IN|US|40.20|-84.83|
+47394|Winchester|IN|US|40.17|-85.00|
+47006|Batesville|IN|US|39.30|-85.22|
+47017|Cross Plains|IN|US|38.95|-85.21|
+47021|Friendship|IN|US|38.97|-85.15|
+47023|Holton|IN|US|39.05|-85.37|
+47031|Milan|IN|US|39.15|-85.13|
+47033|Morris|IN|US|39.28|-85.17|
+47034|Napoleon|IN|US|39.20|-85.33|
+47037|Osgood|IN|US|39.16|-85.29|
+47039|Pierceville|IN|US|39.11|-85.26|
+47041|Sunman|IN|US|39.24|-85.09|
+47042|Versailles|IN|US|39.05|-85.22|
+46104|Arlington|IN|US|39.65|-85.58|
+46115|Carthage|IN|US|39.75|-85.58|
+46127|Falmouth|IN|US|39.73|-85.33|
+46146|Homer|IN|US|39.58|-85.58|
+46150|Manilla|IN|US|39.57|-85.62|
+46155|Mays|IN|US|39.74|-85.43|
+46156|Milroy|IN|US|39.50|-85.50|
+46173|Rushville|IN|US|39.62|-85.43|
+46530|Granger|IN|US|41.74|-86.14|
+46536|Lakeville|IN|US|41.53|-86.27|
+46544|Mishawaka|IN|US|41.65|-86.16|
+46545|Mishawaka|IN|US|41.68|-86.17|
+46546|Mishawaka|IN|US|41.66|-86.16|
+46552|New Carlisle|IN|US|41.71|-86.48|
+46554|North Liberty|IN|US|41.54|-86.41|
+46556|Notre Dame|IN|US|41.70|-86.24|
+46561|Osceola|IN|US|41.67|-86.09|
+46574|Walkerton|IN|US|41.47|-86.48|
+46595|Wyatt|IN|US|41.53|-86.17|
+46601|South Bend|IN|US|41.67|-86.25|
+46613|South Bend|IN|US|41.65|-86.25|
+46614|South Bend|IN|US|41.63|-86.24|
+46615|South Bend|IN|US|41.67|-86.21|
+46616|South Bend|IN|US|41.69|-86.26|
+46617|South Bend|IN|US|41.69|-86.24|
+46619|South Bend|IN|US|41.67|-86.32|
+46624|South Bend|IN|US|41.73|-86.28|
+46626|South Bend|IN|US|41.68|-86.25|
+46628|South Bend|IN|US|41.70|-86.29|
+46634|South Bend|IN|US|41.60|-86.29|
+46635|South Bend|IN|US|41.72|-86.21|
+46637|South Bend|IN|US|41.73|-86.24|
+46660|South Bend|IN|US|41.60|-86.29|
+46680|South Bend|IN|US|41.60|-86.29|
+46699|South Bend|IN|US|41.60|-86.29|
+47102|Austin|IN|US|38.75|-85.80|
+47138|Lexington|IN|US|38.65|-85.63|
+47170|Scottsburg|IN|US|38.69|-85.80|
+46110|Boggstown|IN|US|39.57|-85.91|
+46126|Fairland|IN|US|39.63|-85.89|
+46130|Fountaintown|IN|US|39.68|-85.78|
+46144|Gwynneville|IN|US|39.66|-85.65|
+46161|Morristown|IN|US|39.67|-85.69|
+46176|Shelbyville|IN|US|39.50|-85.79|
+46182|Waldron|IN|US|39.47|-85.66|
+47234|Flat Rock|IN|US|39.38|-85.77|
+47523|Dale|IN|US|38.17|-87.01|
+47531|Evanston|IN|US|38.02|-86.84|
+47536|Fulda|IN|US|38.11|-86.84|
+47537|Gentryville|IN|US|38.09|-87.04|
+47550|Lamar|IN|US|38.04|-86.95|
+47552|Lincoln City|IN|US|38.12|-87.00|
+47556|Mariah Hill|IN|US|38.17|-86.92|
+47577|Saint Meinrad|IN|US|38.17|-86.81|
+47579|Santa Claus|IN|US|38.12|-86.93|
+47588|Troy|IN|US|38.03|-86.80|
+47611|Chrisney|IN|US|38.01|-87.04|
+47615|Grandview|IN|US|37.97|-86.96|
+47617|Hatfield|IN|US|37.90|-87.25|
+47634|Richland|IN|US|37.91|-87.20|
+47635|Rockport|IN|US|37.89|-87.08|
+46366|North Judson|IN|US|41.22|-86.78|
+46374|San Pierre|IN|US|41.21|-86.87|
+46531|Grovertown|IN|US|41.35|-86.52|
+46532|Hamlet|IN|US|41.39|-86.59|
+46534|Knox|IN|US|41.28|-86.61|
+46968|Ora|IN|US|41.18|-86.55|
+46703|Angola|IN|US|41.66|-85.02|
+46737|Fremont|IN|US|41.73|-84.95|
+46742|Hamilton|IN|US|41.56|-84.90|
+46747|Hudson|IN|US|41.53|-85.08|
+46776|Orland|IN|US|41.73|-85.15|
+46779|Pleasant Lake|IN|US|41.58|-85.02|
+47838|Carlisle|IN|US|38.98|-87.37|
+47848|Dugger|IN|US|39.07|-87.26|
+47849|Fairbanks|IN|US|39.19|-87.55|
+47850|Farmersburg|IN|US|39.27|-87.50|
+47852|Graysville|IN|US|39.08|-87.45|
+47855|Hymera|IN|US|39.18|-87.30|
+47861|Merom|IN|US|39.06|-87.57|
+47865|Paxton|IN|US|39.02|-87.39|
+47879|Shelburn|IN|US|39.18|-87.39|
+47882|Sullivan|IN|US|39.10|-87.41|
+47011|Bennington|IN|US|38.88|-85.07|
+47019|East Enterprise|IN|US|38.87|-84.99|
+47020|Florence|IN|US|38.82|-84.94|
+47038|Patriot|IN|US|38.85|-84.85|
+47043|Vevay|IN|US|38.77|-85.09|
+47901|Lafayette|IN|US|40.42|-86.89|
+47902|Lafayette|IN|US|40.39|-86.89|
+47903|Lafayette|IN|US|40.30|-86.82|
+47904|Lafayette|IN|US|40.43|-86.87|
+47905|Lafayette|IN|US|40.40|-86.86|
+47906|West Lafayette|IN|US|40.44|-86.92|
+47907|West Lafayette|IN|US|40.42|-86.92|
+47909|Lafayette|IN|US|40.32|-86.89|
+47920|Battle Ground|IN|US|40.52|-86.82|
+47924|Buck Creek|IN|US|40.49|-86.76|
+47930|Clarks Hill|IN|US|40.25|-86.72|
+47941|Dayton|IN|US|40.38|-86.77|
+47962|Montmorenci|IN|US|40.47|-87.03|
+47981|Romney|IN|US|40.26|-86.92|
+47983|Stockwell|IN|US|40.28|-86.77|
+47992|Westpoint|IN|US|40.36|-87.06|
+47996|West Lafayette|IN|US|40.39|-86.89|
+46045|Goldsmith|IN|US|40.29|-86.15|
+46047|Hobbs|IN|US|40.28|-85.95|
+46049|Kempton|IN|US|40.29|-86.23|
+46068|Sharpsville|IN|US|40.37|-86.11|
+46072|Tipton|IN|US|40.28|-86.04|
+46076|Windfall|IN|US|40.37|-85.95|
+47325|Brownsville|IN|US|39.68|-84.99|
+47353|Liberty|IN|US|39.61|-84.91|
+47618|Inglefield|IN|US|38.11|-87.56|
+47701|Evansville|IN|US|38.00|-87.58|
+47702|Evansville|IN|US|38.00|-87.58|
+47703|Evansville|IN|US|38.00|-87.58|
+47704|Evansville|IN|US|38.00|-87.58|
+47705|Evansville|IN|US|38.00|-87.58|
+47706|Evansville|IN|US|38.00|-87.58|
+47708|Evansville|IN|US|37.97|-87.57|
+47710|Evansville|IN|US|38.01|-87.57|
+47711|Evansville|IN|US|38.06|-87.55|
+47712|Evansville|IN|US|37.93|-87.66|
+47713|Evansville|IN|US|37.96|-87.56|
+47714|Evansville|IN|US|37.96|-87.53|
+47715|Evansville|IN|US|37.97|-87.49|
+47716|Evansville|IN|US|38.00|-87.58|
+47719|Evansville|IN|US|38.00|-87.58|
+47720|Evansville|IN|US|38.06|-87.64|
+47721|Evansville|IN|US|37.98|-87.60|
+47722|Evansville|IN|US|37.97|-87.54|
+47724|Evansville|IN|US|38.00|-87.58|
+47725|Evansville|IN|US|38.11|-87.53|
+47728|Evansville|IN|US|38.00|-87.58|
+47730|Evansville|IN|US|38.00|-87.58|
+47731|Evansville|IN|US|38.00|-87.58|
+47732|Evansville|IN|US|38.00|-87.58|
+47733|Evansville|IN|US|38.00|-87.58|
+47734|Evansville|IN|US|38.00|-87.58|
+47735|Evansville|IN|US|38.00|-87.58|
+47736|Evansville|IN|US|38.00|-87.58|
+47737|Evansville|IN|US|38.00|-87.58|
+47740|Evansville|IN|US|38.00|-87.58|
+47747|Evansville|IN|US|38.00|-87.58|
+47750|Evansville|IN|US|37.96|-87.51|
+47831|Blanford|IN|US|39.66|-87.52|
+47842|Clinton|IN|US|39.66|-87.42|
+47847|Dana|IN|US|39.84|-87.47|
+47854|Hillsdale|IN|US|39.77|-87.40|
+47875|Saint Bernice|IN|US|39.88|-87.44|
+47884|Universal|IN|US|39.62|-87.45|
+47928|Cayuga|IN|US|39.93|-87.46|
+47966|Newport|IN|US|39.88|-87.41|
+47974|Perrysville|IN|US|40.07|-87.46|
+47801|Terre Haute|IN|US|39.47|-87.41|
+47802|Terre Haute|IN|US|39.41|-87.40|
+47803|Terre Haute|IN|US|39.47|-87.35|
+47804|Terre Haute|IN|US|39.49|-87.39|
+47805|Terre Haute|IN|US|39.53|-87.33|
+47807|Terre Haute|IN|US|39.47|-87.40|
+47808|Terre Haute|IN|US|39.43|-87.41|
+47809|Terre Haute|IN|US|39.47|-87.41|
+47851|Fontanet|IN|US|39.57|-87.25|
+47858|Lewis|IN|US|39.27|-87.26|
+47863|New Goshen|IN|US|39.58|-87.46|
+47866|Pimento|IN|US|39.29|-87.34|
+47869|Prairie Creek|IN|US|39.27|-87.50|
+47870|Prairieton|IN|US|39.37|-87.48|
+47871|Riley|IN|US|39.39|-87.30|
+47876|Saint Mary Of The Woods|IN|US|39.51|-87.47|
+47878|Seelyville|IN|US|39.49|-87.27|
+47880|Shepardsville|IN|US|39.60|-87.42|
+47885|West Terre Haute|IN|US|39.50|-87.47|
+46940|La Fontaine|IN|US|40.69|-85.70|
+46941|Lagro|IN|US|40.82|-85.72|
+46943|Laketon|IN|US|40.97|-85.84|
+46946|Liberty Mills|IN|US|41.04|-85.74|
+46962|North Manchester|IN|US|41.00|-85.78|
+46974|Roann|IN|US|40.95|-85.93|
+46980|Servia|IN|US|40.96|-85.74|
+46984|Somerset|IN|US|40.67|-85.83|
+46990|Urbana|IN|US|40.90|-85.75|
+46992|Wabash|IN|US|40.79|-85.83|
+47975|Pine Village|IN|US|40.43|-87.23|
+47982|State Line|IN|US|40.20|-87.53|
+47991|West Lebanon|IN|US|40.27|-87.44|
+47993|Williamsport|IN|US|40.31|-87.40|
+47601|Boonville|IN|US|38.05|-87.26|
+47610|Chandler|IN|US|38.04|-87.38|
+47613|Elberfeld|IN|US|38.21|-87.42|
+47619|Lynnville|IN|US|38.20|-87.29|
+47629|Newburgh|IN|US|38.06|-87.25|
+47630|Newburgh|IN|US|37.96|-87.39|
+47637|Tennyson|IN|US|38.12|-87.14|
+47108|Campbellsburg|IN|US|38.67|-86.24|
+47120|Fredericksburg|IN|US|38.43|-86.19|
+47125|Hardinsburg|IN|US|38.46|-86.32|
+47165|Pekin|IN|US|38.49|-86.02|
+47167|Salem|IN|US|38.61|-86.08|
+47324|Boston|IN|US|39.74|-84.85|
+47327|Cambridge City|IN|US|39.82|-85.17|
+47330|Centerville|IN|US|39.81|-85.00|
+47335|Dublin|IN|US|39.81|-85.20|
+47339|Economy|IN|US|39.98|-85.09|
+47341|Fountain City|IN|US|39.96|-84.91|
+47345|Greens Fork|IN|US|39.89|-85.05|
+47346|Hagerstown|IN|US|39.92|-85.16|
+47357|Milton|IN|US|39.78|-85.14|
+47370|Pershing|IN|US|39.86|-85.15|
+47374|Richmond|IN|US|39.83|-84.89|
+47375|Richmond|IN|US|39.83|-84.89|
+47392|Webster|IN|US|39.91|-84.94|
+47393|Williamsburg|IN|US|39.96|-85.00|
+46714|Bluffton|IN|US|40.74|-85.16|
+46731|Craigville|IN|US|40.79|-85.09|
+46759|Keystone|IN|US|40.59|-85.28|
+46766|Liberty Center|IN|US|40.70|-85.28|
+46777|Ossian|IN|US|40.88|-85.16|
+46778|Petroleum|IN|US|40.61|-85.15|
+46781|Poneto|IN|US|40.64|-85.26|
+46791|Uniondale|IN|US|40.84|-85.24|
+47923|Brookston|IN|US|40.60|-86.88|
+47925|Buffalo|IN|US|40.88|-86.75|
+47926|Burnettsville|IN|US|40.76|-86.59|
+47929|Chalmers|IN|US|40.67|-86.86|
+47950|Idaville|IN|US|40.77|-86.66|
+47959|Monon|IN|US|40.86|-86.86|
+47960|Monticello|IN|US|40.76|-86.75|
+47980|Reynolds|IN|US|40.76|-86.87|
+47995|Wolcott|IN|US|40.75|-87.03|
+46723|Churubusco|IN|US|41.23|-85.32|
+46725|Columbia City|IN|US|41.16|-85.47|
+46764|Larwill|IN|US|41.16|-85.61|
+46787|South Whitley|IN|US|41.07|-85.61|
+42715|Breeding|KY|US|36.96|-85.40|
+42720|Cane Valley|KY|US|37.18|-85.32|
+42728|Columbia|KY|US|37.12|-85.27|
+42741|Glens Fork|KY|US|37.01|-85.25|
+42742|Gradyville|KY|US|37.09|-85.47|
+42753|Knifley|KY|US|37.23|-85.17|
+42120|Adolphus|KY|US|36.68|-86.26|
+42153|Holland|KY|US|36.67|-86.05|
+42164|Scottsville|KY|US|36.76|-86.19|
+40342|Lawrenceburg|KY|US|38.02|-84.93|
+42022|Bandana|KY|US|37.15|-88.95|
+42024|Barlow|KY|US|37.05|-89.04|
+42056|La Center|KY|US|37.08|-88.97|
+42060|Lovelaceville|KY|US|36.97|-88.83|
+42087|Wickliffe|KY|US|36.97|-89.02|
+42123|Austin|KY|US|36.81|-85.98|
+42127|Cave City|KY|US|37.12|-85.94|
+42130|Eighty Eight|KY|US|36.91|-85.78|
+42131|Etoile|KY|US|36.81|-85.92|
+42141|Glasgow|KY|US|36.99|-85.92|
+42142|Glasgow|KY|US|37.00|-85.91|
+42152|Hiseville|KY|US|37.10|-85.82|
+42156|Lucas|KY|US|36.85|-86.05|
+42160|Park City|KY|US|37.09|-86.05|
+40358|Olympia|KY|US|38.08|-83.70|
+40360|Owingsville|KY|US|38.15|-83.76|
+40366|Preston|KY|US|38.09|-83.76|
+40371|Salt Lick|KY|US|38.10|-83.63|
+40374|Sharpsburg|KY|US|38.21|-83.89|
+40813|Calvin|KY|US|36.72|-83.62|
+40845|Hulen|KY|US|36.77|-83.56|
+40856|Miracle|KY|US|36.76|-83.58|
+40902|Arjay|KY|US|36.83|-83.64|
+40913|Beverly|KY|US|36.94|-83.56|
+40940|Frakes|KY|US|36.61|-83.95|
+40955|Ingram|KY|US|36.77|-83.71|
+40958|Kettle Island|KY|US|36.81|-83.59|
+40965|Middlesboro|KY|US|36.62|-83.72|
+40977|Pineville|KY|US|36.72|-83.77|
+40988|Stoney Fork|KY|US|36.83|-83.53|
+41005|Burlington|KY|US|39.02|-84.77|
+41021|Hebron|KY|US|39.03|-84.62|
+41022|Florence|KY|US|38.96|-84.75|
+41042|Florence|KY|US|38.99|-84.64|
+41048|Hebron|KY|US|39.08|-84.70|
+41080|Petersburg|KY|US|39.04|-84.84|
+41091|Union|KY|US|38.94|-84.73|
+41092|Verona|KY|US|38.84|-84.69|
+41094|Walton|KY|US|38.89|-84.63|
+40348|Millersburg|KY|US|38.30|-84.15|
+40357|North Middletown|KY|US|38.15|-84.11|
+40361|Paris|KY|US|38.21|-84.25|
+40362|Paris|KY|US|38.21|-84.25|
+41101|Ashland|KY|US|38.47|-82.65|
+41102|Ashland|KY|US|38.42|-82.72|
+41105|Ashland|KY|US|38.37|-82.69|
+41114|Ashland|KY|US|38.37|-82.69|
+41129|Catlettsburg|KY|US|38.38|-82.63|
+41168|Rush|KY|US|38.31|-82.75|
+40422|Danville|KY|US|37.65|-84.77|
+40423|Danville|KY|US|37.65|-84.77|
+40440|Junction City|KY|US|37.58|-84.80|
+40452|Mitchellsburg|KY|US|37.60|-84.95|
+40464|Parksville|KY|US|37.58|-84.93|
+40468|Perryville|KY|US|37.64|-84.97|
+41002|Augusta|KY|US|38.76|-84.00|
+41004|Brooksville|KY|US|38.66|-84.08|
+41043|Foster|KY|US|38.75|-84.16|
+41044|Germantown|KY|US|38.64|-83.99|
+41061|Milford|KY|US|38.58|-84.16|
+41310|Bays|KY|US|37.64|-83.24|
+41317|Clayhole|KY|US|37.45|-83.19|
+41339|Jackson|KY|US|37.49|-83.29|
+41348|Lost Creek|KY|US|37.44|-83.30|
+41366|Rousseau|KY|US|37.59|-83.22|
+41385|Vancleve|KY|US|37.65|-83.38|
+41390|Whick|KY|US|37.41|-83.37|
+40111|Cloverport|KY|US|37.77|-86.63|
+40115|Custer|KY|US|37.74|-86.24|
+40140|Garfield|KY|US|37.78|-86.36|
+40143|Hardinsburg|KY|US|37.75|-86.45|
+40144|Harned|KY|US|37.80|-86.41|
+40145|Hudson|KY|US|37.65|-86.30|
+40146|Irvington|KY|US|37.88|-86.30|
+40152|Mc Daniels|KY|US|37.62|-86.45|
+40153|Mc Quady|KY|US|37.80|-86.41|
+40170|Stephensport|KY|US|37.90|-86.52|
+40171|Union Star|KY|US|37.96|-86.46|
+40176|Webster|KY|US|37.92|-86.34|
+40178|Westview|KY|US|37.68|-86.43|
+40047|Mount Washington|KY|US|38.05|-85.56|
+40109|Brooks|KY|US|38.05|-85.77|
+40110|Clermont|KY|US|37.93|-85.66|
+40129|Hillview|KY|US|38.08|-85.68|
+40150|Lebanon Junction|KY|US|37.85|-85.72|
+40165|Shepherdsville|KY|US|38.00|-85.69|
+40166|Shepherdsville|KY|US|37.99|-85.72|
+42201|Aberdeen|KY|US|37.25|-86.68|
+42219|Dunbar|KY|US|37.17|-86.77|
+42252|Jetson|KY|US|37.25|-86.51|
+42261|Morgantown|KY|US|37.20|-86.69|
+42273|Rochester|KY|US|37.20|-86.86|
+42288|Woodbury|KY|US|37.18|-86.63|
+42411|Fredonia|KY|US|37.21|-88.01|
+42445|Princeton|KY|US|37.12|-87.86|
+42020|Almo|KY|US|36.69|-88.29|
+42036|Dexter|KY|US|36.72|-88.24|
+42049|Hazel|KY|US|36.54|-88.33|
+42054|Kirksey|KY|US|36.67|-88.42|
+42071|Murray|KY|US|36.61|-88.30|
+42076|New Concord|KY|US|36.55|-88.10|
+41001|Alexandria|KY|US|38.94|-84.39|
+41007|California|KY|US|38.91|-84.32|
+41059|Melbourne|KY|US|39.01|-84.35|
+41071|Newport|KY|US|39.06|-84.48|
+41072|Newport|KY|US|38.96|-84.37|
+41073|Bellevue|KY|US|39.10|-84.48|
+41074|Dayton|KY|US|39.11|-84.47|
+41075|Fort Thomas|KY|US|39.08|-84.45|
+41076|Newport|KY|US|39.03|-84.44|
+41085|Silver Grove|KY|US|39.03|-84.39|
+41099|Newport|KY|US|38.96|-84.37|
+42021|Arlington|KY|US|36.79|-89.01|
+42023|Bardwell|KY|US|36.86|-89.02|
+42035|Cunningham|KY|US|36.90|-88.87|
+42070|Milburn|KY|US|36.80|-88.90|
+41008|Carrollton|KY|US|38.67|-85.17|
+41045|Ghent|KY|US|38.72|-85.06|
+41083|Sanders|KY|US|38.66|-84.97|
+41098|Worthville|KY|US|38.62|-85.07|
+41128|Carter|KY|US|38.43|-83.13|
+41132|Denton|KY|US|38.26|-82.86|
+41142|Grahn|KY|US|38.29|-83.08|
+41143|Grayson|KY|US|38.33|-82.95|
+41146|Hitchins|KY|US|38.28|-82.90|
+41164|Olive Hill|KY|US|38.30|-83.17|
+41173|Soldier|KY|US|38.26|-83.28|
+41181|Willard|KY|US|38.20|-82.91|
+42516|Bethelridge|KY|US|37.23|-84.76|
+42528|Dunnville|KY|US|37.19|-84.98|
+42539|Liberty|KY|US|37.31|-84.97|
+42541|Middleburg|KY|US|37.36|-84.83|
+42565|Windsor|KY|US|37.16|-84.88|
+42566|Yosemite|KY|US|37.31|-84.81|
+42217|Crofton|KY|US|37.03|-87.49|
+42221|Fairview|KY|US|36.84|-87.30|
+42223|Fort Campbell|KY|US|36.65|-87.46|
+42232|Gracey|KY|US|36.86|-87.65|
+42236|Herndon|KY|US|36.71|-87.61|
+42240|Hopkinsville|KY|US|36.86|-87.49|
+42241|Hopkinsville|KY|US|36.87|-87.49|
+42254|La Fayette|KY|US|36.66|-87.66|
+42262|Oak Grove|KY|US|36.67|-87.43|
+42266|Pembroke|KY|US|36.78|-87.36|
+40391|Winchester|KY|US|37.99|-84.18|
+40392|Winchester|KY|US|37.99|-84.18|
+40914|Big Creek|KY|US|37.16|-83.57|
+40932|Fall Rock|KY|US|37.22|-83.79|
+40941|Garrard|KY|US|37.12|-83.75|
+40944|Goose Rock|KY|US|37.09|-83.69|
+40951|Hima|KY|US|37.12|-83.78|
+40962|Manchester|KY|US|37.15|-83.78|
+40972|Oneida|KY|US|37.27|-83.65|
+40983|Sextons Creek|KY|US|37.33|-83.77|
+42602|Albany|KY|US|36.69|-85.14|
+42603|Alpha|KY|US|36.78|-85.03|
+42033|Crayne|KY|US|37.27|-88.08|
+42037|Dycusburg|KY|US|37.16|-88.18|
+42064|Marion|KY|US|37.33|-88.10|
+42717|Burkesville|KY|US|36.81|-85.40|
+42759|Marrowbone|KY|US|36.83|-85.50|
+42301|Owensboro|KY|US|37.75|-87.16|
+42302|Owensboro|KY|US|37.75|-87.11|
+42303|Owensboro|KY|US|37.76|-87.08|
+42304|Owensboro|KY|US|37.75|-87.11|
+42334|Curdsville|KY|US|37.73|-87.33|
+42355|Maceo|KY|US|37.84|-87.00|
+42356|Maple Mount|KY|US|37.69|-87.32|
+42366|Philpot|KY|US|37.72|-86.94|
+42376|Utica|KY|US|37.62|-87.06|
+42377|West Louisville|KY|US|37.70|-87.29|
+42378|Whitesville|KY|US|37.68|-86.87|
+42163|Rocky Hill|KY|US|37.07|-86.14|
+42207|Bee Spring|KY|US|37.30|-86.28|
+42210|Brownsville|KY|US|37.22|-86.29|
+42259|Mammoth Cave|KY|US|37.28|-86.17|
+42275|Roundhill|KY|US|37.26|-86.41|
+42285|Sweeden|KY|US|37.26|-86.30|
+41149|Isonville|KY|US|38.05|-83.05|
+41171|Sandy Hook|KY|US|38.13|-83.08|
+40336|Irvine|KY|US|37.69|-83.99|
+40472|Ravenna|KY|US|37.69|-83.94|
+40502|Lexington|KY|US|38.02|-84.49|
+40503|Lexington|KY|US|38.00|-84.53|
+40504|Lexington|KY|US|38.04|-84.54|
+40505|Lexington|KY|US|38.06|-84.46|
+40506|Lexington|KY|US|38.03|-84.51|
+40507|Lexington|KY|US|38.05|-84.50|
+40508|Lexington|KY|US|38.05|-84.50|
+40509|Lexington|KY|US|38.01|-84.43|
+40510|Lexington|KY|US|38.07|-84.59|
+40511|Lexington|KY|US|38.09|-84.50|
+40512|Lexington|KY|US|38.03|-84.47|
+40513|Lexington|KY|US|38.01|-84.58|
+40514|Lexington|KY|US|37.98|-84.58|
+40515|Lexington|KY|US|37.97|-84.47|
+40516|Lexington|KY|US|38.05|-84.35|
+40517|Lexington|KY|US|37.98|-84.48|
+40522|Lexington|KY|US|38.03|-84.47|
+40523|Lexington|KY|US|38.03|-84.47|
+40524|Lexington|KY|US|38.03|-84.47|
+40526|Lexington|KY|US|38.03|-84.47|
+40533|Lexington|KY|US|38.03|-84.47|
+40536|Lexington|KY|US|38.03|-84.51|
+40544|Lexington|KY|US|38.03|-84.47|
+40546|Lexington|KY|US|38.03|-84.47|
+40550|Lexington|KY|US|38.03|-84.47|
+40555|Lexington|KY|US|38.03|-84.47|
+40574|Lexington|KY|US|38.03|-84.47|
+40575|Lexington|KY|US|38.03|-84.47|
+40576|Lexington|KY|US|38.03|-84.47|
+40577|Lexington|KY|US|38.03|-84.47|
+40578|Lexington|KY|US|38.03|-84.47|
+40579|Lexington|KY|US|38.03|-84.47|
+40580|Lexington|KY|US|38.03|-84.47|
+40581|Lexington|KY|US|38.03|-84.47|
+40582|Lexington|KY|US|38.03|-84.47|
+40583|Lexington|KY|US|38.03|-84.47|
+40588|Lexington|KY|US|38.03|-84.47|
+40591|Lexington|KY|US|38.03|-84.47|
+40598|Lexington|KY|US|38.08|-84.53|
+41037|Elizaville|KY|US|38.42|-83.83|
+41039|Ewing|KY|US|38.42|-83.87|
+41041|Flemingsburg|KY|US|38.43|-83.71|
+41049|Hillsboro|KY|US|38.29|-83.67|
+41065|Muses Mills|KY|US|38.35|-83.53|
+41081|Plummers Landing|KY|US|38.35|-83.72|
+41093|Wallingford|KY|US|38.34|-83.56|
+41601|Allen|KY|US|37.61|-82.72|
+41602|Auxier|KY|US|37.74|-82.76|
+41603|Banner|KY|US|37.57|-82.68|
+41604|Beaver|KY|US|37.38|-82.69|
+41605|Betsy Layne|KY|US|37.56|-82.63|
+41606|Bevinsville|KY|US|37.35|-82.74|
+41607|Blue River|KY|US|37.63|-82.84|
+41612|Bypro|KY|US|37.35|-82.72|
+41615|Dana|KY|US|37.55|-82.67|
+41616|David|KY|US|37.58|-82.87|
+41619|Drift|KY|US|37.49|-82.76|
+41621|Dwale|KY|US|37.62|-82.72|
+41622|Eastern|KY|US|37.52|-82.81|
+41630|Garrett|KY|US|37.48|-82.83|
+41631|Grethel|KY|US|37.46|-82.66|
+41635|Harold|KY|US|37.54|-82.63|
+41636|Hi Hat|KY|US|37.40|-82.73|
+41640|Hueysville|KY|US|37.51|-82.85|
+41642|Ivel|KY|US|37.60|-82.65|
+41643|Lackey|KY|US|37.47|-82.83|
+41645|Langley|KY|US|37.54|-82.80|
+41647|Mc Dowell|KY|US|37.44|-82.72|
+41649|Martin|KY|US|37.57|-82.78|
+41650|Melvin|KY|US|37.35|-82.68|
+41651|Minnie|KY|US|37.45|-82.76|
+41653|Prestonsburg|KY|US|37.66|-82.76|
+41655|Printer|KY|US|37.51|-82.71|
+41659|Stanville|KY|US|37.57|-82.63|
+41660|Teaberry|KY|US|37.42|-82.64|
+41663|Tram|KY|US|37.57|-82.65|
+41666|Wayland|KY|US|37.44|-82.80|
+41667|Weeksbury|KY|US|37.32|-82.70|
+41669|Wheelwright|KY|US|37.33|-82.72|
+40601|Frankfort|KY|US|38.23|-84.87|
+40602|Frankfort|KY|US|38.23|-84.87|
+40603|Frankfort|KY|US|38.23|-84.87|
+40604|Frankfort|KY|US|38.23|-84.87|
+40618|Frankfort|KY|US|38.23|-84.87|
+40619|Frankfort|KY|US|38.23|-84.87|
+40620|Frankfort|KY|US|38.23|-84.87|
+40621|Frankfort|KY|US|38.20|-84.87|
+40622|Frankfort|KY|US|38.20|-84.87|
+42041|Fulton|KY|US|36.55|-88.87|
+42050|Hickman|KY|US|36.56|-89.19|
+41046|Glencoe|KY|US|38.72|-84.81|
+41086|Sparta|KY|US|38.73|-84.88|
+41095|Warsaw|KY|US|38.78|-84.85|
+40410|Bryantsville|KY|US|37.71|-84.65|
+40444|Lancaster|KY|US|37.66|-84.60|
+40461|Paint Lick|KY|US|37.61|-84.43|
+41010|Corinth|KY|US|38.53|-84.58|
+41030|Crittenden|KY|US|38.77|-84.60|
+41035|Dry Ridge|KY|US|38.70|-84.62|
+41052|Jonesville|KY|US|38.64|-84.78|
+41054|Mason|KY|US|38.59|-84.58|
+41097|Williamstown|KY|US|38.63|-84.57|
+42027|Boaz|KY|US|36.93|-88.62|
+42039|Fancy Farm|KY|US|36.78|-88.79|
+42040|Farmington|KY|US|36.60|-88.52|
+42051|Hickory|KY|US|36.85|-88.68|
+42061|Lowes|KY|US|36.89|-88.77|
+42063|Lynnville|KY|US|36.56|-88.57|
+42066|Mayfield|KY|US|36.73|-88.65|
+42069|Melber|KY|US|36.92|-88.75|
+42079|Sedalia|KY|US|36.57|-88.58|
+42082|Symsonia|KY|US|36.90|-88.52|
+42085|Water Valley|KY|US|36.57|-88.81|
+42088|Wingo|KY|US|36.63|-88.74|
+40119|Falls Of Rough|KY|US|37.55|-86.48|
+42712|Big Clifty|KY|US|37.53|-86.14|
+42721|Caneyville|KY|US|37.42|-86.47|
+42726|Clarkson|KY|US|37.43|-86.21|
+42754|Leitchfield|KY|US|37.46|-86.32|
+42755|Leitchfield|KY|US|37.48|-86.29|
+42762|Millwood|KY|US|37.44|-86.40|
+42743|Greensburg|KY|US|37.24|-85.52|
+42782|Summersville|KY|US|37.34|-85.62|
+41121|Argillite|KY|US|38.43|-82.81|
+41139|Flatwoods|KY|US|38.52|-82.72|
+41144|Greenup|KY|US|38.54|-82.92|
+41169|Russell|KY|US|38.52|-82.70|
+41174|South Portsmouth|KY|US|38.71|-83.02|
+41175|South Shore|KY|US|38.71|-82.94|
+41183|Worthington|KY|US|38.55|-82.74|
+42348|Hawesville|KY|US|37.85|-86.76|
+42351|Lewisport|KY|US|37.91|-86.90|
+42364|Pellville|KY|US|37.75|-86.81|
+42368|Reynolds Station|KY|US|37.74|-86.74|
+40121|Fort Knox|KY|US|37.89|-85.95|
+40122|Fort Knox|KY|US|37.89|-85.96|
+40159|Radcliff|KY|US|37.72|-85.98|
+40160|Radcliff|KY|US|37.83|-85.94|
+40162|Rineyville|KY|US|37.75|-86.00|
+40175|Vine Grove|KY|US|37.86|-86.01|
+40177|West Point|KY|US|38.00|-85.95|
+42701|Elizabethtown|KY|US|37.68|-85.88|
+42702|Elizabethtown|KY|US|37.69|-85.86|
+42724|Cecilia|KY|US|37.67|-86.05|
+42732|Eastview|KY|US|37.61|-86.09|
+42740|Glendale|KY|US|37.60|-85.89|
+42776|Sonora|KY|US|37.52|-85.92|
+42784|Upton|KY|US|37.46|-85.91|
+42788|White Mills|KY|US|37.54|-86.04|
+40801|Ages Brookside|KY|US|36.87|-83.29|
+40806|Baxter|KY|US|36.87|-83.31|
+40807|Benham|KY|US|36.96|-82.95|
+40808|Big Laurel|KY|US|36.98|-83.22|
+40810|Bledsoe|KY|US|36.93|-83.32|
+40815|Cawood|KY|US|36.78|-83.29|
+40818|Coalgood|KY|US|36.82|-83.24|
+40819|Coldiron|KY|US|36.82|-83.47|
+40820|Cranks|KY|US|36.76|-83.18|
+40823|Cumberland|KY|US|36.97|-82.98|
+40824|Dayhoit|KY|US|36.84|-83.38|
+40828|Evarts|KY|US|36.84|-83.22|
+40829|Grays Knob|KY|US|36.80|-83.26|
+40830|Gulston|KY|US|36.77|-83.33|
+40831|Harlan|KY|US|36.76|-83.35|
+40843|Holmes Mill|KY|US|36.88|-82.99|
+40847|Kenvir|KY|US|36.85|-83.16|
+40849|Lejunior|KY|US|36.89|-83.14|
+40854|Loyall|KY|US|36.85|-83.35|
+40855|Lynch|KY|US|36.96|-82.92|
+40863|Pathfork|KY|US|36.75|-83.46|
+40865|Putney|KY|US|36.90|-83.24|
+40870|Totz|KY|US|36.94|-83.12|
+40873|Wallins Creek|KY|US|36.82|-83.42|
+40927|Closplint|KY|US|36.87|-83.04|
+40964|Mary Alice|KY|US|36.78|-83.33|
+41003|Berry|KY|US|38.52|-84.36|
+41031|Cynthiana|KY|US|38.40|-84.29|
+42713|Bonnieville|KY|US|37.37|-85.90|
+42722|Canmer|KY|US|37.27|-85.72|
+42729|Cub Run|KY|US|37.31|-86.08|
+42746|Hardyville|KY|US|37.22|-85.75|
+42749|Horse Cave|KY|US|37.18|-85.88|
+42765|Munfordville|KY|US|37.29|-85.92|
+42402|Baskett|KY|US|37.87|-87.46|
+42406|Corydon|KY|US|37.74|-87.70|
+42419|Henderson|KY|US|37.81|-87.60|
+42420|Henderson|KY|US|37.83|-87.56|
+42451|Reed|KY|US|37.86|-87.37|
+42452|Robards|KY|US|37.68|-87.53|
+42457|Smith Mills|KY|US|37.83|-87.79|
+42458|Spottsville|KY|US|37.84|-87.42|
+40007|Bethlehem|KY|US|38.45|-85.02|
+40011|Campbellsburg|KY|US|38.52|-85.16|
+40019|Eminence|KY|US|38.37|-85.18|
+40036|Lockport|KY|US|38.42|-84.96|
+40050|New Castle|KY|US|38.44|-85.18|
+40055|Pendleton|KY|US|38.48|-85.32|
+40057|Pleasureville|KY|US|38.36|-85.11|
+40058|Port Royal|KY|US|38.49|-85.12|
+40068|Smithfield|KY|US|38.39|-85.27|
+40070|Sulphur|KY|US|38.49|-85.25|
+40075|Turners Station|KY|US|38.55|-85.10|
+42031|Clinton|KY|US|36.67|-88.97|
+42032|Columbus|KY|US|36.76|-89.10|
+42408|Dawson Springs|KY|US|37.20|-87.68|
+42410|Earlington|KY|US|37.27|-87.51|
+42413|Hanson|KY|US|37.44|-87.48|
+42431|Madisonville|KY|US|37.33|-87.50|
+42436|Manitou|KY|US|37.41|-87.56|
+42440|Mortons Gap|KY|US|37.25|-87.46|
+42441|Nebo|KY|US|37.37|-87.69|
+42442|Nortonville|KY|US|37.18|-87.46|
+42453|Saint Charles|KY|US|37.16|-87.57|
+42464|White Plains|KY|US|37.18|-87.36|
+40402|Annville|KY|US|37.31|-83.97|
+40434|Gray Hawk|KY|US|37.40|-83.94|
+40447|Mc Kee|KY|US|37.43|-84.03|
+40481|Sandgap|KY|US|37.49|-84.09|
+40486|Tyner|KY|US|37.37|-83.86|
+40488|Waneta|KY|US|37.47|-84.04|
+40018|Eastwood|KY|US|38.23|-85.46|
+40023|Fisherville|KY|US|38.17|-85.43|
+40025|Glenview|KY|US|38.30|-85.65|
+40027|Harrods Creek|KY|US|38.33|-85.63|
+40041|Masonic Home|KY|US|38.25|-85.66|
+40059|Prospect|KY|US|38.36|-85.61|
+40118|Fairdale|KY|US|38.11|-85.75|
+40201|Louisville|KY|US|38.19|-85.68|
+40202|Louisville|KY|US|38.25|-85.75|
+40203|Louisville|KY|US|38.25|-85.77|
+40204|Louisville|KY|US|38.24|-85.72|
+40205|Louisville|KY|US|38.22|-85.69|
+40206|Louisville|KY|US|38.25|-85.70|
+40207|Louisville|KY|US|38.26|-85.67|
+40208|Louisville|KY|US|38.22|-85.76|
+40209|Louisville|KY|US|38.19|-85.75|
+40210|Louisville|KY|US|38.23|-85.79|
+40211|Louisville|KY|US|38.24|-85.81|
+40212|Louisville|KY|US|38.27|-85.80|
+40213|Louisville|KY|US|38.18|-85.71|
+40214|Louisville|KY|US|38.16|-85.78|
+40215|Louisville|KY|US|38.19|-85.78|
+40216|Louisville|KY|US|38.19|-85.83|
+40217|Louisville|KY|US|38.22|-85.74|
+40218|Louisville|KY|US|38.19|-85.65|
+40219|Louisville|KY|US|38.14|-85.70|
+40220|Louisville|KY|US|38.21|-85.62|
+40221|Louisville|KY|US|38.19|-85.68|
+40222|Louisville|KY|US|38.27|-85.62|
+40223|Louisville|KY|US|38.27|-85.56|
+40224|Louisville|KY|US|38.19|-85.68|
+40225|Louisville|KY|US|38.19|-85.68|
+40228|Louisville|KY|US|38.14|-85.63|
+40229|Louisville|KY|US|38.09|-85.65|
+40231|Louisville|KY|US|38.19|-85.68|
+40232|Louisville|KY|US|38.19|-85.68|
+40233|Louisville|KY|US|38.19|-85.68|
+40241|Louisville|KY|US|38.30|-85.58|
+40242|Louisville|KY|US|38.28|-85.59|
+40243|Louisville|KY|US|38.24|-85.54|
+40245|Louisville|KY|US|38.27|-85.48|
+40250|Louisville|KY|US|38.19|-85.68|
+40251|Louisville|KY|US|38.19|-85.68|
+40252|Louisville|KY|US|38.19|-85.68|
+40253|Louisville|KY|US|38.19|-85.68|
+40255|Louisville|KY|US|38.19|-85.68|
+40256|Louisville|KY|US|38.19|-85.68|
+40257|Louisville|KY|US|38.19|-85.68|
+40258|Louisville|KY|US|38.15|-85.86|
+40259|Louisville|KY|US|38.25|-85.76|
+40261|Louisville|KY|US|38.19|-85.68|
+40266|Louisville|KY|US|38.19|-85.68|
+40268|Louisville|KY|US|38.19|-85.68|
+40269|Louisville|KY|US|38.19|-85.68|
+40270|Louisville|KY|US|38.25|-85.76|
+40272|Louisville|KY|US|38.08|-85.85|
+40280|Louisville|KY|US|38.25|-85.69|
+40281|Louisville|KY|US|38.19|-85.68|
+40282|Louisville|KY|US|38.19|-85.68|
+40283|Louisville|KY|US|38.19|-85.68|
+40285|Louisville|KY|US|38.19|-85.68|
+40287|Louisville|KY|US|38.19|-85.68|
+40289|Louisville|KY|US|38.25|-85.76|
+40290|Louisville|KY|US|38.19|-85.68|
+40291|Louisville|KY|US|38.13|-85.58|
+40292|Louisville|KY|US|38.19|-85.68|
+40293|Louisville|KY|US|38.25|-85.76|
+40294|Louisville|KY|US|38.25|-85.76|
+40295|Louisville|KY|US|38.25|-85.76|
+40296|Louisville|KY|US|38.25|-85.76|
+40297|Louisville|KY|US|38.25|-85.76|
+40298|Louisville|KY|US|38.25|-85.76|
+40299|Louisville|KY|US|38.18|-85.52|
+40339|Keene|KY|US|37.94|-84.64|
+40340|Nicholasville|KY|US|37.87|-84.58|
+40356|Nicholasville|KY|US|37.88|-84.56|
+40390|Wilmore|KY|US|37.86|-84.67|
+41204|Boons Camp|KY|US|37.82|-82.67|
+41216|East Point|KY|US|37.76|-82.82|
+41219|Flatgap|KY|US|37.92|-82.92|
+41222|Hagerhill|KY|US|37.78|-82.84|
+41226|Keaton|KY|US|37.99|-82.96|
+41234|Meally|KY|US|37.81|-82.74|
+41238|Oil Springs|KY|US|37.81|-82.94|
+41240|Paintsville|KY|US|37.82|-82.79|
+41254|River|KY|US|37.88|-82.73|
+41255|Sitka|KY|US|37.89|-82.84|
+41256|Staffordsville|KY|US|37.83|-82.88|
+41257|Stambaugh|KY|US|37.92|-82.80|
+41260|Thelma|KY|US|37.82|-82.75|
+41263|Tutor Key|KY|US|37.85|-82.76|
+41265|Van Lear|KY|US|37.75|-82.71|
+41268|West Van Lear|KY|US|37.79|-82.78|
+41271|Williamsport|KY|US|37.83|-82.73|
+41274|Wittensville|KY|US|37.87|-82.81|
+41011|Covington|KY|US|39.07|-84.52|
+41012|Covington|KY|US|38.94|-84.52|
+41014|Covington|KY|US|39.06|-84.51|
+41015|Latonia|KY|US|39.02|-84.50|
+41016|Covington|KY|US|39.09|-84.55|
+41017|Ft Mitchell|KY|US|39.03|-84.56|
+41018|Erlanger|KY|US|39.01|-84.60|
+41019|Covington|KY|US|38.94|-84.52|
+41025|Erlanger|KY|US|39.06|-84.63|
+41051|Independence|KY|US|38.94|-84.55|
+41053|Kenton|KY|US|38.87|-84.46|
+41063|Morning View|KY|US|38.84|-84.51|
+41725|Carrie|KY|US|37.33|-83.03|
+41740|Emmalena|KY|US|37.35|-83.05|
+41743|Fisty|KY|US|37.31|-83.09|
+41759|Sassafras|KY|US|37.22|-83.06|
+41772|Vest|KY|US|37.41|-83.02|
+41817|Garner|KY|US|37.36|-82.93|
+41822|Hindman|KY|US|37.34|-82.98|
+41828|Kite|KY|US|37.31|-82.80|
+41831|Leburn|KY|US|37.38|-82.95|
+41834|Littcarr|KY|US|37.24|-82.95|
+41836|Mallie|KY|US|37.27|-82.92|
+41839|Mousie|KY|US|37.43|-82.90|
+41843|Pine Top|KY|US|37.29|-82.87|
+41844|Pippa Passes|KY|US|37.35|-82.87|
+41847|Redfox|KY|US|37.22|-82.94|
+41859|Dema|KY|US|37.40|-82.78|
+41861|Raven|KY|US|37.40|-82.83|
+41862|Topmost|KY|US|37.35|-82.79|
+40734|Gray|KY|US|36.95|-83.98|
+40771|Woodbine|KY|US|36.86|-84.03|
+40903|Artemus|KY|US|36.84|-83.83|
+40906|Barbourville|KY|US|36.87|-83.89|
+40915|Bimble|KY|US|36.89|-83.83|
+40921|Bryants Store|KY|US|36.77|-83.90|
+40923|Cannon|KY|US|36.92|-83.85|
+40930|Dewitt|KY|US|36.88|-83.74|
+40935|Flat Lick|KY|US|36.83|-83.77|
+40939|Fourmile|KY|US|36.79|-83.74|
+40943|Girdler|KY|US|36.97|-83.85|
+40946|Green Road|KY|US|36.87|-83.83|
+40949|Heidrick|KY|US|36.89|-83.87|
+40953|Hinkle|KY|US|36.94|-83.80|
+40982|Scalf|KY|US|36.93|-83.69|
+40995|Trosper|KY|US|36.76|-83.82|
+40997|Walker|KY|US|36.89|-83.66|
+42716|Buffalo|KY|US|37.51|-85.70|
+42748|Hodgenville|KY|US|37.57|-85.72|
+42757|Magnolia|KY|US|37.42|-85.73|
+42764|Mount Sherman|KY|US|37.43|-85.62|
+40724|Bush|KY|US|37.09|-83.87|
+40729|East Bernstadt|KY|US|37.25|-84.14|
+40737|Keavy|KY|US|37.02|-84.14|
+40740|Lily|KY|US|37.03|-84.03|
+40741|London|KY|US|37.15|-84.10|
+40742|London|KY|US|37.14|-84.12|
+40743|London|KY|US|37.13|-84.05|
+40744|London|KY|US|37.10|-84.11|
+40745|London|KY|US|37.14|-84.12|
+40750|London|KY|US|37.13|-84.08|
+40755|Pittsburg|KY|US|37.17|-84.12|
+41124|Blaine|KY|US|38.03|-82.85|
+41159|Martha|KY|US|38.02|-82.96|
+41160|Mazie|KY|US|38.03|-82.97|
+41180|Webbville|KY|US|38.16|-82.79|
+41201|Adams|KY|US|38.07|-82.74|
+41230|Louisa|KY|US|38.10|-82.61|
+41232|Lowmansville|KY|US|37.93|-82.73|
+41264|Ulysses|KY|US|37.94|-82.67|
+41311|Beattyville|KY|US|37.60|-83.71|
+41347|Lone|KY|US|37.54|-83.60|
+41368|Saint Helens|KY|US|37.58|-83.65|
+41397|Zoe|KY|US|37.69|-83.67|
+40803|Asher|KY|US|37.01|-83.46|
+40816|Chappell|KY|US|37.01|-83.35|
+40827|Essie|KY|US|37.05|-83.46|
+40840|Helton|KY|US|36.95|-83.39|
+40844|Hoskinston|KY|US|37.08|-83.39|
+40858|Mozelle|KY|US|37.00|-83.41|
+40868|Stinnett|KY|US|37.09|-83.39|
+40874|Warbranch|KY|US|36.98|-83.47|
+40979|Roark|KY|US|37.02|-83.52|
+41714|Bear Branch|KY|US|37.19|-83.50|
+41749|Hyden|KY|US|37.19|-83.42|
+41762|Sizerock|KY|US|37.22|-83.50|
+41764|Smilax|KY|US|37.12|-83.25|
+41766|Thousandsticks|KY|US|37.19|-83.43|
+41775|Wendover|KY|US|37.11|-83.36|
+41776|Wooton|KY|US|37.17|-83.29|
+41777|Yeaddiss|KY|US|37.06|-83.24|
+40826|Eolia|KY|US|37.06|-82.77|
+40862|Partridge|KY|US|37.01|-82.88|
+41517|Burdine|KY|US|37.19|-82.60|
+41537|Jenkins|KY|US|37.19|-82.65|
+41804|Blackey|KY|US|37.16|-83.00|
+41810|Cromona|KY|US|37.19|-82.70|
+41812|Deane|KY|US|37.24|-82.77|
+41815|Ermine|KY|US|37.16|-82.80|
+41819|Gordon|KY|US|36.99|-83.07|
+41821|Hallie|KY|US|37.08|-83.00|
+41824|Isom|KY|US|37.19|-82.88|
+41825|Jackhorn|KY|US|37.22|-82.72|
+41826|Jeremiah|KY|US|37.17|-82.93|
+41832|Letcher|KY|US|37.15|-82.95|
+41833|Linefork|KY|US|37.02|-82.99|
+41835|Mc Roberts|KY|US|37.21|-82.67|
+41837|Mayking|KY|US|37.13|-82.74|
+41838|Millstone|KY|US|37.18|-82.75|
+41840|Neon|KY|US|37.19|-82.71|
+41845|Premium|KY|US|37.13|-82.90|
+41848|Roxana|KY|US|37.11|-82.94|
+41849|Seco|KY|US|37.18|-82.74|
+41855|Thornton|KY|US|37.19|-82.79|
+41858|Whitesburg|KY|US|37.14|-82.86|
+41135|Emerson|KY|US|38.36|-83.29|
+41141|Garrison|KY|US|38.59|-83.20|
+41166|Quincy|KY|US|38.63|-83.11|
+41179|Vanceburg|KY|US|38.47|-83.27|
+41189|Tollesboro|KY|US|38.57|-83.56|
+40419|Crab Orchard|KY|US|37.45|-84.49|
+40437|Hustonville|KY|US|37.46|-84.85|
+40442|Kings Mountain|KY|US|37.38|-84.71|
+40448|Mc Kinney|KY|US|37.45|-84.70|
+40484|Stanford|KY|US|37.52|-84.69|
+40489|Waynesburg|KY|US|37.35|-84.67|
+42028|Burna|KY|US|37.24|-88.34|
+42045|Grand Rivers|KY|US|37.08|-88.26|
+42047|Hampton|KY|US|37.28|-88.37|
+42058|Ledbetter|KY|US|37.06|-88.47|
+42078|Salem|KY|US|37.26|-88.27|
+42081|Smithland|KY|US|37.24|-88.38|
+42083|Tiline|KY|US|37.15|-88.28|
+42202|Adairville|KY|US|36.69|-86.86|
+42206|Auburn|KY|US|36.88|-86.72|
+42256|Lewisburg|KY|US|37.00|-86.99|
+42265|Olmstead|KY|US|36.76|-86.98|
+42276|Russellville|KY|US|36.85|-86.88|
+42038|Eddyville|KY|US|37.07|-88.05|
+42055|Kuttawa|KY|US|37.06|-88.15|
+42001|Paducah|KY|US|37.06|-88.66|
+42002|Paducah|KY|US|37.09|-88.71|
+42003|Paducah|KY|US|37.04|-88.59|
+42053|Kevil|KY|US|37.09|-88.88|
+42086|West Paducah|KY|US|37.09|-88.76|
+42631|Marshes Siding|KY|US|36.74|-84.48|
+42634|Parkers Lake|KY|US|36.83|-84.44|
+42635|Pine Knot|KY|US|36.68|-84.40|
+42638|Revelo|KY|US|36.67|-84.47|
+42647|Stearns|KY|US|36.71|-84.52|
+42649|Strunk|KY|US|36.62|-84.43|
+42653|Whitley City|KY|US|36.72|-84.47|
+42322|Beech Grove|KY|US|37.62|-87.40|
+42327|Calhoun|KY|US|37.58|-87.28|
+42350|Island|KY|US|37.45|-87.17|
+42352|Livermore|KY|US|37.50|-87.12|
+42371|Rumsey|KY|US|37.51|-87.28|
+42372|Sacramento|KY|US|37.42|-87.27|
+40385|Waco|KY|US|37.74|-84.14|
+40403|Berea|KY|US|37.58|-84.27|
+40404|Berea|KY|US|37.57|-84.30|
+40405|Bighill|KY|US|37.55|-84.21|
+40475|Richmond|KY|US|37.75|-84.30|
+40476|Richmond|KY|US|37.75|-84.29|
+41426|Falcon|KY|US|37.78|-83.01|
+41464|Royalton|KY|US|37.68|-83.02|
+41465|Salyersville|KY|US|37.73|-83.03|
+41632|Gunlock|KY|US|37.59|-82.95|
+40009|Bradfordsville|KY|US|37.47|-85.14|
+40033|Lebanon|KY|US|37.57|-85.27|
+40037|Loretto|KY|US|37.64|-85.41|
+40049|Nerinx|KY|US|37.66|-85.39|
+40060|Raywick|KY|US|37.54|-85.43|
+40062|Saint Francis|KY|US|37.60|-85.43|
+40063|Saint Mary|KY|US|37.58|-85.36|
+40328|Gravel Switch|KY|US|37.58|-85.08|
+42025|Benton|KY|US|36.88|-88.35|
+42029|Calvert City|KY|US|37.01|-88.38|
+42044|Gilbertsville|KY|US|36.97|-88.27|
+42048|Hardin|KY|US|36.78|-88.26|
+41203|Beauty|KY|US|37.84|-82.44|
+41214|Debord|KY|US|37.83|-82.55|
+41224|Inez|KY|US|37.88|-82.53|
+41231|Lovely|KY|US|37.83|-82.40|
+41250|Pilgrim|KY|US|37.74|-82.45|
+41262|Tomahawk|KY|US|37.87|-82.60|
+41267|Warfield|KY|US|37.88|-82.44|
+41034|Dover|KY|US|38.69|-83.87|
+41055|Mayslick|KY|US|38.52|-83.86|
+41056|Maysville|KY|US|38.62|-83.81|
+41062|Minerva|KY|US|38.71|-83.92|
+41096|Washington|KY|US|38.61|-83.81|
+40104|Battletown|KY|US|38.04|-86.30|
+40108|Brandenburg|KY|US|37.97|-86.11|
+40117|Ekron|KY|US|37.91|-86.15|
+40142|Guston|KY|US|37.90|-86.22|
+40155|Muldraugh|KY|US|37.94|-85.99|
+40157|Payneville|KY|US|38.03|-86.41|
+40161|Rhodelia|KY|US|38.01|-86.40|
+40316|Denniston|KY|US|37.92|-83.54|
+40322|Frenchburg|KY|US|37.95|-83.61|
+40346|Means|KY|US|37.98|-83.74|
+40387|Wellington|KY|US|37.98|-83.47|
+40310|Burgin|KY|US|37.75|-84.77|
+40330|Harrodsburg|KY|US|37.80|-84.86|
+40372|Salvisa|KY|US|37.92|-84.86|
+42124|Beaumont|KY|US|36.87|-85.64|
+42129|Edmonton|KY|US|37.00|-85.61|
+42154|Knob Lick|KY|US|37.06|-85.70|
+42166|Summer Shade|KY|US|36.89|-85.71|
+42214|Center|KY|US|37.12|-85.70|
+42133|Fountain Run|KY|US|36.72|-85.95|
+42140|Gamaliel|KY|US|36.65|-85.81|
+42151|Hestand|KY|US|36.65|-85.57|
+42157|Mount Hermon|KY|US|36.77|-85.82|
+42167|Tompkinsville|KY|US|36.72|-85.70|
+40334|Hope|KY|US|38.02|-83.77|
+40337|Jeffersonville|KY|US|37.96|-83.86|
+40353|Mount Sterling|KY|US|38.05|-83.94|
+41352|Mize|KY|US|37.82|-83.33|
+41408|Cannel City|KY|US|37.79|-83.27|
+41413|Crockett|KY|US|37.99|-83.09|
+41421|Elkfork|KY|US|37.97|-83.12|
+41425|Ezel|KY|US|37.89|-83.44|
+41451|Malone|KY|US|37.87|-83.26|
+41472|West Liberty|KY|US|37.92|-83.26|
+41477|Wrigley|KY|US|37.91|-83.23|
+42321|Beech Creek|KY|US|37.17|-87.06|
+42323|Beechmont|KY|US|37.17|-87.03|
+42324|Belton|KY|US|37.15|-86.98|
+42325|Bremen|KY|US|37.34|-87.23|
+42326|Browder|KY|US|37.20|-87.00|
+42330|Central City|KY|US|37.30|-87.12|
+42332|Cleaton|KY|US|37.25|-87.09|
+42337|Drakesboro|KY|US|37.21|-87.05|
+42339|Dunmor|KY|US|37.08|-87.01|
+42344|Graham|KY|US|37.25|-87.30|
+42345|Greenville|KY|US|37.21|-87.18|
+42367|Powderly|KY|US|37.24|-87.15|
+42374|South Carrollton|KY|US|37.34|-87.14|
+40004|Bardstown|KY|US|37.81|-85.46|
+40008|Bloomfield|KY|US|37.91|-85.29|
+40012|Chaplin|KY|US|37.90|-85.20|
+40013|Coxs Creek|KY|US|37.91|-85.47|
+40020|Fairfield|KY|US|37.93|-85.39|
+40048|Nazareth|KY|US|37.85|-85.47|
+40051|New Haven|KY|US|37.64|-85.55|
+40052|New Hope|KY|US|37.63|-85.51|
+40107|Boston|KY|US|37.74|-85.59|
+40311|Carlisle|KY|US|38.32|-84.03|
+40350|Moorefield|KY|US|38.29|-83.89|
+42320|Beaver Dam|KY|US|37.39|-86.87|
+42328|Centertown|KY|US|37.41|-87.01|
+42333|Cromwell|KY|US|37.34|-86.77|
+42338|Dundee|KY|US|37.55|-86.78|
+42343|Fordsville|KY|US|37.63|-86.73|
+42347|Hartford|KY|US|37.48|-86.92|
+42349|Horse Branch|KY|US|37.42|-86.70|
+42354|Mc Henry|KY|US|37.38|-86.93|
+42361|Olaton|KY|US|37.53|-86.69|
+42369|Rockport|KY|US|37.36|-87.01|
+42370|Rosine|KY|US|37.45|-86.74|
+40010|Buckner|KY|US|38.37|-85.45|
+40014|Crestwood|KY|US|38.33|-85.46|
+40026|Goshen|KY|US|38.41|-85.57|
+40031|La Grange|KY|US|38.40|-85.39|
+40032|La Grange|KY|US|38.40|-85.46|
+40056|Pewee Valley|KY|US|38.30|-85.48|
+40077|Westport|KY|US|38.49|-85.45|
+40355|New Liberty|KY|US|38.63|-84.88|
+40359|Owenton|KY|US|38.50|-84.81|
+40363|Perry Park|KY|US|38.52|-85.01|
+41314|Booneville|KY|US|37.50|-83.66|
+41351|Mistletoe|KY|US|37.31|-83.59|
+41364|Ricetown|KY|US|37.39|-83.68|
+41386|Vincent|KY|US|37.40|-83.70|
+41006|Butler|KY|US|38.80|-84.34|
+41033|De Mossville|KY|US|38.76|-84.49|
+41040|Falmouth|KY|US|38.66|-84.35|
+40981|Saul|KY|US|37.33|-83.39|
+41367|Rowdy|KY|US|37.40|-83.23|
+41701|Hazard|KY|US|37.30|-83.19|
+41702|Hazard|KY|US|37.25|-83.19|
+41712|Ary|KY|US|37.36|-83.15|
+41713|Avawam|KY|US|37.23|-83.27|
+41719|Bonnyman|KY|US|37.30|-83.25|
+41721|Buckhorn|KY|US|37.30|-83.49|
+41722|Bulan|KY|US|37.31|-83.16|
+41723|Busy|KY|US|37.26|-83.30|
+41727|Chavies|KY|US|37.35|-83.36|
+41729|Combs|KY|US|37.26|-83.22|
+41731|Cornettsville|KY|US|37.13|-83.08|
+41735|Delphia|KY|US|37.02|-83.10|
+41736|Dice|KY|US|37.38|-83.24|
+41739|Dwarf|KY|US|37.34|-83.13|
+41745|Gays Creek|KY|US|37.34|-83.43|
+41746|Happy|KY|US|37.21|-83.09|
+41751|Jeff|KY|US|37.22|-83.14|
+41754|Krypton|KY|US|37.30|-83.32|
+41760|Scuddy|KY|US|37.20|-83.08|
+41763|Slemp|KY|US|37.07|-83.11|
+41773|Vicco|KY|US|37.20|-83.07|
+41774|Viper|KY|US|37.16|-83.14|
+41778|Yerkes|KY|US|37.28|-83.32|
+41501|Pikeville|KY|US|37.52|-82.52|
+41502|Pikeville|KY|US|37.48|-82.52|
+41503|South Williamson|KY|US|37.67|-82.29|
+41512|Ashcamp|KY|US|37.26|-82.46|
+41513|Belcher|KY|US|37.35|-82.34|
+41514|Belfry|KY|US|37.64|-82.26|
+41519|Canada|KY|US|37.59|-82.33|
+41520|Dorton|KY|US|37.28|-82.58|
+41522|Elkhorn City|KY|US|37.31|-82.41|
+41524|Fedscreek|KY|US|37.43|-82.26|
+41526|Fords Branch|KY|US|37.43|-82.51|
+41527|Forest Hills|KY|US|37.64|-82.30|
+41528|Freeburn|KY|US|37.55|-82.14|
+41531|Hardy|KY|US|37.59|-82.23|
+41534|Hellier|KY|US|37.29|-82.47|
+41535|Huddy|KY|US|37.60|-82.28|
+41538|Jonancy|KY|US|37.32|-82.58|
+41539|Kimper|KY|US|37.51|-82.33|
+41540|Lick Creek|KY|US|37.36|-82.31|
+41542|Lookout|KY|US|37.31|-82.47|
+41543|Mc Andrews|KY|US|37.56|-82.28|
+41544|Mc Carr|KY|US|37.60|-82.17|
+41547|Majestic|KY|US|37.53|-82.09|
+41548|Mouthcard|KY|US|37.38|-82.27|
+41549|Myra|KY|US|37.29|-82.60|
+41553|Phelps|KY|US|37.50|-82.16|
+41554|Phyllis|KY|US|37.45|-82.30|
+41555|Pinsonfork|KY|US|37.55|-82.26|
+41557|Raccoon|KY|US|37.49|-82.42|
+41558|Ransom|KY|US|37.54|-82.21|
+41559|Regina|KY|US|37.37|-82.38|
+41560|Robinson Creek|KY|US|37.38|-82.56|
+41561|Rockhouse|KY|US|37.33|-82.46|
+41562|Shelbiana|KY|US|37.41|-82.47|
+41563|Shelby Gap|KY|US|37.23|-82.53|
+41564|Sidney|KY|US|37.61|-82.36|
+41566|Steele|KY|US|37.40|-82.21|
+41567|Stone|KY|US|37.59|-82.27|
+41568|Stopover|KY|US|37.51|-82.08|
+41571|Varney|KY|US|37.63|-82.44|
+41572|Virgie|KY|US|37.32|-82.61|
+40312|Clay City|KY|US|37.85|-83.93|
+40376|Slade|KY|US|37.80|-83.70|
+40380|Stanton|KY|US|37.82|-83.79|
+42501|Somerset|KY|US|37.10|-84.54|
+42502|Somerset|KY|US|37.09|-84.60|
+42503|Somerset|KY|US|37.16|-84.52|
+42518|Bronston|KY|US|36.95|-84.63|
+42519|Burnside|KY|US|36.94|-84.54|
+42533|Ferguson|KY|US|37.07|-84.59|
+42544|Nancy|KY|US|37.06|-84.72|
+42553|Science Hill|KY|US|37.17|-84.65|
+42558|Tateville|KY|US|36.95|-84.58|
+42564|West Somerset|KY|US|37.11|-84.59|
+42567|Eubank|KY|US|37.26|-84.61|
+41064|Mount Olivet|KY|US|38.52|-84.05|
+40409|Brodhead|KY|US|37.38|-84.43|
+40445|Livingston|KY|US|37.31|-84.23|
+40456|Mount Vernon|KY|US|37.40|-84.34|
+40460|Orlando|KY|US|37.37|-84.25|
+40473|Renfro Valley|KY|US|37.39|-84.33|
+40492|Wildie|KY|US|37.42|-84.30|
+40313|Clearfield|KY|US|38.13|-83.44|
+40317|Elliottville|KY|US|38.18|-83.27|
+40319|Farmers|KY|US|38.14|-83.53|
+40351|Morehead|KY|US|38.20|-83.44|
+42629|Jamestown|KY|US|36.97|-85.10|
+42642|Russell Springs|KY|US|37.06|-85.04|
+40324|Georgetown|KY|US|38.21|-84.56|
+40370|Sadieville|KY|US|38.39|-84.54|
+40379|Stamping Ground|KY|US|38.29|-84.68|
+40003|Bagdad|KY|US|38.26|-85.07|
+40022|Finchville|KY|US|38.16|-85.35|
+40065|Shelbyville|KY|US|38.22|-85.22|
+40066|Shelbyville|KY|US|38.20|-85.21|
+40067|Simpsonville|KY|US|38.23|-85.35|
+40076|Waddy|KY|US|38.11|-85.13|
+42134|Franklin|KY|US|36.73|-86.57|
+42135|Franklin|KY|US|36.72|-86.58|
+40046|Mount Eden|KY|US|38.04|-85.16|
+40071|Taylorsville|KY|US|38.05|-85.38|
+42718|Campbellsville|KY|US|37.35|-85.35|
+42719|Campbellsville|KY|US|37.34|-85.33|
+42733|Elk Horn|KY|US|37.34|-85.19|
+42758|Mannsville|KY|US|37.37|-85.20|
+42204|Allensville|KY|US|36.72|-87.07|
+42216|Clifty|KY|US|37.00|-87.15|
+42220|Elkton|KY|US|36.91|-87.17|
+42234|Guthrie|KY|US|36.71|-87.15|
+42280|Sharon Grove|KY|US|36.93|-87.10|
+42286|Trenton|KY|US|36.73|-87.26|
+42211|Cadiz|KY|US|36.80|-87.83|
+42215|Cerulean|KY|US|36.95|-87.66|
+40006|Bedford|KY|US|38.59|-85.31|
+40045|Milton|KY|US|38.69|-85.37|
+42437|Morganfield|KY|US|37.69|-87.94|
+42459|Sturgis|KY|US|37.55|-88.00|
+42460|Sullivan|KY|US|37.49|-87.93|
+42461|Uniontown|KY|US|37.77|-87.93|
+42462|Waverly|KY|US|37.74|-87.81|
+42101|Bowling Green|KY|US|37.02|-86.45|
+42102|Bowling Green|KY|US|36.92|-86.39|
+42103|Bowling Green|KY|US|36.97|-86.39|
+42104|Bowling Green|KY|US|36.94|-86.45|
+42122|Alvaton|KY|US|36.86|-86.36|
+42128|Drake|KY|US|36.98|-86.39|
+42159|Oakland|KY|US|37.00|-86.25|
+42170|Woodburn|KY|US|36.86|-86.56|
+42171|Smiths Grove|KY|US|37.06|-86.19|
+42274|Rockfield|KY|US|36.92|-86.60|
+40040|Mackville|KY|US|37.76|-85.06|
+40061|Saint Catharine|KY|US|37.77|-85.20|
+40069|Springfield|KY|US|37.73|-85.21|
+40078|Willisburg|KY|US|37.84|-85.14|
+42633|Monticello|KY|US|36.87|-84.83|
+42404|Clay|KY|US|37.48|-87.84|
+42409|Dixon|KY|US|37.51|-87.70|
+42444|Poole|KY|US|37.64|-87.64|
+42450|Providence|KY|US|37.41|-87.75|
+42455|Sebree|KY|US|37.59|-87.53|
+42456|Slaughters|KY|US|37.51|-87.51|
+42463|Wheatcroft|KY|US|37.49|-87.87|
+40701|Corbin|KY|US|36.93|-84.10|
+40702|Corbin|KY|US|36.94|-84.10|
+40730|Emlyn|KY|US|36.70|-84.14|
+40759|Rockholds|KY|US|36.82|-84.10|
+40763|Siler|KY|US|36.70|-83.95|
+40769|Williamsburg|KY|US|36.75|-84.14|
+41301|Campton|KY|US|37.73|-83.49|
+41332|Hazel Green|KY|US|37.80|-83.42|
+41360|Pine Ridge|KY|US|37.77|-83.63|
+41365|Rogers|KY|US|37.71|-83.63|
+40347|Midway|KY|US|38.15|-84.69|
+40383|Versailles|KY|US|38.04|-84.73|
+40384|Versailles|KY|US|38.05|-84.73|
+48705|Barton City|MI|US|44.70|-83.60|
+48721|Black River|MI|US|44.81|-83.34|
+48728|Curran|MI|US|44.73|-83.83|
+48737|Glennie|MI|US|44.56|-83.69|
+48738|Greenbush|MI|US|44.55|-83.33|
+48740|Harrisville|MI|US|44.65|-83.34|
+48742|Lincoln|MI|US|44.71|-83.39|
+48745|Mikado|MI|US|44.58|-83.44|
+48762|Spruce|MI|US|44.82|-83.50|
+49806|Au Train|MI|US|46.44|-86.91|
+49816|Chatham|MI|US|46.35|-86.93|
+49822|Deerton|MI|US|46.43|-87.05|
+49825|Eben Junction|MI|US|46.35|-86.97|
+49826|Rumely|MI|US|46.35|-87.03|
+49839|Grand Marais|MI|US|46.65|-85.98|
+49862|Munising|MI|US|46.40|-86.70|
+49884|Shingleton|MI|US|46.35|-86.48|
+49891|Trenary|MI|US|46.19|-86.95|
+49895|Wetmore|MI|US|46.35|-86.63|
+49010|Allegan|MI|US|42.53|-85.87|
+49070|Martin|MI|US|42.54|-85.64|
+49078|Otsego|MI|US|42.47|-85.70|
+49080|Plainwell|MI|US|42.45|-85.60|
+49311|Bradley|MI|US|42.63|-85.64|
+49314|Burnips|MI|US|42.73|-85.84|
+49323|Dorr|MI|US|42.72|-85.76|
+49328|Hopkins|MI|US|42.64|-85.73|
+49335|Moline|MI|US|42.74|-85.66|
+49344|Shelbyville|MI|US|42.59|-85.63|
+49348|Wayland|MI|US|42.66|-85.62|
+49406|Douglas|MI|US|42.64|-86.20|
+49408|Fennville|MI|US|42.58|-86.12|
+49416|Glenn|MI|US|42.52|-86.23|
+49419|Hamilton|MI|US|42.69|-85.97|
+49450|Pullman|MI|US|42.47|-86.08|
+49453|Saugatuck|MI|US|42.65|-86.17|
+49707|Alpena|MI|US|45.08|-83.46|
+49744|Herron|MI|US|45.01|-83.65|
+49747|Hubbard Lake|MI|US|44.89|-83.61|
+49753|Lachine|MI|US|45.04|-83.75|
+49766|Ossineke|MI|US|44.91|-83.46|
+49611|Alba|MI|US|44.97|-84.97|
+49612|Alden|MI|US|44.88|-85.22|
+49615|Bellaire|MI|US|44.98|-85.23|
+49622|Central Lake|MI|US|45.07|-85.27|
+49627|Eastport|MI|US|45.11|-85.35|
+49629|Elk Rapids|MI|US|44.90|-85.41|
+49648|Kewadin|MI|US|45.01|-85.35|
+49659|Mancelona|MI|US|44.91|-85.06|
+49729|Ellsworth|MI|US|45.16|-85.26|
+48658|Standish|MI|US|43.97|-83.94|
+48659|Sterling|MI|US|44.07|-84.05|
+48703|Au Gres|MI|US|44.03|-83.70|
+48749|Omer|MI|US|44.05|-83.84|
+48765|Turner|MI|US|44.11|-83.70|
+48766|Twining|MI|US|44.13|-83.85|
+49908|Baraga|MI|US|46.80|-88.58|
+49919|Covington|MI|US|46.54|-88.54|
+49946|Lanse|MI|US|46.77|-88.42|
+49962|Skanee|MI|US|46.87|-88.17|
+49970|Watton|MI|US|46.54|-88.60|
+48897|Woodland|MI|US|42.71|-85.13|
+49035|Cloverdale|MI|US|42.60|-85.31|
+49046|Delton|MI|US|42.51|-85.41|
+49050|Dowling|MI|US|42.50|-85.25|
+49058|Hastings|MI|US|42.64|-85.29|
+49060|Hickory Corners|MI|US|42.42|-85.40|
+49073|Nashville|MI|US|42.59|-85.12|
+49325|Freeport|MI|US|42.77|-85.31|
+49333|Middleville|MI|US|42.69|-85.48|
+48611|Auburn|MI|US|43.61|-84.10|
+48613|Bentley|MI|US|43.93|-84.11|
+48631|Kawkawlin|MI|US|43.68|-83.99|
+48634|Linwood|MI|US|43.77|-84.05|
+48650|Pinconning|MI|US|43.85|-84.01|
+48706|Bay City|MI|US|43.61|-83.95|
+48707|Bay City|MI|US|43.74|-83.93|
+48708|Bay City|MI|US|43.58|-83.88|
+48710|University Center|MI|US|43.56|-83.99|
+48732|Essexville|MI|US|43.61|-83.82|
+48747|Munger|MI|US|43.53|-83.77|
+49616|Benzonia|MI|US|44.60|-86.10|
+49617|Beulah|MI|US|44.63|-86.00|
+49628|Elberta|MI|US|44.62|-86.23|
+49635|Frankfort|MI|US|44.63|-86.22|
+49640|Honor|MI|US|44.70|-86.04|
+49650|Lake Ann|MI|US|44.73|-85.85|
+49683|Thompsonville|MI|US|44.52|-85.95|
+49022|Benton Harbor|MI|US|42.11|-86.42|
+49023|Benton Harbor|MI|US|42.12|-86.45|
+49038|Coloma|MI|US|42.20|-86.32|
+49039|Hagar Shores|MI|US|42.22|-86.37|
+49084|Riverside|MI|US|42.18|-86.38|
+49085|Saint Joseph|MI|US|42.06|-86.48|
+49098|Watervliet|MI|US|42.19|-86.26|
+49101|Baroda|MI|US|41.95|-86.49|
+49102|Berrien Center|MI|US|41.95|-86.28|
+49103|Berrien Springs|MI|US|41.95|-86.35|
+49104|Berrien Springs|MI|US|41.95|-86.34|
+49106|Bridgman|MI|US|41.94|-86.55|
+49107|Buchanan|MI|US|41.83|-86.37|
+49111|Eau Claire|MI|US|42.02|-86.30|
+49113|Galien|MI|US|41.82|-86.50|
+49115|Harbert|MI|US|41.88|-86.63|
+49116|Lakeside|MI|US|41.85|-86.67|
+49117|New Buffalo|MI|US|41.79|-86.75|
+49119|New Troy|MI|US|41.87|-86.55|
+49120|Niles|MI|US|41.82|-86.24|
+49125|Sawyer|MI|US|41.88|-86.59|
+49126|Sodus|MI|US|42.05|-86.39|
+49127|Stevensville|MI|US|42.02|-86.51|
+49128|Three Oaks|MI|US|41.81|-86.62|
+49129|Union Pier|MI|US|41.83|-86.69|
+49028|Bronson|MI|US|41.86|-85.18|
+49036|Coldwater|MI|US|41.93|-85.01|
+49082|Quincy|MI|US|41.94|-84.88|
+49089|Sherwood|MI|US|42.01|-85.24|
+49094|Union City|MI|US|42.06|-85.14|
+49255|Montgomery|MI|US|41.79|-84.85|
+49011|Athens|MI|US|42.10|-85.23|
+49014|Battle Creek|MI|US|42.30|-85.13|
+49015|Battle Creek|MI|US|42.30|-85.21|
+49016|Battle Creek|MI|US|42.25|-85.00|
+49017|Battle Creek|MI|US|42.32|-85.18|
+49018|Battle Creek|MI|US|42.25|-85.00|
+49020|Bedford|MI|US|42.40|-85.23|
+49029|Burlington|MI|US|42.12|-85.11|
+49033|Ceresco|MI|US|42.21|-85.11|
+49037|Battle Creek|MI|US|42.35|-85.22|
+49051|East Leroy|MI|US|42.20|-85.23|
+49068|Marshall|MI|US|42.27|-84.96|
+49092|Tekonsha|MI|US|42.09|-84.99|
+49224|Albion|MI|US|42.26|-84.76|
+49245|Homer|MI|US|42.14|-84.82|
+49031|Cassopolis|MI|US|41.90|-85.99|
+49047|Dowagiac|MI|US|41.99|-86.12|
+49061|Jones|MI|US|41.91|-85.83|
+49067|Marcellus|MI|US|42.03|-85.80|
+49095|Vandalia|MI|US|41.90|-85.88|
+49112|Edwardsburg|MI|US|41.79|-86.03|
+49130|Union|MI|US|41.78|-85.85|
+49711|Bay Shore|MI|US|45.36|-85.10|
+49712|Boyne City|MI|US|45.21|-85.02|
+49713|Boyne Falls|MI|US|45.21|-84.89|
+49720|Charlevoix|MI|US|45.27|-85.23|
+49727|East Jordan|MI|US|45.15|-85.14|
+49782|Beaver Island|MI|US|45.67|-85.55|
+49796|Walloon Lake|MI|US|45.27|-84.93|
+49701|Mackinaw City|MI|US|45.78|-84.73|
+49705|Afton|MI|US|45.36|-84.47|
+49716|Brutus|MI|US|45.51|-84.75|
+49717|Burt Lake|MI|US|45.44|-84.71|
+49721|Cheboygan|MI|US|45.61|-84.49|
+49749|Indian River|MI|US|45.43|-84.60|
+49761|Mullett Lake|MI|US|45.56|-84.52|
+49791|Topinabee|MI|US|45.48|-84.59|
+49792|Tower|MI|US|45.36|-84.30|
+49799|Wolverine|MI|US|45.29|-84.61|
+49710|Barbeau|MI|US|46.28|-84.22|
+49715|Brimley|MI|US|46.39|-84.70|
+49724|Dafter|MI|US|46.33|-84.39|
+49725|De Tour Village|MI|US|45.99|-83.94|
+49726|Drummond Island|MI|US|46.01|-83.74|
+49728|Eckerman|MI|US|46.41|-85.01|
+49736|Goetzville|MI|US|46.08|-84.14|
+49748|Hulbert|MI|US|46.39|-85.18|
+49752|Kinross|MI|US|46.27|-84.51|
+49768|Paradise|MI|US|46.60|-85.10|
+49774|Pickford|MI|US|46.16|-84.37|
+49780|Rudyard|MI|US|46.26|-84.80|
+49783|Sault Sainte Marie|MI|US|46.42|-84.29|
+49784|Kincheloe|MI|US|46.41|-84.34|
+49785|Kincheloe|MI|US|46.18|-84.41|
+49786|Kincheloe|MI|US|46.41|-84.34|
+49788|Kincheloe|MI|US|46.26|-84.46|
+49793|Trout Lake|MI|US|46.19|-85.02|
+48617|Clare|MI|US|43.82|-84.76|
+48622|Farwell|MI|US|43.83|-84.88|
+48625|Harrison|MI|US|44.03|-84.77|
+48632|Lake|MI|US|43.86|-85.02|
+48633|Lake George|MI|US|43.96|-84.95|
+48808|Bath|MI|US|42.82|-84.45|
+48820|Dewitt|MI|US|42.84|-84.58|
+48822|Eagle|MI|US|42.83|-84.76|
+48831|Elsie|MI|US|43.09|-84.39|
+48833|Eureka|MI|US|43.10|-84.51|
+48835|Fowler|MI|US|42.99|-84.76|
+48853|Maple Rapids|MI|US|43.10|-84.69|
+48866|Ovid|MI|US|43.00|-84.36|
+48879|Saint Johns|MI|US|43.01|-84.57|
+48894|Westphalia|MI|US|42.93|-84.81|
+49733|Frederic|MI|US|44.84|-84.68|
+49738|Grayling|MI|US|44.67|-84.69|
+49739|Grayling|MI|US|44.68|-84.61|
+49807|Bark River|MI|US|45.70|-87.21|
+49818|Cornell|MI|US|45.91|-87.22|
+49829|Escanaba|MI|US|45.77|-87.09|
+49835|Garden|MI|US|45.75|-86.58|
+49837|Gladstone|MI|US|45.88|-87.12|
+49864|Nahma|MI|US|45.84|-86.66|
+49872|Perkins|MI|US|45.99|-87.08|
+49878|Rapid River|MI|US|45.91|-86.88|
+49880|Rock|MI|US|46.05|-87.13|
+49894|Wells|MI|US|45.78|-87.07|
+49801|Iron Mountain|MI|US|45.82|-88.07|
+49802|Kingsford|MI|US|45.80|-88.08|
+49815|Channing|MI|US|46.15|-88.08|
+49831|Felch|MI|US|46.00|-87.83|
+49834|Foster City|MI|US|45.94|-87.76|
+49852|Loretto|MI|US|45.78|-87.82|
+49870|Norway|MI|US|45.79|-87.90|
+49876|Quinnesec|MI|US|45.80|-87.99|
+49877|Ralph|MI|US|46.13|-87.74|
+49881|Sagola|MI|US|46.08|-88.07|
+49892|Vulcan|MI|US|45.76|-87.82|
+48813|Charlotte|MI|US|42.57|-84.84|
+48821|Dimondale|MI|US|42.65|-84.65|
+48827|Eaton Rapids|MI|US|42.52|-84.66|
+48837|Grand Ledge|MI|US|42.75|-84.74|
+48861|Mulliken|MI|US|42.74|-84.90|
+48876|Potterville|MI|US|42.64|-84.73|
+48890|Sunfield|MI|US|42.77|-84.98|
+48908|Lansing|MI|US|42.60|-84.84|
+48917|Lansing|MI|US|42.74|-84.62|
+49021|Bellevue|MI|US|42.45|-85.05|
+49076|Olivet|MI|US|42.45|-84.90|
+49096|Vermontville|MI|US|42.64|-85.01|
+49706|Alanson|MI|US|45.44|-84.79|
+49718|Carp Lake|MI|US|45.74|-84.77|
+49722|Conway|MI|US|45.42|-84.87|
+49723|Cross Village|MI|US|45.63|-85.04|
+49737|Good Hart|MI|US|45.58|-85.11|
+49740|Harbor Springs|MI|US|45.53|-85.01|
+49755|Levering|MI|US|45.64|-84.80|
+49764|Oden|MI|US|45.42|-84.83|
+49769|Pellston|MI|US|45.57|-84.84|
+49770|Petoskey|MI|US|45.36|-84.91|
+48411|Atlas|MI|US|42.94|-83.54|
+48420|Clio|MI|US|43.18|-83.72|
+48423|Davison|MI|US|43.03|-83.53|
+48430|Fenton|MI|US|42.79|-83.73|
+48433|Flushing|MI|US|43.07|-83.84|
+48436|Gaines|MI|US|42.88|-83.89|
+48437|Genesee|MI|US|43.11|-83.62|
+48438|Goodrich|MI|US|42.91|-83.48|
+48439|Grand Blanc|MI|US|42.93|-83.63|
+48449|Lennon|MI|US|42.97|-83.93|
+48451|Linden|MI|US|42.81|-83.80|
+48457|Montrose|MI|US|43.18|-83.88|
+48458|Mount Morris|MI|US|43.12|-83.69|
+48463|Otisville|MI|US|43.17|-83.52|
+48473|Swartz Creek|MI|US|42.95|-83.82|
+48480|Grand Blanc|MI|US|42.92|-83.62|
+48501|Flint|MI|US|42.97|-83.78|
+48502|Flint|MI|US|43.02|-83.69|
+48503|Flint|MI|US|43.01|-83.69|
+48504|Flint|MI|US|43.06|-83.75|
+48505|Flint|MI|US|43.06|-83.70|
+48506|Flint|MI|US|43.07|-83.63|
+48507|Flint|MI|US|42.98|-83.73|
+48509|Burton|MI|US|43.03|-83.60|
+48519|Burton|MI|US|42.99|-83.61|
+48529|Burton|MI|US|42.97|-83.66|
+48531|Flint|MI|US|43.00|-83.69|
+48532|Flint|MI|US|43.01|-83.80|
+48550|Flint|MI|US|43.03|-83.69|
+48551|Flint|MI|US|42.98|-83.71|
+48552|Flint|MI|US|42.98|-83.71|
+48553|Flint|MI|US|42.97|-83.72|
+48554|Flint|MI|US|42.97|-83.79|
+48555|Flint|MI|US|43.01|-83.71|
+48556|Flint|MI|US|43.03|-83.65|
+48557|Flint|MI|US|43.08|-83.78|
+48612|Beaverton|MI|US|43.89|-84.42|
+48624|Gladwin|MI|US|44.03|-84.50|
+48638|Saginaw|MI|US|43.43|-84.01|
+48652|Rhodes|MI|US|43.85|-84.21|
+49911|Bessemer|MI|US|46.48|-90.05|
+49938|Ironwood|MI|US|46.46|-90.16|
+49947|Marenisco|MI|US|46.36|-89.68|
+49959|Ramsay|MI|US|46.47|-90.00|
+49968|Wakefield|MI|US|46.48|-89.94|
+49969|Watersmeet|MI|US|46.25|-89.21|
+49610|Acme|MI|US|44.79|-85.49|
+49633|Fife Lake|MI|US|44.57|-85.25|
+49637|Grawn|MI|US|44.64|-85.71|
+49643|Interlochen|MI|US|44.65|-85.80|
+49649|Kingsley|MI|US|44.58|-85.53|
+49666|Mayfield|MI|US|44.63|-85.53|
+49673|Old Mission|MI|US|44.96|-85.49|
+49684|Traverse City|MI|US|44.69|-85.68|
+49685|Traverse City|MI|US|44.82|-85.58|
+49686|Traverse City|MI|US|44.76|-85.62|
+49690|Williamsburg|MI|US|44.80|-85.43|
+49696|Traverse City|MI|US|44.82|-85.58|
+48615|Breckenridge|MI|US|43.39|-84.50|
+48662|Wheeler|MI|US|43.40|-84.42|
+48801|Alma|MI|US|43.38|-84.66|
+48806|Ashley|MI|US|43.19|-84.49|
+48807|Bannister|MI|US|43.16|-84.36|
+48830|Elm Hall|MI|US|43.36|-84.84|
+48832|Elwell|MI|US|43.41|-84.76|
+48847|Ithaca|MI|US|43.28|-84.61|
+48856|Middleton|MI|US|43.17|-84.76|
+48862|North Star|MI|US|43.25|-84.54|
+48871|Perrinton|MI|US|43.16|-84.67|
+48874|Pompeii|MI|US|43.19|-84.60|
+48877|Riverdale|MI|US|43.40|-84.84|
+48880|Saint Louis|MI|US|43.43|-84.60|
+48889|Sumner|MI|US|43.31|-84.79|
+49227|Allen|MI|US|41.96|-84.77|
+49232|Camden|MI|US|41.74|-84.72|
+49239|Frontier|MI|US|41.78|-84.60|
+49242|Hillsdale|MI|US|41.92|-84.62|
+49249|Jerome|MI|US|42.05|-84.45|
+49250|Jonesville|MI|US|41.98|-84.65|
+49252|Litchfield|MI|US|42.04|-84.77|
+49257|Moscow|MI|US|42.05|-84.50|
+49258|Mosherville|MI|US|42.06|-84.66|
+49262|North Adams|MI|US|41.97|-84.52|
+49266|Osseo|MI|US|41.84|-84.60|
+49271|Pittsford|MI|US|41.90|-84.44|
+49274|Reading|MI|US|41.84|-84.76|
+49281|Somerset|MI|US|42.02|-84.38|
+49282|Somerset Center|MI|US|42.04|-84.41|
+49288|Waldron|MI|US|41.74|-84.45|
+49905|Atlantic Mine|MI|US|47.09|-88.66|
+49913|Calumet|MI|US|47.24|-88.46|
+49916|Chassell|MI|US|47.00|-88.55|
+49917|Copper City|MI|US|47.28|-88.39|
+49921|Dodgeville|MI|US|47.09|-88.58|
+49922|Dollar Bay|MI|US|47.12|-88.51|
+49930|Hancock|MI|US|47.14|-88.57|
+49931|Houghton|MI|US|47.12|-88.56|
+49934|Hubbell|MI|US|47.17|-88.43|
+49942|Kearsarge|MI|US|47.27|-88.42|
+49945|Lake Linden|MI|US|47.18|-88.30|
+49952|Nisula|MI|US|46.77|-88.88|
+49955|Painesdale|MI|US|47.04|-88.67|
+49958|Pelkie|MI|US|46.79|-88.63|
+49961|Sidnaw|MI|US|46.50|-88.71|
+49963|South Range|MI|US|47.07|-88.65|
+49965|Toivola|MI|US|46.91|-88.85|
+48413|Bad Axe|MI|US|43.81|-83.01|
+48432|Filion|MI|US|43.90|-82.98|
+48441|Harbor Beach|MI|US|43.83|-82.69|
+48445|Kinde|MI|US|43.95|-82.98|
+48467|Port Austin|MI|US|44.02|-83.00|
+48468|Port Hope|MI|US|43.93|-82.75|
+48470|Ruth|MI|US|43.74|-82.74|
+48475|Ubly|MI|US|43.69|-82.96|
+48720|Bay Port|MI|US|43.84|-83.35|
+48725|Caseville|MI|US|43.94|-83.27|
+48731|Elkton|MI|US|43.83|-83.18|
+48754|Owendale|MI|US|43.72|-83.23|
+48755|Pigeon|MI|US|43.82|-83.28|
+48759|Sebewaing|MI|US|43.73|-83.44|
+48805|Okemos|MI|US|42.60|-84.37|
+48819|Dansville|MI|US|42.55|-84.29|
+48823|East Lansing|MI|US|42.74|-84.48|
+48824|East Lansing|MI|US|42.73|-84.49|
+48825|East Lansing|MI|US|42.72|-84.46|
+48826|East Lansing|MI|US|42.74|-84.48|
+48840|Haslett|MI|US|42.75|-84.40|
+48842|Holt|MI|US|42.64|-84.52|
+48854|Mason|MI|US|42.58|-84.46|
+48864|Okemos|MI|US|42.71|-84.42|
+48892|Webberville|MI|US|42.66|-84.17|
+48895|Williamston|MI|US|42.70|-84.29|
+48901|Lansing|MI|US|42.73|-84.56|
+48906|Lansing|MI|US|42.76|-84.56|
+48909|Lansing|MI|US|42.73|-84.56|
+48910|Lansing|MI|US|42.70|-84.55|
+48911|Lansing|MI|US|42.68|-84.58|
+48912|Lansing|MI|US|42.74|-84.52|
+48913|Lansing|MI|US|42.73|-84.56|
+48915|Lansing|MI|US|42.74|-84.57|
+48916|Lansing|MI|US|42.73|-84.56|
+48918|Lansing|MI|US|42.73|-84.56|
+48919|Lansing|MI|US|42.73|-84.55|
+48922|Lansing|MI|US|42.73|-84.56|
+48924|Lansing|MI|US|42.73|-84.56|
+48929|Lansing|MI|US|42.73|-84.56|
+48930|Lansing|MI|US|42.73|-84.56|
+48933|Lansing|MI|US|42.73|-84.56|
+48937|Lansing|MI|US|42.75|-84.56|
+48951|Lansing|MI|US|42.70|-84.54|
+48956|Lansing|MI|US|42.73|-84.56|
+48980|Lansing|MI|US|42.73|-84.56|
+49251|Leslie|MI|US|42.46|-84.42|
+49264|Onondaga|MI|US|42.45|-84.55|
+49285|Stockbridge|MI|US|42.46|-84.18|
+48809|Belding|MI|US|43.09|-85.23|
+48815|Clarksville|MI|US|42.83|-85.25|
+48845|Hubbardston|MI|US|43.09|-84.84|
+48846|Ionia|MI|US|42.99|-85.07|
+48849|Lake Odessa|MI|US|42.79|-85.14|
+48851|Lyons|MI|US|42.96|-84.92|
+48860|Muir|MI|US|43.04|-84.94|
+48865|Orleans|MI|US|43.09|-85.12|
+48870|Palo|MI|US|43.11|-84.99|
+48873|Pewamo|MI|US|43.00|-84.85|
+48875|Portland|MI|US|42.86|-84.91|
+48881|Saranac|MI|US|42.94|-85.20|
+48887|Smyrna|MI|US|43.06|-85.26|
+48730|East Tawas|MI|US|44.30|-83.48|
+48739|Hale|MI|US|44.38|-83.84|
+48743|Long Lake|MI|US|44.42|-83.87|
+48748|National City|MI|US|44.31|-83.68|
+48750|Oscoda|MI|US|44.45|-83.36|
+48763|Tawas City|MI|US|44.27|-83.54|
+48764|Tawas City|MI|US|44.27|-83.52|
+48770|Whittemore|MI|US|44.23|-83.81|
+49902|Alpha|MI|US|46.04|-88.38|
+49903|Amasa|MI|US|46.23|-88.45|
+49915|Caspian|MI|US|46.06|-88.63|
+49920|Crystal Falls|MI|US|46.11|-88.35|
+49927|Gaastra|MI|US|46.05|-88.59|
+49935|Iron River|MI|US|46.09|-88.65|
+49964|Stambaugh|MI|US|46.08|-88.63|
+48804|Mount Pleasant|MI|US|43.64|-84.85|
+48858|Mount Pleasant|MI|US|43.60|-84.77|
+48859|Mount Pleasant|MI|US|43.56|-84.85|
+48878|Rosebush|MI|US|43.68|-84.78|
+48883|Shepherd|MI|US|43.57|-84.59|
+48893|Weidman|MI|US|43.65|-85.00|
+48896|Winn|MI|US|43.52|-84.90|
+49310|Blanchard|MI|US|43.52|-85.06|
+49201|Jackson|MI|US|42.25|-84.39|
+49202|Jackson|MI|US|42.26|-84.41|
+49203|Jackson|MI|US|42.23|-84.41|
+49204|Jackson|MI|US|42.25|-84.40|
+49230|Brooklyn|MI|US|42.10|-84.24|
+49234|Clarklake|MI|US|42.12|-84.35|
+49237|Concord|MI|US|42.19|-84.65|
+49240|Grass Lake|MI|US|42.27|-84.19|
+49241|Hanover|MI|US|42.10|-84.58|
+49246|Horton|MI|US|42.12|-84.50|
+49254|Michigan Center|MI|US|42.23|-84.32|
+49259|Munith|MI|US|42.37|-84.25|
+49261|Napoleon|MI|US|42.16|-84.25|
+49263|Norvell|MI|US|42.16|-84.18|
+49269|Parma|MI|US|42.27|-84.60|
+49272|Pleasant Lake|MI|US|42.39|-84.34|
+49277|Rives Junction|MI|US|42.39|-84.46|
+49283|Spring Arbor|MI|US|42.21|-84.55|
+49284|Springport|MI|US|42.38|-84.70|
+49001|Kalamazoo|MI|US|42.27|-85.55|
+49002|Portage|MI|US|42.19|-85.56|
+49003|Kalamazoo|MI|US|42.25|-85.53|
+49004|Kalamazoo|MI|US|42.35|-85.56|
+49005|Kalamazoo|MI|US|42.29|-85.59|
+49006|Kalamazoo|MI|US|42.29|-85.63|
+49007|Kalamazoo|MI|US|42.30|-85.59|
+49008|Kalamazoo|MI|US|42.26|-85.61|
+49009|Kalamazoo|MI|US|42.28|-85.69|
+49012|Augusta|MI|US|42.36|-85.35|
+49019|Kalamazoo|MI|US|42.25|-85.53|
+49024|Portage|MI|US|42.20|-85.62|
+49034|Climax|MI|US|42.23|-85.32|
+49041|Comstock|MI|US|42.29|-85.51|
+49048|Kalamazoo|MI|US|42.32|-85.52|
+49052|Fulton|MI|US|42.14|-85.32|
+49053|Galesburg|MI|US|42.29|-85.42|
+49074|Nazareth|MI|US|42.25|-85.53|
+49077|Oshtemo|MI|US|42.26|-85.68|
+49081|Portage|MI|US|42.17|-85.62|
+49083|Richland|MI|US|42.38|-85.44|
+49087|Schoolcraft|MI|US|42.13|-85.66|
+49088|Scotts|MI|US|42.18|-85.47|
+49097|Vicksburg|MI|US|42.12|-85.50|
+49646|Kalkaska|MI|US|44.74|-85.12|
+49676|Rapid City|MI|US|44.84|-85.29|
+49680|South Boardman|MI|US|44.64|-85.25|
+49301|Ada|MI|US|42.96|-85.48|
+49302|Alto|MI|US|42.82|-85.43|
+49306|Belmont|MI|US|43.08|-85.56|
+49315|Byron Center|MI|US|42.80|-85.71|
+49316|Caledonia|MI|US|42.82|-85.52|
+49317|Cannonsburg|MI|US|43.07|-85.48|
+49319|Cedar Springs|MI|US|43.22|-85.55|
+49321|Comstock Park|MI|US|43.06|-85.68|
+49330|Kent City|MI|US|43.24|-85.74|
+49331|Lowell|MI|US|42.95|-85.37|
+49341|Rockford|MI|US|43.12|-85.51|
+49343|Sand Lake|MI|US|43.30|-85.54|
+49345|Sparta|MI|US|43.16|-85.69|
+49351|Rockford|MI|US|43.12|-85.56|
+49355|Ada|MI|US|42.95|-85.49|
+49356|Ada|MI|US|42.95|-85.49|
+49357|Ada|MI|US|42.95|-85.49|
+49418|Grandville|MI|US|42.89|-85.76|
+49468|Grandville|MI|US|42.91|-85.76|
+49501|Grand Rapids|MI|US|42.98|-85.63|
+49502|Grand Rapids|MI|US|42.96|-85.67|
+49503|Grand Rapids|MI|US|42.97|-85.65|
+49504|Grand Rapids|MI|US|42.97|-85.73|
+49505|Grand Rapids|MI|US|43.01|-85.63|
+49506|Grand Rapids|MI|US|42.94|-85.62|
+49507|Grand Rapids|MI|US|42.93|-85.65|
+49508|Grand Rapids|MI|US|42.89|-85.62|
+49509|Wyoming|MI|US|42.91|-85.71|
+49510|Grand Rapids|MI|US|43.03|-85.55|
+49512|Grand Rapids|MI|US|42.88|-85.54|
+49514|Grand Rapids|MI|US|43.03|-85.55|
+49515|Grand Rapids|MI|US|43.03|-85.55|
+49516|Grand Rapids|MI|US|43.03|-85.55|
+49518|Grand Rapids|MI|US|43.03|-85.55|
+49519|Wyoming|MI|US|42.90|-85.72|
+49523|Grand Rapids|MI|US|42.96|-85.67|
+49525|Grand Rapids|MI|US|43.01|-85.60|
+49528|Grand Rapids|MI|US|42.88|-85.62|
+49530|Grand Rapids|MI|US|43.03|-85.55|
+49544|Grand Rapids|MI|US|43.01|-85.73|
+49546|Grand Rapids|MI|US|42.93|-85.55|
+49548|Grand Rapids|MI|US|42.87|-85.66|
+49555|Grand Rapids|MI|US|42.96|-85.67|
+49560|Grand Rapids|MI|US|43.03|-85.55|
+49588|Grand Rapids|MI|US|43.03|-85.55|
+49599|Grand Rapids|MI|US|43.03|-85.55|
+49805|Allouez|MI|US|47.29|-88.41|
+49901|Ahmeek|MI|US|47.29|-88.39|
+49918|Copper Harbor|MI|US|47.47|-87.89|
+49950|Mohawk|MI|US|47.35|-88.29|
+49304|Baldwin|MI|US|43.89|-85.88|
+49402|Branch|MI|US|43.93|-86.03|
+49623|Chase|MI|US|43.89|-85.64|
+49642|Idlewild|MI|US|43.89|-85.78|
+49644|Irons|MI|US|44.10|-85.94|
+49656|Luther|MI|US|44.05|-85.68|
+48003|Almont|MI|US|42.93|-83.04|
+48412|Attica|MI|US|43.05|-83.17|
+48421|Columbiaville|MI|US|43.15|-83.38|
+48428|Dryden|MI|US|42.94|-83.15|
+48440|Hadley|MI|US|42.95|-83.40|
+48444|Imlay City|MI|US|43.04|-83.07|
+48446|Lapeer|MI|US|43.06|-83.33|
+48455|Metamora|MI|US|42.94|-83.29|
+48461|North Branch|MI|US|43.21|-83.23|
+48464|Otter Lake|MI|US|43.22|-83.42|
+48727|Clifford|MI|US|43.31|-83.17|
+48760|Silverwood|MI|US|43.31|-83.27|
+49621|Cedar|MI|US|44.86|-85.81|
+49630|Empire|MI|US|44.81|-86.00|
+49636|Glen Arbor|MI|US|44.87|-85.99|
+49653|Lake Leelanau|MI|US|44.99|-85.73|
+49654|Leland|MI|US|45.08|-85.99|
+49664|Maple City|MI|US|44.86|-85.88|
+49670|Northport|MI|US|45.12|-85.62|
+49674|Omena|MI|US|45.06|-85.59|
+49682|Suttons Bay|MI|US|44.97|-85.64|
+49220|Addison|MI|US|42.00|-84.31|
+49221|Adrian|MI|US|41.90|-84.04|
+49228|Blissfield|MI|US|41.83|-83.88|
+49229|Britton|MI|US|41.99|-83.84|
+49233|Cement City|MI|US|42.06|-84.33|
+49235|Clayton|MI|US|41.86|-84.21|
+49236|Clinton|MI|US|42.06|-83.94|
+49238|Deerfield|MI|US|41.89|-83.78|
+49247|Hudson|MI|US|41.86|-84.34|
+49248|Jasper|MI|US|41.77|-84.00|
+49253|Manitou Beach|MI|US|41.97|-84.28|
+49256|Morenci|MI|US|41.74|-84.22|
+49265|Onsted|MI|US|42.03|-84.18|
+49268|Palmyra|MI|US|41.87|-83.93|
+49276|Riga|MI|US|41.80|-83.80|
+49279|Sand Creek|MI|US|41.83|-84.10|
+49286|Tecumseh|MI|US|42.00|-83.96|
+49287|Tipton|MI|US|42.04|-84.08|
+49289|Weston|MI|US|41.77|-84.11|
+48114|Brighton|MI|US|42.57|-83.75|
+48116|Brighton|MI|US|42.54|-83.78|
+48137|Gregory|MI|US|42.50|-84.08|
+48139|Hamburg|MI|US|42.45|-83.81|
+48143|Lakeland|MI|US|42.46|-83.84|
+48169|Pinckney|MI|US|42.46|-83.91|
+48353|Hartland|MI|US|42.64|-83.71|
+48816|Cohoctah|MI|US|42.76|-83.95|
+48836|Fowlerville|MI|US|42.66|-84.07|
+48843|Howell|MI|US|42.62|-83.92|
+48844|Howell|MI|US|42.60|-83.91|
+48855|Howell|MI|US|42.69|-83.91|
+49853|Mc Millan|MI|US|46.30|-85.73|
+49868|Newberry|MI|US|46.34|-85.52|
+49719|Cedarville|MI|US|46.00|-84.35|
+49745|Hessel|MI|US|46.02|-84.43|
+49757|Mackinac Island|MI|US|45.86|-84.62|
+49760|Moran|MI|US|46.04|-85.01|
+49762|Naubinway|MI|US|46.13|-85.45|
+49775|Pointe Aux Pins|MI|US|45.75|-84.45|
+49781|Saint Ignace|MI|US|46.00|-84.70|
+49820|Curtis|MI|US|46.20|-85.79|
+49827|Engadine|MI|US|46.20|-85.60|
+49838|Gould City|MI|US|46.07|-85.73|
+48005|Armada|MI|US|42.84|-82.89|
+48015|Center Line|MI|US|42.48|-83.02|
+48021|Eastpointe|MI|US|42.47|-82.95|
+48026|Fraser|MI|US|42.54|-82.95|
+48035|Clinton Township|MI|US|42.55|-82.92|
+48036|Clinton Township|MI|US|42.59|-82.91|
+48038|Clinton Township|MI|US|42.62|-82.96|
+48042|Macomb|MI|US|42.67|-82.92|
+48043|Mount Clemens|MI|US|42.60|-82.88|
+48044|Macomb|MI|US|42.64|-82.90|
+48045|Harrison Township|MI|US|42.59|-82.82|
+48046|Mount Clemens|MI|US|42.60|-82.88|
+48047|New Baltimore|MI|US|42.67|-82.78|
+48048|New Haven|MI|US|42.74|-82.80|
+48050|New Haven|MI|US|42.79|-82.80|
+48051|New Baltimore|MI|US|42.69|-82.82|
+48062|Richmond|MI|US|42.84|-82.80|
+48065|Romeo|MI|US|42.84|-83.04|
+48066|Roseville|MI|US|42.50|-82.94|
+48080|Saint Clair Shores|MI|US|42.47|-82.90|
+48081|Saint Clair Shores|MI|US|42.49|-82.90|
+48082|Saint Clair Shores|MI|US|42.53|-82.88|
+48088|Warren|MI|US|42.52|-82.98|
+48089|Warren|MI|US|42.47|-83.00|
+48090|Warren|MI|US|42.48|-83.03|
+48091|Warren|MI|US|42.47|-83.06|
+48092|Warren|MI|US|42.51|-83.06|
+48093|Warren|MI|US|42.51|-83.00|
+48094|Washington|MI|US|42.73|-83.03|
+48095|Washington|MI|US|42.77|-83.04|
+48096|Ray|MI|US|42.75|-82.92|
+48310|Sterling Heights|MI|US|42.56|-83.07|
+48311|Sterling Heights|MI|US|42.58|-83.03|
+48312|Sterling Heights|MI|US|42.56|-83.00|
+48313|Sterling Heights|MI|US|42.60|-83.00|
+48314|Sterling Heights|MI|US|42.61|-83.03|
+48315|Utica|MI|US|42.67|-83.00|
+48316|Utica|MI|US|42.69|-83.05|
+48317|Utica|MI|US|42.64|-83.05|
+48318|Utica|MI|US|42.63|-83.03|
+48397|Warren|MI|US|42.49|-83.04|
+49613|Arcadia|MI|US|44.52|-86.21|
+49614|Bear Lake|MI|US|44.43|-86.14|
+49619|Brethren|MI|US|44.30|-86.00|
+49625|Copemish|MI|US|44.45|-85.89|
+49626|Eastlake|MI|US|44.24|-86.29|
+49634|Filer City|MI|US|44.22|-86.29|
+49645|Kaleva|MI|US|44.37|-86.05|
+49660|Manistee|MI|US|44.26|-86.18|
+49675|Onekama|MI|US|44.36|-86.21|
+49689|Wellston|MI|US|44.21|-85.96|
+49808|Big Bay|MI|US|46.82|-87.73|
+49814|Champion|MI|US|46.47|-87.83|
+49819|Arnold|MI|US|46.05|-87.49|
+49833|Little Lake|MI|US|46.29|-87.34|
+49841|Gwinn|MI|US|46.33|-87.44|
+49849|Ishpeming|MI|US|46.44|-87.71|
+49855|Marquette|MI|US|46.58|-87.45|
+49861|Michigamme|MI|US|46.53|-88.09|
+49865|National Mine|MI|US|46.60|-87.61|
+49866|Negaunee|MI|US|46.50|-87.58|
+49871|Palmer|MI|US|46.44|-87.58|
+49879|Republic|MI|US|46.37|-87.99|
+49885|Skandia|MI|US|46.35|-87.25|
+49405|Custer|MI|US|43.93|-86.18|
+49410|Fountain|MI|US|44.04|-86.22|
+49411|Free Soil|MI|US|44.11|-86.27|
+49431|Ludington|MI|US|43.97|-86.44|
+49454|Scottville|MI|US|43.95|-86.28|
+49458|Walhalla|MI|US|43.95|-86.11|
+49305|Barryton|MI|US|43.75|-85.15|
+49307|Big Rapids|MI|US|43.69|-85.48|
+49320|Chippewa Lake|MI|US|43.76|-85.28|
+49332|Mecosta|MI|US|43.68|-85.23|
+49336|Morley|MI|US|43.51|-85.45|
+49338|Paris|MI|US|43.77|-85.52|
+49340|Remus|MI|US|43.60|-85.16|
+49342|Rodney|MI|US|43.74|-85.32|
+49346|Stanwood|MI|US|43.60|-85.44|
+49812|Carney|MI|US|45.59|-87.54|
+49821|Daggett|MI|US|45.49|-87.61|
+49845|Harris|MI|US|45.69|-87.35|
+49847|Hermansville|MI|US|45.71|-87.62|
+49848|Ingalls|MI|US|45.37|-87.62|
+49858|Menominee|MI|US|45.13|-87.62|
+49863|Nadeau|MI|US|45.61|-87.55|
+49873|Perronville|MI|US|45.84|-87.48|
+49874|Powers|MI|US|45.68|-87.53|
+49886|Spalding|MI|US|45.70|-87.51|
+49887|Stephenson|MI|US|45.42|-87.63|
+49893|Wallace|MI|US|45.30|-87.58|
+49896|Wilson|MI|US|45.66|-87.40|
+48618|Coleman|MI|US|43.75|-84.59|
+48620|Edenville|MI|US|43.78|-84.38|
+48628|Hope|MI|US|43.79|-84.33|
+48640|Midland|MI|US|43.64|-84.27|
+48641|Midland|MI|US|43.54|-84.39|
+48642|Midland|MI|US|43.64|-84.20|
+48657|Sanford|MI|US|43.72|-84.40|
+48667|Midland|MI|US|43.62|-84.25|
+48670|Midland|MI|US|43.64|-84.26|
+48674|Midland|MI|US|43.61|-84.20|
+48686|Midland|MI|US|43.65|-84.39|
+49632|Falmouth|MI|US|44.25|-85.02|
+49651|Lake City|MI|US|44.38|-85.09|
+49657|Mc Bain|MI|US|44.22|-85.23|
+49667|Merritt|MI|US|44.34|-84.94|
+48110|Azalia|MI|US|42.01|-83.66|
+48117|Carleton|MI|US|42.05|-83.38|
+48131|Dundee|MI|US|41.95|-83.65|
+48133|Erie|MI|US|41.78|-83.50|
+48140|Ida|MI|US|41.85|-83.59|
+48144|Lambertville|MI|US|41.75|-83.63|
+48145|La Salle|MI|US|41.86|-83.47|
+48157|Luna Pier|MI|US|41.81|-83.44|
+48159|Maybee|MI|US|42.03|-83.52|
+48160|Milan|MI|US|42.09|-83.68|
+48161|Monroe|MI|US|41.91|-83.47|
+48162|Monroe|MI|US|41.93|-83.44|
+48166|Newport|MI|US|41.98|-83.28|
+48177|Samaria|MI|US|41.81|-83.58|
+48179|South Rockwood|MI|US|42.06|-83.27|
+48182|Temperance|MI|US|41.77|-83.58|
+49267|Ottawa Lake|MI|US|41.77|-83.69|
+49270|Petersburg|MI|US|41.88|-83.69|
+48811|Carson City|MI|US|43.17|-84.87|
+48812|Cedar Lake|MI|US|43.41|-84.98|
+48818|Crystal|MI|US|43.26|-84.90|
+48829|Edmore|MI|US|43.41|-85.03|
+48834|Fenwick|MI|US|43.15|-85.07|
+48838|Greenville|MI|US|43.18|-85.25|
+48850|Lakeview|MI|US|43.43|-85.29|
+48852|Mcbrides|MI|US|43.35|-85.05|
+48884|Sheridan|MI|US|43.21|-85.05|
+48885|Sidney|MI|US|43.24|-85.12|
+48886|Six Lakes|MI|US|43.43|-85.14|
+48888|Stanton|MI|US|43.31|-85.10|
+48891|Vestaburg|MI|US|43.39|-84.91|
+49322|Coral|MI|US|43.36|-85.38|
+49326|Gowen|MI|US|43.22|-85.32|
+49329|Howard City|MI|US|43.41|-85.49|
+49339|Pierson|MI|US|43.34|-85.51|
+49347|Trufant|MI|US|43.32|-85.37|
+49709|Atlanta|MI|US|44.99|-84.15|
+49746|Hillman|MI|US|45.07|-83.95|
+49756|Lewiston|MI|US|44.85|-84.30|
+49303|Bailey|MI|US|43.28|-85.83|
+49318|Casnovia|MI|US|43.24|-85.83|
+49415|Fruitport|MI|US|43.14|-86.14|
+49425|Holton|MI|US|43.44|-86.15|
+49437|Montague|MI|US|43.42|-86.37|
+49440|Muskegon|MI|US|43.23|-86.25|
+49441|Muskegon|MI|US|43.20|-86.27|
+49442|Muskegon|MI|US|43.23|-86.19|
+49443|Muskegon|MI|US|43.23|-86.25|
+49444|Muskegon|MI|US|43.18|-86.20|
+49445|Muskegon|MI|US|43.30|-86.28|
+49451|Ravenna|MI|US|43.21|-85.96|
+49457|Twin Lake|MI|US|43.34|-86.16|
+49461|Whitehall|MI|US|43.39|-86.33|
+49463|Sylvan Beach|MI|US|43.37|-86.42|
+49309|Bitely|MI|US|43.73|-85.88|
+49312|Brohman|MI|US|43.69|-85.82|
+49327|Grant|MI|US|43.34|-85.84|
+49337|Newaygo|MI|US|43.42|-85.76|
+49349|White Cloud|MI|US|43.54|-85.76|
+49412|Fremont|MI|US|43.47|-85.96|
+49413|Fremont|MI|US|43.55|-85.80|
+48007|Troy|MI|US|42.61|-83.30|
+48009|Birmingham|MI|US|42.54|-83.21|
+48012|Birmingham|MI|US|42.55|-83.21|
+48017|Clawson|MI|US|42.54|-83.15|
+48025|Franklin|MI|US|42.52|-83.25|
+48030|Hazel Park|MI|US|42.46|-83.10|
+48033|Southfield|MI|US|42.47|-83.29|
+48034|Southfield|MI|US|42.50|-83.29|
+48037|Southfield|MI|US|42.57|-83.15|
+48067|Royal Oak|MI|US|42.49|-83.14|
+48068|Royal Oak|MI|US|42.49|-83.14|
+48069|Pleasant Ridge|MI|US|42.47|-83.14|
+48070|Huntington Woods|MI|US|42.48|-83.17|
+48071|Madison Heights|MI|US|42.50|-83.10|
+48072|Berkley|MI|US|42.50|-83.19|
+48073|Royal Oak|MI|US|42.52|-83.16|
+48075|Southfield|MI|US|42.46|-83.23|
+48076|Southfield|MI|US|42.50|-83.21|
+48083|Troy|MI|US|42.56|-83.11|
+48084|Troy|MI|US|42.56|-83.18|
+48085|Troy|MI|US|42.60|-83.12|
+48086|Southfield|MI|US|42.47|-83.22|
+48098|Troy|MI|US|42.60|-83.18|
+48099|Troy|MI|US|42.59|-83.17|
+48165|New Hudson|MI|US|42.51|-83.63|
+48178|South Lyon|MI|US|42.46|-83.66|
+48220|Ferndale|MI|US|42.46|-83.14|
+48237|Oak Park|MI|US|42.47|-83.18|
+48301|Bloomfield Hills|MI|US|42.54|-83.28|
+48302|Bloomfield Hills|MI|US|42.58|-83.28|
+48303|Bloomfield Hills|MI|US|42.58|-83.25|
+48304|Bloomfield Hills|MI|US|42.59|-83.24|
+48306|Rochester|MI|US|42.73|-83.16|
+48307|Rochester|MI|US|42.66|-83.12|
+48308|Rochester|MI|US|42.68|-83.13|
+48309|Rochester|MI|US|42.66|-83.18|
+48320|Keego Harbor|MI|US|42.61|-83.34|
+48321|Auburn Hills|MI|US|42.66|-83.39|
+48322|West Bloomfield|MI|US|42.54|-83.38|
+48323|West Bloomfield|MI|US|42.57|-83.38|
+48324|West Bloomfield|MI|US|42.60|-83.38|
+48325|West Bloomfield|MI|US|42.66|-83.39|
+48326|Auburn Hills|MI|US|42.66|-83.24|
+48327|Waterford|MI|US|42.64|-83.41|
+48328|Waterford|MI|US|42.64|-83.35|
+48329|Waterford|MI|US|42.69|-83.39|
+48330|Drayton Plains|MI|US|42.68|-83.36|
+48331|Farmington|MI|US|42.51|-83.41|
+48332|Farmington|MI|US|42.46|-83.38|
+48333|Farmington|MI|US|42.46|-83.38|
+48334|Farmington|MI|US|42.51|-83.35|
+48335|Farmington|MI|US|42.46|-83.41|
+48336|Farmington|MI|US|42.47|-83.36|
+48340|Pontiac|MI|US|42.67|-83.29|
+48341|Pontiac|MI|US|42.63|-83.30|
+48342|Pontiac|MI|US|42.64|-83.28|
+48343|Pontiac|MI|US|42.64|-83.29|
+48346|Clarkston|MI|US|42.72|-83.42|
+48347|Clarkston|MI|US|42.66|-83.39|
+48348|Clarkston|MI|US|42.76|-83.40|
+48350|Davisburg|MI|US|42.75|-83.54|
+48356|Highland|MI|US|42.67|-83.59|
+48357|Highland|MI|US|42.66|-83.64|
+48359|Lake Orion|MI|US|42.72|-83.28|
+48360|Lake Orion|MI|US|42.74|-83.27|
+48361|Lake Orion|MI|US|42.78|-83.24|
+48362|Lake Orion|MI|US|42.78|-83.27|
+48363|Oakland|MI|US|42.77|-83.17|
+48366|Lakeville|MI|US|42.82|-83.15|
+48367|Leonard|MI|US|42.84|-83.14|
+48370|Oxford|MI|US|42.83|-83.20|
+48371|Oxford|MI|US|42.82|-83.28|
+48374|Novi|MI|US|42.47|-83.52|
+48375|Novi|MI|US|42.46|-83.46|
+48376|Novi|MI|US|42.47|-83.47|
+48377|Novi|MI|US|42.50|-83.48|
+48380|Milford|MI|US|42.60|-83.65|
+48381|Milford|MI|US|42.58|-83.59|
+48382|Commerce Township|MI|US|42.58|-83.50|
+48383|White Lake|MI|US|42.66|-83.54|
+48386|White Lake|MI|US|42.64|-83.47|
+48387|Union Lake|MI|US|42.61|-83.45|
+48390|Walled Lake|MI|US|42.56|-83.48|
+48391|Walled Lake|MI|US|42.54|-83.48|
+48393|Wixom|MI|US|42.53|-83.53|
+48442|Holly|MI|US|42.79|-83.61|
+48462|Ortonville|MI|US|42.84|-83.43|
+49420|Hart|MI|US|43.71|-86.31|
+49421|Hesperia|MI|US|43.60|-86.06|
+49436|Mears|MI|US|43.68|-86.45|
+49446|New Era|MI|US|43.56|-86.34|
+49449|Pentwater|MI|US|43.82|-86.39|
+49452|Rothbury|MI|US|43.51|-86.34|
+49455|Shelby|MI|US|43.61|-86.36|
+49459|Walkerville|MI|US|43.76|-86.08|
+48610|Alger|MI|US|44.14|-84.19|
+48635|Lupton|MI|US|44.40|-83.99|
+48654|Rose City|MI|US|44.42|-84.13|
+48661|West Branch|MI|US|44.28|-84.23|
+48756|Prescott|MI|US|44.21|-84.02|
+48761|South Branch|MI|US|44.50|-83.87|
+49910|Bergland|MI|US|46.59|-89.60|
+49912|Bruce Crossing|MI|US|46.53|-89.17|
+49925|Ewen|MI|US|46.54|-89.31|
+49929|Greenland|MI|US|46.78|-89.11|
+49948|Mass City|MI|US|46.75|-89.06|
+49953|Ontonagon|MI|US|46.83|-89.35|
+49960|Rockland|MI|US|46.75|-89.20|
+49967|Trout Creek|MI|US|46.49|-89.03|
+49971|White Pine|MI|US|46.75|-89.58|
+49631|Evart|MI|US|43.89|-85.26|
+49639|Hersey|MI|US|43.85|-85.41|
+49655|Leroy|MI|US|44.05|-85.43|
+49665|Marion|MI|US|44.05|-85.16|
+49677|Reed City|MI|US|43.89|-85.51|
+49679|Sears|MI|US|43.88|-85.15|
+49688|Tustin|MI|US|44.11|-85.49|
+48619|Comins|MI|US|44.83|-84.03|
+48621|Fairview|MI|US|44.72|-84.05|
+48636|Luzerne|MI|US|44.60|-84.29|
+48647|Mio|MI|US|44.67|-84.14|
+49730|Elmira|MI|US|45.06|-84.86|
+49734|Gaylord|MI|US|45.03|-84.67|
+49735|Gaylord|MI|US|45.01|-84.67|
+49751|Johannesburg|MI|US|45.02|-84.39|
+49795|Vanderbilt|MI|US|45.15|-84.65|
+49797|Waters|MI|US|44.87|-84.66|
+49401|Allendale|MI|US|42.97|-85.92|
+49403|Conklin|MI|US|43.15|-85.85|
+49404|Coopersville|MI|US|43.06|-85.95|
+49409|Ferrysburg|MI|US|43.08|-86.22|
+49417|Grand Haven|MI|US|43.04|-86.19|
+49422|Holland|MI|US|42.79|-86.11|
+49423|Holland|MI|US|42.77|-86.12|
+49424|Holland|MI|US|42.81|-86.14|
+49426|Hudsonville|MI|US|42.87|-85.88|
+49427|Jamestown|MI|US|42.83|-85.84|
+49428|Jenison|MI|US|42.91|-85.83|
+49429|Jenison|MI|US|42.91|-85.79|
+49430|Lamont|MI|US|43.01|-85.90|
+49434|Macatawa|MI|US|42.77|-86.21|
+49435|Marne|MI|US|43.05|-85.84|
+49448|Nunica|MI|US|43.09|-86.10|
+49456|Spring Lake|MI|US|43.09|-86.19|
+49460|West Olive|MI|US|42.91|-86.13|
+49464|Zeeland|MI|US|42.83|-86.01|
+49534|Grand Rapids|MI|US|43.01|-85.75|
+49743|Hawks|MI|US|45.30|-83.85|
+49759|Millersburg|MI|US|45.43|-84.09|
+49765|Onaway|MI|US|45.34|-84.21|
+49776|Posen|MI|US|45.22|-83.64|
+49777|Presque Isle|MI|US|45.30|-83.50|
+49779|Rogers City|MI|US|45.41|-83.84|
+48627|Higgins Lake|MI|US|44.39|-84.70|
+48629|Houghton Lake|MI|US|44.31|-84.76|
+48630|Houghton Lake Heights|MI|US|44.33|-84.77|
+48651|Prudenville|MI|US|44.30|-84.66|
+48653|Roscommon|MI|US|44.48|-84.66|
+48656|Saint Helen|MI|US|44.37|-84.42|
+48415|Birch Run|MI|US|43.26|-83.79|
+48417|Burt|MI|US|43.24|-83.95|
+48601|Saginaw|MI|US|43.40|-83.92|
+48602|Saginaw|MI|US|43.42|-83.97|
+48603|Saginaw|MI|US|43.46|-84.03|
+48604|Saginaw|MI|US|43.47|-83.95|
+48605|Saginaw|MI|US|43.46|-84.05|
+48606|Saginaw|MI|US|43.35|-84.03|
+48607|Saginaw|MI|US|43.43|-83.93|
+48608|Saginaw|MI|US|43.35|-84.03|
+48609|Saginaw|MI|US|43.39|-84.09|
+48614|Brant|MI|US|43.25|-84.30|
+48616|Chesaning|MI|US|43.18|-84.11|
+48623|Freeland|MI|US|43.52|-84.18|
+48626|Hemlock|MI|US|43.41|-84.23|
+48637|Merrill|MI|US|43.39|-84.33|
+48649|Oakley|MI|US|43.15|-84.21|
+48655|Saint Charles|MI|US|43.29|-84.16|
+48663|Saginaw|MI|US|43.42|-83.95|
+48722|Bridgeport|MI|US|43.36|-83.85|
+48724|Carrollton|MI|US|43.46|-83.93|
+48734|Frankenmuth|MI|US|43.34|-83.75|
+48787|Frankenmuth|MI|US|43.34|-83.75|
+48001|Algonac|MI|US|42.64|-82.59|
+48002|Allenton|MI|US|42.94|-82.92|
+48004|Anchorville|MI|US|42.82|-82.67|
+48006|Avoca|MI|US|43.08|-82.70|
+48014|Capac|MI|US|43.03|-82.93|
+48022|Emmett|MI|US|42.99|-82.79|
+48023|Fair Haven|MI|US|42.70|-82.67|
+48027|Goodells|MI|US|42.94|-82.69|
+48028|Harsens Island|MI|US|42.59|-82.59|
+48032|Jeddo|MI|US|43.12|-82.60|
+48039|Marine City|MI|US|42.69|-82.55|
+48040|Marysville|MI|US|42.91|-82.48|
+48041|Memphis|MI|US|42.94|-82.80|
+48049|North Street|MI|US|43.03|-82.57|
+48054|East China|MI|US|42.78|-82.54|
+48059|Fort Gratiot|MI|US|43.09|-82.49|
+48060|Port Huron|MI|US|43.00|-82.46|
+48061|Port Huron|MI|US|42.97|-82.42|
+48063|Columbus|MI|US|42.89|-82.67|
+48064|Casco|MI|US|42.77|-82.67|
+48074|Smiths Creek|MI|US|42.91|-82.57|
+48079|Saint Clair|MI|US|42.83|-82.51|
+48097|Yale|MI|US|43.13|-82.83|
+49030|Burr Oak|MI|US|41.85|-85.33|
+49032|Centreville|MI|US|41.92|-85.50|
+49040|Colon|MI|US|41.96|-85.33|
+49042|Constantine|MI|US|41.85|-85.66|
+49066|Leonidas|MI|US|42.03|-85.35|
+49072|Mendon|MI|US|42.01|-85.47|
+49075|Nottawa|MI|US|41.92|-85.45|
+49091|Sturgis|MI|US|41.81|-85.43|
+49093|Three Rivers|MI|US|41.96|-85.64|
+49099|White Pigeon|MI|US|41.79|-85.67|
+48401|Applegate|MI|US|43.36|-82.65|
+48410|Argyle|MI|US|43.56|-82.95|
+48416|Brown City|MI|US|43.22|-83.00|
+48419|Carsonville|MI|US|43.43|-82.60|
+48422|Croswell|MI|US|43.26|-82.63|
+48426|Decker|MI|US|43.48|-83.06|
+48427|Deckerville|MI|US|43.52|-82.72|
+48434|Forestville|MI|US|43.66|-82.61|
+48450|Lexington|MI|US|43.24|-82.53|
+48453|Marlette|MI|US|43.34|-83.06|
+48454|Melvin|MI|US|43.19|-82.84|
+48456|Minden City|MI|US|43.68|-82.73|
+48465|Palms|MI|US|43.63|-82.70|
+48466|Peck|MI|US|43.27|-82.82|
+48469|Port Sanilac|MI|US|43.43|-82.55|
+48471|Sandusky|MI|US|43.41|-82.84|
+48472|Snover|MI|US|43.49|-82.93|
+49817|Cooks|MI|US|45.90|-86.53|
+49836|Germfask|MI|US|46.24|-85.92|
+49840|Gulliver|MI|US|46.01|-86.02|
+49854|Manistique|MI|US|46.01|-86.26|
+49883|Seney|MI|US|46.39|-85.97|
+48414|Bancroft|MI|US|42.88|-84.12|
+48418|Byron|MI|US|42.81|-83.97|
+48429|Durand|MI|US|42.91|-83.99|
+48460|New Lothrop|MI|US|43.14|-83.99|
+48476|Vernon|MI|US|42.94|-84.03|
+48817|Corunna|MI|US|43.04|-84.03|
+48841|Henderson|MI|US|43.11|-84.24|
+48848|Laingsburg|MI|US|42.86|-84.35|
+48857|Morrice|MI|US|42.84|-84.18|
+48867|Owosso|MI|US|42.99|-84.16|
+48872|Perry|MI|US|42.82|-84.23|
+48882|Shaftsburg|MI|US|42.80|-84.30|
+48435|Fostoria|MI|US|43.26|-83.38|
+48701|Akron|MI|US|43.58|-83.54|
+48723|Caro|MI|US|43.48|-83.38|
+48726|Cass City|MI|US|43.58|-83.17|
+48729|Deford|MI|US|43.47|-83.17|
+48733|Fairgrove|MI|US|43.51|-83.58|
+48735|Gagetown|MI|US|43.65|-83.26|
+48741|Kingston|MI|US|43.40|-83.18|
+48744|Mayville|MI|US|43.36|-83.37|
+48746|Millington|MI|US|43.27|-83.56|
+48757|Reese|MI|US|43.45|-83.70|
+48758|Richville|MI|US|43.41|-83.68|
+48767|Unionville|MI|US|43.65|-83.47|
+48768|Vassar|MI|US|43.37|-83.58|
+49013|Bangor|MI|US|42.33|-86.13|
+49026|Bloomingdale|MI|US|42.38|-85.96|
+49027|Breedsville|MI|US|42.35|-86.07|
+49043|Covert|MI|US|42.29|-86.27|
+49045|Decatur|MI|US|42.10|-86.03|
+49055|Gobles|MI|US|42.37|-85.85|
+49056|Grand Junction|MI|US|42.38|-86.05|
+49057|Hartford|MI|US|42.21|-86.17|
+49062|Kendall|MI|US|42.36|-85.81|
+49063|Lacota|MI|US|42.41|-86.13|
+49064|Lawrence|MI|US|42.21|-86.05|
+49065|Lawton|MI|US|42.15|-85.83|
+49071|Mattawan|MI|US|42.25|-85.79|
+49079|Paw Paw|MI|US|42.23|-85.90|
+49090|South Haven|MI|US|42.40|-86.25|
+48103|Ann Arbor|MI|US|42.28|-83.78|
+48104|Ann Arbor|MI|US|42.27|-83.73|
+48105|Ann Arbor|MI|US|42.30|-83.71|
+48106|Ann Arbor|MI|US|42.25|-83.84|
+48107|Ann Arbor|MI|US|42.25|-83.84|
+48108|Ann Arbor|MI|US|42.23|-83.70|
+48109|Ann Arbor|MI|US|42.28|-83.74|
+48113|Ann Arbor|MI|US|42.25|-83.84|
+48115|Bridgewater|MI|US|42.16|-83.91|
+48118|Chelsea|MI|US|42.32|-84.03|
+48130|Dexter|MI|US|42.36|-83.90|
+48158|Manchester|MI|US|42.16|-84.03|
+48175|Salem|MI|US|42.41|-83.58|
+48176|Saline|MI|US|42.17|-83.78|
+48189|Whitmore Lake|MI|US|42.43|-83.78|
+48190|Whittaker|MI|US|42.12|-83.59|
+48191|Willis|MI|US|42.13|-83.57|
+48197|Ypsilanti|MI|US|42.23|-83.63|
+48198|Ypsilanti|MI|US|42.24|-83.58|
+48101|Allen Park|MI|US|42.25|-83.21|
+48111|Belleville|MI|US|42.19|-83.49|
+48112|Belleville|MI|US|42.20|-83.49|
+48120|Dearborn|MI|US|42.32|-83.18|
+48121|Dearborn|MI|US|42.24|-83.15|
+48122|Melvindale|MI|US|42.28|-83.18|
+48123|Dearborn|MI|US|42.24|-83.15|
+48124|Dearborn|MI|US|42.29|-83.25|
+48125|Dearborn Heights|MI|US|42.28|-83.26|
+48126|Dearborn|MI|US|42.33|-83.18|
+48127|Dearborn Heights|MI|US|42.34|-83.29|
+48128|Dearborn|MI|US|42.32|-83.27|
+48134|Flat Rock|MI|US|42.11|-83.28|
+48135|Garden City|MI|US|42.32|-83.34|
+48136|Garden City|MI|US|42.24|-83.15|
+48138|Grosse Ile|MI|US|42.14|-83.16|
+48141|Inkster|MI|US|42.29|-83.31|
+48146|Lincoln Park|MI|US|42.24|-83.18|
+48150|Livonia|MI|US|42.36|-83.36|
+48151|Livonia|MI|US|42.37|-83.35|
+48152|Livonia|MI|US|42.43|-83.36|
+48153|Livonia|MI|US|42.37|-83.35|
+48154|Livonia|MI|US|42.40|-83.38|
+48164|New Boston|MI|US|42.14|-83.36|
+48167|Northville|MI|US|42.43|-83.48|
+48168|Northville|MI|US|42.41|-83.50|
+48170|Plymouth|MI|US|42.37|-83.48|
+48173|Rockwood|MI|US|42.07|-83.21|
+48174|Romulus|MI|US|42.22|-83.40|
+48180|Taylor|MI|US|42.23|-83.27|
+48183|Trenton|MI|US|42.14|-83.22|
+48184|Wayne|MI|US|42.28|-83.38|
+48185|Westland|MI|US|42.34|-83.38|
+48186|Westland|MI|US|42.29|-83.37|
+48187|Canton|MI|US|42.33|-83.47|
+48188|Canton|MI|US|42.29|-83.47|
+48192|Wyandotte|MI|US|42.21|-83.16|
+48193|Riverview|MI|US|42.18|-83.25|
+48195|Southgate|MI|US|42.20|-83.20|
+48201|Detroit|MI|US|42.35|-83.06|
+48202|Detroit|MI|US|42.38|-83.08|
+48203|Highland Park|MI|US|42.42|-83.10|
+48204|Detroit|MI|US|42.37|-83.14|
+48205|Detroit|MI|US|42.43|-82.98|
+48206|Detroit|MI|US|42.37|-83.11|
+48207|Detroit|MI|US|42.35|-83.03|
+48208|Detroit|MI|US|42.35|-83.09|
+48209|Detroit|MI|US|42.31|-83.12|
+48210|Detroit|MI|US|42.34|-83.13|
+48211|Detroit|MI|US|42.38|-83.04|
+48212|Hamtramck|MI|US|42.41|-83.06|
+48213|Detroit|MI|US|42.40|-82.99|
+48214|Detroit|MI|US|42.37|-82.99|
+48215|Detroit|MI|US|42.38|-82.95|
+48216|Detroit|MI|US|42.33|-83.08|
+48217|Detroit|MI|US|42.27|-83.15|
+48218|River Rouge|MI|US|42.27|-83.14|
+48219|Detroit|MI|US|42.43|-83.25|
+48221|Detroit|MI|US|42.43|-83.15|
+48222|Detroit|MI|US|42.24|-83.15|
+48223|Detroit|MI|US|42.39|-83.25|
+48224|Detroit|MI|US|42.41|-82.94|
+48225|Harper Woods|MI|US|42.44|-82.93|
+48226|Detroit|MI|US|42.33|-83.05|
+48227|Detroit|MI|US|42.39|-83.19|
+48228|Detroit|MI|US|42.35|-83.22|
+48229|Ecorse|MI|US|42.25|-83.15|
+48230|Grosse Pointe|MI|US|42.38|-82.92|
+48231|Detroit|MI|US|42.33|-83.05|
+48232|Detroit|MI|US|42.33|-83.05|
+48233|Detroit|MI|US|42.24|-83.15|
+48234|Detroit|MI|US|42.43|-83.04|
+48235|Detroit|MI|US|42.43|-83.20|
+48236|Grosse Pointe|MI|US|42.43|-82.90|
+48238|Detroit|MI|US|42.40|-83.14|
+48239|Redford|MI|US|42.38|-83.29|
+48240|Redford|MI|US|42.43|-83.30|
+48242|Detroit|MI|US|42.22|-83.35|
+48243|Detroit|MI|US|42.33|-83.05|
+48244|Detroit|MI|US|42.24|-83.15|
+48255|Detroit|MI|US|42.33|-83.05|
+48260|Detroit|MI|US|42.24|-83.15|
+48264|Detroit|MI|US|42.33|-83.05|
+48265|Detroit|MI|US|42.24|-83.15|
+48266|Detroit|MI|US|42.24|-83.15|
+48267|Detroit|MI|US|42.33|-83.05|
+48268|Detroit|MI|US|42.33|-83.05|
+48269|Detroit|MI|US|42.33|-83.05|
+48272|Detroit|MI|US|42.33|-83.05|
+48275|Detroit|MI|US|42.33|-83.05|
+48277|Detroit|MI|US|42.24|-83.15|
+48278|Detroit|MI|US|42.24|-83.15|
+48279|Detroit|MI|US|42.33|-83.05|
+48288|Detroit|MI|US|42.24|-83.15|
+49601|Cadillac|MI|US|44.25|-85.43|
+49618|Boon|MI|US|44.29|-85.61|
+49620|Buckley|MI|US|44.52|-85.69|
+49638|Harrietta|MI|US|44.30|-85.74|
+49663|Manton|MI|US|44.42|-85.42|
+49668|Mesick|MI|US|44.41|-85.71|
+45105|Bentonville|OH|US|38.75|-83.61|
+45144|Manchester|OH|US|38.70|-83.62|
+45616|Blue Creek|OH|US|38.78|-83.33|
+45618|Cherry Fork|OH|US|38.89|-83.62|
+45650|Lynx|OH|US|38.74|-83.43|
+45660|Peebles|OH|US|38.99|-83.37|
+45679|Seaman|OH|US|38.96|-83.59|
+45693|West Union|OH|US|38.80|-83.53|
+45697|Winchester|OH|US|38.94|-83.67|
+45801|Lima|OH|US|40.76|-84.10|
+45802|Lima|OH|US|40.78|-84.14|
+45804|Lima|OH|US|40.73|-84.09|
+45805|Lima|OH|US|40.74|-84.15|
+45807|Lima|OH|US|40.80|-84.14|
+45808|Beaverdam|OH|US|40.83|-83.98|
+45809|Gomer|OH|US|40.85|-84.19|
+45817|Bluffton|OH|US|40.88|-83.89|
+45820|Cairo|OH|US|40.83|-84.09|
+45833|Delphos|OH|US|40.83|-84.32|
+45850|Harrod|OH|US|40.72|-83.94|
+45854|Lafayette|OH|US|40.76|-83.95|
+45887|Spencerville|OH|US|40.70|-84.34|
+44805|Ashland|OH|US|40.86|-82.32|
+44838|Hayesville|OH|US|40.77|-82.26|
+44840|Jeromesville|OH|US|40.81|-82.19|
+44842|Loudonville|OH|US|40.64|-82.24|
+44848|Nankin|OH|US|40.92|-82.28|
+44859|Nova|OH|US|41.03|-82.34|
+44864|Perrysville|OH|US|40.66|-82.32|
+44866|Polk|OH|US|40.93|-82.21|
+44874|Savannah|OH|US|40.97|-82.37|
+44880|Sullivan|OH|US|41.04|-82.22|
+44003|Andover|OH|US|41.62|-80.58|
+44004|Ashtabula|OH|US|41.87|-80.79|
+44005|Ashtabula|OH|US|41.87|-80.79|
+44010|Austinburg|OH|US|41.76|-80.86|
+44030|Conneaut|OH|US|41.93|-80.58|
+44032|Dorset|OH|US|41.66|-80.67|
+44041|Geneva|OH|US|41.80|-80.95|
+44047|Jefferson|OH|US|41.73|-80.76|
+44048|Kingsville|OH|US|41.87|-80.66|
+44068|North Kingsville|OH|US|41.90|-80.69|
+44076|Orwell|OH|US|41.53|-80.82|
+44082|Pierpont|OH|US|41.77|-80.57|
+44084|Rock Creek|OH|US|41.66|-80.86|
+44085|Rome|OH|US|41.61|-80.87|
+44088|Unionville|OH|US|41.78|-81.00|
+44093|Williamsfield|OH|US|41.54|-80.60|
+44099|Windsor|OH|US|41.56|-80.97|
+45701|Athens|OH|US|39.32|-82.10|
+45710|Albany|OH|US|39.21|-82.22|
+45711|Amesville|OH|US|39.41|-81.97|
+45716|Buchtel|OH|US|39.46|-82.18|
+45717|Carbondale|OH|US|39.38|-82.27|
+45719|Chauncey|OH|US|39.40|-82.13|
+45723|Coolville|OH|US|39.21|-81.83|
+45732|Glouster|OH|US|39.50|-82.09|
+45735|Guysville|OH|US|39.25|-81.92|
+45739|Hockingport|OH|US|39.20|-81.74|
+45740|Jacksonville|OH|US|39.48|-82.08|
+45761|Millfield|OH|US|39.41|-82.11|
+45764|Nelsonville|OH|US|39.46|-82.23|
+45766|New Marshfield|OH|US|39.32|-82.26|
+45776|Shade|OH|US|39.21|-82.02|
+45777|Sharpsburg|OH|US|39.44|-81.91|
+45778|Stewart|OH|US|39.32|-81.89|
+45780|The Plains|OH|US|39.37|-82.13|
+45782|Trimble|OH|US|39.48|-82.08|
+45806|Lima|OH|US|40.68|-84.12|
+45819|Buckland|OH|US|40.62|-84.26|
+45865|Minster|OH|US|40.39|-84.37|
+45869|New Bremen|OH|US|40.44|-84.38|
+45870|New Hampshire|OH|US|40.56|-83.95|
+45871|New Knoxville|OH|US|40.50|-84.31|
+45884|Saint Johns|OH|US|40.56|-84.08|
+45885|Saint Marys|OH|US|40.54|-84.39|
+45888|Uniopolis|OH|US|40.60|-84.09|
+45895|Wapakoneta|OH|US|40.57|-84.18|
+45896|Waynesfield|OH|US|40.61|-83.96|
+43713|Barnesville|OH|US|39.99|-81.14|
+43718|Belmont|OH|US|40.03|-81.01|
+43719|Bethesda|OH|US|40.02|-81.08|
+43759|Morristown|OH|US|40.06|-81.07|
+43902|Alledonia|OH|US|39.91|-80.96|
+43905|Barton|OH|US|40.11|-80.84|
+43906|Bellaire|OH|US|40.02|-80.76|
+43909|Blaine|OH|US|40.07|-80.82|
+43912|Bridgeport|OH|US|40.08|-80.77|
+43916|Colerain|OH|US|40.12|-80.81|
+43927|Fairpoint|OH|US|40.12|-80.94|
+43928|Glencoe|OH|US|40.01|-80.90|
+43933|Jacobsburg|OH|US|39.94|-80.89|
+43934|Lansing|OH|US|40.08|-80.79|
+43935|Martins Ferry|OH|US|40.10|-80.74|
+43937|Maynard|OH|US|40.13|-80.88|
+43940|Neffs|OH|US|40.03|-80.82|
+43942|Powhatan Point|OH|US|39.87|-80.82|
+43947|Shadyside|OH|US|39.97|-80.76|
+43950|Saint Clairsville|OH|US|40.08|-80.98|
+43951|Lafferty|OH|US|40.11|-81.01|
+43967|Warnock|OH|US|40.02|-80.94|
+43972|Bannock|OH|US|40.10|-80.98|
+43977|Flushing|OH|US|40.15|-81.08|
+43983|Piedmont|OH|US|40.15|-81.21|
+43985|Holloway|OH|US|40.16|-81.13|
+45101|Aberdeen|OH|US|38.67|-83.76|
+45115|Decatur|OH|US|38.82|-83.70|
+45118|Fayetteville|OH|US|39.19|-83.95|
+45119|Feesburg|OH|US|38.88|-84.01|
+45121|Georgetown|OH|US|38.87|-83.91|
+45130|Hamersville|OH|US|38.92|-83.99|
+45131|Higginsport|OH|US|38.79|-83.97|
+45154|Mount Orab|OH|US|39.05|-83.95|
+45167|Ripley|OH|US|38.76|-83.82|
+45168|Russellville|OH|US|38.85|-83.76|
+45171|Sardinia|OH|US|38.98|-83.80|
+45275|Cincinnati|OH|US|39.16|-84.46|
+45003|College Corner|OH|US|39.58|-84.81|
+45004|Collinsville|OH|US|39.52|-84.61|
+45011|Hamilton|OH|US|39.41|-84.52|
+45012|Hamilton|OH|US|39.44|-84.58|
+45013|Hamilton|OH|US|39.44|-84.62|
+45014|Fairfield|OH|US|39.33|-84.55|
+45015|Hamilton|OH|US|39.35|-84.54|
+45018|Fairfield|OH|US|39.44|-84.58|
+45042|Middletown|OH|US|39.53|-84.39|
+45044|Middletown|OH|US|39.52|-84.40|
+45050|Monroe|OH|US|39.44|-84.37|
+45053|Okeana|OH|US|39.35|-84.78|
+45055|Overpeck|OH|US|39.45|-84.52|
+45056|Oxford|OH|US|39.51|-84.75|
+45061|Ross|OH|US|39.31|-84.65|
+45062|Seven Mile|OH|US|39.48|-84.55|
+45063|Shandon|OH|US|39.33|-84.71|
+45064|Somerville|OH|US|39.56|-84.62|
+45067|Trenton|OH|US|39.48|-84.46|
+45069|West Chester|OH|US|39.34|-84.40|
+45071|West Chester|OH|US|39.33|-84.41|
+44607|Augusta|OH|US|40.69|-81.02|
+44615|Carrollton|OH|US|40.58|-81.08|
+44620|Dellroy|OH|US|40.59|-81.20|
+44639|Leesville|OH|US|40.45|-81.21|
+44644|Malvern|OH|US|40.68|-81.18|
+44651|Mechanicstown|OH|US|40.63|-80.96|
+44675|Sherrodsville|OH|US|40.52|-81.23|
+43009|Cable|OH|US|40.18|-83.65|
+43044|Mechanicsburg|OH|US|40.06|-83.57|
+43047|Mingo|OH|US|40.20|-83.65|
+43060|North Lewisburg|OH|US|40.22|-83.56|
+43070|Rosewood|OH|US|40.22|-83.96|
+43072|Saint Paris|OH|US|40.11|-83.96|
+43078|Urbana|OH|US|40.11|-83.77|
+43083|Westville|OH|US|40.10|-83.84|
+43084|Woodstock|OH|US|40.18|-83.55|
+45389|Christiansburg|OH|US|40.06|-84.03|
+43010|Catawba|OH|US|40.00|-83.62|
+45319|Donnelsville|OH|US|39.92|-83.94|
+45323|Enon|OH|US|39.87|-83.94|
+45341|Medway|OH|US|39.88|-84.02|
+45344|New Carlisle|OH|US|39.93|-84.02|
+45349|North Hampton|OH|US|39.99|-83.94|
+45368|South Charleston|OH|US|39.85|-83.67|
+45369|South Vienna|OH|US|39.95|-83.62|
+45372|Tremont City|OH|US|40.01|-83.83|
+45501|Springfield|OH|US|39.93|-83.81|
+45502|Springfield|OH|US|39.92|-83.81|
+45503|Springfield|OH|US|39.95|-83.78|
+45504|Springfield|OH|US|39.94|-83.83|
+45505|Springfield|OH|US|39.91|-83.79|
+45506|Springfield|OH|US|39.91|-83.83|
+45102|Amelia|OH|US|39.02|-84.21|
+45103|Batavia|OH|US|39.10|-84.15|
+45106|Bethel|OH|US|38.94|-84.09|
+45112|Chilo|OH|US|38.79|-84.14|
+45120|Felicity|OH|US|38.83|-84.10|
+45122|Goshen|OH|US|39.22|-84.12|
+45140|Loveland|OH|US|39.24|-84.26|
+45147|Miamiville|OH|US|39.21|-84.30|
+45150|Milford|OH|US|39.17|-84.23|
+45153|Moscow|OH|US|38.86|-84.20|
+45156|Neville|OH|US|38.81|-84.21|
+45157|New Richmond|OH|US|38.95|-84.24|
+45158|Newtonsville|OH|US|39.18|-84.09|
+45160|Owensville|OH|US|39.12|-84.14|
+45176|Williamsburg|OH|US|39.08|-84.04|
+45245|Cincinnati|OH|US|39.07|-84.28|
+45107|Blanchester|OH|US|39.30|-83.97|
+45113|Clarksville|OH|US|39.40|-83.96|
+45114|Cuba|OH|US|39.36|-83.86|
+45146|Martinsville|OH|US|39.31|-83.80|
+45148|Midland|OH|US|39.29|-83.89|
+45159|New Vienna|OH|US|39.33|-83.69|
+45164|Port William|OH|US|39.55|-83.79|
+45166|Reesville|OH|US|39.48|-83.68|
+45169|Sabina|OH|US|39.49|-83.65|
+45177|Wilmington|OH|US|39.45|-83.84|
+43920|East Liverpool|OH|US|40.68|-80.60|
+43945|Salineville|OH|US|40.62|-80.83|
+43962|Summitville|OH|US|40.68|-80.89|
+43968|Wellsville|OH|US|40.62|-80.66|
+44408|Columbiana|OH|US|40.89|-80.70|
+44413|East Palestine|OH|US|40.84|-80.55|
+44415|Elkton|OH|US|40.76|-80.70|
+44423|Hanoverton|OH|US|40.77|-80.91|
+44427|Kensington|OH|US|40.71|-80.94|
+44431|Leetonia|OH|US|40.86|-80.76|
+44432|Lisbon|OH|US|40.76|-80.76|
+44441|Negley|OH|US|40.76|-80.55|
+44445|New Waterford|OH|US|40.85|-80.62|
+44455|Rogers|OH|US|40.78|-80.62|
+44460|Salem|OH|US|40.90|-80.86|
+44490|Washingtonville|OH|US|40.90|-80.76|
+44492|West Point|OH|US|40.71|-80.70|
+44493|Winona|OH|US|40.83|-80.90|
+44625|East Rochester|OH|US|40.76|-81.02|
+44634|Homeworth|OH|US|40.83|-81.03|
+44665|North Georgetown|OH|US|40.84|-80.98|
+43803|Bakersville|OH|US|40.36|-81.64|
+43805|Blissfield|OH|US|40.40|-81.97|
+43811|Conesville|OH|US|40.18|-81.90|
+43812|Coshocton|OH|US|40.28|-81.87|
+43824|Fresno|OH|US|40.37|-81.76|
+43828|Keene|OH|US|40.35|-81.87|
+43836|Plainfield|OH|US|40.21|-81.72|
+43843|Walhonding|OH|US|40.34|-82.16|
+43844|Warsaw|OH|US|40.32|-82.06|
+43845|West Lafayette|OH|US|40.27|-81.74|
+44820|Bucyrus|OH|US|40.81|-82.97|
+44825|Chatfield|OH|US|40.95|-82.94|
+44827|Crestline|OH|US|40.79|-82.74|
+44833|Galion|OH|US|40.73|-82.79|
+44854|New Washington|OH|US|40.96|-82.85|
+44856|North Robinson|OH|US|40.79|-82.86|
+44860|Oceola|OH|US|40.84|-83.10|
+44881|Sulphur Springs|OH|US|40.87|-82.88|
+44887|Tiro|OH|US|40.88|-82.80|
+44017|Berea|OH|US|41.37|-81.86|
+44022|Chagrin Falls|OH|US|41.45|-81.43|
+44040|Gates Mills|OH|US|41.53|-81.42|
+44070|North Olmsted|OH|US|41.42|-81.91|
+44101|Cleveland|OH|US|41.52|-81.60|
+44102|Cleveland|OH|US|41.47|-81.74|
+44103|Cleveland|OH|US|41.52|-81.64|
+44104|Cleveland|OH|US|41.48|-81.62|
+44105|Cleveland|OH|US|41.45|-81.62|
+44106|Cleveland|OH|US|41.51|-81.61|
+44107|Lakewood|OH|US|41.48|-81.80|
+44108|Cleveland|OH|US|41.53|-81.61|
+44109|Cleveland|OH|US|41.45|-81.70|
+44110|Cleveland|OH|US|41.56|-81.57|
+44111|Cleveland|OH|US|41.46|-81.78|
+44112|Cleveland|OH|US|41.54|-81.57|
+44113|Cleveland|OH|US|41.48|-81.70|
+44114|Cleveland|OH|US|41.51|-81.67|
+44115|Cleveland|OH|US|41.49|-81.67|
+44116|Rocky River|OH|US|41.47|-81.85|
+44117|Euclid|OH|US|41.57|-81.53|
+44118|Cleveland|OH|US|41.50|-81.55|
+44119|Cleveland|OH|US|41.59|-81.55|
+44120|Cleveland|OH|US|41.47|-81.58|
+44121|Cleveland|OH|US|41.53|-81.53|
+44122|Beachwood|OH|US|41.47|-81.52|
+44123|Euclid|OH|US|41.60|-81.53|
+44124|Cleveland|OH|US|41.50|-81.47|
+44125|Cleveland|OH|US|41.43|-81.63|
+44126|Cleveland|OH|US|41.44|-81.85|
+44127|Cleveland|OH|US|41.47|-81.65|
+44128|Cleveland|OH|US|41.44|-81.55|
+44129|Cleveland|OH|US|41.39|-81.74|
+44130|Cleveland|OH|US|41.38|-81.80|
+44131|Independence|OH|US|41.38|-81.66|
+44132|Euclid|OH|US|41.61|-81.50|
+44133|North Royalton|OH|US|41.32|-81.75|
+44134|Cleveland|OH|US|41.39|-81.70|
+44135|Cleveland|OH|US|41.43|-81.80|
+44136|Strongsville|OH|US|41.31|-81.83|
+44137|Maple Heights|OH|US|41.41|-81.56|
+44138|Olmsted Falls|OH|US|41.37|-81.92|
+44139|Solon|OH|US|41.39|-81.44|
+44140|Bay Village|OH|US|41.48|-81.93|
+44141|Brecksville|OH|US|41.32|-81.63|
+44142|Brookpark|OH|US|41.40|-81.81|
+44143|Cleveland|OH|US|41.56|-81.48|
+44144|Cleveland|OH|US|41.44|-81.74|
+44145|Westlake|OH|US|41.45|-81.92|
+44146|Bedford|OH|US|41.39|-81.52|
+44147|Broadview Heights|OH|US|41.31|-81.67|
+44181|Cleveland|OH|US|41.69|-81.67|
+44188|Cleveland|OH|US|41.69|-81.67|
+44190|Cleveland|OH|US|41.69|-81.67|
+44191|Cleveland|OH|US|41.69|-81.67|
+44192|Cleveland|OH|US|41.50|-81.70|
+44193|Cleveland|OH|US|41.50|-81.70|
+44194|Cleveland|OH|US|41.69|-81.67|
+44195|Cleveland|OH|US|41.69|-81.67|
+44197|Cleveland|OH|US|41.69|-81.67|
+44198|Cleveland|OH|US|41.69|-81.67|
+44199|Cleveland|OH|US|41.50|-81.70|
+45303|Ansonia|OH|US|40.22|-84.64|
+45304|Arcanum|OH|US|39.99|-84.53|
+45328|Gettysburg|OH|US|40.11|-84.49|
+45331|Greenville|OH|US|40.10|-84.63|
+45332|Hollansburg|OH|US|39.99|-84.79|
+45346|New Madison|OH|US|39.97|-84.72|
+45348|New Weston|OH|US|40.33|-84.63|
+45350|North Star|OH|US|40.32|-84.57|
+45351|Osgood|OH|US|40.34|-84.50|
+45352|Palestine|OH|US|40.05|-84.75|
+45358|Pitsburg|OH|US|39.99|-84.49|
+45362|Rossburg|OH|US|40.29|-84.63|
+45380|Versailles|OH|US|40.23|-84.50|
+45388|Yorkshire|OH|US|40.33|-84.48|
+45390|Union City|OH|US|40.20|-84.78|
+43512|Defiance|OH|US|41.28|-84.36|
+43519|Evansport|OH|US|41.42|-84.40|
+43520|Farmer|OH|US|41.39|-84.63|
+43526|Hicksville|OH|US|41.30|-84.76|
+43530|Jewell|OH|US|41.33|-84.28|
+43536|Mark Center|OH|US|41.29|-84.63|
+43549|Ney|OH|US|41.38|-84.53|
+43556|Sherwood|OH|US|41.29|-84.54|
+43003|Ashley|OH|US|40.42|-82.95|
+43015|Delaware|OH|US|40.29|-83.07|
+43021|Galena|OH|US|40.20|-82.87|
+43032|Kilbourne|OH|US|40.33|-82.96|
+43035|Lewis Center|OH|US|40.19|-82.99|
+43061|Ostrander|OH|US|40.27|-83.20|
+43065|Powell|OH|US|40.18|-83.09|
+43066|Radnor|OH|US|40.39|-83.18|
+43074|Sunbury|OH|US|40.27|-82.85|
+43082|Westerville|OH|US|40.15|-82.88|
+43438|Kelleys Island|OH|US|41.60|-82.71|
+44089|Vermilion|OH|US|41.41|-82.36|
+44814|Berlin Heights|OH|US|41.32|-82.48|
+44816|Birmingham|OH|US|41.33|-82.36|
+44824|Castalia|OH|US|41.39|-82.80|
+44839|Huron|OH|US|41.38|-82.54|
+44846|Milan|OH|US|41.31|-82.61|
+44870|Sandusky|OH|US|41.43|-82.71|
+44871|Sandusky|OH|US|41.45|-82.71|
+43046|Millersport|OH|US|39.90|-82.53|
+43102|Amanda|OH|US|39.63|-82.76|
+43105|Baltimore|OH|US|39.86|-82.62|
+43107|Bremen|OH|US|39.69|-82.41|
+43110|Canal Winchester|OH|US|39.83|-82.80|
+43112|Carroll|OH|US|39.80|-82.71|
+43130|Lancaster|OH|US|39.72|-82.60|
+43136|Lithopolis|OH|US|39.80|-82.81|
+43147|Pickerington|OH|US|39.91|-82.76|
+43148|Pleasantville|OH|US|39.82|-82.50|
+43150|Rushville|OH|US|39.77|-82.43|
+43154|Stoutsville|OH|US|39.61|-82.82|
+43155|Sugar Grove|OH|US|39.63|-82.53|
+43157|Thurston|OH|US|39.84|-82.55|
+43106|Bloomingburg|OH|US|39.63|-83.41|
+43128|Jeffersonville|OH|US|39.66|-83.57|
+43142|Milledgeville|OH|US|39.59|-83.59|
+43160|Washington Court House|OH|US|39.54|-83.45|
+43002|Amlin|OH|US|40.07|-83.18|
+43004|Blacklick|OH|US|40.02|-82.81|
+43016|Dublin|OH|US|40.10|-83.15|
+43017|Dublin|OH|US|40.11|-83.11|
+43026|Hilliard|OH|US|40.03|-83.14|
+43054|New Albany|OH|US|40.08|-82.80|
+43068|Reynoldsburg|OH|US|39.96|-82.80|
+43069|Reynoldsburg|OH|US|39.96|-82.80|
+43081|Westerville|OH|US|40.11|-82.91|
+43085|Columbus|OH|US|40.10|-83.02|
+43086|Westerville|OH|US|39.97|-83.01|
+43109|Brice|OH|US|39.92|-82.83|
+43119|Galloway|OH|US|39.94|-83.18|
+43123|Grove City|OH|US|39.88|-83.08|
+43125|Groveport|OH|US|39.86|-82.89|
+43126|Harrisburg|OH|US|39.81|-83.17|
+43194|Lockbourne|OH|US|39.81|-82.97|
+43195|Groveport|OH|US|39.86|-82.89|
+43199|Groveport|OH|US|39.97|-83.01|
+43201|Columbus|OH|US|40.00|-83.00|
+43202|Columbus|OH|US|40.02|-83.01|
+43203|Columbus|OH|US|39.97|-82.97|
+43204|Columbus|OH|US|39.95|-83.08|
+43205|Columbus|OH|US|39.96|-82.96|
+43206|Columbus|OH|US|39.94|-82.97|
+43207|Columbus|OH|US|39.90|-82.97|
+43209|Columbus|OH|US|39.95|-82.93|
+43210|Columbus|OH|US|40.00|-83.02|
+43211|Columbus|OH|US|40.01|-82.97|
+43212|Columbus|OH|US|39.99|-83.05|
+43213|Columbus|OH|US|39.97|-82.83|
+43214|Columbus|OH|US|40.05|-83.02|
+43215|Columbus|OH|US|39.97|-83.00|
+43216|Columbus|OH|US|39.97|-83.01|
+43217|Columbus|OH|US|39.83|-82.93|
+43218|Columbus|OH|US|39.97|-83.01|
+43219|Columbus|OH|US|40.03|-82.91|
+43220|Columbus|OH|US|40.05|-83.07|
+43221|Columbus|OH|US|40.02|-83.08|
+43222|Columbus|OH|US|39.96|-83.03|
+43223|Columbus|OH|US|39.94|-83.05|
+43224|Columbus|OH|US|40.04|-82.97|
+43226|Columbus|OH|US|39.97|-83.01|
+43227|Columbus|OH|US|39.94|-82.89|
+43228|Columbus|OH|US|39.96|-83.13|
+43229|Columbus|OH|US|40.08|-82.97|
+43230|Columbus|OH|US|40.03|-82.87|
+43231|Columbus|OH|US|40.08|-82.94|
+43232|Columbus|OH|US|39.92|-82.87|
+43234|Columbus|OH|US|39.97|-83.01|
+43235|Columbus|OH|US|40.11|-82.97|
+43236|Columbus|OH|US|40.14|-83.01|
+43240|Columbus|OH|US|40.15|-82.98|
+43251|Columbus|OH|US|39.97|-83.01|
+43260|Columbus|OH|US|39.97|-83.01|
+43266|Columbus|OH|US|39.97|-83.01|
+43268|Columbus|OH|US|39.97|-83.01|
+43270|Columbus|OH|US|39.97|-83.01|
+43271|Columbus|OH|US|39.97|-83.01|
+43272|Columbus|OH|US|39.97|-83.01|
+43279|Columbus|OH|US|39.97|-83.01|
+43287|Columbus|OH|US|39.97|-83.01|
+43291|Columbus|OH|US|39.97|-83.01|
+43502|Archbold|OH|US|41.53|-84.30|
+43515|Delta|OH|US|41.56|-83.99|
+43521|Fayette|OH|US|41.67|-84.33|
+43533|Lyons|OH|US|41.69|-84.06|
+43540|Metamora|OH|US|41.70|-83.93|
+43553|Pettisville|OH|US|41.53|-84.23|
+43558|Swanton|OH|US|41.59|-83.87|
+43567|Wauseon|OH|US|41.57|-84.15|
+45614|Bidwell|OH|US|38.93|-82.27|
+45620|Cheshire|OH|US|38.96|-82.12|
+45623|Crown City|OH|US|38.61|-82.27|
+45631|Gallipolis|OH|US|38.81|-82.23|
+45643|Kerr|OH|US|38.87|-82.26|
+45658|Patriot|OH|US|38.78|-82.43|
+45674|Rio Grande|OH|US|38.88|-82.38|
+45685|Thurman|OH|US|38.87|-82.41|
+45686|Vinton|OH|US|38.98|-82.36|
+44021|Burton|OH|US|41.45|-81.15|
+44023|Chagrin Falls|OH|US|41.39|-81.30|
+44024|Chardon|OH|US|41.57|-81.21|
+44026|Chesterland|OH|US|41.53|-81.34|
+44033|East Claridon|OH|US|41.53|-81.11|
+44046|Huntsburg|OH|US|41.54|-81.07|
+44062|Middlefield|OH|US|41.45|-81.04|
+44064|Montville|OH|US|41.60|-81.06|
+44065|Newbury|OH|US|41.48|-81.23|
+44072|Novelty|OH|US|41.48|-81.33|
+44073|Novelty|OH|US|41.49|-81.34|
+44080|Parkman|OH|US|41.37|-81.07|
+44086|Thompson|OH|US|41.68|-81.06|
+45301|Alpha|OH|US|39.71|-84.02|
+45305|Bellbrook|OH|US|39.64|-84.08|
+45307|Bowersville|OH|US|39.58|-83.72|
+45314|Cedarville|OH|US|39.75|-83.80|
+45316|Clifton|OH|US|39.80|-83.83|
+45324|Fairborn|OH|US|39.81|-84.02|
+45335|Jamestown|OH|US|39.64|-83.75|
+45370|Spring Valley|OH|US|39.61|-84.03|
+45384|Wilberforce|OH|US|39.71|-83.88|
+45385|Xenia|OH|US|39.68|-83.94|
+45387|Yellow Springs|OH|US|39.80|-83.89|
+45431|Dayton|OH|US|39.76|-84.06|
+45433|Dayton|OH|US|39.81|-84.06|
+43722|Buffalo|OH|US|39.92|-81.52|
+43723|Byesville|OH|US|39.96|-81.55|
+43725|Cambridge|OH|US|40.03|-81.58|
+43732|Cumberland|OH|US|39.85|-81.66|
+43733|Derwent|OH|US|39.92|-81.54|
+43736|Fairview|OH|US|40.06|-81.26|
+43749|Kimbolton|OH|US|40.16|-81.55|
+43750|Kipling|OH|US|39.99|-81.50|
+43755|Lore City|OH|US|40.05|-81.45|
+43768|Old Washington|OH|US|40.04|-81.45|
+43772|Pleasant City|OH|US|39.91|-81.56|
+43773|Quaker City|OH|US|39.99|-81.29|
+43778|Salesville|OH|US|40.01|-81.37|
+43780|Senecaville|OH|US|39.93|-81.46|
+45001|Addyston|OH|US|39.14|-84.71|
+45002|Cleves|OH|US|39.19|-84.73|
+45030|Harrison|OH|US|39.26|-84.78|
+45033|Hooven|OH|US|39.18|-84.76|
+45041|Miamitown|OH|US|39.22|-84.70|
+45051|Mount Saint Joseph|OH|US|39.10|-84.64|
+45052|North Bend|OH|US|39.15|-84.73|
+45111|Camp Dennison|OH|US|39.20|-84.29|
+45174|Terrace Park|OH|US|39.16|-84.31|
+45201|Cincinnati|OH|US|39.17|-84.54|
+45202|Cincinnati|OH|US|39.11|-84.50|
+45203|Cincinnati|OH|US|39.11|-84.53|
+45204|Cincinnati|OH|US|39.10|-84.57|
+45205|Cincinnati|OH|US|39.11|-84.58|
+45206|Cincinnati|OH|US|39.13|-84.49|
+45207|Cincinnati|OH|US|39.14|-84.47|
+45208|Cincinnati|OH|US|39.14|-84.44|
+45209|Cincinnati|OH|US|39.15|-84.43|
+45211|Cincinnati|OH|US|39.15|-84.60|
+45212|Cincinnati|OH|US|39.16|-84.45|
+45213|Cincinnati|OH|US|39.18|-84.42|
+45214|Cincinnati|OH|US|39.12|-84.55|
+45215|Cincinnati|OH|US|39.24|-84.46|
+45216|Cincinnati|OH|US|39.20|-84.49|
+45217|Cincinnati|OH|US|39.17|-84.50|
+45218|Cincinnati|OH|US|39.27|-84.52|
+45219|Cincinnati|OH|US|39.13|-84.51|
+45220|Cincinnati|OH|US|39.14|-84.52|
+45221|Cincinnati|OH|US|39.17|-84.54|
+45222|Cincinnati|OH|US|39.17|-84.54|
+45223|Cincinnati|OH|US|39.17|-84.55|
+45224|Cincinnati|OH|US|39.20|-84.53|
+45225|Cincinnati|OH|US|39.14|-84.55|
+45226|Cincinnati|OH|US|39.12|-84.43|
+45227|Cincinnati|OH|US|39.15|-84.39|
+45229|Cincinnati|OH|US|39.15|-84.49|
+45230|Cincinnati|OH|US|39.07|-84.38|
+45231|Cincinnati|OH|US|39.24|-84.54|
+45232|Cincinnati|OH|US|39.19|-84.51|
+45233|Cincinnati|OH|US|39.11|-84.66|
+45234|Cincinnati|OH|US|39.17|-84.54|
+45235|Cincinnati|OH|US|39.17|-84.54|
+45236|Cincinnati|OH|US|39.21|-84.39|
+45237|Cincinnati|OH|US|39.19|-84.46|
+45238|Cincinnati|OH|US|39.11|-84.61|
+45239|Cincinnati|OH|US|39.20|-84.58|
+45240|Cincinnati|OH|US|39.29|-84.53|
+45241|Cincinnati|OH|US|39.26|-84.41|
+45242|Cincinnati|OH|US|39.24|-84.35|
+45243|Cincinnati|OH|US|39.18|-84.34|
+45244|Cincinnati|OH|US|39.12|-84.35|
+45246|Cincinnati|OH|US|39.28|-84.47|
+45247|Cincinnati|OH|US|39.22|-84.64|
+45248|Cincinnati|OH|US|39.17|-84.66|
+45249|Cincinnati|OH|US|39.27|-84.33|
+45250|Cincinnati|OH|US|39.17|-84.54|
+45251|Cincinnati|OH|US|39.27|-84.60|
+45252|Cincinnati|OH|US|39.27|-84.63|
+45253|Cincinnati|OH|US|39.17|-84.54|
+45254|Cincinnati|OH|US|39.17|-84.54|
+45255|Cincinnati|OH|US|39.06|-84.34|
+45258|Cincinnati|OH|US|39.17|-84.54|
+45262|Cincinnati|OH|US|39.17|-84.54|
+45263|Cincinnati|OH|US|39.17|-84.54|
+45264|Cincinnati|OH|US|39.17|-84.54|
+45267|Cincinnati|OH|US|39.17|-84.54|
+45268|Cincinnati|OH|US|39.17|-84.54|
+45269|Cincinnati|OH|US|39.17|-84.54|
+45270|Cincinnati|OH|US|39.17|-84.54|
+45271|Cincinnati|OH|US|39.17|-84.54|
+45273|Cincinnati|OH|US|39.17|-84.54|
+45274|Cincinnati|OH|US|39.17|-84.54|
+45277|Cincinnati|OH|US|39.17|-84.54|
+45280|Cincinnati|OH|US|39.16|-84.46|
+45296|Cincinnati|OH|US|39.17|-84.54|
+45298|Cincinnati|OH|US|39.17|-84.54|
+45299|Cincinnati|OH|US|39.26|-84.51|
+45999|Cincinnati|OH|US|39.17|-84.54|
+44804|Arcadia|OH|US|41.11|-83.50|
+45814|Arlington|OH|US|40.88|-83.67|
+45816|Benton Ridge|OH|US|41.00|-83.79|
+45839|Findlay|OH|US|41.04|-83.65|
+45840|Findlay|OH|US|41.04|-83.65|
+45841|Jenera|OH|US|40.90|-83.73|
+45858|Mc Comb|OH|US|41.11|-83.80|
+45867|Mount Blanchard|OH|US|40.89|-83.56|
+45868|Mount Cory|OH|US|40.94|-83.81|
+45881|Rawson|OH|US|40.96|-83.78|
+45889|Van Buren|OH|US|41.13|-83.65|
+45890|Vanlue|OH|US|40.96|-83.50|
+45897|Williamstown|OH|US|40.83|-83.65|
+43326|Kenton|OH|US|40.64|-83.61|
+43340|Mount Victory|OH|US|40.52|-83.49|
+43345|Ridgeway|OH|US|40.52|-83.57|
+43346|Roundhead|OH|US|40.57|-83.85|
+45810|Ada|OH|US|40.77|-83.82|
+45812|Alger|OH|US|40.71|-83.83|
+45835|Dola|OH|US|40.76|-83.70|
+45836|Dunkirk|OH|US|40.78|-83.63|
+45843|Forest|OH|US|40.78|-83.54|
+45859|Mc Guffey|OH|US|40.69|-83.81|
+43907|Cadiz|OH|US|40.26|-81.03|
+43973|Freeport|OH|US|40.19|-81.28|
+43974|Harrisville|OH|US|40.18|-80.89|
+43976|Hopedale|OH|US|40.35|-80.90|
+43981|New Athens|OH|US|40.18|-81.00|
+43984|New Rumley|OH|US|40.40|-81.03|
+43986|Jewett|OH|US|40.37|-81.00|
+43988|Scio|OH|US|40.40|-81.10|
+44693|Deersville|OH|US|40.29|-81.18|
+44695|Bowerston|OH|US|40.44|-81.19|
+44699|Tippecanoe|OH|US|40.28|-81.29|
+43510|Colton|OH|US|41.42|-84.01|
+43516|Deshler|OH|US|41.22|-83.90|
+43523|Grelton|OH|US|41.34|-84.00|
+43524|Hamler|OH|US|41.23|-84.03|
+43527|Holgate|OH|US|41.25|-84.14|
+43532|Liberty Center|OH|US|41.45|-83.99|
+43534|Mc Clure|OH|US|41.38|-83.94|
+43535|Malinta|OH|US|41.31|-84.05|
+43545|Napoleon|OH|US|41.39|-84.14|
+43548|New Bavaria|OH|US|41.20|-84.17|
+43550|Okolona|OH|US|41.33|-84.11|
+43555|Ridgeville Corners|OH|US|41.44|-84.25|
+45123|Greenfield|OH|US|39.35|-83.39|
+45132|Highland|OH|US|39.34|-83.60|
+45133|Hillsboro|OH|US|39.17|-83.61|
+45135|Leesburg|OH|US|39.35|-83.55|
+45142|Lynchburg|OH|US|39.21|-83.80|
+45155|Mowrystown|OH|US|39.04|-83.75|
+45172|Sinking Spring|OH|US|39.07|-83.39|
+43111|Carbon Hill|OH|US|39.50|-82.24|
+43127|Haydenville|OH|US|39.48|-82.33|
+43135|Laurelville|OH|US|39.48|-82.72|
+43138|Logan|OH|US|39.54|-82.41|
+43144|Murray City|OH|US|39.51|-82.17|
+43149|Rockbridge|OH|US|39.55|-82.56|
+43152|South Bloomingville|OH|US|39.42|-82.59|
+43158|Union Furnace|OH|US|39.46|-82.36|
+44610|Berlin|OH|US|40.56|-81.79|
+44611|Big Prairie|OH|US|40.62|-82.07|
+44617|Charm|OH|US|40.51|-81.78|
+44628|Glenmont|OH|US|40.52|-82.15|
+44633|Holmesville|OH|US|40.63|-81.93|
+44637|Killbuck|OH|US|40.49|-81.98|
+44638|Lakeville|OH|US|40.65|-82.15|
+44654|Millersburg|OH|US|40.56|-81.83|
+44660|Mount Hope|OH|US|40.62|-81.78|
+44661|Nashville|OH|US|40.60|-82.11|
+44687|Walnut Creek|OH|US|40.54|-81.72|
+44690|Winesburg|OH|US|40.62|-81.70|
+44811|Bellevue|OH|US|41.27|-82.86|
+44826|Collins|OH|US|41.24|-82.49|
+44837|Greenwich|OH|US|41.04|-82.51|
+44847|Monroeville|OH|US|41.22|-82.70|
+44850|New Haven|OH|US|41.03|-82.68|
+44851|New London|OH|US|41.09|-82.40|
+44855|North Fairfield|OH|US|41.10|-82.60|
+44857|Norwalk|OH|US|41.24|-82.61|
+44888|Willard|OH|US|41.05|-82.73|
+44889|Wakeman|OH|US|41.26|-82.38|
+44890|Willard|OH|US|41.06|-82.73|
+45621|Coalton|OH|US|39.11|-82.61|
+45640|Jackson|OH|US|39.04|-82.65|
+45656|Oak Hill|OH|US|38.89|-82.59|
+45692|Wellston|OH|US|39.12|-82.55|
+43901|Adena|OH|US|40.21|-80.88|
+43903|Amsterdam|OH|US|40.47|-80.96|
+43908|Bergholz|OH|US|40.52|-80.88|
+43910|Bloomingdale|OH|US|40.37|-80.81|
+43913|Brilliant|OH|US|40.27|-80.63|
+43917|Dillonvale|OH|US|40.23|-80.80|
+43925|East Springfield|OH|US|40.45|-80.86|
+43926|Empire|OH|US|40.51|-80.62|
+43930|Hammondsville|OH|US|40.57|-80.77|
+43932|Irondale|OH|US|40.51|-80.79|
+43938|Mingo Junction|OH|US|40.32|-80.63|
+43939|Mount Pleasant|OH|US|40.18|-80.80|
+43941|Piney Fork|OH|US|40.26|-80.84|
+43943|Rayland|OH|US|40.21|-80.71|
+43944|Richmond|OH|US|40.43|-80.76|
+43948|Smithfield|OH|US|40.27|-80.78|
+43952|Steubenville|OH|US|40.37|-80.63|
+43953|Steubenville|OH|US|40.35|-80.68|
+43961|Stratton|OH|US|40.52|-80.63|
+43963|Tiltonsville|OH|US|40.17|-80.70|
+43964|Toronto|OH|US|40.47|-80.63|
+43970|Wolf Run|OH|US|40.47|-80.89|
+43971|Yorkville|OH|US|40.16|-80.71|
+43005|Bladensburg|OH|US|40.28|-82.28|
+43006|Brinkhaven|OH|US|40.46|-82.16|
+43011|Centerburg|OH|US|40.29|-82.68|
+43014|Danville|OH|US|40.46|-82.26|
+43019|Fredericktown|OH|US|40.50|-82.59|
+43022|Gambier|OH|US|40.38|-82.38|
+43028|Howard|OH|US|40.42|-82.33|
+43037|Martinsburg|OH|US|40.27|-82.36|
+43048|Mount Liberty|OH|US|40.35|-82.63|
+43050|Mount Vernon|OH|US|40.38|-82.49|
+44045|Grand River|OH|US|41.74|-81.28|
+44057|Madison|OH|US|41.81|-81.06|
+44060|Mentor|OH|US|41.69|-81.34|
+44061|Mentor|OH|US|41.67|-81.34|
+44077|Painesville|OH|US|41.71|-81.20|
+44081|Perry|OH|US|41.77|-81.14|
+44092|Wickliffe|OH|US|41.60|-81.47|
+44094|Willoughby|OH|US|41.63|-81.41|
+44095|Eastlake|OH|US|41.66|-81.44|
+44096|Willoughby|OH|US|41.64|-81.41|
+44097|Eastlake|OH|US|41.65|-81.45|
+45619|Chesapeake|OH|US|38.46|-82.45|
+45638|Ironton|OH|US|38.53|-82.67|
+45645|Kitts Hill|OH|US|38.56|-82.55|
+45659|Pedro|OH|US|38.65|-82.65|
+45669|Proctorville|OH|US|38.46|-82.35|
+45675|Rock Camp|OH|US|38.54|-82.53|
+45678|Scottown|OH|US|38.59|-82.40|
+45680|South Point|OH|US|38.43|-82.55|
+45688|Waterloo|OH|US|38.72|-82.52|
+45696|Willow Wood|OH|US|38.59|-82.45|
+43001|Alexandria|OH|US|40.11|-82.61|
+43008|Buckeye Lake|OH|US|39.93|-82.47|
+43013|Croton|OH|US|40.24|-82.70|
+43018|Etna|OH|US|39.96|-82.68|
+43023|Granville|OH|US|40.08|-82.52|
+43025|Hebron|OH|US|39.95|-82.49|
+43027|Homer|OH|US|40.25|-82.52|
+43030|Jacksontown|OH|US|39.96|-82.41|
+43031|Johnstown|OH|US|40.14|-82.70|
+43033|Kirkersville|OH|US|39.96|-82.60|
+43055|Newark|OH|US|40.07|-82.40|
+43056|Heath|OH|US|40.02|-82.39|
+43058|Newark|OH|US|40.06|-82.40|
+43062|Pataskala|OH|US|40.00|-82.67|
+43071|Saint Louisville|OH|US|40.18|-82.36|
+43073|Summit Station|OH|US|40.00|-82.75|
+43080|Utica|OH|US|40.24|-82.41|
+43093|Newark|OH|US|40.10|-82.48|
+43721|Brownsville|OH|US|39.95|-82.26|
+43740|Gratiot|OH|US|39.95|-82.21|
+43310|Belle Center|OH|US|40.50|-83.77|
+43311|Bellefontaine|OH|US|40.36|-83.76|
+43318|De Graff|OH|US|40.31|-83.92|
+43319|East Liberty|OH|US|40.31|-83.59|
+43324|Huntsville|OH|US|40.44|-83.79|
+43331|Lakeview|OH|US|40.50|-83.92|
+43333|Lewistown|OH|US|40.43|-83.92|
+43336|Middleburg|OH|US|40.29|-83.58|
+43343|Quincy|OH|US|40.29|-83.97|
+43347|Rushsylvania|OH|US|40.47|-83.66|
+43348|Russells Point|OH|US|40.47|-83.89|
+43357|West Liberty|OH|US|40.26|-83.75|
+43358|West Mansfield|OH|US|40.40|-83.52|
+43360|Zanesfield|OH|US|40.32|-83.64|
+44001|Amherst|OH|US|41.36|-82.25|
+44011|Avon|OH|US|41.45|-82.02|
+44012|Avon Lake|OH|US|41.50|-82.01|
+44028|Columbia Station|OH|US|41.32|-81.93|
+44035|Elyria|OH|US|41.37|-82.11|
+44036|Elyria|OH|US|41.40|-82.08|
+44039|North Ridgeville|OH|US|41.40|-82.00|
+44044|Grafton|OH|US|41.29|-82.04|
+44049|Kipton|OH|US|41.27|-82.31|
+44050|Lagrange|OH|US|41.24|-82.13|
+44052|Lorain|OH|US|41.46|-82.17|
+44053|Lorain|OH|US|41.43|-82.20|
+44054|Sheffield Lake|OH|US|41.48|-82.10|
+44055|Lorain|OH|US|41.44|-82.14|
+44074|Oberlin|OH|US|41.29|-82.22|
+44090|Wellington|OH|US|41.17|-82.23|
+43405|Toledo|OH|US|41.66|-83.56|
+43434|Harbor View|OH|US|41.69|-83.44|
+43504|Berkey|OH|US|41.70|-83.83|
+43528|Holland|OH|US|41.62|-83.73|
+43537|Maumee|OH|US|41.58|-83.66|
+43542|Monclova|OH|US|41.57|-83.78|
+43547|Neapolis|OH|US|41.49|-83.87|
+43560|Sylvania|OH|US|41.71|-83.71|
+43566|Waterville|OH|US|41.50|-83.73|
+43571|Whitehouse|OH|US|41.52|-83.81|
+43601|Toledo|OH|US|41.72|-83.57|
+43603|Toledo|OH|US|41.69|-83.44|
+43604|Toledo|OH|US|41.66|-83.52|
+43605|Toledo|OH|US|41.65|-83.51|
+43606|Toledo|OH|US|41.67|-83.61|
+43607|Toledo|OH|US|41.65|-83.60|
+43608|Toledo|OH|US|41.68|-83.53|
+43609|Toledo|OH|US|41.63|-83.58|
+43610|Toledo|OH|US|41.68|-83.56|
+43611|Toledo|OH|US|41.70|-83.49|
+43612|Toledo|OH|US|41.70|-83.57|
+43613|Toledo|OH|US|41.70|-83.60|
+43614|Toledo|OH|US|41.60|-83.63|
+43615|Toledo|OH|US|41.65|-83.67|
+43616|Oregon|OH|US|41.64|-83.47|
+43617|Toledo|OH|US|41.67|-83.72|
+43620|Toledo|OH|US|41.67|-83.55|
+43623|Toledo|OH|US|41.71|-83.64|
+43635|Toledo|OH|US|41.69|-83.44|
+43652|Toledo|OH|US|41.69|-83.44|
+43654|Toledo|OH|US|41.69|-83.44|
+43656|Toledo|OH|US|41.68|-83.50|
+43657|Toledo|OH|US|41.69|-83.44|
+43659|Toledo|OH|US|41.69|-83.44|
+43660|Toledo|OH|US|41.65|-83.53|
+43661|Toledo|OH|US|41.68|-83.50|
+43666|Toledo|OH|US|41.68|-83.50|
+43667|Toledo|OH|US|41.69|-83.44|
+43681|Toledo|OH|US|41.69|-83.44|
+43682|Toledo|OH|US|41.69|-83.44|
+43697|Toledo|OH|US|41.69|-83.44|
+43699|Toledo|OH|US|41.65|-83.66|
+43064|Plain City|OH|US|40.10|-83.27|
+43140|London|OH|US|39.90|-83.44|
+43143|Mount Sterling|OH|US|39.72|-83.28|
+43151|Sedalia|OH|US|39.73|-83.48|
+43153|South Solon|OH|US|39.74|-83.60|
+43162|West Jefferson|OH|US|39.94|-83.29|
+44401|Berlin Center|OH|US|41.02|-80.93|
+44405|Campbell|OH|US|41.08|-80.59|
+44406|Canfield|OH|US|41.03|-80.76|
+44416|Ellsworth|OH|US|41.02|-80.86|
+44422|Greenford|OH|US|40.94|-80.79|
+44429|Lake Milton|OH|US|41.10|-80.97|
+44436|Lowellville|OH|US|41.05|-80.54|
+44442|New Middletown|OH|US|40.96|-80.55|
+44443|New Springfield|OH|US|40.93|-80.59|
+44449|North Benton|OH|US|40.99|-81.02|
+44451|North Jackson|OH|US|41.09|-80.86|
+44452|North Lima|OH|US|40.96|-80.65|
+44454|Petersburg|OH|US|40.90|-80.54|
+44471|Struthers|OH|US|41.05|-80.60|
+44501|Youngstown|OH|US|41.02|-80.80|
+44502|Youngstown|OH|US|41.08|-80.64|
+44503|Youngstown|OH|US|41.10|-80.65|
+44504|Youngstown|OH|US|41.12|-80.65|
+44505|Youngstown|OH|US|41.13|-80.63|
+44506|Youngstown|OH|US|41.10|-80.63|
+44507|Youngstown|OH|US|41.07|-80.66|
+44509|Youngstown|OH|US|41.10|-80.69|
+44510|Youngstown|OH|US|41.12|-80.67|
+44511|Youngstown|OH|US|41.07|-80.69|
+44512|Youngstown|OH|US|41.03|-80.67|
+44513|Youngstown|OH|US|41.02|-80.80|
+44514|Youngstown|OH|US|41.01|-80.62|
+44515|Youngstown|OH|US|41.10|-80.76|
+44555|Youngstown|OH|US|41.10|-80.64|
+44609|Beloit|OH|US|40.90|-80.99|
+44619|Damascus|OH|US|40.90|-80.96|
+44672|Sebring|OH|US|40.92|-81.02|
+43301|Marion|OH|US|40.62|-83.07|
+43302|Marion|OH|US|40.59|-83.13|
+43314|Caledonia|OH|US|40.63|-82.99|
+43322|Green Camp|OH|US|40.53|-83.21|
+43332|La Rue|OH|US|40.58|-83.37|
+43335|Martel|OH|US|40.67|-82.91|
+43337|Morral|OH|US|40.70|-83.20|
+43341|New Bloomington|OH|US|40.61|-83.32|
+43342|Prospect|OH|US|40.47|-83.18|
+43356|Waldo|OH|US|40.46|-83.07|
+44149|Strongsville|OH|US|41.31|-81.86|
+44212|Brunswick|OH|US|41.25|-81.83|
+44215|Chippewa Lake|OH|US|41.07|-81.90|
+44233|Hinckley|OH|US|41.24|-81.75|
+44235|Homerville|OH|US|41.03|-82.13|
+44251|Westfield Center|OH|US|41.03|-81.93|
+44253|Litchfield|OH|US|41.17|-82.02|
+44254|Lodi|OH|US|41.03|-82.01|
+44256|Medina|OH|US|41.14|-81.86|
+44258|Medina|OH|US|41.13|-81.84|
+44273|Seville|OH|US|41.02|-81.86|
+44274|Sharon Center|OH|US|41.10|-81.73|
+44275|Spencer|OH|US|41.10|-82.10|
+44280|Valley City|OH|US|41.24|-81.92|
+44281|Wadsworth|OH|US|41.04|-81.74|
+44282|Wadsworth|OH|US|41.03|-81.73|
+45720|Chester|OH|US|39.09|-81.92|
+45741|Langsville|OH|US|39.07|-82.25|
+45743|Long Bottom|OH|US|39.08|-81.89|
+45760|Middleport|OH|US|39.00|-82.06|
+45769|Pomeroy|OH|US|39.06|-82.03|
+45770|Portland|OH|US|39.00|-81.81|
+45771|Racine|OH|US|38.98|-81.93|
+45772|Reedsville|OH|US|39.15|-81.79|
+45775|Rutland|OH|US|39.09|-82.15|
+45779|Syracuse|OH|US|39.00|-81.97|
+45783|Tuppers Plains|OH|US|39.17|-81.84|
+45310|Burkettsville|OH|US|40.35|-84.64|
+45822|Celina|OH|US|40.56|-84.63|
+45826|Chickasaw|OH|US|40.44|-84.49|
+45828|Coldwater|OH|US|40.48|-84.65|
+45846|Fort Recovery|OH|US|40.40|-84.76|
+45860|Maria Stein|OH|US|40.41|-84.51|
+45862|Mendon|OH|US|40.68|-84.52|
+45866|Montezuma|OH|US|40.49|-84.55|
+45882|Rockford|OH|US|40.68|-84.66|
+45883|Saint Henry|OH|US|40.41|-84.63|
+45308|Bradford|OH|US|40.13|-84.43|
+45312|Casstown|OH|US|40.07|-84.11|
+45317|Conover|OH|US|40.15|-84.03|
+45318|Covington|OH|US|40.12|-84.35|
+45326|Fletcher|OH|US|40.14|-84.10|
+45337|Laura|OH|US|39.98|-84.40|
+45339|Ludlow Falls|OH|US|39.99|-84.33|
+45356|Piqua|OH|US|40.15|-84.25|
+45359|Pleasant Hill|OH|US|40.05|-84.34|
+45361|Potsdam|OH|US|39.96|-84.41|
+45371|Tipp City|OH|US|39.94|-84.17|
+45373|Troy|OH|US|40.04|-84.20|
+45374|Troy|OH|US|40.04|-84.23|
+45383|West Milton|OH|US|39.95|-84.32|
+43716|Beallsville|OH|US|39.85|-81.04|
+43747|Jerusalem|OH|US|39.85|-81.09|
+43752|Laings|OH|US|39.72|-81.01|
+43754|Lewisville|OH|US|39.77|-81.23|
+43757|Malaga|OH|US|39.86|-81.15|
+43786|Stafford|OH|US|39.71|-81.28|
+43793|Woodsfield|OH|US|39.75|-81.08|
+43914|Cameron|OH|US|39.77|-80.95|
+43915|Clarington|OH|US|39.78|-80.91|
+43931|Hannibal|OH|US|39.67|-80.87|
+43946|Sardis|OH|US|39.65|-80.92|
+45734|Graysville|OH|US|39.66|-81.18|
+45309|Brookville|OH|US|39.84|-84.42|
+45315|Clayton|OH|US|39.86|-84.34|
+45322|Englewood|OH|US|39.88|-84.33|
+45325|Farmersville|OH|US|39.69|-84.42|
+45327|Germantown|OH|US|39.62|-84.38|
+45342|Miamisburg|OH|US|39.63|-84.27|
+45343|Miamisburg|OH|US|39.75|-84.27|
+45345|New Lebanon|OH|US|39.74|-84.40|
+45354|Phillipsburg|OH|US|39.91|-84.40|
+45377|Vandalia|OH|US|39.89|-84.20|
+45401|Dayton|OH|US|39.75|-84.27|
+45402|Dayton|OH|US|39.76|-84.19|
+45403|Dayton|OH|US|39.76|-84.15|
+45404|Dayton|OH|US|39.79|-84.16|
+45405|Dayton|OH|US|39.79|-84.21|
+45406|Dayton|OH|US|39.78|-84.24|
+45409|Dayton|OH|US|39.72|-84.19|
+45410|Dayton|OH|US|39.75|-84.16|
+45412|Dayton|OH|US|39.76|-84.19|
+45413|Dayton|OH|US|39.75|-84.27|
+45414|Dayton|OH|US|39.83|-84.20|
+45415|Dayton|OH|US|39.84|-84.26|
+45416|Dayton|OH|US|39.80|-84.26|
+45417|Dayton|OH|US|39.75|-84.25|
+45419|Dayton|OH|US|39.72|-84.16|
+45420|Dayton|OH|US|39.72|-84.13|
+45422|Dayton|OH|US|39.76|-84.20|
+45423|Dayton|OH|US|39.76|-84.19|
+45424|Dayton|OH|US|39.84|-84.11|
+45426|Dayton|OH|US|39.80|-84.32|
+45428|Dayton|OH|US|39.75|-84.26|
+45429|Dayton|OH|US|39.68|-84.16|
+45430|Dayton|OH|US|39.71|-84.10|
+45432|Dayton|OH|US|39.74|-84.09|
+45434|Dayton|OH|US|39.72|-84.03|
+45435|Dayton|OH|US|39.75|-84.27|
+45437|Dayton|OH|US|39.75|-84.27|
+45439|Dayton|OH|US|39.70|-84.22|
+45440|Dayton|OH|US|39.67|-84.11|
+45441|Dayton|OH|US|39.75|-84.27|
+45448|Dayton|OH|US|39.75|-84.27|
+45449|Dayton|OH|US|39.67|-84.24|
+45458|Dayton|OH|US|39.61|-84.17|
+45459|Dayton|OH|US|39.65|-84.17|
+45469|Dayton|OH|US|39.74|-84.18|
+45470|Dayton|OH|US|39.75|-84.27|
+45475|Dayton|OH|US|39.75|-84.27|
+45479|Dayton|OH|US|39.73|-84.19|
+45481|Dayton|OH|US|39.75|-84.27|
+45482|Dayton|OH|US|39.75|-84.27|
+45490|Dayton|OH|US|39.75|-84.27|
+43728|Chesterhill|OH|US|39.50|-81.88|
+43756|Mcconnelsville|OH|US|39.65|-81.85|
+43758|Malta|OH|US|39.65|-81.91|
+43787|Stockport|OH|US|39.55|-81.83|
+43315|Cardington|OH|US|40.51|-82.93|
+43317|Chesterville|OH|US|40.48|-82.68|
+43320|Edison|OH|US|40.59|-82.90|
+43321|Fulton|OH|US|40.46|-82.83|
+43325|Iberia|OH|US|40.67|-82.84|
+43334|Marengo|OH|US|40.39|-82.81|
+43338|Mount Gilead|OH|US|40.54|-82.81|
+43349|Shauck|OH|US|40.61|-82.66|
+43350|Sparta|OH|US|40.53|-82.82|
+43701|Zanesville|OH|US|39.93|-82.00|
+43702|Zanesville|OH|US|39.94|-82.01|
+43720|Blue Rock|OH|US|39.80|-81.89|
+43727|Chandlersville|OH|US|39.89|-81.83|
+43734|Duncan Falls|OH|US|39.88|-81.91|
+43735|East Fultonham|OH|US|39.85|-82.12|
+43738|Fultonham|OH|US|39.86|-82.14|
+43746|Hopewell|OH|US|39.96|-82.18|
+43762|New Concord|OH|US|40.01|-81.74|
+43767|Norwich|OH|US|39.99|-81.80|
+43771|Philo|OH|US|39.85|-81.92|
+43777|Roseville|OH|US|39.82|-82.08|
+43791|White Cottage|OH|US|39.87|-82.10|
+43802|Adamsville|OH|US|40.08|-81.87|
+43821|Dresden|OH|US|40.11|-82.00|
+43822|Frazeysburg|OH|US|40.13|-82.13|
+43830|Nashport|OH|US|40.04|-82.10|
+43842|Trinway|OH|US|40.14|-82.01|
+43711|Ava|OH|US|39.83|-81.57|
+43717|Belle Valley|OH|US|39.79|-81.56|
+43724|Caldwell|OH|US|39.75|-81.52|
+43779|Sarahsville|OH|US|39.82|-81.42|
+43788|Summerfield|OH|US|39.80|-81.33|
+45727|Dexter City|OH|US|39.65|-81.47|
+43408|Clay Center|OH|US|41.57|-83.36|
+43412|Curtice|OH|US|41.65|-83.29|
+43416|Elmore|OH|US|41.47|-83.28|
+43430|Genoa|OH|US|41.53|-83.36|
+43432|Graytown|OH|US|41.56|-83.26|
+43433|Gypsum|OH|US|41.50|-82.87|
+43436|Isle Saint George|OH|US|41.72|-82.82|
+43439|Lacarne|OH|US|41.52|-83.04|
+43440|Lakeside Marblehead|OH|US|41.52|-82.78|
+43445|Martin|OH|US|41.57|-83.31|
+43446|Middle Bass|OH|US|41.68|-82.80|
+43449|Oak Harbor|OH|US|41.52|-83.13|
+43452|Port Clinton|OH|US|41.51|-82.94|
+43456|Put In Bay|OH|US|41.65|-82.82|
+43458|Rocky Ridge|OH|US|41.53|-83.21|
+43468|Williston|OH|US|41.60|-83.34|
+45813|Antwerp|OH|US|41.19|-84.74|
+45821|Cecil|OH|US|41.22|-84.63|
+45849|Grover Hill|OH|US|41.02|-84.50|
+45851|Haviland|OH|US|41.03|-84.61|
+45855|Latty|OH|US|41.09|-84.58|
+45861|Melrose|OH|US|41.08|-84.43|
+45873|Oakwood|OH|US|41.09|-84.40|
+45879|Paulding|OH|US|41.14|-84.57|
+45880|Payne|OH|US|41.08|-84.73|
+43076|Thornville|OH|US|39.90|-82.41|
+43730|Corning|OH|US|39.64|-82.11|
+43731|Crooksville|OH|US|39.76|-82.08|
+43739|Glenford|OH|US|39.87|-82.30|
+43748|Junction City|OH|US|39.70|-82.32|
+43760|Mount Perry|OH|US|39.88|-82.19|
+43761|Moxahala|OH|US|39.66|-82.14|
+43764|New Lexington|OH|US|39.72|-82.20|
+43766|New Straitsville|OH|US|39.59|-82.25|
+43782|Shawnee|OH|US|39.61|-82.21|
+43783|Somerset|OH|US|39.79|-82.30|
+43103|Ashville|OH|US|39.73|-82.94|
+43113|Circleville|OH|US|39.60|-82.93|
+43116|Commercial Point|OH|US|39.77|-83.06|
+43117|Derby|OH|US|39.77|-83.21|
+43137|Lockbourne|OH|US|39.81|-82.98|
+43145|New Holland|OH|US|39.56|-83.25|
+43146|Orient|OH|US|39.80|-83.15|
+43156|Tarlton|OH|US|39.55|-82.78|
+43164|Williamsport|OH|US|39.61|-83.13|
+45613|Beaver|OH|US|39.03|-82.85|
+45624|Cynthiana|OH|US|39.17|-83.35|
+45642|Jasper|OH|US|39.05|-83.05|
+45646|Latham|OH|US|39.08|-83.33|
+45661|Piketon|OH|US|39.04|-83.12|
+45683|Stockdale|OH|US|38.96|-82.86|
+45687|Wakefield|OH|US|38.97|-83.02|
+45690|Waverly|OH|US|39.13|-83.00|
+44201|Atwater|OH|US|41.03|-81.20|
+44202|Aurora|OH|US|41.32|-81.35|
+44211|Brady Lake|OH|US|41.17|-81.31|
+44231|Garrettsville|OH|US|41.30|-81.07|
+44234|Hiram|OH|US|41.33|-81.15|
+44240|Kent|OH|US|41.14|-81.35|
+44241|Streetsboro|OH|US|41.25|-81.34|
+44242|Kent|OH|US|41.15|-81.36|
+44243|Kent|OH|US|41.15|-81.34|
+44255|Mantua|OH|US|41.29|-81.23|
+44265|Randolph|OH|US|41.03|-81.25|
+44266|Ravenna|OH|US|41.16|-81.23|
+44272|Rootstown|OH|US|41.10|-81.20|
+44285|Wayland|OH|US|41.16|-81.07|
+44288|Windham|OH|US|41.24|-81.05|
+44411|Deerfield|OH|US|41.04|-81.05|
+44412|Diamond|OH|US|41.09|-81.04|
+45070|West Elkton|OH|US|39.59|-84.56|
+45311|Camden|OH|US|39.61|-84.61|
+45320|Eaton|OH|US|39.74|-84.65|
+45321|Eldorado|OH|US|39.89|-84.68|
+45330|Gratis|OH|US|39.65|-84.53|
+45338|Lewisburg|OH|US|39.85|-84.54|
+45347|New Paris|OH|US|39.86|-84.78|
+45378|Verona|OH|US|39.90|-84.49|
+45381|West Alexandria|OH|US|39.73|-84.54|
+45382|West Manchester|OH|US|39.90|-84.62|
+45815|Belmore|OH|US|41.15|-83.94|
+45827|Cloverdale|OH|US|41.04|-84.29|
+45830|Columbus Grove|OH|US|40.91|-84.07|
+45831|Continental|OH|US|41.11|-84.24|
+45837|Dupont|OH|US|41.05|-84.32|
+45844|Fort Jennings|OH|US|40.95|-84.24|
+45848|Glandorf|OH|US|41.03|-84.08|
+45853|Kalida|OH|US|40.98|-84.20|
+45856|Leipsic|OH|US|41.11|-84.00|
+45864|Miller City|OH|US|41.10|-84.13|
+45875|Ottawa|OH|US|41.02|-84.05|
+45876|Ottoville|OH|US|40.93|-84.34|
+45877|Pandora|OH|US|40.95|-83.95|
+45893|Vaughnsville|OH|US|40.88|-84.15|
+44813|Bellville|OH|US|40.61|-82.52|
+44822|Butler|OH|US|40.54|-82.40|
+44843|Lucas|OH|US|40.70|-82.41|
+44862|Ontario|OH|US|40.77|-82.53|
+44865|Plymouth|OH|US|41.00|-82.66|
+44875|Shelby|OH|US|40.88|-82.65|
+44878|Shiloh|OH|US|40.93|-82.52|
+44901|Mansfield|OH|US|40.85|-82.51|
+44902|Mansfield|OH|US|40.76|-82.51|
+44903|Mansfield|OH|US|40.76|-82.53|
+44904|Mansfield|OH|US|40.68|-82.53|
+44905|Mansfield|OH|US|40.78|-82.46|
+44906|Mansfield|OH|US|40.76|-82.56|
+44907|Mansfield|OH|US|40.73|-82.52|
+43101|Adelphi|OH|US|39.47|-82.75|
+43115|Clarksburg|OH|US|39.49|-83.16|
+45601|Chillicothe|OH|US|39.34|-82.99|
+45612|Bainbridge|OH|US|39.21|-83.28|
+45617|Bourneville|OH|US|39.28|-83.16|
+45628|Frankfort|OH|US|39.39|-83.20|
+45633|Hallsville|OH|US|39.47|-82.75|
+45644|Kingston|OH|US|39.44|-82.85|
+45647|Londonderry|OH|US|39.27|-82.78|
+45673|Richmond Dale|OH|US|39.20|-82.81|
+45681|South Salem|OH|US|39.30|-83.27|
+43407|Burgoon|OH|US|41.27|-83.25|
+43410|Clyde|OH|US|41.30|-82.99|
+43420|Fremont|OH|US|41.35|-83.12|
+43431|Gibsonburg|OH|US|41.38|-83.34|
+43435|Helena|OH|US|41.33|-83.32|
+43442|Lindsey|OH|US|41.41|-83.21|
+43464|Vickery|OH|US|41.39|-82.90|
+43469|Woodville|OH|US|41.45|-83.36|
+45629|Franklin Furnace|OH|US|38.63|-82.81|
+45630|Friendship|OH|US|38.70|-83.09|
+45636|Haverhill|OH|US|38.58|-82.83|
+45648|Lucasville|OH|US|38.89|-82.99|
+45652|Mc Dermott|OH|US|38.84|-83.07|
+45653|Minford|OH|US|38.88|-82.86|
+45657|Otway|OH|US|38.85|-83.22|
+45662|Portsmouth|OH|US|38.79|-82.93|
+45663|West Portsmouth|OH|US|38.75|-83.13|
+45671|Rarden|OH|US|38.96|-83.24|
+45677|Scioto Furnace|OH|US|38.79|-82.76|
+45682|South Webster|OH|US|38.82|-82.72|
+45684|Stout|OH|US|38.65|-83.21|
+45694|Wheelersburg|OH|US|38.74|-82.82|
+45699|Lucasville|OH|US|38.88|-83.00|
+44802|Alvada|OH|US|41.05|-83.38|
+44807|Attica|OH|US|41.08|-82.90|
+44809|Bascom|OH|US|41.13|-83.29|
+44815|Bettsville|OH|US|41.25|-83.24|
+44818|Bloomville|OH|US|41.02|-82.99|
+44828|Flat Rock|OH|US|41.24|-82.86|
+44830|Fostoria|OH|US|41.16|-83.41|
+44836|Green Springs|OH|US|41.23|-83.09|
+44841|Kansas|OH|US|41.25|-83.31|
+44845|Melmore|OH|US|41.02|-83.11|
+44853|New Riegel|OH|US|41.05|-83.32|
+44861|Old Fort|OH|US|41.24|-83.15|
+44867|Republic|OH|US|41.13|-83.02|
+44883|Tiffin|OH|US|41.12|-83.18|
+45302|Anna|OH|US|40.41|-84.21|
+45306|Botkins|OH|US|40.47|-84.18|
+45333|Houston|OH|US|40.25|-84.35|
+45334|Jackson Center|OH|US|40.44|-84.05|
+45336|Kettlersville|OH|US|40.44|-84.26|
+45340|Maplewood|OH|US|40.36|-84.06|
+45353|Pemberton|OH|US|40.30|-84.03|
+45360|Port Jefferson|OH|US|40.33|-84.09|
+45363|Russia|OH|US|40.23|-84.41|
+45365|Sidney|OH|US|40.29|-84.16|
+45367|Sidney|OH|US|40.28|-84.16|
+45845|Fort Loramie|OH|US|40.33|-84.37|
+44601|Alliance|OH|US|40.92|-81.12|
+44608|Beach City|OH|US|40.66|-81.59|
+44613|Brewster|OH|US|40.71|-81.60|
+44614|Canal Fulton|OH|US|40.89|-81.58|
+44626|East Sparta|OH|US|40.70|-81.37|
+44630|Greentown|OH|US|40.93|-81.40|
+44632|Hartville|OH|US|40.96|-81.32|
+44640|Limaville|OH|US|40.98|-81.15|
+44641|Louisville|OH|US|40.85|-81.26|
+44643|Magnolia|OH|US|40.65|-81.31|
+44646|Massillon|OH|US|40.81|-81.50|
+44647|Massillon|OH|US|40.80|-81.55|
+44648|Massillon|OH|US|40.81|-81.37|
+44650|Maximo|OH|US|40.87|-81.17|
+44652|Middlebranch|OH|US|40.90|-81.33|
+44657|Minerva|OH|US|40.74|-81.10|
+44662|Navarre|OH|US|40.72|-81.53|
+44666|North Lawrence|OH|US|40.84|-81.63|
+44669|Paris|OH|US|40.80|-81.15|
+44670|Robertsville|OH|US|40.76|-81.19|
+44688|Waynesburg|OH|US|40.68|-81.27|
+44689|Wilmot|OH|US|40.66|-81.64|
+44701|Canton|OH|US|40.78|-81.37|
+44702|Canton|OH|US|40.80|-81.37|
+44703|Canton|OH|US|40.81|-81.38|
+44704|Canton|OH|US|40.80|-81.35|
+44705|Canton|OH|US|40.83|-81.34|
+44706|Canton|OH|US|40.77|-81.41|
+44707|Canton|OH|US|40.76|-81.35|
+44708|Canton|OH|US|40.81|-81.42|
+44709|Canton|OH|US|40.84|-81.39|
+44710|Canton|OH|US|40.79|-81.42|
+44711|Canton|OH|US|40.81|-81.37|
+44714|Canton|OH|US|40.83|-81.36|
+44718|Canton|OH|US|40.85|-81.44|
+44720|North Canton|OH|US|40.80|-81.38|
+44721|Canton|OH|US|40.88|-81.33|
+44730|East Canton|OH|US|40.79|-81.28|
+44735|Canton|OH|US|40.81|-81.37|
+44750|Canton|OH|US|40.78|-81.42|
+44767|Canton|OH|US|40.90|-81.42|
+44799|Canton|OH|US|40.81|-81.37|
+44056|Macedonia|OH|US|41.32|-81.50|
+44067|Northfield|OH|US|41.32|-81.54|
+44087|Twinsburg|OH|US|41.33|-81.46|
+44203|Barberton|OH|US|41.02|-81.62|
+44210|Bath|OH|US|41.19|-81.64|
+44216|Clinton|OH|US|40.94|-81.59|
+44221|Cuyahoga Falls|OH|US|41.14|-81.48|
+44222|Cuyahoga Falls|OH|US|41.13|-81.48|
+44223|Cuyahoga Falls|OH|US|41.15|-81.51|
+44224|Stow|OH|US|41.17|-81.44|
+44232|Green|OH|US|40.93|-81.46|
+44236|Hudson|OH|US|41.25|-81.44|
+44237|Hudson|OH|US|41.13|-81.54|
+44250|Lakemore|OH|US|41.02|-81.43|
+44260|Mogadore|OH|US|41.04|-81.36|
+44262|Munroe Falls|OH|US|41.14|-81.44|
+44264|Peninsula|OH|US|41.23|-81.54|
+44278|Tallmadge|OH|US|41.10|-81.43|
+44286|Richfield|OH|US|41.24|-81.65|
+44301|Akron|OH|US|41.04|-81.52|
+44302|Akron|OH|US|41.09|-81.54|
+44303|Akron|OH|US|41.10|-81.54|
+44304|Akron|OH|US|41.08|-81.52|
+44305|Akron|OH|US|41.08|-81.46|
+44306|Akron|OH|US|41.05|-81.49|
+44307|Akron|OH|US|41.07|-81.55|
+44308|Akron|OH|US|41.08|-81.52|
+44309|Akron|OH|US|41.10|-81.51|
+44310|Akron|OH|US|41.11|-81.50|
+44311|Akron|OH|US|41.06|-81.52|
+44312|Akron|OH|US|41.03|-81.44|
+44313|Akron|OH|US|41.12|-81.57|
+44314|Akron|OH|US|41.04|-81.56|
+44315|Akron|OH|US|41.03|-81.46|
+44316|Akron|OH|US|41.07|-81.48|
+44317|Akron|OH|US|41.05|-81.53|
+44319|Akron|OH|US|40.98|-81.53|
+44320|Akron|OH|US|41.08|-81.57|
+44321|Akron|OH|US|41.10|-81.64|
+44325|Akron|OH|US|41.08|-81.51|
+44326|Akron|OH|US|41.08|-81.52|
+44328|Akron|OH|US|41.08|-81.52|
+44333|Akron|OH|US|41.16|-81.63|
+44334|Fairlawn|OH|US|41.13|-81.61|
+44372|Akron|OH|US|41.13|-81.54|
+44396|Akron|OH|US|41.13|-81.54|
+44398|Akron|OH|US|41.13|-81.54|
+44685|Uniontown|OH|US|40.96|-81.42|
+44402|Bristolville|OH|US|41.38|-80.86|
+44403|Brookfield|OH|US|41.25|-80.58|
+44404|Burghill|OH|US|41.33|-80.54|
+44410|Cortland|OH|US|41.33|-80.73|
+44417|Farmdale|OH|US|41.39|-80.66|
+44418|Fowler|OH|US|41.33|-80.61|
+44420|Girard|OH|US|41.16|-80.69|
+44424|Hartford|OH|US|41.31|-80.58|
+44425|Hubbard|OH|US|41.16|-80.58|
+44428|Kinsman|OH|US|41.44|-80.58|
+44430|Leavittsburg|OH|US|41.24|-80.89|
+44437|Mc Donald|OH|US|41.16|-80.73|
+44438|Masury|OH|US|41.23|-80.53|
+44439|Mesopotamia|OH|US|41.46|-80.96|
+44440|Mineral Ridge|OH|US|41.13|-80.76|
+44444|Newton Falls|OH|US|41.19|-80.97|
+44446|Niles|OH|US|41.18|-80.76|
+44450|North Bloomfield|OH|US|41.46|-80.81|
+44453|Orangeville|OH|US|41.33|-80.53|
+44470|Southington|OH|US|41.30|-80.95|
+44473|Vienna|OH|US|41.22|-80.66|
+44481|Warren|OH|US|41.17|-80.87|
+44482|Warren|OH|US|41.32|-80.76|
+44483|Warren|OH|US|41.26|-80.82|
+44484|Warren|OH|US|41.23|-80.76|
+44485|Warren|OH|US|41.24|-80.84|
+44486|Warren|OH|US|41.32|-80.76|
+44491|West Farmington|OH|US|41.35|-80.97|
+43804|Baltic|OH|US|40.45|-81.68|
+43832|Newcomerstown|OH|US|40.27|-81.59|
+43837|Port Washington|OH|US|40.34|-81.52|
+43840|Stone Creek|OH|US|40.41|-81.59|
+44612|Bolivar|OH|US|40.63|-81.45|
+44621|Dennison|OH|US|40.41|-81.32|
+44622|Dover|OH|US|40.53|-81.48|
+44624|Dundee|OH|US|40.59|-81.61|
+44629|Gnadenhutten|OH|US|40.36|-81.43|
+44653|Midvale|OH|US|40.44|-81.37|
+44656|Mineral City|OH|US|40.57|-81.34|
+44663|New Philadelphia|OH|US|40.48|-81.44|
+44671|Sandyville|OH|US|40.64|-81.37|
+44678|Somerdale|OH|US|40.56|-81.35|
+44679|Stillwater|OH|US|40.32|-81.31|
+44680|Strasburg|OH|US|40.60|-81.54|
+44681|Sugarcreek|OH|US|40.51|-81.66|
+44682|Tuscarawas|OH|US|40.40|-81.41|
+44683|Uhrichsville|OH|US|40.39|-81.34|
+44697|Zoar|OH|US|40.61|-81.42|
+43007|Broadway|OH|US|40.34|-83.42|
+43029|Irwin|OH|US|40.13|-83.46|
+43036|Magnetic Springs|OH|US|40.35|-83.26|
+43040|Marysville|OH|US|40.25|-83.36|
+43041|Marysville|OH|US|40.24|-83.37|
+43045|Milford Center|OH|US|40.18|-83.44|
+43067|Raymond|OH|US|40.34|-83.47|
+43077|Unionville Center|OH|US|40.14|-83.34|
+43344|Richwood|OH|US|40.44|-83.31|
+45832|Convoy|OH|US|40.93|-84.72|
+45838|Elgin|OH|US|40.74|-84.48|
+45863|Middle Point|OH|US|40.90|-84.45|
+45874|Ohio City|OH|US|40.79|-84.67|
+45886|Scott|OH|US|40.99|-84.58|
+45891|Van Wert|OH|US|40.87|-84.59|
+45894|Venedocia|OH|US|40.77|-84.46|
+45898|Willshire|OH|US|40.73|-84.78|
+45899|Wren|OH|US|40.80|-84.78|
+45622|Creola|OH|US|39.35|-82.50|
+45634|Hamden|OH|US|39.17|-82.51|
+45651|Mc Arthur|OH|US|39.28|-82.48|
+45654|New Plymouth|OH|US|39.39|-82.39|
+45672|Ray|OH|US|39.21|-82.69|
+45695|Wilkesville|OH|US|39.14|-82.37|
+45698|Zaleski|OH|US|39.28|-82.40|
+45005|Franklin|OH|US|39.54|-84.30|
+45032|Harveysburg|OH|US|39.50|-84.01|
+45034|Kings Mills|OH|US|39.36|-84.25|
+45036|Lebanon|OH|US|39.43|-84.17|
+45039|Maineville|OH|US|39.32|-84.24|
+45040|Mason|OH|US|39.34|-84.31|
+45054|Oregonia|OH|US|39.41|-84.05|
+45065|South Lebanon|OH|US|39.37|-84.21|
+45066|Springboro|OH|US|39.56|-84.23|
+45068|Waynesville|OH|US|39.53|-84.08|
+45152|Morrow|OH|US|39.35|-84.12|
+45162|Pleasant Plain|OH|US|39.29|-84.10|
+45712|Barlow|OH|US|39.40|-81.66|
+45713|Bartlett|OH|US|39.42|-81.82|
+45714|Belpre|OH|US|39.29|-81.60|
+45715|Beverly|OH|US|39.57|-81.63|
+45721|Coal Run|OH|US|39.57|-81.58|
+45724|Cutler|OH|US|39.40|-81.77|
+45729|Fleming|OH|US|39.41|-81.61|
+45742|Little Hocking|OH|US|39.28|-81.71|
+45744|Lowell|OH|US|39.54|-81.52|
+45745|Lower Salem|OH|US|39.56|-81.40|
+45746|Macksburg|OH|US|39.62|-81.45|
+45750|Marietta|OH|US|39.43|-81.46|
+45767|New Matamoras|OH|US|39.53|-81.09|
+45768|Newport|OH|US|39.40|-81.24|
+45773|Reno|OH|US|39.46|-81.27|
+45784|Vincent|OH|US|39.34|-81.67|
+45786|Waterford|OH|US|39.52|-81.66|
+45787|Watertown|OH|US|39.47|-81.63|
+45788|Whipple|OH|US|39.51|-81.37|
+45789|Wingett Run|OH|US|39.54|-81.28|
+44214|Burbank|OH|US|40.96|-82.00|
+44217|Creston|OH|US|40.98|-81.92|
+44230|Doylestown|OH|US|40.97|-81.68|
+44270|Rittman|OH|US|40.97|-81.78|
+44276|Sterling|OH|US|40.94|-81.83|
+44287|West Salem|OH|US|40.95|-82.11|
+44606|Apple Creek|OH|US|40.76|-81.81|
+44618|Dalton|OH|US|40.78|-81.70|
+44627|Fredericksburg|OH|US|40.69|-81.85|
+44636|Kidron|OH|US|40.74|-81.74|
+44645|Marshallville|OH|US|40.91|-81.72|
+44659|Mount Eaton|OH|US|40.69|-81.70|
+44667|Orrville|OH|US|40.85|-81.77|
+44676|Shreve|OH|US|40.69|-82.03|
+44677|Smithville|OH|US|40.86|-81.86|
+44691|Wooster|OH|US|40.81|-81.95|
+43501|Alvordton|OH|US|41.66|-84.44|
+43505|Blakeslee|OH|US|41.52|-84.73|
+43506|Bryan|OH|US|41.47|-84.56|
+43517|Edgerton|OH|US|41.44|-84.73|
+43518|Edon|OH|US|41.58|-84.76|
+43531|Kunkle|OH|US|41.64|-84.50|
+43543|Montpelier|OH|US|41.60|-84.61|
+43554|Pioneer|OH|US|41.67|-84.54|
+43557|Stryker|OH|US|41.49|-84.41|
+43570|West Unity|OH|US|41.58|-84.44|
+43402|Bowling Green|OH|US|41.38|-83.65|
+43403|Bowling Green|OH|US|41.38|-83.64|
+43406|Bradner|OH|US|41.33|-83.45|
+43413|Cygnet|OH|US|41.24|-83.64|
+43414|Dunbridge|OH|US|41.46|-83.61|
+43437|Jerry City|OH|US|41.26|-83.60|
+43441|Lemoyne|OH|US|41.50|-83.47|
+43443|Luckey|OH|US|41.45|-83.47|
+43447|Millbury|OH|US|41.56|-83.44|
+43450|Pemberville|OH|US|41.40|-83.47|
+43451|Portage|OH|US|41.31|-83.61|
+43457|Risingsun|OH|US|41.27|-83.43|
+43460|Rossford|OH|US|41.60|-83.56|
+43462|Rudolph|OH|US|41.30|-83.68|
+43463|Stony Ridge|OH|US|41.51|-83.51|
+43465|Walbridge|OH|US|41.59|-83.49|
+43466|Wayne|OH|US|41.30|-83.47|
+43467|West Millgrove|OH|US|41.24|-83.49|
+43511|Custar|OH|US|41.30|-83.83|
+43522|Grand Rapids|OH|US|41.44|-83.86|
+43525|Haskins|OH|US|41.47|-83.71|
+43529|Hoytville|OH|US|41.19|-83.78|
+43541|Milton Center|OH|US|41.30|-83.83|
+43551|Perrysburg|OH|US|41.54|-83.59|
+43552|Perrysburg|OH|US|41.56|-83.63|
+43565|Tontogany|OH|US|41.42|-83.74|
+43569|Weston|OH|US|41.35|-83.80|
+43619|Northwood|OH|US|41.61|-83.48|
+44817|Bloomdale|OH|US|41.18|-83.57|
+45872|North Baltimore|OH|US|41.19|-83.68|
+43316|Carey|OH|US|40.95|-83.38|
+43323|Harpster|OH|US|40.75|-83.23|
+43330|Kirby|OH|US|40.81|-83.42|
+43351|Upper Sandusky|OH|US|40.82|-83.30|
+43359|Wharton|OH|US|40.86|-83.46|
+44844|Mc Cutchenville|OH|US|40.98|-83.26|
+44849|Nevada|OH|US|40.83|-83.13|
+44882|Sycamore|OH|US|40.94|-83.15|

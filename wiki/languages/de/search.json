@@ -81,5 +81,21 @@
   "münchen": "Munich",
   "köln": "Cologne",
   "zürich": "Zurich",
-  "genf": "Geneva"
+  "genf": "Geneva",
+  "rollstuhl-pickleball": "wheelchair pickleball",
+  "e-rollstuhl-fußball": "power soccer",
+  "rollstuhl-softball": "wheelchair softball",
+  "rollstuhl-lacrosse": "wheelchair lacrosse",
+  "rollstuhl-football": "wheelchair football",
+  "rollstuhl-badminton": "wheelchair badminton",
+  "rollstuhlhandball": "wheelchair handball",
+  "e-rollstuhl-hockey": "power hockey",
+  "boxen": "boxing",
+  "sup": "paddleboarding",
+  "stand-up-paddling": "paddleboarding",
+  "kanufahren": "canoeing",
+  "kampfkunst": "martial arts",
+  "karate": "martial arts",
+  "schlittschuh": "ice skating",
+  "wakeboarden": "wakeboarding"
 }

@@ -1,10 +1,11 @@
 import { campOf } from './camps';
+import { type GameSlug, gameOf } from './games';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, type StyleId } from './handcycles';
 import { type LanguageId, languageIn } from './languages/languages';
 import { languageNow } from './languages/words';
-import { makerOf, organizationOf } from './organizations';
+import { makerOf } from './organization';
 import { HANDCYCLING_ONLY, isOpen, isSport, type SportId } from './sports';
 
 /** A page of the wiki, as it is written in the address. `org=able-bodied` is at /org/able-bodied. */
@@ -12,7 +13,8 @@ export type Page =
   | ''
   /** The front page, its map showing one sport, the makers or who gives grants. */
   | `map=${SportId | 'makers' | 'grants'}`
-  | `sport=${SportId}`
+  /** A sport of the map, or one of those it is made of, such as wheelchair basketball. */
+  | `sport=${SportId | GameSlug}`
   | `grants=${NeedId | ''}`
   | `grant=${FunderId}`
   | `camp=${string}`
@@ -66,6 +68,8 @@ export function pageInAddress(
     return `map=${onMap}`;
   const sport = asked.get('sport');
   if (isSport(sport) && isOpen(sport)) return `sport=${sport}`;
+  const game = gameOf(sport);
+  if (game && isOpen(game.sport)) return `sport=${game.slug}`;
   const funder = asked.get('grant');
   if (isFunder(funder)) return `grant=${funder}`;
   const camp = asked.get('camp');
@@ -73,7 +77,8 @@ export function pageInAddress(
   const campsFor = asked.get('camps');
   if (campsFor !== null) return `camps=${isSport(campsFor) ? campsFor : ''}`;
   const organization = asked.get('org');
-  if (organization !== null && organizationOf(organization)) return `org=${organization}`;
+  // Whether there is one of this name is seen when it is brought (bring.ts).
+  if (organization) return `org=${organization}`;
   const handcycle = asked.get('handcycle');
   if (handcycle !== null && handcycleOf(handcycle)) return `handcycle=${handcycle}`;
   const style = asked.get('handcycles') ?? handcycle;

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { type Block, type Inline, parseBlocks } from '@/lib/markdown-blocks';
-import type { SentPhoto } from './sent';
+import { type SentPhoto, textSentOf } from './sent';
 import { LINK } from './shell';
 
 /** Addresses people sent are opened only when they are of the web. */
@@ -140,4 +140,20 @@ export function RichText({ text, photos }: { text: string; photos: readonly Sent
       <Blocks blocks={parseBlocks(text)} photos={photos} />
     </div>
   );
+}
+
+/** What it is: as somebody sent it through the form, with headings and pictures, or else the wiki's own words. */
+export function About({
+  of,
+  words,
+  className = '',
+}: {
+  /** Its key in data/sent.json. */
+  of: string;
+  words: string | undefined;
+  className?: string;
+}) {
+  const { text, photos } = textSentOf(of);
+  if (text) return <RichText text={text} photos={photos} />;
+  return words ? <p className={className}>{words}</p> : null;
 }

@@ -1,0 +1,2411 @@
+o barco de valdeorras|O Barco de Valdeorras||ES|42.42|-6.99|13463
+o cairo|Cairo||EG|30.06|31.25|9606916
+o carballino|O Carballiño||ES|42.43|-8.08|13939
+o cho dua|Ô Chợ Dừa||VN|21.02|105.82|36318
+o grove|O Grove||ES|42.49|-8.87|10700
+o mon|Ô Môn||VN|10.11|105.62|129683
+o muong|Macau||MO|22.20|113.55|649335
+o rosal|O Rosal||ES|41.94|-8.84|6029
+o zanuki|Ō-zanuki||JP|36.20|139.52|10882
+oacoma|Oacoma|SD|US|43.80|-99.40|473
+oadar temsia|Oadar Temsia||MA|30.37|-9.41|30526
+oadby|Oadby||GB|52.61|-1.08|23849
+oak|Oak|NE|US|40.24|-97.90|64
+oak bay|Oak Bay|BC|CA|48.45|-123.30|18015
+oak bluffs|Oak Bluffs|MA|US|41.46|-70.57|3778
+oak brook|Oak Brook|IL|US|41.83|-87.93|8091
+oak city|Oak City|NC|US|35.96|-77.31|300
+oak city|Oak City|UT|US|39.37|-112.34|623
+oak cliff place|Oak Cliff Place|TX|US|29.93|-95.63|1800
+oak creek|Oak Creek|WI|US|42.89|-87.86|35243
+oak creek|Oak Creek|CO|US|40.27|-106.96|890
+oak creek|Oak Creek|CA|US|33.67|-117.77|10018
+oak forest|Oak Forest|IL|US|41.60|-87.74|28074
+oak glen|Oak Glen|CA|US|34.05|-116.95|638
+oak grove|Oak Grove|AL|US|33.19|-86.30|517
+oak grove|Oak Grove|AR|US|36.29|-94.03|
+oak grove|Oak Grove|KY|US|37.34|-86.75|7989
+oak grove|Oak Grove|LA|US|32.86|-91.39|1662
+oak grove|Oak Grove|MO|US|39.01|-94.13|7937
+oak grove|Oak Grove|OK|US|36.21|-96.34|18
+oak grove|Oak Grove|SC|US|33.98|-81.14|10291
+oak grove|Oak Grove|TN|US|36.41|-82.42|4425
+oak grove|Oak Grove|TX|US|32.54|-96.32|667
+oak grove|Oak Grove|VA|US|38.98|-77.42|1777
+oak grove|Oak Grove|IL|US|41.41|-90.57|572
+oak grove|Oak Grove|MN|US|45.34|-93.33|8439
+oak grove|Oak Grove|OR|US|45.42|-122.64|16629
+oak grove heights|Oak Grove Heights|AR|US|36.12|-90.51|991
+oak grove village|Oak Grove Village|MO|US|38.23|-91.15|489
+oak hall|Oak Hall|VA|US|37.94|-75.55|255
+oak harbor|Oak Harbor|OH|US|41.51|-83.15|2715
+oak harbor|Oak Harbor|WA|US|48.29|-122.64|22693
+oak hill|Oak Hill|AL|US|31.92|-87.08|25
+oak hill|Oak Hill|FL|US|28.86|-80.85|1846
+oak hill|Oak Hill|KS|US|39.25|-97.34|24
+oak hill|Oak Hill|OH|US|40.41|-82.24|1642
+oak hill|Oak Hill|TN|US|36.09|-86.78|4700
+oak hill|Oak Hill|WV|US|37.97|-81.15|8140
+oak hill|Oak Hill|MI|US|44.22|-86.30|569
+oak hill|Oak Hill|NY|US|42.41|-74.15|
+oak hill|Oak Hill|VA|US|38.93|-77.40|33811
+oak hill park|Oak Hill Park|MA|US|42.29|-71.19|7008
+oak hills|Oak Hills|PA|US|40.82|-79.91|2333
+oak hills|Oak Hills|CA|US|34.38|-117.38|8879
+oak hills|Oak Hills|OR|US|45.54|-122.84|11333
+oak hills place|Oak Hills Place|LA|US|30.36|-91.09|8195
+oak island|Oak Island|NC|US|33.92|-78.16|7507
+oak island|Oak Island|TX|US|29.66|-94.69|363
+oak lawn|Oak Lawn|IL|US|41.71|-87.76|56781
+oak leaf|Oak Leaf|TX|US|32.52|-96.85|1373
+oak level|Oak Level|VA|US|36.82|-79.94|857
+oak park|Oak Park|GA|US|32.36|-82.31|481
+oak park|Oak Park|IN|US|38.31|-85.70|5209
+oak park|Oak Park|IL|US|41.89|-87.78|52287
+oak park|Oak Park|MI|US|42.46|-83.18|29752
+oak park|Oak Park|MN|US|45.17|-93.27|
+oak park|Oak Park|CA|US|34.18|-118.76|13811
+oak park heights|Oak Park Heights|MN|US|45.03|-92.79|4831
+oak point|Oak Point|TX|US|33.19|-96.99|3349
+oak ridge|Oak Ridge|FL|US|28.47|-81.42|22685
+oak ridge|Oak Ridge|LA|US|32.62|-91.77|134
+oak ridge|Oak Ridge|MO|US|37.50|-89.73|249
+oak ridge|Oak Ridge|NC|US|36.17|-79.99|6671
+oak ridge|Oak Ridge|NJ|US|39.97|-74.22|
+oak ridge|Oak Ridge|TN|US|36.01|-84.27|29302
+oak ridge|Oak Ridge|TX|US|32.66|-96.26|575
+oak ridge|Oak Ridge|PA|US|41.01|-79.30|
+oak ridge north|Oak Ridge North|TX|US|30.16|-95.44|3161
+oak run|Oak Run|IL|US|40.96|-90.15|547
+oak run|Oak Run|CA|US|40.69|-122.02|
+oak shores|Oak Shores|CA|US|35.77|-120.98|337
+oak springs|Oak Springs|AZ|US|35.48|-109.13|63
+oak trail shores|Oak Trail Shores|TX|US|32.49|-97.83|2755
+oak vale|Oak Vale|MS|US|31.44|-89.96|
+oak valley|Oak Valley|TX|US|32.03|-96.51|377
+oak valley|Oak Valley|NJ|US|39.80|-75.16|3483
+oak view|Oak View|CA|US|34.40|-119.30|4066
+oakbank|Oakbank|MB|CA|49.94|-96.84|5041
+oakboro|Oakboro|NC|US|35.23|-80.33|1874
+oakbrook|Oakbrook|KY|US|39.00|-84.69|9036
+oakbrook terrace|Oakbrook Terrace|IL|US|41.85|-87.96|2164
+oakdale|Oakdale|IL|US|38.26|-89.50|213
+oakdale|Oakdale|LA|US|30.82|-92.66|7710
+oakdale|Oakdale|TN|US|35.99|-84.55|216
+oakdale|Oakdale|CT|US|41.47|-72.16|
+oakdale|Oakdale|MN|US|44.96|-92.96|28080
+oakdale|Oakdale|NE|US|42.07|-97.97|299
+oakdale|Oakdale|NY|US|42.25|-73.78|8107
+oakdale|Oakdale|PA|US|40.40|-80.19|1470
+oakdale|Oakdale|WI|US|43.96|-90.38|290
+oakdale|Oakdale|CA|US|37.77|-120.85|22259
+oakengates|Oakengates||GB|52.70|-2.45|8517
+oakes|Oakes|ND|US|46.14|-98.09|1797
+oakesdale|Oakesdale|WA|US|47.13|-117.24|429
+oakfield|Oakfield|GA|US|31.78|-83.97|
+oakfield|Oakfield|TN|US|35.71|-88.79|
+oakfield|Oakfield|ME|US|46.10|-68.15|761
+oakfield|Oakfield|NY|US|43.07|-78.27|1762
+oakfield|Oakfield|WI|US|43.69|-88.55|1073
+oakford|Oakford|IL|US|40.10|-89.96|279
+oakford|Oakford|IN|US|40.42|-86.10|
+oakglen|Oakglen||ZA|-31.05|24.43|5504
+oakgrove|Oakgrove|AR|US|36.46|-93.44|238
+oakham|Oakham|MA|US|42.35|-72.05|1702
+oakham|Oakham||GB|52.67|-0.73|10922
+oakhaven|Oakhaven|AR|US|33.73|-93.62|62
+oakhurst|Oakhurst|OK|US|36.08|-96.06|2185
+oakhurst|Oakhurst|TX|US|30.74|-95.32|233
+oakhurst|Oakhurst|NJ|US|40.27|-74.02|3995
+oakhurst|Oakhurst|CA|US|37.33|-119.65|2829
+oakland|Oakland|AR|US|36.46|-92.57|
+oakland|Oakland|FL|US|28.55|-81.63|2829
+oakland|Oakland|IL|US|39.65|-88.03|881
+oakland|Oakland|KY|US|37.04|-86.25|233
+oakland|Oakland|MD|US|39.41|-79.41|1875
+oakland|Oakland|MO|US|38.58|-90.39|1382
+oakland|Oakland|MS|US|34.06|-89.92|514
+oakland|Oakland|NJ|US|41.01|-74.26|13165
+oakland|Oakland|OK|US|34.10|-96.79|1073
+oakland|Oakland|SC|US|33.99|-80.50|1232
+oakland|Oakland|TN|US|35.23|-89.52|7488
+oakland|Oakland|TX|US|28.99|-95.44|
+oakland|Oakland|IA|US|41.31|-95.40|1507
+oakland|Oakland|ME|US|44.54|-69.72|2602
+oakland|Oakland|NE|US|41.84|-96.47|1202
+oakland|Oakland|PA|US|40.31|-78.89|1578
+oakland|Oakland|RI|US|41.96|-71.65|
+oakland|Oakland|CA|US|37.80|-122.27|419267
+oakland|Oakland|OR|US|43.42|-123.30|936
+oakland|Oakland|MI|US|42.74|-85.92|
+oakland acres|Oakland Acres|IA|US|41.72|-92.82|156
+oakland city|Oakland City|IN|US|38.34|-87.35|2430
+oakland county|Oakland County|MI|US|42.66|-83.39|1274395
+oakland mills|Oakland Mills|PA|US|40.61|-77.32|
+oakland park|Oakland Park|FL|US|26.17|-80.13|44319
+oakland park|Oakland Park|MO|US|37.11|-94.48|95
+oakleaf plantation|Oakleaf Plantation|FL|US|30.17|-81.84|20315
+oaklee|Oaklee|MD|US|39.27|-76.68|763
+oakley|Oakley|MI|US|43.14|-84.17|278
+oakley|Oakley|CA|US|38.00|-121.71|39813
+oakley|Oakley|KS|US|39.13|-100.86|2045
+oakley|Oakley|ID|US|42.24|-113.88|790
+oakley|Oakley|UT|US|40.71|-111.30|1591
+oakley|Oakley|WY|US|41.75|-110.53|49
+oakley|Oakley||ZA|-24.93|31.23|12064
+oaklyn|Oaklyn|NJ|US|39.90|-75.08|3992
+oakman|Oakman|AL|US|33.71|-87.39|760
+oakman|Oakman|GA|US|34.57|-84.71|
+oakmont|Oakmont|PA|US|40.52|-79.84|6443
+oakpark|Oakpark|VA|US|38.37|-78.16|
+oakport|Oakport|MN|US|46.93|-96.78|1387
+oakridge|Oakridge|OR|US|43.75|-122.46|3211
+oaks|Oaks|MO|US|39.20|-94.57|135
+oaks|Oaks|OK|US|36.17|-94.85|285
+oaks|Oaks|PA|US|40.13|-75.46|
+oaks corners|Oaks Corners|NY|US|42.93|-77.01|
+oakton|Oakton|VA|US|38.88|-77.30|34166
+oaktown|Oaktown|IN|US|38.87|-87.44|601
+oakvale|Oakvale|WV|US|37.33|-80.96|120
+oakview|Oakview|MO|US|39.21|-94.57|391
+oakville|Oakville|MO|US|38.47|-90.30|36143
+oakville|Oakville|TX|US|28.45|-98.10|
+oakville|Oakville|CT|US|41.59|-73.09|9047
+oakville|Oakville|IA|US|41.10|-91.04|170
+oakville|Oakville|IN|US|40.08|-85.39|
+oakville|Oakville|CA|US|38.44|-122.40|71
+oakville|Oakville|WA|US|46.84|-123.23|663
+oakville|Oakville|ON|CA|43.45|-79.68|213759
+oakwood|Oakwood|GA|US|34.23|-83.88|4178
+oakwood|Oakwood|MO|US|39.20|-94.57|195
+oakwood|Oakwood|OH|US|39.73|-84.17|9052
+oakwood|Oakwood|OK|US|35.93|-98.71|68
+oakwood|Oakwood|TX|US|31.58|-95.85|516
+oakwood|Oakwood|VA|US|38.90|-77.16|
+oakwood|Oakwood|IL|US|40.12|-87.78|1532
+oakwood|Oakwood|NY|US|40.56|-74.12|11148
+oakwood|Oakwood|PA|US|41.01|-80.38|2270
+oakwood|Oakwood||GB|52.94|-1.43|13419
+oakwood hills|Oakwood Hills|IL|US|42.25|-88.24|2063
+oakwood park|Oakwood Park|MO|US|39.20|-94.57|196
+oamaru|Oamaru||NZ|-45.10|170.97|13000
+oami|Ōami||JP|35.52|140.32|53239
+oamishirasato|Ōamishirasato||JP|35.51|140.35|48129
+oarai|Ōarai||JP|36.31|140.58|15787
+oark|Oark|AR|US|35.69|-93.57|
+oas|Oas||PH|13.26|123.50|64890
+oasis|Oasis|CA|US|33.47|-116.10|6890
+oasis|Oasis|NM|US|32.92|-107.32|149
+oasis|Oasis|UT|US|39.29|-112.63|75
+oasis|Oasis|NV|US|41.03|-114.49|29
+oatfield|Oatfield|OR|US|45.41|-122.60|13415
+oatman|Oatman|AZ|US|35.03|-114.38|135
+oaxaca|Oaxaca||MX|17.06|-96.73|255029
+oaxtepec|Oaxtepec||MX|18.91|-98.97|6939
+ob|Ob’||RU|54.99|82.71|24238
+oba|Oba||TR|36.55|32.06|28864
+obala|Obala||CM|4.17|11.53|45321
+obalende|Obalende||NG|6.45|3.42|342000
+obama|Obama||JP|35.50|135.75|29435
+oban|Oban||GB|56.42|-5.47|8140
+obanazawa|Obanazawa||JP|38.60|140.40|20821
+obando|Obando||CO|4.57|-75.97|10970
+obando|Obando||PH|14.71|120.94|59929
+obata|Obata||JP|36.23|138.92|12491
+obdam|Obdam||NL|52.68|4.91|6095
+ober morlen|Ober-Mörlen||DE|50.37|8.69|5967
+ober ramstadt|Ober-Ramstadt||DE|49.83|8.75|15367
+ober saulheim|Ober-Saulheim||DE|49.86|8.14|7325
+ober urdorf|Urdorf||CH|47.39|8.43|9205
+obera|Oberá||AR|-27.49|-55.12|56528
+oberammergau|Oberammergau||DE|47.60|11.07|5344
+oberasbach|Oberasbach||DE|49.42|10.96|17306
+oberboihingen|Oberboihingen||DE|48.65|9.37|5435
+oberderdingen|Oberderdingen||DE|49.07|8.80|10515
+oberding|Oberding||DE|48.32|11.85|5101
+oberengstringen|Oberengstringen||CH|47.41|8.47|5805
+oberentfelden|Oberentfelden||CH|47.36|8.05|7553
+obergen villa|Álvaro Obregón||MX|19.36|-99.20|726664
+obergunzburg|Obergünzburg||DE|47.85|10.42|6424
+oberhaching|Oberhaching||DE|48.02|11.60|12470
+oberhausen|Oberhausen||DE|51.48|6.86|219176
+oberhausen rheinhausen|Oberhausen-Rheinhausen||DE|49.27|8.47|9420
+oberkassel|Oberkassel||DE|50.71|7.17|7000
+oberkirch|Oberkirch||DE|48.53|8.08|20375
+oberkochen|Oberkochen||DE|48.78|10.11|8373
+oberkotzau|Oberkotzau||DE|50.26|11.93|5920
+oberlin|Oberlin|LA|US|30.62|-92.76|1752
+oberlin|Oberlin|OH|US|41.29|-82.22|8350
+oberlin|Oberlin|PA|US|40.24|-76.81|588
+oberlin|Oberlin|KS|US|39.82|-100.53|1761
+oberlungwitz|Oberlungwitz||DE|50.78|12.71|6794
+obernai|Obernai||FR|48.46|7.48|12138
+obernburg|Obernburg|NY|US|41.84|-75.01|
+obernburg am main|Obernburg am Main||DE|49.84|9.13|8853
+oberndorf|Oberndorf||DE|48.29|8.57|14740
+oberndorf bei salzburg|Oberndorf bei Salzburg||AT|47.94|12.95|6102
+obernkirchen|Obernkirchen||DE|52.27|9.13|10120
+oberon|Oberon|ND|US|47.92|-99.20|104
+oberriet|Oberriet||CH|47.32|9.57|7675
+oberschleissheim|Oberschleißheim||DE|48.25|11.57|11290
+obersiggenthal|Obersiggenthal||CH|47.49|8.30|7990
+oberstaufen|Oberstaufen||DE|47.56|10.02|7190
+oberstdorf|Oberstdorf||DE|47.41|10.28|9279
+oberstenfeld|Oberstenfeld||DE|49.03|9.32|8046
+obert|Obert|NE|US|42.69|-97.03|22
+oberthal|Oberthal||DE|49.51|7.08|6581
+oberthulba|Oberthulba||DE|50.20|9.96|5151
+obertraubling|Obertraubling||DE|48.97|12.17|7037
+obertshausen|Obertshausen||DE|50.07|8.85|25316
+oberursel|Oberursel||DE|50.21|8.58|46736
+oberuzwil|Oberuzwil||CH|47.43|9.13|5616
+oberviechtach|Oberviechtach||DE|49.46|12.42|5022
+oberwaltersdorf|Oberwaltersdorf||AT|47.98|16.32|5353
+oberwart|Oberwart||AT|47.29|16.21|7799
+oberweimar|Oberweimar||DE|50.97|11.35|5947
+oberwil|Oberwil||CH|47.51|7.56|10187
+oberzent|Oberzent||DE|49.57|8.97|10153
+obetz|Obetz|OH|US|39.88|-82.95|4761
+obiaruku|Obiaruku||NG|5.85|6.15|11936
+obidos|Óbidos||BR|-1.92|-55.52|52306
+obidos|Óbidos||PT|39.36|-9.16|11187
+obigarm|Obigarm||TJ|38.72|69.71|7400
+obihiro|Obihiro||JP|42.92|143.20|166536
+obiliq|Obiliq||XK|42.69|21.07|11612
+obion|Obion|TN|US|36.26|-89.19|1074
+obion county|Obion County|TN|US|36.36|-89.15|30787
+obispos|Obispos||VE|8.61|-70.10|17440
+obita|Obita||JP|32.82|129.88|45293
+obligado|Obligado||PY|-27.06|-55.63|6350
+oblivskaya|Oblivskaya||RU|48.54|42.50|9528
+oblong|Oblong|IL|US|39.00|-87.91|1427
+obluchye|Obluch’ye||RU|49.02|131.05|7831
+obninsk|Obninsk||RU|55.11|36.61|107392
+obo|Obo||CF|5.40|26.49|14402
+obock|Obock||DJ|11.97|43.29|15429
+obolensk|Obolensk||RU|54.98|37.22|5264
+obolo eke 1|Obolo-Eke (1)||NG|6.88|7.63|5842
+obolon|Obolon||UA|49.60|32.87|5063
+obolon|Obolon||UA|50.51|30.51|239500
+obong|Obong||PH|9.74|123.51|5576
+obonoma|Obonoma||NG|4.71|6.79|68584
+oborniki|Oborniki||PL|52.65|16.81|17915
+oborniki slaskie|Oborniki Śląskie||PL|51.30|16.91|8440
+oboyan|Oboyan’||RU|51.21|36.28|14000
+obra|Obra||IN|24.89|84.37|14786
+obra|Obra||IN|24.42|82.99|56110
+obrenovac|Obrenovac||RS|44.65|20.20|16821
+obrien|O'Brien|TX|US|33.38|-99.84|103
+obrien|O'Brien|OR|US|42.07|-123.70|504
+obrien|O'Brien|CA|US|40.81|-122.32|
+obrien county|O'Brien County|IA|US|43.08|-95.62|14182
+obrigheim|Obrigheim||DE|49.35|9.09|5299
+obrogen villa|Álvaro Obregón||MX|19.36|-99.20|726664
+obruchevo|Obruchevo||RU|55.66|37.52|85616
+obsharovka|Obsharovka||RU|53.13|48.85|5668
+obu|Ōbu||JP|35.02|136.95|93123
+obuase|Obuase||GH|6.20|-1.67|179604
+obubra|Obubra||NG|6.08|8.33|12885
+obuchi|Obuchi||JP|40.97|141.37|10367
+obudu|Obudu||NG|6.67|9.16|19668
+obukhiv|Obukhiv||UA|50.12|30.63|31557
+obukhivka|Obukhivka||UA|48.55|34.85|9178
+obukhovo|Obukhovo||RU|55.83|38.27|10616
+obuse|Obuse||JP|36.70|138.31|10660
+oc eo|Óc Eo||VN|10.24|105.16|39481
+ocala|Ocala|FL|US|29.19|-82.14|58218
+ocampo|Ocampo||MX|22.85|-99.34|5095
+ocampo|Ocampo||MX|21.65|-101.48|6499
+ocana|Ocaña||CO|8.24|-73.36|101158
+ocana|Ocaña||ES|39.96|-3.50|6913
+ocana|Ocaña||PH|10.07|123.62|13898
+ocara|Ocara||BR|-4.49|-38.60|24493
+ocate|Ocate|NM|US|36.18|-105.05|
+occidental|Occidental|CA|US|38.41|-122.95|1115
+occoquan|Occoquan|VA|US|38.68|-77.26|1025
+ocean|Ocean|MD|US|39.60|-78.94|32
+ocean acres|Ocean Acres|NJ|US|39.74|-74.28|16142
+ocean beach|Ocean Beach|NY|US|40.65|-73.16|81
+ocean bluff|Ocean Bluff|MA|US|42.10|-70.65|
+ocean bluff brant rock|Ocean Bluff-Brant Rock|MA|US|42.10|-70.66|4970
+ocean breeze park|Ocean Breeze Park|FL|US|27.24|-80.22|355
+ocean city|Ocean City|FL|US|30.44|-86.61|5550
+ocean city|Ocean City|MD|US|38.34|-75.08|7055
+ocean city|Ocean City|NJ|US|39.28|-74.57|11355
+ocean city|Ocean City|WA|US|47.07|-124.17|200
+ocean county|Ocean County|NJ|US|39.87|-74.25|576567
+ocean gate|Ocean Gate|NJ|US|39.93|-74.13|2010
+ocean grove|Ocean Grove|MA|US|41.73|-71.21|2811
+ocean grove|Ocean Grove|NJ|US|40.21|-74.01|3342
+ocean grove|Ocean Grove||AU|-38.26|144.52|14165
+ocean isle beach|Ocean Isle Beach|NC|US|33.89|-78.43|597
+ocean park|Ocean Park|ME|US|43.50|-70.39|
+ocean park|Ocean Park|WA|US|46.49|-124.05|1573
+ocean pines|Ocean Pines|MD|US|38.40|-75.16|11710
+ocean pointe|Ocean Pointe|HI|US|21.31|-158.04|8361
+ocean ridge|Ocean Ridge|FL|US|26.53|-80.05|1904
+ocean shores|Ocean Shores|WA|US|46.97|-124.16|5699
+ocean shores|Ocean Shores||AU|-28.51|153.54|5145
+ocean springs|Ocean Springs|MS|US|30.41|-88.83|17636
+ocean view|Ocean View|DE|US|38.55|-75.09|2035
+ocean view|Ocean View|NJ|US|39.18|-74.73|
+oceana|Oceana|WV|US|37.69|-81.62|1302
+oceana county|Oceana County|MI|US|43.68|-86.32|26659
+oceano|Oceano|CA|US|35.10|-120.61|7286
+oceanport|Oceanport|NJ|US|40.32|-74.02|5739
+oceanside|Oceanside|NY|US|40.64|-73.64|32109
+oceanside|Oceanside|CA|US|33.20|-117.38|175691
+oceanside|Oceanside|OR|US|45.46|-123.97|361
+oceanville|Oceanville|NJ|US|39.47|-74.46|
+oceola|Oceola|OH|US|40.84|-83.09|190
+ochakiv|Ochakiv||UA|46.61|31.55|13663
+ochakovo matveyevskoye|Ochakovo-Matveyevskoye||RU|55.68|37.45|114000
+ochamchire|Ochamchire||GE|42.71|41.47|5238
+ochelata|Ochelata|OK|US|36.60|-95.98|428
+ocher|Ochër||RU|57.88|54.72|15395
+ocheyedan|Ocheyedan|IA|US|43.42|-95.53|466
+ochi|Ochi||JP|33.53|133.25|5187
+ochiltree county|Ochiltree County|TX|US|36.28|-100.82|10015
+ochira|Ochira||IN|9.13|76.51|28412
+ochlocknee|Ochlocknee|GA|US|30.97|-84.06|679
+ocho rios|Ocho Rios||JM|18.41|-77.10|26503
+ochobo|Ochobo||NG|7.18|7.98|8567
+ochopee|Ochopee|FL|US|25.90|-81.30|
+ochota|Ochota||PL|52.22|20.99|82774
+ochsenfurt|Ochsenfurt||DE|49.66|10.06|11492
+ochsenhausen|Ochsenhausen||DE|48.07|9.95|8950
+ochtendung|Ochtendung||DE|50.35|7.38|5207
+ochtrup|Ochtrup||DE|52.21|7.19|19441
+ocilla|Ocilla|GA|US|31.59|-83.25|3387
+ocklawaha|Ocklawaha|FL|US|29.04|-81.93|
+ocna mures|Ocna Mureş||RO|46.38|23.85|15316
+ocnita|Ocniţa||MD|48.38|27.44|9325
+ocoee|Ocoee|FL|US|28.57|-81.54|43608
+ocoee|Ocoee|TN|US|35.12|-84.72|
+oconee|Oconee|GA|US|32.86|-82.95|257
+oconee|Oconee|IL|US|39.29|-89.11|176
+oconee county|Oconee County|GA|US|33.83|-83.44|39272
+oconee county|Oconee County|SC|US|34.75|-83.07|74273
+oconomowoc|Oconomowoc|WI|US|43.11|-88.50|16360
+oconomowoc lake|Oconomowoc Lake|WI|US|43.10|-88.46|612
+oconto|Oconto|NE|US|41.14|-99.76|149
+oconto|Oconto|WI|US|44.89|-87.86|4476
+oconto county|Oconto County|WI|US|45.00|-88.22|38383
+oconto falls|Oconto Falls|WI|US|44.87|-88.14|2834
+ocosingo|Ocosingo||MX|16.91|-92.09|41878
+ocotal|Ocotal||NI|13.63|-86.47|33928
+ocotillo|Ocotillo|CA|US|32.74|-115.99|266
+ocotito|Ocotito||MX|17.25|-99.51|6882
+ocotlan|Ocotlán||MX|20.35|-102.77|83769
+ocotlan de morelos|Ocotlán de Morelos||MX|16.79|-96.68|15016
+ocoyoacac|Ocoyoacac||MX|19.27|-99.46|26015
+ocozocoautla de espinosa|Ocozocoautla de Espinosa||MX|16.76|-93.37|39180
+ocracoke|Ocracoke|NC|US|35.11|-75.98|948
+ocsa|Ócsa||HU|47.30|19.23|9957
+octa|Octa|OH|US|39.60|-83.61|58
+octavia|Octavia|NE|US|41.35|-97.06|123
+octeville|Octeville||FR|49.63|-1.64|16951
+ocumare del tuy|Ocumare del Tuy||VE|10.12|-66.78|166072
+od|Od||IN|22.62|73.12|23250
+odacho oda|Ōdachō-ōda||JP|35.19|132.51|34354
+odagaon|Odagaon||IN|20.02|84.99|5401
+odai|Ōdai||JP|34.40|136.41|8847
+odaipatti|Odaipatti||IN|9.83|77.44|13892
+odaiyakulam|Odaiyakulam||IN|10.57|76.91|13370
+odakra|Ödåkra||SE|56.10|12.75|5231
+odanah|Odanah|WI|US|46.61|-90.70|13
+odate|Ōdate||JP|40.27|140.56|69237
+odawara|Odawara||JP|35.26|139.16|188856
+odd|Odd|WV|US|37.59|-81.19|
+oddanchathiram|Oddanchathiram||IN|10.48|77.75|30064
+odder|Odder||DK|55.97|10.15|12454
+ode|Ode||NG|7.79|5.71|75463
+odebolt|Odebolt|IA|US|42.31|-95.25|978
+odell|Odell|TX|US|34.35|-99.42|
+odell|Odell|IL|US|41.00|-88.53|1000
+odell|Odell|NE|US|40.05|-96.80|303
+odell|Odell|OR|US|45.63|-121.54|2255
+odem|Odem|TX|US|27.95|-97.58|2482
+odemira|Odemira||PT|37.60|-8.64|5830
+odemis|Ödemiş||TR|38.23|27.97|67153
+oden|Oden|AR|US|34.62|-93.78|220
+oden|Oden|MI|US|45.42|-84.83|363
+odendaalsrus|Odendaalsrus||ZA|-27.87|26.69|76371
+odense|Odense||DK|55.40|10.39|180863
+odenthal|Odenthal||DE|51.03|7.12|15619
+odenton|Odenton|MD|US|39.08|-76.70|37132
+odenville|Odenville|AL|US|33.68|-86.40|3695
+oderzo|Oderzo||IT|45.78|12.49|15764
+odesa|Odesa||UA|46.49|30.74|907000
+odesa mama|Odesa||UA|46.49|30.74|907000
+odess|Odesa||UA|46.49|30.74|907000
+odessa|Odessa|DE|US|39.46|-75.66|374
+odessa|Odessa|FL|US|28.19|-82.59|7267
+odessa|Odessa|MO|US|39.00|-93.95|5178
+odessa|Odessa|MN|US|45.26|-96.33|129
+odessa|Odessa|NE|US|40.70|-99.26|130
+odessa|Odessa|NY|US|42.34|-76.79|573
+odessa|Odessa|TX|US|31.85|-102.37|114428
+odessa|Odessa|WA|US|47.33|-118.69|871
+odessa|Odesa||UA|46.49|30.74|907000
+odessa osh|Odesa||UA|46.49|30.74|907000
+odessae|Odesa||UA|46.49|30.74|907000
+odesse|Odesa||UA|46.49|30.74|907000
+odesskoye|Odesskoye||RU|54.22|72.97|6025
+odessos|Odesa||UA|46.49|30.74|907000
+odessus|Odesa||UA|46.49|30.74|907000
+odessza|Odesa||UA|46.49|30.74|907000
+odia|Odia||CI|9.37|-6.17|5614
+odienne|Odienné||CI|9.51|-7.56|54669
+odijk|Odijk||NL|52.05|5.24|5480
+odin|Odin|IL|US|38.62|-89.05|1040
+odin|Odin|KS|US|38.57|-98.61|101
+odin|Odin|MN|US|43.87|-94.74|104
+odintsovo|Odintsovo||RU|55.67|37.28|137041
+odiongan|Odiongan||PH|12.40|121.99|6077
+odissos|Odesa||UA|46.49|30.74|907000
+odivelas|Odivelas||PT|38.79|-9.18|54624
+odlabari|Odlābāri||IN|26.84|88.63|12311
+odobere|Odobéré||SN|15.56|-13.10|6029
+odobesti|Odobeşti||RO|45.76|27.06|8026
+odobesti|Odobeşti||RO|44.62|25.57|5211
+odolena voda|Odolena Voda||CZ|50.23|14.41|6639
+odon|Odon|IN|US|38.84|-86.99|1401
+odongk|Ŏdŏngk||KH|11.82|104.74|8000
+odonnell|O'Donnell|TX|US|32.96|-101.83|807
+odonnell heights|O'Donnell Heights|MD|US|39.28|-76.54|972
+odorheiu secuiesc|Odorheiu Secuiesc||RO|46.30|25.30|36532
+odoyev|Odoyev||RU|53.94|36.69|6386
+odranci|Odranci||SI|46.59|16.28|1641
+odry|Odry||CZ|49.66|17.83|7395
+odsibiren osh|Novosibirsk||RU|55.02|82.93|1612833
+odugattur|Odugattūr||IN|12.77|78.88|8998
+odum|Odum|GA|US|31.67|-82.03|505
+odzak|Odžak||BA|45.02|18.32|11621
+oebisfelde|Oebisfelde||DE|52.43|10.99|7341
+oedakra|Ödåkra||SE|56.10|12.75|5231
+oedelem|Oedelem||BE|51.17|3.34|6360
+oedemis|Ödemiş||TR|38.23|27.97|67153
+oederan|Oederan||DE|50.86|13.17|7143
+oedheim|Oedheim||DE|49.24|9.25|5921
+oefa|Ufa||RU|54.74|55.97|1120547
+oegstgeest|Oegstgeest||NL|52.18|4.47|21149
+oeiras|Oeiras||BR|-7.03|-42.13|37085
+oeiras|Oeiras||PT|38.69|-9.31|35000
+oeiras do para|Oeiras do Pará||BR|-2.00|-49.85|32850
+oelde|Oelde||DE|51.83|8.15|29297
+oelgii|Ölgii||MN|48.97|89.96|28400
+oeljanofsk|Ulyanovsk||RU|54.33|48.39|626540
+oeljanovsk|Ulyanovsk||RU|54.33|48.39|626540
+oelrichs|Oelrichs|SD|US|43.18|-103.23|122
+oelsnitz|Oelsnitz||DE|50.73|12.70|12268
+oelsnitz|Oelsnitz||DE|50.41|12.17|12686
+oelwein|Oelwein|IA|US|42.67|-91.91|6153
+oemerli|Ömerli||TR|37.40|40.95|7194
+oemerli|Ömerli||TR|40.31|28.05|5057
+oer erkenschwick|Oer-Erkenschwick||DE|51.64|7.26|30409
+oerebro|Örebro||SE|59.27|15.21|155989
+oeremce|Ürümqi||CN|43.80|87.60|4054000
+oerkelljunga|Örkelljunga||SE|56.28|13.28|5193
+oerlenbach|Oerlenbach||DE|50.15|10.13|5411
+oerlinghausen|Oerlinghausen||DE|51.95|8.66|17403
+oernskoeldsvik|Örnsköldsvik||SE|63.29|18.72|32493
+oeskemen|Öskemen||KZ|49.97|82.61|319067
+oestersund|Östersund||SE|63.18|14.64|49806
+oestrich|Oestrich||DE|51.56|7.37|6210
+oettingen in bayern|Oettingen in Bayern||DE|48.95|10.60|5336
+oezalp|Özalp||TR|38.65|43.99|8249
+oezdere|Özdere||TR|38.02|27.13|13500
+oezerli|Özerli||TR|36.82|36.23|12456
+of|Of||TR|40.94|40.26|31951
+ofallon|O'Fallon|IL|US|38.59|-89.91|29002
+ofallon|O'Fallon|MO|US|38.81|-90.70|85040
+ofaqim|Ofaqim||IL|31.31|34.62|39893
+ofen|Buda||HU|47.50|19.03|510108
+ofen pest|Budapest||HU|47.50|19.04|1741041
+offa|Offa||CI|5.92|-4.35|5610
+offa|Offa||NG|8.15|4.72|113830
+offanengo|Offanengo||IT|45.38|9.74|5759
+offenbach|Offenbach||DE|50.10|8.77|119192
+offenbach an der queich|Offenbach an der Queich||DE|49.20|8.20|6097
+offenburg|Offenburg||DE|48.47|7.94|59238
+offerle|Offerle|KS|US|37.89|-99.56|196
+offerman|Offerman|GA|US|31.41|-82.11|440
+offumpo|Offumpo||CI|5.95|-4.46|10791
+offutt air force base|Offutt Air Force Base|NE|US|41.12|-95.92|4644
+oftersheim|Oftersheim||DE|49.37|8.58|10100
+oftringen|Oftringen||CH|47.31|7.93|10390
+ofunato|Ōfunato||JP|39.07|141.72|35452
+oga|Oga||JP|39.87|139.85|25154
+ogaki|Ōgaki||JP|35.35|136.62|161539
+ogallah|Ogallah|KS|US|38.99|-99.73|
+ogallala|Ogallala|NE|US|41.13|-101.72|4570
+ogaminana|Ogaminana||NG|7.59|6.22|84373
+ogano|Ogano||JP|36.02|139.00|11192
+ogawa|Ogawa||JP|34.97|136.97|49596
+ogawa|Ogawa||JP|36.75|140.13|15215
+ogawamachi|Ogawamachi||JP|36.05|139.27|28971
+ogbia|Ogbia||NG|4.69|6.32|549774
+ogbia town|Ogbia||NG|4.69|6.32|549774
+ogbomoso|Ogbomoso||NG|8.13|4.24|433030
+ogden|Ogden|AR|US|33.58|-94.04|171
+ogden|Ogden|KS|US|39.11|-96.71|2104
+ogden|Ogden|NC|US|34.27|-77.82|6766
+ogden|Ogden|IA|US|42.04|-94.03|2041
+ogden|Ogden|IL|US|40.11|-87.96|806
+ogden|Ogden|UT|US|41.22|-111.97|85444
+ogden dunes|Ogden Dunes|IN|US|41.62|-87.19|1115
+ogdensburg|Ogdensburg|NJ|US|41.08|-74.59|2286
+ogdensburg|Ogdensburg|NY|US|44.69|-75.49|10883
+ogdensburg|Ogdensburg|WI|US|44.45|-89.03|183
+ogema|Ogema|MN|US|47.10|-95.93|185
+ogema|Ogema|WI|US|45.44|-90.30|186
+ogemaw county|Ogemaw County|MI|US|44.33|-84.13|20770
+ogembo|Ogembo||KE|-0.80|34.73|20000
+oggiono|Oggiono||IT|45.79|9.35|8177
+oghi|Oghi||PK|34.50|73.01|21129
+ogi|Ōgi||JP|35.77|139.77|15733
+ogi|Ogi||JP|33.28|130.20|43952
+ogijares|Ogíjares||ES|37.12|-3.61|13119
+ogilvie|Ogilvie|MN|US|45.83|-93.43|352
+oglala|Oglala|SD|US|43.19|-102.74|1290
+oglala lakota county|Oglala Lakota County|SD|US|43.34|-102.55|13586
+ogle county|Ogle County|IL|US|42.04|-89.32|53497
+oglesby|Oglesby|TX|US|31.42|-97.51|468
+oglesby|Oglesby|IL|US|41.30|-89.06|3647
+oglethorpe|Oglethorpe|GA|US|32.29|-84.06|1211
+oglethorpe county|Oglethorpe County|GA|US|33.88|-83.08|15259
+ogoja|Ogoja||NG|6.66|8.80|37466
+ogontz|Ogontz|PA|US|40.05|-75.15|14740
+ogori|Ogōri||JP|33.39|130.55|59360
+ogori shimogo|Ogōri-shimogō||JP|34.10|131.40|23516
+ogose|Ogose||JP|35.96|139.29|11352
+ogoudou|Ogoudou||CI|5.90|-5.16|19158
+ogre|Ogre||LV|56.82|24.61|22767
+oguchi|Ōguchi||JP|35.34|136.91|24305
+ogulin|Ogulin||HR|45.27|15.23|7374
+ogunimachi|Ogunimachi||JP|38.06|139.75|7376
+ogunja|Ogunja||KE|0.19|34.30|7060
+ogunquit|Ogunquit|ME|US|43.25|-70.60|1275
+ogura|Ogura||JP|36.46|139.00|21792
+ogurugu|Ogurugu||NG|6.79|6.95|9135
+ogushi|Ōgushi||JP|36.02|139.47|18192
+oguta|Oguta||NG|5.71|6.81|21639
+oguz|Oğuz||AZ|41.07|47.47|6600
+oguzeli|Oğuzeli||TR|36.97|37.51|11527
+oguzhan|Oguzhan||TM|37.32|61.09|6430
+ogwashi uku|Ogwashi-Uku||NG|6.18|6.52|26137
+ohafia ifigh|Ohafia-Ifigh||NG|5.61|7.81|73355
+ohain|Ohain||BE|50.70|4.47|5977
+ohangaron|Ohangaron||UZ|40.91|69.64|37784
+ohara|Ōhara||JP|35.25|140.39|20226
+oharu|Ōharu||JP|35.17|136.82|32399
+ohatchee|Ohatchee|AL|US|33.78|-86.00|1146
+ohio|Ohio|IL|US|41.56|-89.46|495
+ohio city|Ohio City|OH|US|40.77|-84.62|689
+ohio county|Ohio County|IN|US|38.95|-84.97|5844
+ohio county|Ohio County|KY|US|37.48|-86.85|23772
+ohio county|Ohio County|WV|US|40.10|-80.62|44443
+ohiopyle|Ohiopyle|PA|US|39.87|-79.49|57
+ohioville|Ohioville|PA|US|40.68|-80.49|3473
+ohiowa|Ohiowa|NE|US|40.41|-97.45|110
+ohira|Ōhira||JP|38.47|140.87|5918
+ohkay owingeh|Ohkay Owingeh|NM|US|36.05|-106.07|1143
+ohlman|Ohlman|IL|US|39.35|-89.22|131
+ohonua|'Ohonua||TO|-21.34|-174.96|1466
+ohoro|Oslo||NO|59.91|10.75|1082575
+ohrid|Ohrid||MK|41.12|20.80|42033
+ohringen|Öhringen||DE|49.20|9.51|22765
+oi|Ōi||JP|35.85|139.52|50593
+oi man estate|Oi Man Estate||HK|22.31|114.18|17407
+oi nang|Weinan||CN|34.50|109.51|1199290
+oi tung estate|Oi Tung Estate||HK|22.28|114.23|9128
+oia|Oiã||PT|40.54|-8.54|7118
+oiapoque|Oiapoque||BR|3.84|-51.84|27482
+oignies|Oignies||FR|50.46|2.99|10609
+oil city|Oil City|LA|US|32.74|-93.97|997
+oil city|Oil City|PA|US|41.43|-79.71|10137
+oil springs|Oil Springs|KY|US|37.81|-82.94|
+oil trough|Oil Trough|AR|US|35.63|-91.46|260
+oildale|Oildale|CA|US|35.42|-119.02|32684
+oilmont|Oilmont|MT|US|48.74|-111.84|
+oilton|Oilton|OK|US|36.08|-96.58|1015
+oilton|Oilton|TX|US|27.47|-98.97|353
+oilville|Oilville|VA|US|37.70|-77.79|
+oinam|Oinām||IN|24.69|93.81|7161
+oirschot|Oirschot||NL|51.51|5.31|10393
+oishida|Ōishida||JP|38.60|140.37|6945
+oiso|Ōiso||JP|35.32|139.32|32595
+oissel sur seine|Oissel-sur-Seine||FR|49.33|1.09|11495
+oisterwijk|Oisterwijk||NL|51.58|5.19|25980
+oistins|Oistins||BB|13.07|-59.55|2285
+oita|Ōita||JP|33.23|131.60|477715
+oituz|Oituz||RO|46.20|26.62|9596
+oizumi gakuencho|Ōizumi-gakuenchō||JP|35.77|139.59|34557
+oizumimachi|Ōizumimachi||JP|35.76|139.60|21916
+ojai|Ojai|CA|US|34.45|-119.24|7627
+ojibwa|Ojibwa|WI|US|45.80|-91.12|
+ojima|Ōjima||JP|35.69|139.83|63254
+ojinaga|Ojinaga||MX|29.57|-104.54|28040
+ojiya|Ojiya||JP|37.30|138.80|34704
+ojo amarillo|Ojo Amarillo|NM|US|36.69|-108.37|696
+ojo caliente|Ojo Caliente|NM|US|34.92|-108.97|
+ojo de agua|Ojo de Agua||MX|19.68|-99.01|386290
+ojo encino|Ojo Encino|NM|US|35.96|-107.35|222
+ojo feliz|Ojo Feliz|NM|US|36.06|-105.12|
+ojocaliente|Ojocaliente||MX|21.88|-102.68|6914
+ojuelos de jalisco|Ojuelos de Jalisco||MX|21.86|-101.59|11881
+ojus|Ojus|FL|US|25.95|-80.15|18036
+oka|Ōka||JP|34.50|136.55|14021
+okabena|Okabena|MN|US|43.74|-95.32|184
+okahandja|Okahandja||NA|-21.98|16.90|26832
+okahao|Okahao||NA|-17.89|15.07|7000
+okahumpka|Okahumpka|FL|US|28.75|-81.90|267
+okajama|Okayama||JP|34.65|133.93|724691
+okakarara|Okakarara||NA|-20.59|17.46|5581
+okalahoma siti|Oklahoma City|OK|US|35.47|-97.52|681054
+okalanda|Auckland||NZ|-36.85|174.76|1547200
+okalenda|Auckland||NZ|-36.85|174.76|1547200
+okaloosa county|Okaloosa County|FL|US|30.67|-86.59|211668
+okanogan|Okanogan|WA|US|48.36|-119.58|2569
+okanogan county|Okanogan County|WA|US|48.55|-119.74|42634
+okara|Okara||PK|30.81|73.45|533693
+okarche|Okarche|OK|US|35.73|-97.98|1307
+okatie|Okatie|SC|US|32.35|-80.98|
+okaton|Okaton|SD|US|43.89|-100.89|36
+okauchee|Okauchee|WI|US|43.11|-88.44|
+okauchee lake|Okauchee Lake|WI|US|43.12|-88.44|4422
+okawa|Ōkawa||JP|33.21|130.38|39223
+okawara|Ōkawara||JP|38.05|140.73|23618
+okawville|Okawville|IL|US|38.43|-89.55|1399
+okay|Okay|OK|US|35.85|-95.32|615
+okaya|Okaya||JP|36.06|138.05|54286
+okayama|Okayama||JP|34.65|133.93|724691
+okayama shi|Okayama||JP|34.65|133.93|724691
+okayama si|Okayama||JP|34.65|133.93|724691
+okayamashi|Okayama||JP|34.65|133.93|724691
+okazaki|Okazaki||JP|34.95|137.17|384654
+okcheon|Okcheon||KR|36.30|127.57|56634
+oke ila|Oke Ila||NG|7.95|4.98|35000
+oke kan|Oke Kan||MM|16.85|96.07|42201
+oke mesi|Oke Mesi||NG|7.82|4.92|79563
+okean|O'Kean|AR|US|36.17|-90.81|188
+okeana|Okeana|OH|US|39.35|-84.77|
+okeechobee|Okeechobee|FL|US|27.24|-80.83|5608
+okeechobee county|Okeechobee County|FL|US|27.39|-80.89|42168
+okeene|Okeene|OK|US|36.12|-98.32|1213
+okegawa|Okegawa||JP|36.00|139.56|75062
+okehampton|Okehampton||GB|50.74|-4.00|7647
+okeho|Okeho||NG|8.03|3.35|12964
+okemah|Okemah|OK|US|35.43|-96.31|3247
+okemos|Okemos|MI|US|42.72|-84.43|21369
+okene|Okene||NG|7.55|6.24|479178
+oketo|Oketo|KS|US|39.96|-96.60|64
+okeullaendeu|Auckland||NZ|-36.85|174.76|1547200
+okeullahomasiti|Oklahoma City|OK|US|35.47|-97.52|681054
+okfuskee county|Okfuskee County|OK|US|35.47|-96.32|11993
+okha|Okha||IN|22.47|69.07|62052
+okha|Okha||RU|53.59|142.95|26560
+okhansk|Okhansk||RU|57.71|55.39|7920
+okhotsk|Okhotsk||RU|59.36|143.21|5570
+okhtyrka|Okhtyrka||UA|50.31|34.89|47216
+okigwe|Okigwe||NG|5.83|7.35|115499
+okinawa|Okinawa||JP|26.34|127.80|142752
+okinawa uno|Okinawa Uno||BO|-17.22|-62.90|12482
+okino|Okino||JP|32.87|130.79|43337
+okla city|Oklahoma City|OK|US|35.47|-97.52|681054
+oklachoma siti|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma|Oklahoma|PA|US|40.58|-79.57|786
+oklahoma|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma ceety|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma city|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma county|Oklahoma County|OK|US|35.55|-97.41|796292
+oklahoma llaqta|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma nakaram|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma shehri|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma sites|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma siti|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma sitis|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahoma station|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahomasitija|Oklahoma City|OK|US|35.47|-97.52|681054
+oklahomaurbo|Oklahoma City|OK|US|35.47|-97.52|681054
+oklainda|Auckland||NZ|-36.85|174.76|1547200
+oklakhoma|Oklahoma City|OK|US|35.47|-97.52|681054
+oklakhoma siti|Oklahoma City|OK|US|35.47|-97.52|681054
+oklakhomae siti|Oklahoma City|OK|US|35.47|-97.52|681054
+oklan|Auckland||NZ|-36.85|174.76|1547200
+okland|Auckland||NZ|-36.85|174.76|1547200
+oklandas|Auckland||NZ|-36.85|174.76|1547200
+oklant|Auckland||NZ|-36.85|174.76|1547200
+oklaunion|Oklaunion|TX|US|34.13|-99.14|
+oklaxoma shehiri|Oklahoma City|OK|US|35.47|-97.52|681054
+oklee|Oklee|MN|US|47.84|-95.85|424
+oklend|Auckland||NZ|-36.85|174.76|1547200
+oklenda|Auckland||NZ|-36.85|174.76|1547200
+okmulgee|Okmulgee|OK|US|35.62|-95.96|12244
+okmulgee county|Okmulgee County|OK|US|35.65|-95.96|38465
+okny|Okny||UA|47.54|29.46|5290
+okoa|Okoa||CM|3.98|11.60|24110
+okoboji|Okoboji|IA|US|43.39|-95.15|818
+okola|Okola||CM|4.02|11.38|5390
+okolona|Okolona|AR|US|34.00|-93.34|143
+okolona|Okolona|KY|US|38.14|-85.69|17134
+okolona|Okolona|MS|US|34.00|-88.76|2638
+okolona|Okolona|OH|US|41.36|-84.22|
+okondja|Okondja||GA|-0.65|13.68|12962
+okoneshnikovo|Okoneshnikovo||RU|54.84|75.08|5501
+okotoks|Okotoks|AB|CA|50.73|-113.98|30214
+okpo|Okpo||MM|16.97|96.09|17812
+okreek|Okreek|SD|US|43.36|-100.39|269
+okrika|Okrika||NG|4.74|7.08|133271
+okromodou|Okromodou||CI|5.35|-5.68|16922
+okrouyo|Okrouyo||CI|5.76|-6.41|15852
+oktaha|Oktaha|OK|US|35.58|-95.47|383
+oktibbeha county|Oktibbeha County|MS|US|33.42|-88.88|49587
+oktyabrsk|Oktyabr’sk||RU|53.17|48.70|26306
+oktyabrskiy|Oktyabr’skiy||RU|61.09|43.17|9008
+oktyabrskiy|Oktyabr’skiy||RU|56.52|57.20|8990
+oktyabrskiy|Oktyabr’skiy||RU|55.61|37.98|11000
+oktyabrskiy|Oktyabr’skiy||RU|54.23|38.89|6067
+oktyabrskiy|Oktyabr’skiy||RU|50.45|36.36|8471
+oktyabrskiy|Oktyabr’skiy||RU|49.06|140.25|6037
+oktyabrsky|Oktyabrsky||RU|54.48|53.47|108200
+oku|Oku||CM|6.25|10.43|44443
+okubo naka|Ōkubo-naka||JP|34.40|135.34|43763
+okuchi shinohara|Ōkuchi-shinohara||JP|32.07|130.62|22425
+okugano|Okugano||JP|34.42|131.83|6077
+okulovka|Okulovka||RU|58.41|33.29|13852
+okuno|Okuno||JP|34.12|134.49|13042
+okunoya|Okunoya||JP|36.28|140.42|34627
+okurahomashiti|Oklahoma City|OK|US|35.47|-97.52|681054
+okurando|Auckland||NZ|-36.85|174.76|1547200
+okuta|Okuta||NG|9.22|3.20|26589
+ol kalau south settlement|Ol Kalau South Settlement||KE|-0.27|36.34|13234
+ol kalou|Ol Kalou||KE|-0.27|36.38|47795
+ola|Ola|AR|US|35.03|-93.22|1250
+ola|Ola|SD|US|43.60|-99.21|13
+ola|Ola|ID|US|44.18|-116.29|
+ola|Ola||RU|59.58|151.30|6347
+olagadam|Olagadam||IN|11.57|77.64|9958
+olaine|Olaine||LV|56.80|23.94|9654
+olalla|Olalla|WA|US|47.42|-122.54|
+olamze|Olamzé||CM|2.22|11.08|8518
+olancha|Olancha|CA|US|36.28|-118.01|192
+olanchito|Olanchito||HN|15.48|-86.57|124286
+olang|Oran||DZ|35.70|-0.64|803329
+olanta|Olanta|SC|US|33.94|-79.93|570
+olanta|Olanta|PA|US|40.92|-78.51|
+olar|Olar|SC|US|33.18|-81.19|239
+olathe|Olathe|KS|US|38.88|-94.82|134305
+olathe|Olathe|CO|US|38.60|-107.98|1798
+olaton|Olaton|KY|US|37.53|-86.69|
+olavanna|Olavanna||IN|11.22|75.83|43895
+olavarria|Olavarría||AR|-36.89|-60.32|89721
+olawa|Oława||PL|50.95|17.29|33029
+olaya herrera|Olaya Herrera||CO|1.25|-77.49|9820
+olbernhau|Olbernhau||DE|50.66|13.34|11162
+olbersdorf|Olbersdorf||DE|50.87|14.77|5948
+olbia|Olbia||IT|40.92|9.50|60345
+olbia|Antalya||TR|36.91|30.70|1335002
+olbin|Ołbin||PL|51.12|17.05|31216
+olching|Olching||DE|48.20|11.33|23978
+olcott|Olcott|NY|US|43.34|-78.71|1241
+old agency|Old Agency|MT|US|47.33|-114.30|107
+old appleton|Old Appleton|MO|US|37.60|-89.71|87
+old bennington|Old Bennington|VT|US|42.88|-73.21|138
+old bethpage|Old Bethpage|NY|US|40.76|-73.45|5523
+old boston|Boston|MA|US|42.36|-71.06|653833
+old bridge|Old Bridge|NJ|US|40.41|-74.37|23753
+old brookville|Old Brookville|NY|US|40.83|-73.60|2214
+old brownsboro place|Old Brownsboro Place|KY|US|38.29|-85.61|365
+old chatham|Old Chatham|NY|US|42.44|-73.56|
+old city|Old City|PA|US|39.95|-75.15|6197
+old delhi|Delhi||IN|28.65|77.23|11034555
+old escobares|Old Escobares|TX|US|26.41|-98.97|97
+old eucha|Old Eucha|OK|US|36.34|-94.95|52
+old field|Old Field|NY|US|40.96|-73.13|914
+old fields|Old Fields|WV|US|39.13|-78.95|
+old fig garden|Old Fig Garden|CA|US|36.80|-119.81|5365
+old forge|Old Forge|PA|US|41.37|-75.73|8048
+old forge|Old Forge|NY|US|43.71|-74.97|756
+old fort|Old Fort|NC|US|35.63|-82.18|911
+old fort|Old Fort|OH|US|41.24|-83.15|186
+old glory|Old Glory|TX|US|33.13|-100.06|
+old green|Old Green|OK|US|35.99|-94.61|315
+old greenwich|Old Greenwich|CT|US|41.02|-73.56|6611
+old harbor|Old Harbor|AK|US|57.20|-153.31|221
+old harbour|Old Harbour||JM|17.94|-77.11|26024
+old harbour bay|Old Harbour Bay||JM|17.91|-77.10|7912
+old harlow|Old Harlow||GB|51.78|0.13|6968
+old hickory|Old Hickory|TN|US|36.26|-86.65|
+old hundred|Old Hundred|NC|US|34.83|-79.59|287
+old jamestown|Old Jamestown|MO|US|38.83|-90.29|19184
+old jefferson|Old Jefferson|LA|US|30.38|-91.02|6980
+old jeswang|Old Jeswang||GM|13.46|-16.66|9064
+old lyme|Old Lyme|CT|US|41.32|-72.33|
+old man bay|Old Man Bay||KY|19.34|-81.18|9682
+old mill creek|Old Mill Creek|IL|US|42.42|-87.97|224
+old mission|Old Mission|MI|US|44.96|-85.49|
+old monroe|Old Monroe|MO|US|38.93|-90.75|282
+old mystic|Old Mystic|CT|US|41.39|-71.96|3554
+old ocean|Old Ocean|TX|US|29.08|-95.75|
+old orchard|Old Orchard|PA|US|40.66|-75.26|2434
+old orchard beach|Old Orchard Beach|ME|US|43.52|-70.38|8624
+old ripley|Old Ripley|IL|US|38.90|-89.57|103
+old river winfree|Old River-Winfree|TX|US|29.87|-94.83|1288
+old saybrook|Old Saybrook|CT|US|41.29|-72.38|10627
+old saybrook center|Old Saybrook Center|CT|US|41.29|-72.37|2039
+old shawneetown|Old Shawneetown|IL|US|37.70|-88.14|178
+old shinyanga|Old Shinyanga||TZ|-3.55|33.40|23747
+old station|Old Station|CA|US|40.68|-121.43|51
+old swan|Old Swan||GB|53.41|-2.91|15596
+old tappan|Old Tappan|NJ|US|41.01|-73.99|6016
+old town|Old Town|FL|US|29.60|-82.98|
+old town|Old Town|ME|US|44.93|-68.65|7624
+old town|Baltimore|MD|US|39.29|-76.61|585708
+old town|Las Vegas|NV|US|36.17|-115.14|641903
+old washington|Old Washington|KY|US|38.62|-83.81|795
+old washington|Old Washington|OH|US|40.04|-81.44|275
+old westbury|Old Westbury|NY|US|40.79|-73.60|4678
+old windsor|Old Windsor||GB|51.46|-0.59|7168
+old yundum|Old Yundum||GM|13.36|-16.69|12042
+old zionsville|Old Zionsville|PA|US|40.49|-75.52|
+oldbawn|Oldbawn||IE|53.28|-6.37|9784
+oldbury|Oldbury||GB|52.50|-2.02|10830
+olde west chester|Olde West Chester|OH|US|39.33|-84.41|240
+olden|Olden|TX|US|32.42|-98.75|
+oldenburg|Oldenburg|IN|US|39.34|-85.20|666
+oldenburg|Oldenburg||DE|53.14|8.21|159218
+oldenburg in holstein|Oldenburg in Holstein||DE|54.29|10.89|9940
+oldenzaal|Oldenzaal||NL|52.31|6.93|31410
+oldfield|Oldfield|MO|US|36.98|-93.04|
+oldham|Oldham|SD|US|44.23|-97.31|128
+oldham|Oldham||GB|53.54|-2.12|237110
+oldham county|Oldham County|KY|US|38.40|-85.45|67607
+oldham county|Oldham County|TX|US|35.41|-102.60|1758
+oldhams|Oldhams|VA|US|38.00|-76.67|
+olds|Olds|IA|US|41.13|-91.54|234
+olds|Olds|AB|CA|51.78|-114.10|9209
+oldsmar|Oldsmar|FL|US|28.03|-82.67|14170
+oldtown|Baltimore|MD|US|39.29|-76.61|585708
+oldtown|Oldtown|ID|US|48.18|-117.04|181
+oldwick|Oldwick|NJ|US|40.67|-74.75|
+olean|Olean|MO|US|38.41|-92.53|130
+olean|Olean|NY|US|42.08|-78.43|13870
+olecko|Olecko||PL|54.03|22.51|15923
+oleggio|Oleggio||IT|45.60|8.64|12655
+oleiros|Oleiros||ES|43.33|-8.32|35559
+oleiros|Oleiros||PT|39.92|-7.91|5721
+oleksandrivka|Oleksandrivka||UA|48.97|32.24|8464
+oleksandrivka|Donetsk||UA|48.02|37.80|901645
+oleksandrivka|Oleksandrivka||UA|48.71|36.91|5740
+oleksandrivka|Oleksandrivka||UA|47.92|37.58|5740
+oleksandrivka|Oleksandrivka||UA|47.69|31.28|5200
+oleksandrivka|Oleksandrivka||UA|46.33|30.64|7600
+oleksandrivsk|Zaporizhzhya||UA|47.85|35.12|710052
+oleksandrivsk|Oleksandrivsk||UA|48.59|39.19|6401
+oleksandrivskyi|Oleksandrivskyi||UA|47.97|37.80|100330
+oleksandriya|Oleksandriya||UA|48.67|33.12|76097
+oleksiyevo druzhkivka|Oleksiyevo-Druzhkivka||UA|48.58|37.61|7959
+oleksiyivka|Oleksiyivka||UA|50.05|36.19|100500
+olema|Olema|CA|US|38.04|-122.79|
+olenbuleukeu|Orenburg||RU|51.77|55.10|564773
+olenegorsk|Olenegorsk||RU|68.14|33.25|23670
+olenino|Olenino||RU|56.21|33.49|5079
+olesa de montserrat|Olesa de Montserrat||ES|41.54|1.89|23301
+oleshky|Oleshky||UA|46.63|32.72|24639
+olesnica|Oleśnica||PL|51.21|17.39|36956
+olesno|Olesno||PL|50.88|18.42|10236
+oleszyce|Oleszyce||PL|50.17|23.03|5193
+olevano romano|Olevano Romano||IT|41.86|13.04|5614
+olevano sul tusciano|Olevano sul Tusciano||IT|40.66|15.02|6399
+olevsk|Olevsk||UA|51.22|27.65|10032
+oley|Oley|PA|US|40.39|-75.79|1282
+olfen|Olfen||DE|51.71|7.38|12133
+olga|Olga|FL|US|26.72|-81.71|1952
+olga|Olga|WA|US|48.62|-122.84|
+olgiate comasco|Olgiate Comasco||IT|45.78|8.97|10733
+olgiate molgora|Olgiate Molgora||IT|45.73|9.40|6311
+olgiate olona|Olgiate Olona||IT|45.64|8.88|12215
+olgii|Ölgii||MN|48.97|89.96|28400
+olginate|Olginate||IT|45.79|9.42|6979
+olgino|Ol’gino||RU|59.84|29.92|7600
+olginskaya|Ol’ginskaya||RU|47.19|39.95|5255
+olhao|Olhão||PT|37.03|-7.84|29239
+olho dagua|Olho d'Água||BR|-7.23|-37.75|6060
+olho dagua das cunhas|Olho d’Água das Cunhãs||BR|-4.14|-45.12|17919
+olho dagua das flores|Olho d'Água das Flores||BR|-9.54|-37.29|21132
+olho dagua do casado|Olho d'Água do Casado||BR|-9.50|-37.83|8522
+olhos dagua|Olhos d'Água||BR|-17.40|-43.57|5385
+olhos de agua|Olhos de Água||PT|37.09|-8.19|13221
+olias del rey|Olías del Rey||ES|39.94|-3.99|5336
+oliena|Oliena||IT|40.28|9.40|7264
+olimpia|Olímpia||BR|-20.74|-48.91|55130
+olin|Olin|NC|US|35.95|-80.84|
+olin|Olin|IA|US|42.00|-91.14|688
+olinala|Olinalá||MX|17.78|-98.74|5792
+olinda|Olinda||BR|-8.01|-34.86|364717
+olinda cdp|Olinda, CDP|HI|US|20.82|-156.29|1188
+olinda nova do maranhao|Olinda Nova do Maranhão||BR|-3.00|-45.00|13577
+olindina|Olindina||BR|-11.37|-38.33|28304
+olingan|Olingan||PH|8.54|123.32|7806
+olisipo|Lisbon||PT|38.73|-9.15|517802
+olissipo|Lisbon||PT|38.73|-9.15|517802
+oliva|Oliva||AR|-32.04|-63.57|12890
+oliva|Oliva||ES|38.92|-0.12|28419
+oliva de la frontera|Oliva de la Frontera||ES|38.28|-6.92|5682
+olivais|Olivais||PT|38.77|-9.11|33788
+olival|Olival||PT|38.77|-9.25|42961
+olival|Olival||PT|41.05|-8.54|5715
+olival basto|Olival Basto||PT|38.79|-9.17|5959
+olivares|Olivares||ES|37.42|-6.16|8759
+olivarez|Olivarez|TX|US|26.23|-97.99|3827
+olive|Olive|MT|US|45.55|-105.53|
+olive branch|Olive Branch|IL|US|37.17|-89.35|650
+olive branch|Olive Branch|MS|US|34.96|-89.83|36010
+olive hill|Olive Hill|KY|US|38.30|-83.17|1599
+olivebridge|Olivebridge|NY|US|41.93|-74.22|
+oliveburg|Oliveburg|PA|US|40.99|-79.03|
+olivehill|Olivehill|TN|US|35.27|-88.03|
+olivehurst|Olivehurst|CA|US|39.10|-121.55|13656
+oliveira|Oliveira||BR|-20.70|-44.83|40576
+oliveira|Oliveira||PT|41.48|-8.47|6222
+oliveira de azemeis|Oliveira de Azemeis||PT|40.84|-8.48|11771
+oliveira do bairro|Oliveira do Bairro||PT|40.51|-8.49|6239
+oliveira do douro|Oliveira do Douro||PT|41.12|-8.58|24407
+oliveira dos brejinhos|Oliveira dos Brejinhos||BR|-12.32|-42.90|21810
+olivenca|Olivença||BR|-9.52|-37.19|11657
+olivenza|Olivenza||ES|38.68|-7.10|11977
+oliver|Oliver|GA|US|32.52|-81.53|226
+oliver|Oliver|PA|US|39.92|-79.72|2535
+oliver|Oliver|WI|US|46.66|-92.20|398
+oliver|Oliver|BC|CA|49.18|-119.55|5094
+oliver county|Oliver County|ND|US|47.12|-101.34|1846
+oliver springs|Oliver Springs|TN|US|36.04|-84.34|3237
+olivet|Olivet|IL|US|39.94|-87.64|428
+olivet|Olivet|NJ|US|39.55|-75.15|1408
+olivet|Olivet|TN|US|35.21|-88.20|1350
+olivet|Olivet|KS|US|38.48|-95.75|65
+olivet|Olivet|MI|US|42.44|-84.92|1610
+olivet|Olivet|SD|US|43.24|-97.68|73
+olivet|Olivet||FR|47.86|1.90|22604
+olivette|Olivette|MO|US|38.67|-90.38|7870
+olivia|Olivia|NC|US|35.36|-79.11|
+olivia|Olivia|MN|US|44.78|-94.99|2356
+oliwa|Oliwa||PL|54.41|18.55|14618
+oljato monument valley|Oljato-Monument Valley|AZ|US|36.99|-110.19|154
+oljato monument valley|Oljato-Monument Valley|UT|US|37.03|-110.25|674
+olkusz|Olkusz||PL|50.28|19.57|37744
+olla|Olla|LA|US|31.90|-92.24|1386
+ollie|Ollie|IA|US|41.20|-92.09|210
+ollioules|Ollioules||FR|43.14|5.85|13916
+ollon|Ollon||CH|46.30|6.99|6665
+olmaliq|Olmaliq||UZ|40.84|69.60|133400
+olmito|Olmito|TX|US|26.02|-97.53|1210
+olmitz|Olmitz|KS|US|38.52|-98.94|112
+olmos|Olmos||PE|-5.98|-79.75|9800
+olmstead|Olmstead|KY|US|36.75|-87.02|
+olmsted|Olmsted|IL|US|37.18|-89.09|310
+olmsted county|Olmsted County|MN|US|44.00|-92.40|163436
+olmsted falls|Olmsted Falls|OH|US|41.38|-81.91|8889
+olmstedville|Olmstedville|NY|US|43.77|-73.93|
+olmue|Olmué||CL|-33.00|-71.19|12499
+olney|Olney|IL|US|38.73|-88.09|9005
+olney|Olney|MD|US|39.15|-77.07|33844
+olney|Olney|MO|US|39.08|-91.24|
+olney|Olney|TX|US|33.37|-98.75|3179
+olney|Olney|PA|US|40.04|-75.12|39154
+olney|Olney|MT|US|48.55|-114.58|191
+olney|Olney||GB|52.15|-0.70|6477
+olney springs|Olney Springs|CO|US|38.17|-103.94|326
+olocuilta|Olocuilta||SV|13.57|-89.12|6324
+olodio|Olodio||CI|4.72|-7.47|5554
+olofstroem|Olofström||SE|56.28|14.53|7526
+olofstrom|Olofström||SE|56.28|14.53|7526
+oloitokitok|Oloitokitok||KE|-2.93|37.51|10568
+oloksandrija|Alexandria||EG|31.20|29.92|5263542
+olombo|Olombo||CG|-1.27|15.90|7821
+olomouc|Olomouc||CZ|49.60|17.25|99496
+olonets|Olonets||RU|60.98|32.97|10005
+olongapo|Olongapo||PH|14.83|120.28|221178
+olonkinbyen|Olonkinbyen||SJ|70.92|-8.72|14
+olonne sur mer|Olonne-sur-Mer||FR|46.54|-1.77|11157
+oloron sainte marie|Oloron-Sainte-Marie||FR|43.19|-0.61|12611
+olot|Olot||ES|42.18|2.49|33524
+olot shahri|Olot Shahri||UZ|39.41|63.80|13200
+olovyannaya|Olovyannaya||RU|50.95|115.58|8247
+olowalu|Olowalu|HI|US|20.81|-156.62|100
+olpad|Olpād||IN|21.34|72.75|14091
+olpe|Olpe|KS|US|38.26|-96.17|538
+olpe|Olpe||DE|51.03|7.85|25686
+olsberg|Olsberg||DE|51.36|8.49|15814
+olsburg|Olsburg|KS|US|39.43|-96.62|225
+olstykke|Ølstykke||DK|55.80|12.16|5348
+olsztyn|Olsztyn||PL|53.78|20.49|169793
+olsztynek|Olsztynek||PL|53.58|20.28|7591
+oltaszyn|Ołtaszyn||PL|51.06|17.03|6948
+olten|Olten||CH|47.35|7.90|18362
+oltenita|Olteniţa||RO|44.08|26.63|22624
+oltiariq|Oltiariq||UZ|40.39|71.47|25543
+oltinko l|Oltinko‘l||UZ|43.07|58.90|59122
+olton|Olton|TX|US|34.18|-102.13|2137
+oltu|Oltu||TR|40.54|41.99|23504
+olula del rio|Olula del Río||ES|37.35|-2.30|6244
+olulunga|Olulung’a||KE|-1.00|35.66|5609
+olupona|Olupona||NG|7.60|4.19|95002
+olustee|Olustee|FL|US|30.20|-82.43|
+olustee|Olustee|OK|US|34.55|-99.42|583
+oluta|Oluta||MX|17.93|-94.90|12709
+olutanga|Olutanga||PH|7.31|122.85|7133
+olvera|Olvera||ES|36.93|-5.27|8515
+olympia|Olympia|KY|US|38.10|-83.70|
+olympia|Olympia|WA|US|47.04|-122.90|55733
+olympia fields|Olympia Fields|IL|US|41.51|-87.67|4988
+olympia heights|Olympia Heights|FL|US|25.73|-80.36|13488
+olympian village|Olympian Village|MO|US|38.14|-90.46|765
+olympic|Olympic National Park|WA|US|47.80|-123.67|50000
+olympic|Olympic||HK|22.32|114.16|19373
+olympic national park|Olympic National Park|WA|US|47.80|-123.67|50000
+olympic valley|Olympic Valley|CA|US|39.20|-120.23|
+olyokminsk|Olyokminsk||RU|60.37|120.42|8813
+olyphant|Olyphant|PA|US|41.47|-75.60|5111
+oma|Ōma||JP|41.53|140.91|5155
+oma o|‘Ōma‘o|HI|US|21.93|-159.49|1301
+omachi|Ōmachi||JP|36.50|137.87|27559
+omachi|Ōmachi||JP|33.22|130.12|6293
+omaezaki|Omaezaki||JP|34.60|138.22|31103
+omagari|Ōmagari||JP|39.45|140.48|38805
+omagh|Omagh||GB|54.60|-7.30|21056
+omaha|Omaha|AR|US|36.45|-93.19|171
+omaha|Omaha|GA|US|32.15|-85.01|116
+omaha|Omaha|IL|US|37.89|-88.30|253
+omaha|Omaha|TX|US|33.18|-94.74|993
+omaha|Omaha|NE|US|41.26|-95.94|486051
+omak|Omak|WA|US|48.41|-119.53|4854
+omalur|Omalur||IN|11.74|78.05|16279
+omamacho omama|Ōmamachō-ōmama||JP|36.43|139.28|21286
+omar|Omar|WV|US|37.76|-82.00|552
+omarska|Omarska||BA|44.89|16.90|6466
+omaruru|Omaruru||NA|-21.42|15.95|11547
+omasaka|Omsk||RU|54.99|73.37|1172070
+omaska|Omsk||RU|54.99|73.37|1172070
+omby|Omsk||RU|54.99|73.37|1172070
+omdoerman|Omdurman||SD|15.64|32.48|1849659
+omdourman|Omdurman||SD|15.64|32.48|1849659
+omduleuman|Omdurman||SD|15.64|32.48|1849659
+omdurman|Omdurman||SD|15.64|32.48|1849659
+omdurmana|Omdurman||SD|15.64|32.48|1849659
+omdurmanas|Omdurman||SD|15.64|32.48|1849659
+omdurmani|Omdurman||SD|15.64|32.48|1849659
+ome|Ōme||JP|35.78|139.24|133535
+omega|Omega|GA|US|31.34|-83.59|1230
+omega|Omega|OK|US|35.87|-98.20|
+omega gardens|Omega Gardens||KY|19.29|-81.33|8589
+omegna|Omegna||IT|45.88|8.41|14868
+omena|Omena|MI|US|45.06|-85.59|267
+omer|Omer|MI|US|44.05|-83.85|299
+omer|‘Omer||IL|31.26|34.85|7530
+omerli|Ömerli||TR|37.40|40.95|7194
+omerli|Ömerli||TR|40.31|28.05|5057
+ometepec|Ometepec||MX|16.69|-98.40|24120
+omidiyeh|Omīdīyeh||IR|30.76|49.70|67427
+omigawa|Omigawa||JP|35.85|140.62|25763
+omihachiman|Ōmihachiman||JP|35.13|136.10|82233
+omis|Omiš||HR|43.44|16.69|5985
+omitama|Omitama||JP|36.25|140.38|48870
+omium|Omsk||RU|54.99|73.37|1172070
+omiya|Ōmiya||JP|36.73|139.87|10354
+omiya|Ōmiya||JP|36.55|140.42|27588
+omkareshwar|Omkareshwar||IN|22.24|76.15|10063
+ommen|Ommen||NL|52.52|6.42|11820
+omoa|Omoa||HN|15.78|-88.04|58172
+omokoroa|Omokoroa||NZ|-37.65|176.03|5990
+omoku|Omoku||NG|5.34|6.66|11625
+omro|Omro|WI|US|44.04|-88.74|3553
+omsc|Omsk||RU|54.99|73.37|1172070
+omseukeu|Omsk||RU|54.99|73.37|1172070
+omsk|Omsk||RU|54.99|73.37|1172070
+omska|Omsk||RU|54.99|73.37|1172070
+omskas|Omsk||RU|54.99|73.37|1172070
+omsko|Omsk||RU|54.99|73.37|1172070
+omsku|Omsk||RU|54.99|73.37|1172070
+omszk|Omsk||RU|54.99|73.37|1172070
+omu aran|Omu-Aran||NG|8.13|5.10|14477
+omudouruman|Omdurman||SD|15.64|32.48|1849659
+omuo ekiti|Omuo-Ekiti||NG|7.76|5.72|6317
+omura|Ōmura||JP|32.92|129.95|95397
+omurtag|Omurtag||BG|43.10|26.42|9070
+omusuku|Omsk||RU|54.99|73.37|1172070
+omuta|Ōmuta||JP|33.03|130.45|131974
+omuthiya|Omuthiya||NA|-18.36|16.58|5000
+omutinskoye|Omutinskoye||RU|56.47|67.64|9595
+omutninsk|Omutninsk||RU|58.67|52.19|25364
+omva|Omsk||RU|54.99|73.37|1172070
+on chau|Wenzhou||CN|28.00|120.67|2650000
+on thit vi phu|Antwerp||BE|51.22|4.40|529247
+on top of the world|On Top of the World|FL|US|29.12|-82.29|12668
+ona|Ona|FL|US|27.48|-81.92|314
+ona|Ona|WV|US|38.42|-82.21|
+onaga|Onaga|KS|US|39.49|-96.17|697
+onagawa cho|Onagawa Chō||JP|38.45|141.45|6430
+onaka|Onaka|SD|US|45.19|-99.47|14
+onalaska|Onalaska|TX|US|30.81|-95.12|1764
+onalaska|Onalaska|WI|US|43.88|-91.24|18468
+onalaska|Onalaska|WA|US|46.58|-122.72|621
+onamia|Onamia|MN|US|46.07|-93.67|864
+onancock|Onancock|VA|US|37.71|-75.75|1261
+onarga|Onarga|IL|US|40.72|-88.01|1321
+onate|Oñati||ES|43.03|-2.41|10896
+onati|Oñati||ES|43.03|-2.41|10896
+onawa|Onawa|IA|US|42.03|-96.10|2881
+onaway|Onaway|MI|US|45.36|-84.22|841
+onaway|Onaway|ID|US|46.93|-116.89|189
+oncativo|Oncativo||AR|-31.91|-63.68|14551
+onchan|Onchan||IM|54.17|-4.45|
+onda|Onda||ES|39.96|-0.26|24850
+onda|Onda||IN|15.56|74.06|5863
+ondangwa|Ondangwa||NA|-17.91|15.98|27049
+ondangwa east|Ondangwa East||NA|-17.93|16.02|5742
+ondara|Ondara||ES|38.83|0.02|5798
+ondarroa|Ondarroa||ES|43.32|-2.42|9546
+ondefidouo|Ondéfidouo||CI|9.04|-3.08|5552
+ondjiva|Ondjiva||AO|-17.07|15.73|121537
+ondo|Ondo||NG|7.09|4.84|375000
+oneco|Oneco|FL|US|27.45|-82.55|
+oneco|Oneco|CT|US|41.69|-71.81|
+onega|Onega||RU|63.91|38.10|22693
+onego|Onego|WV|US|38.85|-79.42|
+onehunga|Onehunga||NZ|-36.92|174.78|12910
+oneida|Oneida|AR|US|34.46|-90.78|
+oneida|Oneida|KS|US|39.86|-95.94|75
+oneida|Oneida|KY|US|37.27|-83.65|410
+oneida|Oneida|TN|US|36.50|-84.51|3709
+oneida|Oneida|IA|US|42.54|-91.35|49
+oneida|Oneida|IL|US|41.07|-90.23|681
+oneida|Oneida|NY|US|43.09|-75.65|11134
+oneida|Oneida|PA|US|40.91|-76.13|200
+oneida|Oneida|WI|US|44.50|-88.18|1210
+oneida castle|Oneida Castle|NY|US|43.08|-75.63|627
+oneida county|Oneida County|NY|US|43.24|-75.44|234878
+oneida county|Oneida County|WI|US|45.71|-89.52|35751
+oneida county|Oneida County|ID|US|42.19|-112.54|4564
+oneill|O'Neill|NE|US|42.46|-98.65|3653
+onekama|Onekama|MI|US|44.36|-86.21|406
+onekawa|Onekawa||NZ|-39.51|176.89|7290
+onemo|Onemo|VA|US|37.40|-76.27|
+oneonta|Oneonta|AL|US|33.95|-86.47|6615
+oneonta|Oneonta|NY|US|42.45|-75.06|13862
+onerahi|Onerahi||NZ|-35.77|174.37|6580
+onex|Onex||CH|46.18|6.10|17302
+ong|Ong|NE|US|40.40|-97.84|61
+ong do|Ông Do||VN|8.82|105.01|9253
+ong siang|Yuncheng||CN|35.02|110.99|680036
+ong yen|Ông Yến||VN|9.48|105.35|14141
+ongallur i|Ongallur-I||IN|10.80|76.22|16998
+ongallur ii|Ongallur-II||IN|10.79|76.22|26273
+ongata rongai|Ongata Rongai||KE|-1.40|36.76|172569
+ongjin|Ongjin||KP|37.93|125.36|64247
+ongkharak|Ongkharak||TH|14.12|101.00|13338
+ongole|Ongole||IN|15.50|80.04|208344
+onguday|Onguday||RU|50.75|86.13|5406
+ongwediva|Ongwediva||NA|-17.77|15.77|24012
+onia|Onia|AR|US|35.92|-92.33|
+onicha|Onitsha||NG|6.15|6.79|1553000
+onicjo|Onitsha||NG|6.15|6.79|1553000
+onida|Onida|SD|US|44.71|-100.06|658
+onil|Onil||ES|38.63|-0.67|7474
+onitsha|Onitsha||NG|6.15|6.79|1553000
+onley|Onley|VA|US|37.69|-75.72|516
+only|Only|TN|US|35.86|-87.69|
+onna|Onna||JP|26.50|127.85|10869
+onnaing|Onnaing||FR|50.39|3.60|8703
+ono|Ono|PA|US|40.40|-76.53|
+ono|Ono||JP|35.98|136.49|33640
+ono|Ono||JP|34.85|134.93|47609
+ono|Ōno||JP|40.29|141.63|15091
+ono hara|Ōno-hara||JP|34.28|132.27|26190
+ono niimachi|Ono-niimachi||JP|37.29|140.63|9471
+ono salci|Ono Salci||CI|5.38|-3.57|6695
+onoda|Onoda||JP|34.00|131.18|44295
+onojo|Ōnojō||JP|33.54|130.48|102085
+onokhoy|Onokhoy||RU|51.93|108.06|10478
+onomichi|Onomichi||JP|34.42|133.20|131170
+onondaga|Onondaga|MI|US|42.44|-84.56|
+onondaga county|Onondaga County|NY|US|43.01|-76.19|467026
+onsala|Onsala||SE|57.43|12.03|12275
+onset|Onset|MA|US|41.74|-70.66|1573
+onslow|Onslow|IA|US|42.11|-91.02|196
+onslow county|Onslow County|NC|US|34.76|-77.39|177772
+onsong|Onsŏng||KP|42.96|129.99|19806
+onsted|Onsted|MI|US|42.01|-84.19|904
+ontario|Ontario|NY|US|43.22|-77.28|2160
+ontario|Ontario|OH|US|40.76|-82.59|6111
+ontario|Ontario|WI|US|43.73|-90.59|553
+ontario|Ontario|CA|US|34.06|-117.65|171214
+ontario|Ontario|OR|US|44.03|-116.96|10999
+ontario center|Ontario Center|NY|US|43.23|-77.31|
+ontario county|Ontario County|NY|US|42.85|-77.30|107931
+ontinyent|Ontinyent||ES|38.82|-0.61|37735
+onton|Onton|KY|US|37.56|-87.44|141
+ontonagon|Ontonagon|MI|US|46.87|-89.31|1324
+ontonagon county|Ontonagon County|MI|US|46.78|-89.31|5816
+onverwacht|Onverwacht||SR|5.59|-55.19|2105
+onward|Onward|IN|US|40.69|-86.19|99
+onyar|Onyar||CN|43.85|81.78|26322
+onycha|Onycha|AL|US|31.21|-86.28|185
+onyx|Onyx|CA|US|35.69|-118.22|475
+onze lieve vrouw waver|Onze-Lieve-Vrouw-Waver||BE|51.06|4.58|5621
+oodi|Oodi||BW|-24.57|26.03|10257
+oodweyne|Oodweyne||SO|9.41|45.06|5491
+oolitic|Oolitic|IN|US|38.90|-86.53|1156
+oologah|Oologah|OK|US|36.45|-95.71|1179
+ooltewah|Ooltewah|TN|US|35.08|-85.06|687
+oosakashi|Osaka||JP|34.69|135.50|2753862
+oost souburg|Oost-Souburg||NL|51.46|3.60|10370
+oostakker|Oostakker||BE|51.10|3.77|7885
+oostburg|Oostburg|WI|US|43.62|-87.79|2964
+oostduinkerke|Oostduinkerke||BE|51.12|2.68|8534
+oosteinde|Oosteinde||NL|52.28|4.80|10495
+oosterbeek|Oosterbeek||NL|51.99|5.85|11138
+oosterhout|Oosterhout||NL|51.65|4.86|53107
+oosterwolde|Oosterwolde||NL|52.99|6.29|9245
+oosterzele|Oosterzele||BE|50.95|3.80|13151
+oostham|Oostham||BE|51.10|5.18|5320
+oostkamp|Oostkamp||BE|51.15|3.23|21489
+oostmalle|Oostmalle||BE|51.30|4.73|7034
+oostrozebeke|Oostrozebeke||BE|50.92|3.34|7489
+oostzaan|Oostzaan||NL|52.44|4.88|9778
+ooty|Ooty||IN|11.41|76.70|233426
+opa locka|Opa-locka|FL|US|25.90|-80.25|16565
+opal|Opal|VA|US|38.62|-77.80|691
+opal|Opal|WY|US|41.77|-110.33|100
+opalenica|Opalenica||PL|52.31|16.41|8991
+opalikha|Opalikha||RU|55.83|37.25|5081
+opatija|Opatija||HR|45.34|14.31|5701
+opatoro|Opatoro||HN|14.08|-87.90|7572
+opatow|Opatów||PL|50.80|21.43|6799
+opava|Opava||CZ|49.94|17.90|54881
+opdyke|Opdyke|IL|US|38.26|-88.79|254
+opdyke west|Opdyke West|TX|US|33.59|-102.30|176
+opelika|Opelika|AL|US|32.65|-85.38|29527
+opelousas|Opelousas|LA|US|30.53|-92.08|16591
+open door|Open Door||AR|-34.49|-59.08|5014
+opera|Opera||IT|45.37|9.21|11481
+opfikon|Opfikon||CH|47.43|8.58|21554
+opglabbeek|Opglabbeek||BE|51.04|5.58|9452
+opheim|Opheim|MT|US|48.86|-106.41|89
+ophelia|Ophelia|VA|US|37.91|-76.28|
+opheusden|Opheusden||NL|51.93|5.63|5460
+ophiem|Ophiem|IL|US|41.25|-90.39|
+ophir|Ophir|CO|US|37.86|-107.83|169
+ophir|Ophir|UT|US|40.37|-112.26|38
+ophir|Ophir|OR|US|42.56|-124.38|
+opi|Opi||NG|6.78|7.43|11237
+opicina|Opicina||IT|45.69|13.79|8009
+opishnya|Opishnya||UA|49.96|34.61|5278
+opit|Opit||UG|2.61|32.48|23200
+opladen|Opladen||DE|51.07|7.00|23000
+oplotnica|Oplotnica||SI|46.39|15.45|1352
+opochka|Opochka||RU|56.71|28.66|13548
+opoczno|Opoczno||PL|51.38|20.28|22592
+opole|Opole||PL|50.67|17.93|127676
+opole lubelskie|Opole Lubelskie||PL|51.15|21.97|8780
+opolis|Opolis|KS|US|37.34|-94.62|
+opopeo|Opopeo||MX|19.41|-101.61|10055
+oporapa|Oporapa||CO|2.02|-76.00|11111
+opp|Opp|AL|US|31.28|-86.26|6658
+oppelo|Oppelo|AR|US|35.10|-92.77|766
+oppenheim|Oppenheim||DE|49.85|8.36|6789
+oppidum ubiorum|Köln||DE|50.93|6.95|1024621
+opportunity|Opportunity|WA|US|47.65|-117.24|25877
+oprysheny|Oprysheny||UA|48.05|26.03|9376
+optima|Optima|OK|US|36.76|-101.36|376
+opuwo|Opuwo||NA|-18.06|13.84|9075
+opwijk|Opwijk||BE|50.97|4.18|12045
+oqqo rg on|Oqqo‘rg‘on||UZ|40.88|69.05|11900
+oqqorgon|Oqqo‘rg‘on||UZ|40.88|69.05|11900
+oqtosh|Oqtosh||UZ|39.92|65.93|38307
+oquawka|Oquawka|IL|US|40.93|-90.95|1314
+oquirrh|Oquirrh|UT|US|40.63|-112.03|11668
+oquossoc|Oquossoc|ME|US|44.97|-70.77|
+or akiva|Or Akiva||IL|32.51|34.92|25922
+or yehuda|Or Yehuda||IL|32.03|34.85|41130
+ora|Ora|IN|US|41.17|-86.55|
+ora dong|Ora-dong||KR|33.48|126.51|16037
+oracle|Oracle|AZ|US|32.61|-110.77|3686
+oradea|Oradea||RO|47.05|21.92|183105
+oradell|Oradell|NJ|US|40.96|-74.04|8218
+orahovac|Orahovac||XK|42.40|20.65|22049
+orahovica donja|Orahovica Donja||BA|44.65|18.37|5612
+orai|Orai||IN|25.99|79.45|158265
+oraiokastro|Oraiókastro||GR|40.73|22.92|20852
+oral|Oral|SD|US|43.40|-103.27|
+oral|Oral||KZ|51.25|51.43|330000
+oran|Oran|MO|US|37.09|-89.66|1277
+oran|Oran|IA|US|42.70|-92.07|
+oran|Oran||DZ|35.70|-0.64|803329
+oran|Oran||IN|25.37|80.74|6495
+orana|Oran||DZ|35.70|-0.64|803329
+oranas|Oran||DZ|35.70|-0.64|803329
+orang|Ŏrang||KP|41.45|129.66|87757
+orange|Orange|TX|US|30.09|-93.74|19347
+orange|Orange|VA|US|38.25|-78.11|4947
+orange|Orange|CT|US|41.28|-73.03|13956
+orange|Orange|MA|US|42.59|-72.31|4018
+orange|Orange|NH|US|43.65|-71.97|318
+orange|Orange|NJ|US|40.77|-74.23|34457
+orange|Orange|OH|US|41.45|-81.48|3277
+orange|Orange|CA|US|33.79|-117.85|140992
+orange|Orange||AU|-33.28|149.10|41920
+orange|Orange||FR|44.14|4.81|30530
+orange beach|Orange Beach|AL|US|30.29|-87.57|5850
+orange city|Orange City|FL|US|28.95|-81.30|11210
+orange city|Orange City|IA|US|43.01|-96.06|6198
+orange county|Orange County|FL|US|28.51|-81.32|1429908
+orange county|Orange County|IN|US|38.54|-86.50|19489
+orange county|Orange County|NC|US|36.06|-79.12|133801
+orange county|Orange County|TX|US|30.12|-93.89|84808
+orange county|Orange County|VA|US|38.25|-78.01|36254
+orange county|Orange County|NY|US|41.40|-74.31|372813
+orange county|Orange County|VT|US|44.01|-72.38|29277
+orange county|Orange County|CA|US|33.68|-117.78|3010232
+orange cove|Orange Cove|CA|US|36.62|-119.31|9598
+orange grove|Orange Grove|TX|US|27.96|-97.94|1334
+orange grove mobile manor|Orange Grove Mobile Manor|AZ|US|32.60|-114.66|594
+orange lake|Orange Lake|FL|US|29.42|-82.22|
+orange lake|Orange Lake|NY|US|41.54|-74.10|6982
+orange park|Orange Park|FL|US|30.17|-81.71|8702
+orange springs|Orange Springs|FL|US|29.51|-81.95|
+orange walk|Orange Walk||BZ|18.08|-88.56|15298
+orangeburg|Orangeburg|SC|US|33.49|-80.86|13460
+orangeburg|Orangeburg|NY|US|41.05|-73.95|4568
+orangeburg county|Orangeburg County|SC|US|33.44|-80.80|92501
+orangefield|Orangefield|TX|US|30.07|-93.86|
+orangetree|Orangetree|FL|US|26.29|-81.59|4406
+orangevale|Orangevale|CA|US|38.68|-121.23|33960
+orangeville|Orangeville|MD|US|39.30|-76.56|200
+orangeville|Orangeville|IL|US|42.47|-89.64|756
+orangeville|Orangeville|OH|US|41.34|-80.52|197
+orangeville|Orangeville|PA|US|41.08|-76.41|504
+orangeville|Orangeville|UT|US|39.23|-111.05|1394
+orangeville|Orangeville|ON|CA|43.92|-80.10|30734
+orani|Oran||DZ|35.70|-0.64|803329
+orani|Orani||PH|14.80|120.54|44877
+oranienburg|Oranienburg||DE|52.75|13.25|40793
+oranit|Oranit||PS|32.13|34.99|8955
+oranjemund|Oranjemund||NA|-28.55|16.43|8496
+oranjestad|Oranjestad||AW|12.52|-70.03|29998
+oranjestad|Oranjestad||BQ|17.48|-62.99|1097
+oranjeville|Oranjeville||ZA|-26.99|28.21|6189
+orano|Oran||DZ|35.70|-0.64|803329
+orapa|Orapa||BW|-21.31|25.38|8648
+oras|Oras||PH|12.14|125.44|9022
+orason acres colonia|Orason Acres Colonia|TX|US|26.08|-97.44|129
+orastie|Orăştie||RO|45.83|23.20|20763
+orasu nou|Oraşu Nou||RO|47.83|23.28|6737
+orathanadu|Orathanadu||IN|10.62|79.25|10247
+oratorio|Oratorio||GT|14.23|-90.18|10155
+oraville|Oraville|IL|US|37.87|-89.38|
+oravita|Oraviţa||RO|45.03|21.69|12332
+orbassano|Orbassano||IT|45.01|7.54|21813
+orbe|Orbe||CH|46.73|6.53|5132
+orbeasca de sus|Orbeasca de Sus||RO|44.15|25.32|8203
+orbetello|Orbetello||IT|42.44|11.22|5779
+orbisonia|Orbisonia|PA|US|40.24|-77.89|415
+orbottyan|Őrbottyán||HU|47.69|19.28|8447
+orcalim|Jerusalem||IL|31.77|35.22|971800
+orcas|Orcas|WA|US|48.60|-122.94|394
+orchard|Orchard|TX|US|29.60|-95.97|367
+orchard|Orchard|IA|US|43.23|-92.77|70
+orchard|Orchard|NE|US|42.34|-98.24|355
+orchard|Orchard|CO|US|40.33|-104.12|90
+orchard city|Orchard City|CO|US|38.83|-107.97|3011
+orchard grass hills|Orchard Grass Hills|KY|US|38.32|-85.52|1711
+orchard hill|Orchard Hill|GA|US|33.19|-84.21|207
+orchard hills|Orchard Hills|PA|US|40.59|-79.53|1952
+orchard homes|Orchard Homes|MT|US|46.86|-114.05|5197
+orchard lake|Orchard Lake|MI|US|42.58|-83.36|2245
+orchard mesa|Orchard Mesa|CO|US|39.05|-108.53|6836
+orchard park|Orchard Park|NY|US|42.77|-78.74|3206
+orchards|Orchards|WA|US|45.67|-122.56|19556
+orchha|Orchha||IN|25.35|78.64|11511
+orchid|Orchid|FL|US|27.77|-80.42|439
+orchidlands estates|Orchidlands Estates|HI|US|19.56|-155.02|2815
+orchies|Orchies||FR|50.47|3.23|7692
+orchomenos|Orchomenós||GR|38.49|22.98|9381
+orcopampa|Orcopampa||PE|-15.27|-72.34|5643
+orcutt|Orcutt|CA|US|34.87|-120.44|28905
+ord|Ord|NE|US|41.60|-98.93|2061
+orda|Orda||RU|57.19|56.90|5270
+ordaklu|Ordaklū||IR|38.43|45.81|5985
+orderville|Orderville|UT|US|37.28|-112.64|559
+ordes|Ordes||ES|43.08|-8.41|12632
+ordinary|Ordinary|VA|US|37.32|-76.51|
+ordino|Ordino||AD|42.56|1.53|3066
+ordnance factory itarsi|Ordnance Factory Itarsi||IN|22.57|77.87|7878
+ordos|Ordos||CN|39.61|109.78|2153638
+ordos khot|Ordos||CN|39.61|109.78|2153638
+ordu|Ordu||TR|40.98|37.89|229214
+ordubad|Ordubad||AZ|38.91|46.02|10800
+ordway|Ordway|CO|US|38.22|-103.76|1032
+ordynskoye|Ordynskoye||RU|54.36|81.89|10314
+ore|Ore||NG|6.75|4.88|13905
+ore city|Ore City|TX|US|32.80|-94.72|1189
+oreana|Oreana|IL|US|39.94|-88.87|837
+orebro|Örebro||SE|59.27|15.21|155989
+orefield|Orefield|PA|US|40.63|-75.58|
+oregon|Oregon|MO|US|39.99|-95.14|776
+oregon|Oregon|IL|US|42.01|-89.33|3580
+oregon|Oregon|OH|US|41.64|-83.49|20102
+oregon|Oregon|WI|US|42.93|-89.38|10043
+oregon city|Oregon City|OR|US|45.36|-122.61|35831
+oregon county|Oregon County|MO|US|36.69|-91.40|8635
+oregon house|Oregon House|CA|US|39.36|-121.28|
+oregonia|Oregonia|OH|US|39.45|-84.10|
+orekhovo borisovo|Orekhovo-Borisovo||RU|55.61|37.73|144000
+orekhovo borisovo severnoye|Orekhovo-Borisovo Severnoye||RU|55.62|37.68|128000
+orekhovo zuyevo|Orekhovo-Zuyevo||RU|55.81|38.99|120000
+orel|Orël||RU|52.97|36.08|303696
+oreland|Oreland|PA|US|40.12|-75.18|5678
+orem|Orem|UT|US|40.30|-111.69|94457
+oremburgo|Orenburg||RU|51.77|55.10|564773
+oremce|Ürümqi||CN|43.80|87.60|4054000
+orenabaraga|Orenburg||RU|51.77|55.10|564773
+orenabarga|Orenburg||RU|51.77|55.10|564773
+orenbourg|Orenburg||RU|51.77|55.10|564773
+orenburg|Orenburg||RU|51.77|55.10|564773
+orenburg osh|Orenburg||RU|51.77|55.10|564773
+orenburga|Orenburg||RU|51.77|55.10|564773
+orenburgas|Orenburg||RU|51.77|55.10|564773
+orenburgi|Orenburg||RU|51.77|55.10|564773
+orenburgo|Orenburg||RU|51.77|55.10|564773
+orenburgum|Orenburg||RU|51.77|55.10|564773
+orenburq|Orenburg||RU|51.77|55.10|564773
+orenburuku|Orenburg||RU|51.77|55.10|564773
+oreq|Ore'q|CA|US|41.29|-124.06|357
+orerokpe|Orerokpe||NG|5.64|5.89|5893
+oress krobou|Oress-Krobou||CI|5.73|-4.39|7526
+orestes|Orestes|IN|US|40.27|-85.73|411
+orestiada|Orestiáda||GR|41.50|26.53|16221
+oretta|Oretta|LA|US|30.53|-93.44|418
+orewa|Orewa||NZ|-36.58|174.68|12630
+orford|Orford|NH|US|43.91|-72.14|1162
+orford|Orford|QC|CA|45.38|-72.20|5007
+orfordville|Orfordville|WI|US|42.63|-89.25|1495
+organ|Organ|NM|US|32.43|-106.60|323
+orgas|Orgas|WV|US|38.06|-81.57|
+orgeval|Orgeval||FR|48.92|1.98|5081
+orgiva|Órgiva||ES|36.90|-3.42|5649
+orgoo|Ulan Bator||MN|47.91|106.88|844818
+orhaneli|Orhaneli||TR|39.90|28.99|8959
+orhangazi|Orhangazi||TR|40.49|29.31|51792
+orhei|Orhei||MD|47.39|28.83|24918
+oria|Oria||ES|43.26|-2.02|17842
+oria|Oria||IT|40.50|17.64|14715
+orichi|Orichi||RU|58.40|49.06|7805
+orick|Orick|CA|US|41.29|-124.06|357
+orient|Orient|IL|US|37.92|-88.98|353
+orient|Orient|OH|US|39.80|-83.15|270
+orient|Orient|IA|US|41.20|-94.41|379
+orient|Orient|ME|US|45.82|-67.84|151
+orient|Orient|NY|US|41.14|-72.30|743
+orient|Orient|SD|US|44.90|-99.09|63
+orient|Orient|WA|US|48.87|-118.20|115
+orient heights|Orient Heights|MA|US|42.39|-71.00|15741
+oriental|Oriental|NC|US|35.03|-76.69|885
+oriental|Oriental||MX|19.38|-97.62|9957
+oriente|Oriente||BR|-22.15|-50.09|6085
+origgio|Origgio||IT|45.60|9.02|7399
+orihuela|Orihuela||ES|38.08|-0.94|101321
+orikhiv|Orikhiv||UA|47.58|35.78|14479
+orikkai|Orīkkai||IN|12.80|79.71|12638
+orillia|Orillia|ON|CA|44.61|-79.42|31166
+orimattila|Orimattila||FI|60.80|25.73|15628
+orin|Orin|WY|US|42.65|-105.19|46
+orinda|Orinda|CA|US|37.88|-122.18|19279
+orindiuva|Orindiúva||BR|-20.18|-49.35|6024
+orinoco a|Orinoco A||ZA|-24.76|31.07|5884
+oriole beach|Oriole Beach|FL|US|30.37|-87.09|1420
+orion|Orion|IL|US|41.35|-90.38|1825
+orion|Orion||PH|14.62|120.58|63044
+oriska|Oriska|ND|US|46.93|-97.79|125
+oriskany|Oriskany|VA|US|37.62|-79.98|
+oriskany|Oriskany|NY|US|43.16|-75.33|1375
+oriskany falls|Oriskany Falls|NY|US|42.94|-75.46|703
+oristano|Oristano||IT|39.90|8.59|31671
+orita eruwa|Orita-Eruwa||NG|7.56|3.44|71027
+orito|Orito||CO|0.67|-76.87|57774
+orivesi|Orivesi||FI|61.68|24.36|8846
+oriximina|Oriximiná||BR|-1.77|-55.87|74016
+orizaba|Orizaba||MX|18.85|-97.10|123182
+orizania|Orizânia||BR|-20.51|-42.21|8437
+orizona|Orizona||BR|-17.03|-48.30|15725
+orkanger|Orkanger||NO|63.31|9.85|8204
+orkelljunga|Örkelljunga||SE|56.28|13.28|5193
+orkney|Orkney||ZA|-26.98|26.67|110052
+orkney springs|Orkney Springs|VA|US|38.80|-78.81|
+orla|Orla|TX|US|31.83|-103.91|
+orla|Orla||IN|23.72|85.49|5809
+orland|Orland|IN|US|41.73|-85.17|437
+orland|Orland|ME|US|44.57|-68.74|2219
+orland|Orland|CA|US|39.75|-122.20|7550
+orland hills|Orland Hills|IL|US|41.59|-87.84|7249
+orland park|Orland Park|IL|US|41.63|-87.85|58619
+orlandia|Orlândia||BR|-20.72|-47.89|38319
+orlando|Orlando|FL|US|28.54|-81.38|334854
+orlando|Orlando|KY|US|37.37|-84.27|
+orlando|Orlando|OK|US|36.15|-97.38|163
+orlando|Orlando|WV|US|38.87|-80.59|
+orlean|Orlean|VA|US|38.75|-77.96|
+orleans|Orleans|IN|US|38.66|-86.45|2129
+orleans|Orleans|IA|US|43.45|-95.09|614
+orleans|Orleans|MA|US|41.79|-69.99|1621
+orleans|Orleans|MI|US|43.07|-85.14|
+orleans|Orleans|NE|US|40.13|-99.46|384
+orleans|Orleans|VT|US|44.82|-72.23|818
+orleans|Orleans|CA|US|41.30|-123.54|
+orleans|Orleans||BR|-28.36|-49.29|23661
+orleans|Orléans|ON|CA|45.46|-75.50|125937
+orleans|Orléans||FR|47.90|1.90|116344
+orleans county|Orleans County|NY|US|43.25|-78.19|42883
+orleans county|Orleans County|VT|US|44.83|-72.24|27393
+orleans parish|Orleans Parish|LA|US|30.07|-89.93|343829
+orlinda|Orlinda|TN|US|36.60|-86.72|887
+orlov|Orlov||RU|58.54|48.89|8400
+orlova|Orlová||CZ|49.85|18.43|27383
+orlovista|Orlovista|FL|US|28.54|-81.46|6123
+orlovskiy|Orlovskiy||RU|46.87|42.05|19325
+orlu|Orlu||NG|5.80|7.04|9351
+orly|Orly||FR|48.75|2.39|20528
+orma|Orma|WV|US|38.75|-81.10|
+ormara|Ormara||PK|25.21|64.64|13026
+orme|Orme|TN|US|35.01|-85.80|123
+ormesson sur marne|Ormesson-sur-Marne||FR|48.79|2.54|9922
+ormoc|Ormoc||PH|11.01|124.61|238545
+ormond beach|Ormond Beach|FL|US|29.29|-81.06|40970
+ormond by the sea|Ormond-by-the-Sea|FL|US|29.35|-81.07|7406
+ormoz|Ormož||SI|46.41|16.15|2174
+ormsby|Ormsby|MN|US|43.85|-94.70|128
+ormskirk|Ormskirk||GB|53.57|-2.88|24073
+orneta|Orneta||PL|54.11|20.13|9412
+ornontowice|Ornontowice||PL|50.19|18.75|5291
+ornskoldsvik|Örnsköldsvik||SE|63.29|18.72|32493
+oro grande|Oro Grande|CA|US|34.60|-117.33|
+oro valley|Oro Valley|AZ|US|32.39|-110.97|45303
+orobo|Orobó||BR|-7.75|-35.60|22412
+oroco|Orocó||BR|-8.62|-39.60|13613
+orocovis|Orocovis||PR|18.23|-66.39|944
+orodara|Orodara||BF|10.98|-4.92|33422
+orodo|Orodo||NG|5.62|7.03|8527
+orofino|Orofino|ID|US|46.48|-116.26|3054
+orogrande|Orogrande|NM|US|32.38|-106.09|52
+oromocto|Oromocto|NB|CA|45.84|-66.48|8805
+orondo|Orondo|WA|US|47.63|-120.23|
+orong|Orong||PH|9.94|122.83|6772
+orono|Orono|ME|US|44.88|-68.67|9474
+orono|Orono|MN|US|44.97|-93.60|8006
+oronoco|Oronoco|MN|US|44.17|-92.53|1446
+oronogo|Oronogo|MO|US|37.19|-94.47|2425
+oropesa del mar|Oropesa del Mar||ES|40.09|0.14|8830
+oropoli|Oropolí||HN|13.82|-86.82|6013
+oroqen zizhiqi|Oroqen Zizhiqi||CN|50.57|123.72|61582
+oroquieta|Oroquieta||PH|8.49|123.80|71373
+oros|Orós||BR|-6.24|-38.91|21384
+orosei|Orosei||IT|40.38|9.69|5807
+oroshaza|Orosháza||HU|46.57|20.67|31373
+orosi|Orosi|CA|US|36.54|-119.29|8770
+oroso|Oroso||ES|42.98|-8.43|6378
+oroszlany|Oroszlány||HU|47.49|18.31|20271
+orotina|Orotina||CR|9.91|-84.52|6135
+orovada|Orovada|NV|US|41.57|-117.79|155
+oroville|Oroville|CA|US|39.51|-121.56|16260
+oroville|Oroville|WA|US|48.94|-119.44|1677
+oroville east|Oroville East|CA|US|39.51|-121.48|8280
+orpington|Orpington||GB|51.37|0.10|15248
+orr|Orr|MN|US|48.05|-92.83|335
+orrick|Orrick|MO|US|39.21|-94.12|809
+orrin|Orrin|ND|US|48.09|-100.16|22
+orrington|Orrington|ME|US|44.73|-68.83|3666
+orrs island|Orrs Island|ME|US|43.76|-69.98|
+orrstown|Orrstown|PA|US|40.06|-77.61|265
+orrtanna|Orrtanna|PA|US|39.85|-77.36|173
+orrum|Orrum|NC|US|34.47|-79.01|92
+orrville|Orrville|AL|US|32.31|-87.25|190
+orrville|Orrville|OH|US|40.84|-81.76|8491
+orsa|Orsa||SE|61.12|14.62|5349
+orsay|Orsay||FR|48.70|2.19|17817
+orselim|Jerusalem||IL|31.77|35.22|971800
+orsha|Orsha||BY|54.51|30.40|101662
+orshanka|Orshanka||RU|56.92|47.90|6750
+orsk|Orsk||RU|51.23|58.49|246836
+orson|Orson|PA|US|41.81|-75.45|
+orsova|Orşova||RO|44.72|22.40|12350
+orsta|Ørsta||NO|62.20|6.13|6337
+orstad|Orstad||NO|58.79|5.70|7358
+orta|Orta||TR|40.62|33.11|6072
+orta di atella|Orta di Atella||IT|40.96|14.27|24750
+orta nova|Orta Nova||IT|41.33|15.71|16677
+ortaca|Ortaca||TR|36.84|28.76|19741
+ortakoey|Ortaköy||TR|38.74|34.04|31144
+ortakoey|Ortaköy||TR|37.22|40.78|7486
+ortakoy|Ortaköy||TR|38.74|34.04|31144
+ortakoy|Ortaköy||TR|37.22|40.78|7486
+ortega|Ortega||CO|3.93|-75.22|6871
+ortenberg|Ortenberg||DE|50.36|9.06|9155
+ortenburg|Ortenburg||DE|48.55|13.22|7317
+orthez|Orthez||FR|43.49|-0.77|11857
+ortigueira|Ortigueira||BR|-24.21|-50.95|21960
+orting|Orting|WA|US|47.10|-122.20|7446
+ortley|Ortley|SD|US|45.33|-97.20|66
+ortona|Ortona||IT|42.35|14.40|13327
+ortonville|Ortonville|MI|US|42.85|-83.44|1463
+ortonville|Ortonville|MN|US|45.30|-96.44|1815
+ortuella|Ortuella||ES|43.31|-3.06|8360
+orudosu shi|Ordos||CN|39.61|109.78|2153638
+orugallu|Warangal||IN|18.00|79.58|704570
+orumanayur|Orumanayūr||IN|10.57|76.03|14064
+orumchi|Ürümqi||CN|43.80|87.60|4054000
+orumieh|Orūmīyeh||IR|37.55|45.08|577307
+orumiyeh|Orūmīyeh||IR|37.55|45.08|577307
+orunbor|Orenburg||RU|51.77|55.10|564773
+orunia sw wojciech lipce|Orunia-Św. Wojciech-Lipce||PL|54.31|18.64|14136
+oruro|Oruro||BO|-17.97|-67.09|208684
+orvad|Orvad||IN|20.45|72.92|5420
+orvault|Orvault||FR|47.27|-1.62|25338
+orvieto|Orvieto||IT|42.72|12.11|5440
+orviston|Orviston|PA|US|41.11|-77.75|95
+orwell|Orwell|NY|US|43.57|-76.00|
+orwell|Orwell|OH|US|41.54|-80.87|1609
+orwell|Orwell|VT|US|43.80|-73.30|
+orwigsburg|Orwigsburg|PA|US|40.65|-76.10|3002
+orwin|Orwin|PA|US|40.58|-76.53|314
+oryahovo|Oryahovo||BG|43.74|23.96|5007
+orynbor|Orenburg||RU|51.77|55.10|564773
+orzesze|Orzesze||PL|50.16|18.78|18438
+orzinuovi|Orzinuovi||IT|45.40|9.92|9973
+orzu|Orzu||TJ|37.56|68.82|5988
+orzuiyeh|Orzū’īyeh||IR|28.45|56.36|6868
+orzysz|Orzysz||PL|53.81|21.95|5998
+os anxeles|Los Angeles|CA|US|34.05|-118.24|3820914
+osa|Osa||RU|57.28|55.46|23292
+osaacke|Osaka||JP|34.69|135.50|2753862
+osaca|Osaka||JP|34.69|135.50|2753862
+osaca da ban shi|Osaka||JP|34.69|135.50|2753862
+osage|Osage|OK|US|36.29|-96.42|154
+osage|Osage|WV|US|39.66|-80.01|163
+osage|Osage|IA|US|43.28|-92.81|3654
+osage|Osage|MN|US|46.92|-95.26|323
+osage|Osage|WY|US|43.98|-104.42|208
+osage beach|Osage Beach|MO|US|38.13|-92.65|4433
+osage city|Osage City|KS|US|38.63|-95.83|2844
+osage county|Osage County|KS|US|38.65|-95.73|15766
+osage county|Osage County|MO|US|38.46|-91.86|13274
+osage county|Osage County|OK|US|36.63|-96.40|46963
+osaka|Osaka|VA|US|36.95|-82.81|132
+osaka|Osaka||JP|34.69|135.50|2753862
+osaka shi|Osaka||JP|34.69|135.50|2753862
+osaka si|Osaka||JP|34.69|135.50|2753862
+osakarovka|Osakarovka||KZ|50.56|72.57|7305
+osaki|Ōsaki||JP|31.43|131.02|13488
+osaki|Ōsaki||JP|38.59|140.97|128763
+osakis|Osakis|MN|US|45.87|-95.15|1719
+osako|Osaka||JP|34.69|135.50|2753862
+osalo|Oslo||NO|59.91|10.75|1082575
+osan|Osan||KR|37.15|127.07|238788
+osasco|Osasco||BR|-23.53|-46.79|728615
+osasku|Osasco||BR|-23.53|-46.79|728615
+osawatomie|Osawatomie|KS|US|38.50|-94.95|4297
+osborn|Osborn|MO|US|39.75|-94.36|413
+osborne|Osborne|KS|US|39.44|-98.70|1369
+osborne|Osborne|PA|US|40.53|-80.17|545
+osborne county|Osborne County|KS|US|39.35|-98.77|3500
+osburn|Osburn|ID|US|47.51|-116.00|1510
+osby|Osby||SE|56.38|13.99|7554
+oscadnica|Oščadnica||SK|49.44|18.88|5745
+oscar|Oscar|LA|US|30.62|-91.46|
+oscar|Oscar|OK|US|33.98|-97.75|
+oscarville|Oscarville|AK|US|60.72|-161.77|70
+osceola|Osceola|AR|US|35.71|-89.97|7233
+osceola|Osceola|MO|US|38.05|-93.70|915
+osceola|Osceola|IA|US|41.03|-93.77|4972
+osceola|Osceola|IN|US|41.67|-86.08|2477
+osceola|Osceola|NE|US|41.18|-97.55|850
+osceola|Osceola|PA|US|41.98|-77.34|
+osceola|Osceola|WI|US|45.32|-92.70|2511
+osceola county|Osceola County|FL|US|28.06|-81.15|388656
+osceola county|Osceola County|IA|US|43.38|-95.62|6192
+osceola county|Osceola County|MI|US|43.99|-85.33|22891
+osceola mills|Osceola Mills|PA|US|40.85|-78.27|1105
+oschatz|Oschatz||DE|51.30|13.11|16000
+oschersleben|Oschersleben||DE|52.03|11.23|18859
+oscin|Austin|TX|US|30.27|-97.74|974447
+osco|Osco|IL|US|41.35|-90.28|
+oscoda|Oscoda|MI|US|44.42|-83.33|903
+oscoda county|Oscoda County|MI|US|44.68|-84.13|8219
+oseullo|Oslo||NO|59.91|10.75|1082575
+oseutin|Austin|TX|US|30.27|-97.74|974447
+osgood|Osgood|IN|US|39.13|-85.29|1610
+osgood|Osgood|MO|US|40.20|-93.35|46
+osgood|Osgood|OH|US|40.34|-84.50|297
+osh|Osh||KG|40.53|72.80|322164
+oshakan|Oshakan||AM|40.26|44.32|5237
+oshakati|Oshakati||NA|-17.79|15.70|43309
+oshamambe|Oshamambe||JP|42.51|140.38|5694
+oshawa|Oshawa|ON|CA|43.90|-78.85|175383
+oshie|Oshie||CM|6.13|9.87|10822
+oshima|Oshima||JP|36.99|136.77|18630
+oshima|Ōshima||JP|33.94|132.19|14798
+oshima|Ōshima||JP|34.75|139.36|7102
+oshino|Oshino||JP|35.46|138.86|9710
+oshkosh|Oshkosh|WI|US|44.02|-88.54|66555
+oshkosh|Oshkosh|NE|US|41.40|-102.34|828
+oshmyany|Oshmyany||BY|54.42|25.94|16804
+oshnaviyeh|Oshnavīyeh||IR|37.04|45.10|50661
+oshodi|Oshodi||NG|6.56|3.34|170870
+oshogbo|Osogbo||NG|7.77|4.56|645000
+oshtemo|Oshtemo|MI|US|42.26|-85.68|
+oshtorinan|Oshtorīnān||IR|34.02|48.64|5520
+oshu|Ōshū||JP|39.14|141.17|112937
+osica de sus|Osica de Sus||RO|44.25|24.32|5351
+osiedle powstancow slaskich|Osiedle Powstańców Śląskich||PL|51.09|17.02|24329
+osiek|Osiek||PL|49.95|19.26|8000
+osijek|Osijek||HR|45.55|18.69|75535
+osilnica|Osilnica||SI|45.53|14.70|87
+osimo|Osimo||IT|43.49|13.48|16610
+osinniki|Osinniki||RU|53.60|87.33|48919
+osino|Osino|NV|US|40.93|-115.66|709
+osinovo|Osinovo||RU|55.88|48.88|7827
+osio sotto|Osio Sotto||IT|45.62|9.59|11181
+osipovichi|Osipovichi||BY|53.31|28.63|28745
+osire|Osire||NA|-21.07|17.37|5941
+oskaloosa|Oskaloosa|KS|US|39.22|-95.31|1086
+oskaloosa|Oskaloosa|IA|US|41.30|-92.64|11607
+oskarshamn|Oskarshamn||SE|57.26|16.45|18287
+oskemen|Öskemen||KZ|49.97|82.61|319067
+osku|Oskū||IR|37.92|46.12|18459
+osla|Oslo||NO|59.91|10.75|1082575
+oslas|Oslo||NO|59.91|10.75|1082575
+oslea|Oslo||NO|59.91|10.75|1082575
+oslo|Oslo|MN|US|48.20|-97.13|320
+oslo|Oslo||NO|59.91|10.75|1082575
+oslo osh|Oslo||NO|59.91|10.75|1082575
+oslu|Oslo||NO|59.91|10.75|1082575
+osmancik|Osmancık||TR|40.98|34.80|36443
+osmaneli|Osmaneli||TR|40.36|30.01|15708
+osmania university|Osmania University||IN|17.41|78.53|6762
+osmaniye|Osmaniye||TR|37.07|36.25|202837
+osmond|Osmond|NE|US|42.36|-97.60|763
+osmond|Osmond|WY|US|42.68|-110.93|397
+osnabrock|Osnabrock|ND|US|48.67|-98.15|122
+osnabruck|Osnabrück||DE|52.27|8.05|166462
+osnabrueck|Osnabrück||DE|52.27|8.05|166462
+osny|Osny||FR|49.07|2.06|16545
+oso|Oso|WA|US|48.27|-121.93|180
+osogabo|Osogbo||NG|7.77|4.56|645000
+osogbo|Osogbo||NG|7.77|4.56|645000
+osogubo|Osogbo||NG|7.77|4.56|645000
+osorio|Osório||BR|-29.89|-50.27|47396
+osorno|Osorno||CL|-40.57|-73.13|135773
+osowa|Osowa||PL|54.43|18.47|16021
+osoyoos|Osoyoos|BC|CA|49.03|-119.47|5556
+ospedaletto euganeo|Ospedaletto Euganeo||IT|45.22|11.60|5494
+ospino|Ospino||VE|9.30|-69.45|33547
+ospitaletto|Ospitaletto||IT|45.55|10.08|13450
+osprey|Osprey|FL|US|27.20|-82.49|6100
+oss|Oss||NL|51.77|5.52|76430
+osseo|Osseo|MI|US|41.89|-84.54|
+osseo|Osseo|MN|US|45.12|-93.40|2748
+osseo|Osseo|WI|US|44.57|-91.23|1703
+ossett|Ossett||GB|53.68|-1.58|21861
+ossi|Ossi||IT|40.67|8.59|5713
+ossian|Ossian|IA|US|43.15|-91.76|819
+ossian|Ossian|IN|US|40.88|-85.17|3341
+ossineke|Ossineke|MI|US|44.90|-83.44|938
+ossining|Ossining|NY|US|41.16|-73.86|25441
+ossipee|Ossipee|NC|US|36.17|-79.51|562
+ossipee|Ossipee|NH|US|43.69|-71.12|4655
+ossun|Ossun|LA|US|30.28|-92.11|2144
+ostankinskiy|Ostankinskiy||RU|55.83|37.62|60000
+ostashkov|Ostashkov||RU|57.15|33.11|19563
+ostbevern|Ostbevern||DE|52.04|7.84|10644
+osteen|Osteen|FL|US|28.85|-81.16|
+ostend|Ostend||BE|51.22|2.93|69011
+oster|Oster||UA|50.95|30.88|5564
+osterburg|Osterburg|PA|US|40.17|-78.52|
+osterburg|Osterburg||DE|52.79|11.75|7231
+osterburken|Osterburken||DE|49.43|9.42|6371
+ostercappeln|Ostercappeln||DE|52.35|8.23|9605
+osterdock|Osterdock|IA|US|42.73|-91.16|57
+osterhofen|Osterhofen||DE|48.70|13.02|11870
+osterholz scharmbeck|Osterholz-Scharmbeck||DE|53.23|8.79|31405
+osterley|Osterley||GB|51.48|-0.35|13031
+osternienburger land|Osternienburger Land||DE|51.80|12.02|9115
+osterronfeld|Osterrönfeld||DE|54.29|9.70|5213
+ostersund|Östersund||SE|63.18|14.64|49806
+osterville|Osterville|MA|US|41.63|-70.39|2911
+ostfildern|Ostfildern||DE|48.73|9.25|33598
+osthofen|Osthofen||DE|49.70|8.32|8758
+ostiense|Ostiense||IT|41.87|12.48|58302
+ostiglia|Ostiglia||IT|45.07|11.13|5648
+ostin|Austin|TX|US|30.27|-97.74|974447
+ostina|Austin|TX|US|30.27|-97.74|974447
+ostinas|Austin|TX|US|30.27|-97.74|974447
+ostins|Austin|TX|US|30.27|-97.74|974447
+ostona|Astana||KZ|51.18|71.45|1544142
+ostrach|Ostrach||DE|47.95|9.38|6841
+ostrander|Ostrander|MN|US|43.61|-92.43|254
+ostrander|Ostrander|OH|US|40.27|-83.21|688
+ostrava|Ostrava||CZ|49.83|18.28|280853
+ostrhauderfehn|Ostrhauderfehn||DE|53.14|7.62|10699
+ostricourt|Ostricourt||FR|50.45|3.03|5522
+ostringen|Östringen||DE|49.22|8.71|12880
+ostroda|Ostróda||PL|53.70|19.96|33524
+ostrogozhsk|Ostrogozhsk||RU|50.87|39.08|34403
+ostroh|Ostroh||UA|50.33|26.52|14894
+ostroleka|Ostrołęka||PL|53.09|21.58|53740
+ostrov|Ostrov||CZ|50.31|12.94|15615
+ostrov|Ostrov||RO|44.12|27.37|5516
+ostrov|Ostrov||RU|57.34|28.35|24500
+ostrov gonkong|Hong Kong Island||HK|22.26|114.18|1195529
+ostroveni|Ostroveni||RO|43.80|23.90|5731
+ostrovskoye|Ostrovskoye||RU|57.81|42.24|5138
+ostrow mazowiecka|Ostrów Mazowiecka||PL|52.80|21.90|22653
+ostrow wielkopolski|Ostrów Wielkopolski||PL|51.66|17.81|72898
+ostrowiec swietokrzyski|Ostrowiec Świętokrzyski||PL|50.93|21.39|73989
+ostrozac|Ostrožac||BA|44.91|15.94|5456
+ostrzeszow|Ostrzeszów||PL|51.43|17.93|14446
+ostseebad binz|Ostseebad Binz||DE|54.40|13.61|5531
+ostseebad kuehlungsborn|Ostseebad Kühlungsborn||DE|54.15|11.74|7453
+ostseebad kuhlungsborn|Ostseebad Kühlungsborn||DE|54.15|11.74|7453
+oststeinbek|Oststeinbek||DE|53.54|10.17|7858
+ostuncalco|Ostuncalco||GT|14.87|-91.62|51828
+ostuni|Ostuni||IT|40.73|17.58|24157
+ostwald|Ostwald||FR|48.54|7.71|11261
+osuna|Osuna||ES|37.24|-5.10|17851
+osuro|Oslo||NO|59.91|10.75|1082575
+osutin|Austin|TX|US|30.27|-97.74|974447
+osvaldo cruz|Osvaldo Cruz||BR|-21.80|-50.88|31272
+oswayo|Oswayo|PA|US|41.92|-78.02|137
+oswegatchie|Oswegatchie|NY|US|44.18|-75.07|
+oswego|Oswego|KS|US|37.17|-95.11|1766
+oswego|Oswego|SC|US|34.01|-80.29|84
+oswego|Oswego|IL|US|41.68|-88.35|33955
+oswego|Oswego|NY|US|43.46|-76.51|17787
+oswego county|Oswego County|NY|US|43.46|-76.21|122109
+oswestry|Oswestry||GB|52.86|-3.05|18743
+oswiecim|Oświęcim||PL|50.03|19.21|34170
+osyka|Osyka|MS|US|31.01|-90.47|434
+oszaka|Osaka||JP|34.69|135.50|2753862
+ota|Ōta||JP|36.30|139.37|224358
+ota|Ōta||JP|39.43|140.75|5134
+ota|Ōta||JP|35.56|139.72|748081
+ota|Ota||NG|6.69|3.23|251546
+ota city|Ōta||JP|35.56|139.72|748081
+ota ku|Ōta||JP|35.56|139.72|748081
+otaci|Otaci||MD|48.44|27.79|8400
+otacilio costa|Otacílio Costa||BR|-27.48|-50.12|17312
+otahuhu|Otahuhu||NZ|-36.94|174.84|17780
+otake|Ōtake||JP|34.21|132.22|30151
+otaki|Ōtaki||JP|35.29|140.24|8982
+otaki|Otaki||NZ|-40.76|175.15|6086
+otamanivka|Otamanivka||UA|48.35|39.65|22449
+otan ayegbaju|Otan Ayegbaju||NG|7.95|4.79|37783
+otanche|Otanche||CO|5.66|-74.18|6997
+otara|Otara||NZ|-36.95|174.87|24420
+otaru|Otaru||JP|43.19|141.00|115333
+otava|Ottawa|ON|CA|45.41|-75.70|1017449
+otavalo|Otavalo||EC|0.23|-78.26|32330
+otavi|Otavi||NA|-19.64|17.34|6213
+otavo|Ottawa|ON|CA|45.41|-75.70|1017449
+otawa|Ottawa|ON|CA|45.41|-75.70|1017449
+otawara|Ōtawara||JP|36.87|140.03|72087
+otdam souriya|Otdam Souriya||KH|11.06|104.71|11295
+oteapan|Oteapan||MX|18.00|-94.67|14925
+otegen batyra|Otegen Batyra||KZ|43.42|77.02|18864
+otego|Otego|NY|US|42.40|-75.17|973
+oteha valley|Oteha Valley||NZ|-36.72|174.72|5850
+otelu rosu|Oţelu Roşu||RO|45.53|22.37|11482
+otero county|Otero County|CO|US|37.90|-103.72|18690
+otero county|Otero County|NM|US|32.61|-105.74|63797
+otesa|Odesa||UA|46.49|30.74|907000
+otford|Otford||GB|51.31|0.19|7155
+othaya|Othaya||KE|-0.55|36.93|6650
+othello|Othello|WA|US|46.83|-119.18|7809
+othis|Othis||FR|49.07|2.68|7084
+otho|Otho|IA|US|42.42|-94.15|524
+othukkungal|Othukkungal||IN|11.03|76.03|39139
+otis|Otis|KS|US|38.53|-99.05|268
+otis|Otis|LA|US|31.22|-92.73|
+otis|Otis|IN|US|41.60|-86.91|9726
+otis|Otis|MA|US|42.19|-73.09|1389
+otis|Otis|ME|US|44.71|-68.45|565
+otis|Otis|CO|US|40.15|-102.96|475
+otis|Otis|OR|US|45.02|-123.95|
+otis orchards|Otis Orchards|WA|US|47.70|-117.11|
+otis orchards east farms|Otis Orchards-East Farms|WA|US|47.71|-117.08|6220
+otisco|Otisco|IN|US|38.54|-85.67|
+otisville|Otisville|MI|US|43.17|-83.52|825
+otisville|Otisville|NY|US|41.47|-74.54|1046
+otjimbingwe|Otjimbingwe||NA|-22.36|16.13|7677
+otjiwarongo|Otjiwarongo||NA|-20.46|16.65|33481
+otley|Otley|IA|US|41.46|-93.04|
+otley|Otley||GB|53.91|-1.69|14668
+otllak|Otllak||AL|40.74|19.94|9218
+otmuchow|Otmuchów||PL|50.47|17.17|5181
+oto|Oto|IA|US|42.28|-95.89|108
+otoe|Otoe|NE|US|40.72|-96.12|172
+otoe county|Otoe County|NE|US|40.65|-96.13|15985
+otofuke|Otofuke||JP|42.99|143.20|44235
+otoka|Otoka||BA|44.96|16.18|6595
+oton|Oton||PH|10.69|122.47|14395
+otopeni|Otopeni||RO|44.55|26.07|10332
+otra banda|Otra Banda||DO|18.65|-68.66|6071
+otradnaya|Otradnaya||RU|44.39|41.52|22985
+otradnoye|Otradnoye||RU|59.78|30.82|21397
+otradnyy|Otradnyy||RU|53.38|51.35|50127
+otranto|Otranto|IA|US|43.46|-92.99|27
+otrokovice|Otrokovice||CZ|49.21|17.54|17239
+otse|Otse||BW|-25.02|25.73|6986
+otsego|Otsego|MI|US|42.46|-85.70|3991
+otsego|Otsego|MN|US|45.27|-93.59|15551
+otsego county|Otsego County|MI|US|45.02|-84.60|25091
+otsego county|Otsego County|NY|US|42.63|-75.03|62259
+otsu|Ōtsu||JP|35.00|135.87|345070
+otsuchi|Ōtsuchi||JP|39.37|141.90|11572
+otsuki|Ōtsuki||JP|35.62|138.97|23976
+ottaba|Ottawa|ON|CA|45.41|-75.70|1017449
+ottahua|Ottawa|ON|CA|45.41|-75.70|1017449
+ottaikkalmantapam|Ottaikkālmantapam||IN|10.88|76.99|12207
+ottakkadai|Ottakkadai||IN|9.96|78.19|15152
+ottakring|Ottakring||AT|48.22|16.30|104627
+ottapalam|Ottapalam||IN|10.77|76.38|53792
+ottapparai|Ottappārai||IN|11.18|77.58|9493
+ottappatti|Ottappatti||IN|9.90|78.09|9016
+ottava|Ottawa|ON|CA|45.41|-75.70|1017449
+ottavae|Ottawa|ON|CA|45.41|-75.70|1017449
+ottaviano|Ottaviano||IT|40.85|14.48|23396
+ottawa|Ottawa|KS|US|38.62|-95.27|12387
+ottawa|Ottawa|WV|US|37.96|-81.82|
+ottawa|Ottawa|IL|US|41.35|-88.84|18342
+ottawa|Ottawa|OH|US|41.02|-84.05|4398
+ottawa|Ottawa|ON|CA|45.41|-75.70|1017449
+ottawa|Ottawa||CI|5.72|-6.27|10586
+ottawa county|Ottawa County|KS|US|39.13|-97.65|5735
+ottawa county|Ottawa County|OK|US|36.84|-94.81|31127
+ottawa county|Ottawa County|MI|US|43.00|-86.18|263801
+ottawa county|Ottawa County|OH|US|41.50|-82.94|40364
+ottawa hills|Ottawa Hills|OH|US|41.66|-83.64|4443
+ottawa south|Ottawa South|ON|CA|45.39|-75.69|125090
+ottendorf okrilla|Ottendorf-Okrilla||DE|51.18|13.83|10093
+otter|Otter|MT|US|45.21|-106.20|
+otter creek|Otter Creek|FL|US|29.32|-82.77|134
+otter lake|Otter Lake|MI|US|43.21|-83.45|388
+otter rock|Otter Rock|OR|US|44.75|-124.06|
+otter tail county|Otter Tail County|MN|US|46.41|-95.71|57303
+otterbein|Otterbein|IN|US|40.49|-87.10|1254
+otterberg|Otterberg||DE|49.50|7.77|5215
+otterburn park|Otterburn Park|QC|CA|45.53|-73.22|8464
+otterndorf|Otterndorf||DE|53.81|8.90|6965
+ottersberg|Ottersberg||DE|53.11|9.15|12205
+ottersweier|Ottersweier||DE|48.67|8.11|6441
+ottertail|Ottertail|MN|US|46.43|-95.56|602
+otterup|Otterup||DK|55.52|10.40|5264
+otterville|Otterville|IL|US|39.05|-90.40|120
+otterville|Otterville|MO|US|38.70|-93.00|451
+ottignies|Ottignies||BE|50.67|4.57|9557
+ottine|Ottine|TX|US|29.60|-97.58|
+otto|Otto|NC|US|35.06|-83.39|
+otto|Otto|NY|US|42.36|-78.83|
+otto|Otto|WY|US|44.40|-108.27|
+ottobeuren|Ottobeuren||DE|47.94|10.30|8095
+ottobrunn bei muenchen|Ottobrunn bei München||DE|48.06|11.66|19204
+ottobrunn bei munchen|Ottobrunn bei München||DE|48.06|11.66|19204
+ottosdal|Ottosdal||ZA|-26.81|26.01|22011
+ottosen|Ottosen|IA|US|42.89|-94.38|37
+ottoville|Ottoville|OH|US|40.93|-84.34|971
+ottsville|Ottsville|PA|US|40.47|-75.16|
+ottumwa|Ottumwa|IA|US|41.02|-92.41|24624
+ottweiler|Ottweiler||DE|49.40|7.16|14255
+otukpa|Otukpa||NG|7.10|7.66|21686
+otumba de gomez farias|Otumba de Gómez Farías||MX|19.70|-98.76|10097
+otumoetai|Otumoetai||NZ|-37.67|176.14|8620
+otura|Otura||ES|37.09|-3.63|5362
+otuzco|Otuzco||PE|-7.90|-78.58|10134
+otway|Otway|OH|US|38.87|-83.19|84
+otwell|Otwell|IN|US|38.45|-87.09|434
+otwock|Otwock||PL|52.11|21.26|43388
+otyniia|Otyniia||UA|48.74|24.86|5444
+ou bei choan|Ou Bei Choan||KH|13.77|102.74|15351
+ou char|Ou Char||KH|13.11|103.19|14182
+ou krasar|Ou Krasar||KH|10.56|104.29|7400
+ou ruessei|Ou Ruessei||KH|12.50|106.04|12709
+ou smach|Ou Smach||KH|14.42|103.70|9854
+ou svay|Ou Svay||KH|14.33|104.32|8846
+ouachita county|Ouachita County|AR|US|33.59|-92.88|23382
+ouachita parish|Ouachita Parish|LA|US|32.48|-92.15|153720
+ouad naga|Ouad Naga||MR|17.97|-15.52|5165
+ouadda|Ouadda||CF|8.08|22.40|5434
+ouagadouga|Ouagadougou||BF|12.37|-1.53|2415266
+ouagadougou|Ouagadougou||BF|12.37|-1.53|2415266
+ouahigouya|Ouahigouya||BF|13.58|-2.42|124587
+ouahran|Oran||DZ|35.70|-0.64|803329
+ouake|Ouaké||BJ|9.66|1.38|17259
+oualata|Oualata||MR|17.30|-7.02|11779
+oualidia|Oualidia||MA|32.73|-9.03|8484
+ouallam|Ouallam||NE|14.32|2.09|14338
+ouamelhoro|Ouamélhoro||CI|10.33|-5.62|10695
+ouanaminthe|Ouanaminthe||HT|19.55|-71.72|10118
+ouanderama dioulasso|Ouandérama-Dioulasso||CI|8.65|-4.40|7042
+ouangani|Ouangani||YT|-12.85|45.14|7272
+ouangolodougou|Ouangolodougou||CI|9.97|-5.15|49248
+ouani|Ouani||KM|-12.14|44.42|10073
+ouaninou|Ouaninou||CI|8.24|-7.87|8943
+ouankantounkou|Ouagadougou||BF|12.37|-1.53|2415266
+ouaouizeght|Ouaouizeght||MA|32.16|-6.35|10318
+ouaquaga|Ouaquaga|NY|US|42.13|-75.65|
+ouardenine|Ouardenine||TN|35.71|10.67|18287
+ouargaye|Ouargaye||BF|11.50|0.06|13431
+ouargla|Ouargla||DZ|31.95|5.33|169928
+ouarzazate|Ouarzazate||MA|30.92|-6.89|77603
+ouasinkton|Washington|DC|US|38.90|-77.04|689545
+ouattaradougou|Ouattaradougou||CI|6.59|-7.20|12880
+ouchi|Ōuchi||JP|37.88|140.82|6110
+oud beijerland|Oud-Beijerland||NL|51.82|4.41|23569
+oud gastel|Oud Gastel||NL|51.59|4.46|5305
+oud heverlee|Oud-Heverlee||BE|50.84|4.66|10533
+oud turnhout|Oud-Turnhout||BE|51.32|4.98|12354
+ouda yamaguchi|Ōuda-yamaguchi||JP|34.46|135.95|28121
+ouddorp|Ouddorp||NL|51.81|3.93|5930
+oude pekela|Oude Pekela||NL|53.10|7.01|7580
+oudenaarde|Oudenaarde||BE|50.85|3.61|31866
+oudenbosch|Oudenbosch||NL|51.59|4.53|13380
+oudenburg|Oudenburg||BE|51.18|3.00|8752
+ouderkerk aan de amstel|Ouderkerk aan de Amstel||NL|52.30|4.91|8860
+oudewater|Oudewater||NL|52.02|4.87|9836
+oudja|Oujda||MA|34.68|-1.91|539711
+oudjda|Oujda||MA|34.68|-1.91|539711
+oudorp|Oudorp||NL|52.63|4.77|13995
+oudtshoorn|Oudtshoorn||ZA|-33.60|22.20|73694
+oued amlil|Oued Amlil||MA|34.20|-4.28|11362
+oued el abtal|Oued el Abtal||DZ|35.46|0.69|22819
+oued el alennda|Oued el Alennda||DZ|33.23|6.76|6830
+oued el alleug|Oued el Alleug||DZ|36.56|2.79|21146
+oued fodda|Oued Fodda||DZ|36.19|1.53|44523
+oued laou|Oued Laou||MA|35.45|-5.10|10553
+oued lill|Oued Lill||TN|36.83|10.04|66100
+oued rhiou|Oued Rhiou||DZ|35.96|0.92|55430
+oued sly|Oued Sly||DZ|36.10|1.20|30504
+oued zem|Oued Zem||MA|32.86|-6.57|104029
+oued zenati|Oued Zenati||DZ|36.32|7.16|27441
+ouellah|Ouellah||KM|-11.39|43.33|5478
+ouelle|Ouellé||CI|10.36|-6.81|6366
+ouelle|Ouellé||CI|7.30|-4.01|8481
+ouenza|Ouenza||DZ|35.95|8.13|47312
+ouerdanine|Ouerdanine||TN|35.69|10.68|23707
+oueri|Owerri||NG|5.48|7.03|545000
+ouesse|Ouessé||BJ|8.49|2.43|15658
+ouesso|Ouesso||CG|1.61|16.05|40667
+ouezzane|Ouezzane||MA|34.80|-5.58|65088
+oufa|Ufa||RU|54.74|55.97|1120547
+ouffa|Ufa||RU|54.74|55.97|1120547
+ougadougou|Ouagadougou||BF|12.37|-1.53|2415266
+ougree|Ougrée||BE|50.60|5.54|11975
+ouhu|Wuhu||CN|31.35|118.43|1598165
+ouidah|Ouidah||BJ|6.36|2.09|47616
+ouinhi|Ouinhi||BJ|7.08|2.48|17043
+ouislane|Ouislane||MA|33.91|-5.49|95995
+ouistreham|Ouistreham||FR|49.28|-0.26|9067
+ouja|Oujda||MA|34.68|-1.91|539711
+oujda|Oujda||MA|34.68|-1.91|539711
+oujda angad|Oujda||MA|34.68|-1.91|539711
+oula|Oula||CN|34.08|101.72|5142
+oulad ayad|Oulad Ayad||MA|32.20|-6.80|26008
+oulad barhil|Oulad Barhil||MA|30.64|-8.47|26521
+oulad el rhadabne|Oulad El Rhadabne||MA|33.18|-8.61|6717
+oulad embarek|Oulad Embarek||MA|32.27|-6.45|11840
+oulad frej|Oulad Frej||MA|32.96|-8.23|14492
+oulad mrah|Oulad M'Rah||MA|32.91|-7.26|9496
+oulad tayeb|Oulad Tayeb||MA|33.95|-5.00|15491
+oulad teima|Oulad Teïma||MA|30.39|-9.21|97608
+oulad yaich|Oulad Yaïch||MA|32.43|-6.32|10560
+oulainen|Oulainen||FI|64.27|24.80|6887
+oulan bator|Ulan Bator||MN|47.91|106.88|844818
+oulan mpator|Ulan Bator||MN|47.91|106.88|844818
+oulasnankar|Ulhasnagar||IN|19.22|73.15|516584
+ould yenje|Ould Yenjé||MR|15.54|-11.71|5057
+ouled djellal|Ouled Djellal||DZ|34.43|5.06|58481
+ouled haddaj|Ouled Haddaj||DZ|36.71|3.34|29012
+ouled mimoun|Ouled Mimoun||DZ|34.90|-1.03|25377
+ouled moussa|Ouled Moussa||DZ|36.68|3.37|40692
+ouled slama fouaga|Ouled Slama Fouaga||DZ|36.55|3.11|27573
+oulianofsk|Ulyanovsk||RU|54.33|48.39|626540
+oulianovsk|Ulyanovsk||RU|54.33|48.39|626540
+oullins|Oullins||FR|45.71|4.81|25592
+oulmes|Oulmes||MA|33.43|-6.00|19014
+oulu|Oulu||FI|65.01|25.47|216066
+oulunsalo|Oulunsalo||FI|64.93|25.41|9556
+oulyanovsk|Ulyanovsk||RU|54.33|48.39|626540
+oum el bouaghi|Oum el Bouaghi||DZ|35.88|7.11|67201
+oumache|Oumache||DZ|34.69|5.68|10424
+oume|Oumé||CI|6.38|-5.42|58606
+oundle|Oundle||GB|52.48|-0.47|5735
+ounianga kebir|Ounianga Kébir||TD|19.05|20.49|10000
+ouolo|Ouolo||CI|9.55|-5.42|5208
+oupeye|Oupeye||BE|50.71|5.65|23594
+oupoyo|Oupoyo||CI|5.56|-6.59|23834
+our town|Our Town|AL|US|32.83|-85.96|641
+ouragahio|Ouragahio||CI|6.31|-5.93|14587
+ouray|Ouray|CO|US|38.02|-107.67|1008
+ouray county|Ouray County|CO|US|38.16|-107.77|4874
+ourem|Ourém||BR|-1.55|-47.11|17961
+ourem|Ourém||PT|39.64|-8.59|12729
+ourense|Ourense||ES|42.34|-7.86|105233
+oureyo|Ouréyo||CI|6.02|-6.60|5768
+ourga|Ulan Bator||MN|47.91|106.88|844818
+ouricangas|Ouriçangas||BR|-12.01|-38.63|7716
+ouricuri|Ouricuri||BR|-7.88|-40.08|68489
+ourilandia do norte|Ourilândia do Norte||BR|-6.75|-51.08|33335
+ourinhos|Ourinhos||BR|-22.98|-49.87|103970
+ourmia|Orūmīyeh||IR|37.55|45.08|577307
+ouro|Ouro||BR|-27.34|-51.62|7032
+ouro branco|Ouro Branco||BR|-9.17|-37.36|11535
+ouro branco|Ouro Branco||BR|-20.52|-43.69|38724
+ouro fino|Ouro Fino||BR|-22.28|-46.37|32094
+ouro preto|Ouro Preto||BR|-20.39|-43.51|77914
+ouro preto do oeste|Ouro Preto do Oeste||BR|-10.75|-62.22|35044
+ouro sogui|Ouro Sogui||SN|15.61|-13.32|27222
+ouro verde|Ouro Verde||BR|-21.49|-51.70|7779
+ouro verde de minas|Ouro Verde de Minas||BR|-18.07|-41.27|5757
+ouro verde do oeste|Ouro Verde do Oeste||BR|-24.77|-53.90|6785
+ouroeste|Ouroeste||BR|-20.00|-50.37|10294
+ourolandia|Ourolândia||BR|-10.97|-41.08|19243
+ouroumtchi|Ürümqi||CN|43.80|87.60|4054000
+ouroumtsi|Ürümqi||CN|43.80|87.60|4054000
+ourouta|Ourouta||CI|7.14|-6.31|5469
+ousseltia|Ousseltia||TN|35.85|9.59|9006
+outabgarh|Outabgarh||IN|28.80|76.96|7639
+outagamie county|Outagamie County|WI|US|44.42|-88.46|188766
+outapi|Outapi||NA|-17.50|14.98|7629
+outat oulad al haj|Outat Oulad Al Haj||MA|33.34|-3.70|17895
+outeiro de rei|Outeiro de Rei||ES|43.10|-7.61|5001
+outes|Outes||ES|42.85|-8.93|7902
+outing|Outing|MN|US|46.82|-93.95|
+outjo|Outjo||NA|-20.11|16.15|10009
+outlook|Outlook|MT|US|48.89|-104.78|53
+outlook|Outlook|WA|US|46.33|-120.09|292
+outokumpu|Outokumpu||FI|62.73|29.02|6404
+outreau|Outreau||FR|50.71|1.59|15648
+outzen|Ujjain||IN|23.18|75.78|515215
+ouvidor|Ouvidor||BR|-18.23|-47.84|7200
+ouyabli|Ouyabli||CI|7.33|-7.21|8971
+ouzera|Ouzera||DZ|36.25|2.85|12650
+ouzhou chengshi|Ouzhou chengshi||CN|22.56|113.96|7100
+ouzinkie|Ouzinkie|AK|US|57.92|-152.50|163
+ovacik|Ovacık||TR|39.35|39.21|6407
+ovada|Ovada||IT|44.64|8.64|9542
+oval|Oval|PA|US|41.15|-77.17|361
+ovalle|Ovalle||CL|-30.60|-71.20|77138
+ovalo|Ovalo|TX|US|32.17|-99.81|
+ovando|Ovando|MT|US|47.02|-113.13|81
+ovar|Ovar||PT|40.86|-8.63|18452
+ovari paravarnattam|Ovari Paravarnattam||IN|8.28|77.89|5694
+ovejas|Ovejas||CO|9.53|-75.23|13284
+ovelgonne|Ovelgönne||DE|53.34|8.42|5756
+overath|Overath||DE|50.93|7.28|27203
+overbrook|Overbrook|KS|US|38.78|-95.56|1024
+overbrook|Overbrook|OK|US|34.07|-97.14|
+overbrook|Overbrook|PA|US|39.99|-75.24|32181
+overbrook|Overbrook|ON|CA|45.43|-75.65|9650
+overgaard|Overgaard|AZ|US|34.39|-110.55|
+overi|Owerri||NG|5.48|7.03|545000
+overijse|Overijse||BE|50.77|4.53|23486
+overland|Overland|MO|US|38.70|-90.36|15959
+overland|Overland|NE|US|41.08|-97.99|153
+overland park|Overland Park|KS|US|38.98|-94.67|186515
+overlea|Overlea|MD|US|39.36|-76.52|12275
+overly|Overly|ND|US|48.68|-100.15|18
+overpeck|Overpeck|OH|US|39.45|-84.51|
+overpelt|Overpelt||BE|51.21|5.42|13344
+overri|Owerri||NG|5.48|7.03|545000
+overton|Overton|TX|US|32.27|-94.98|2536
+overton|Overton|NE|US|40.74|-99.54|573
+overton|Overton|NV|US|36.54|-114.45|
+overton county|Overton County|TN|US|36.34|-85.29|30787
+ovett|Ovett|MS|US|31.49|-89.03|
+ovid|Ovid|MI|US|43.01|-84.37|1612
+ovid|Ovid|NY|US|42.68|-76.82|624
+ovid|Ovid|CO|US|40.96|-102.39|314
+ovidiopol|Ovidiopol||UA|46.25|30.44|11572
+ovidiu|Ovidiu||RO|44.26|28.56|13257
+oviedo|Oviedo|FL|US|28.67|-81.21|38551
+oviedo|Oviedo||ES|43.36|-5.84|220027
+ovilla|Ovilla|TX|US|32.53|-96.89|3855
+ovria|Ovriá||GR|38.19|21.73|6424
+ovrin|Ovrīn||IR|35.55|51.13|17577
+ovruch|Ovruch||UA|51.33|28.80|15332
+owa|Ōwa||JP|36.20|139.49|25522
+owagadugu|Ouagadougou||BF|12.37|-1.53|2415266
+owando|Owando||CG|-0.48|15.90|35698
+owaneco|Owaneco|IL|US|39.48|-89.19|231
+owani|Ōwani||JP|40.52|140.57|9322
+owanka|Owanka|SD|US|44.02|-102.59|
+owariasahi|Owariasahi||JP|35.21|137.03|83144
+owarino|Ōwarino||JP|37.01|138.65|8989
+owasa|Owasa|IA|US|42.43|-93.21|43
+owase|Owase||JP|34.07|136.20|16910
+owasso|Owasso|OK|US|36.27|-95.85|34542
+owatonna|Owatonna|MN|US|44.08|-93.23|25725
+owego|Owego|NY|US|42.10|-76.26|3736
+oweli|Owerri||NG|5.48|7.03|545000
+owen|Owen|WI|US|44.95|-90.56|930
+owen county|Owen County|IN|US|39.31|-86.84|20845
+owen county|Owen County|KY|US|38.52|-84.83|11278
+owen sound|Owen Sound|ON|CA|44.57|-80.94|21341
+owendale|Owendale|MI|US|43.73|-83.27|232
+owendo|Owendo||GA|0.29|9.50|95313
+owens cross roads|Owens Cross Roads|AL|US|34.59|-86.46|1785
+owensboro|Owensboro|KY|US|37.77|-87.11|59042
+owensburg|Owensburg|IN|US|38.92|-86.73|406
+owensville|Owensville|IN|US|38.27|-87.69|1285
+owensville|Owensville|MO|US|38.35|-91.50|2627
+owensville|Owensville|OH|US|39.12|-84.14|814
+owenton|Owenton|KY|US|38.54|-84.84|1550
+owerre|Owerri||NG|5.48|7.03|545000
+owerri|Owerri||NG|5.48|7.03|545000
+owfa|Ufa||RU|54.74|55.97|1120547
+owhan|Wuhan||CN|30.58|114.27|13739000
+owings|Owings|MD|US|38.72|-76.60|2149
+owings mills|Owings Mills|MD|US|39.42|-76.78|30622
+owingsville|Owingsville|KY|US|38.14|-83.76|1581
+owl creek|Owl Creek|WY|US|43.78|-108.57|5
+owl ranch|Owl Ranch|TX|US|27.89|-98.10|225
+owls head|Owls Head|ME|US|44.08|-69.06|1665
+owls head|Owls Head|NY|US|44.73|-74.17|
+owlyanovsk|Ulyanovsk||RU|54.33|48.39|626540
+owo|Owo||NG|7.20|5.59|276574
+owode|Owode||NG|6.95|3.51|8513
+owosso|Owosso|MI|US|43.00|-84.18|14699
+owsley county|Owsley County|KY|US|37.42|-83.68|4051
+owyhee|Owyhee|NV|US|41.95|-116.10|953
+owyhee county|Owyhee County|ID|US|42.58|-116.17|12133
+oxapampa|Oxapampa||PE|-10.58|-75.40|12000
+oxbow|Oxbow|ME|US|46.42|-68.49|58
+oxbow|Oxbow|NY|US|44.29|-75.62|108
+oxbow|Oxbow|OR|US|44.97|-116.86|
+oxbow|Oxbow|ND|US|46.67|-96.81|305
+oxbow estates|Oxbow Estates|AZ|US|34.18|-111.34|217
+oxchuc|Oxchuc||MX|16.79|-92.34|6675
+oxeloesund|Oxelösund||SE|58.67|17.10|11157
+oxelosund|Oxelösund||SE|58.67|17.10|11157
+oxford|Oxford|AL|US|33.61|-85.83|21249
+oxford|Oxford|AR|US|36.22|-91.93|647
+oxford|Oxford|FL|US|28.93|-82.04|
+oxford|Oxford|GA|US|33.62|-83.87|2197
+oxford|Oxford|KS|US|37.27|-97.17|1024
+oxford|Oxford|MD|US|38.69|-76.17|621
+oxford|Oxford|MS|US|34.37|-89.52|22314
+oxford|Oxford|NC|US|36.31|-78.59|8742
+oxford|Oxford|OH|US|39.51|-84.75|22104
+oxford|Oxford|PA|US|39.79|-75.98|5385
+oxford|Oxford|CT|US|41.43|-73.12|11345
+oxford|Oxford|IA|US|41.72|-91.79|825
+oxford|Oxford|IN|US|40.52|-87.25|1141
+oxford|Oxford|MA|US|42.12|-71.86|6103
+oxford|Oxford|ME|US|44.13|-70.49|1263
+oxford|Oxford|MI|US|42.82|-83.26|3534
+oxford|Oxford|NE|US|40.25|-99.63|764
+oxford|Oxford|NJ|US|40.80|-74.99|1090
+oxford|Oxford|NY|US|42.44|-75.60|1411
+oxford|Oxford|WI|US|43.78|-89.57|590
+oxford|Oxford|ID|US|42.26|-112.02|47
+oxford|Oxford||GB|51.75|-1.26|162100
+oxford circle|Oxford Circle|PA|US|40.05|-75.07|48856
+oxford county|Oxford County|ME|US|44.50|-70.76|57777
+oxford junction|Oxford Junction|IA|US|41.98|-90.96|484
+oxie|Oxie||SE|55.54|13.10|12665
+oxkutzkab|Oxkutzkab||MX|20.31|-89.42|23096
+oxly|Oxly|MO|US|36.60|-90.69|200
+oxnard|Oxnard|CA|US|34.20|-119.18|207254
+oxoboxo river|Oxoboxo River|CT|US|41.44|-72.13|3165
+oxon hill|Oxon Hill|MD|US|38.80|-76.99|17722
+oxon hill glassmanor|Oxon Hill-Glassmanor|MD|US|38.80|-76.97|35355
+oxted|Oxted||GB|51.26|-0.01|13452
+oya|Oya||MY|2.87|111.88|6027
+oyabe|Oyabe||JP|36.67|136.85|28983
+oyam|Oyam||GA|-0.20|10.68|30100
+oyama|Oyama||JP|36.30|139.80|167647
+oyama|Oyama||JP|35.36|139.00|18568
+oyama|Ōyama||JP|34.60|138.22|21744
+oyama higashicho|Ōyama-higashichō||JP|35.75|139.71|5832
+oyama kanaicho|Ōyama-kanaichō||JP|35.75|139.70|5659
+oyamazaki|Oyamazaki||JP|34.89|135.68|15953
+oyambarillo|Oyambarillo||EC|-0.20|-78.33|8000
+oyan|Oyan||NG|8.05|4.77|73622
+oyanomachi noboritate|Ōyanomachi-noboritate||JP|32.60|130.43|24563
+oyauchi|Ōyauchi||JP|37.20|140.98|5412
+oye plage|Oye-Plage||FR|50.98|2.04|5683
+oyehut|Oyehut|WA|US|47.02|-124.16|85
+oyem|Oyem||GA|1.60|11.58|72939
+oyens|Oyens|IA|US|42.82|-96.06|101
+oyeri|Owerri||NG|5.48|7.03|545000
+oyim|Oyim||UZ|40.82|72.74|32750
+oymak|Oymak||CN|47.88|86.99|15187
+oyo|Oyo||CG|-1.17|15.97|20630
+oyo|Oyo||NG|7.85|3.93|736072
+oyon|Oyón||PE|-10.67|-76.77|6276
+oyonnax|Oyonnax||FR|46.26|5.66|25697
+oyotun|Oyotún||PE|-6.84|-79.30|6330
+oyrat|Oýrat||TM|41.95|59.91|21160
+oyskhara|Oyskhara||RU|43.26|46.25|12795
+oyster|Oyster|VA|US|37.29|-75.92|
+oyster bay|Oyster Bay|NY|US|40.87|-73.53|6707
+oyster bay cove|Oyster Bay Cove|NY|US|40.87|-73.51|2251
+oyster creek|Oyster Creek|TX|US|29.00|-95.33|1132
+oysterville|Oysterville|WA|US|46.55|-124.03|
+oytal|Oytal||KZ|42.91|73.27|9821
+oyten|Oyten||DE|53.05|9.02|15286
+oytograk|Oytograk||CN|36.83|81.93|18271
+oyugis|Oyugis||KE|-0.51|34.73|19947
+oyyl|Oyyl||KZ|49.07|54.66|6472
+ozalp|Özalp||TR|38.65|43.99|8249
+ozamiz city|Ozamiz City||PH|8.15|123.84|93082
+ozan|Ozan|AR|US|33.85|-93.72|83
+ozar|Ozar||IN|20.09|73.93|51297
+ozark|Ozark|AL|US|31.46|-85.64|14719
+ozark|Ozark|AR|US|35.49|-93.83|3590
+ozark|Ozark|IL|US|37.54|-88.76|
+ozark|Ozark|MO|US|37.02|-93.21|19120
+ozark county|Ozark County|MO|US|36.65|-92.44|9017
+ozarow mazowiecki|Ożarów Mazowiecki||PL|52.21|20.80|8237
+ozato|Ōzato||JP|34.97|135.41|9079
+ozaukee county|Ozaukee County|WI|US|43.40|-87.89|90043
+ozawkie|Ozawkie|KS|US|39.23|-95.47|633
+ozd|Ózd||HU|48.22|20.30|30056
+ozdere|Özdere||TR|38.02|27.13|13500
+ozerki|Ozerki||RU|60.04|30.31|95000
+ozerli|Özerli||TR|36.82|36.23|12456
+ozerne|Ozerne||UA|50.18|28.73|5777
+ozerne|Ozerne||UA|45.41|28.67|5370
+ozerniy|Ozerniy||RU|57.87|33.66|9951
+ozernyy|Ozërnyy||RU|55.58|32.41|5921
+ozersk|Ozërsk||RU|54.41|22.01|5705
+ozersk|Ozersk||RU|55.76|60.70|81023
+ozery|Ozëry||RU|54.86|38.55|25900
+ozezebiri|Ozezebiri||NG|4.77|6.20|30000
+ozherelye|Ozherel’ye||RU|54.79|38.27|10618
+ozieri|Ozieri||IT|40.59|9.00|7764
+ozimek|Ozimek||PL|50.68|18.21|9963
+ozoir la ferriere|Ozoir-la-Ferrière||FR|48.77|2.67|22530
+ozona|Ozona|FL|US|28.07|-82.78|
+ozona|Ozona|TX|US|30.71|-101.20|3225
+ozone|Ozone|AR|US|35.64|-93.44|
+ozone park|Ozone Park|NY|US|40.68|-73.84|53985
+ozora|Ozora|MO|US|37.86|-90.03|183
+ozora|Ozora||JP|43.91|144.17|7430
+ozorkow|Ozorków||PL|51.96|19.29|20608
+ozu|Ōzu||JP|32.88|130.87|35187
+ozu|Ōzu||JP|33.50|132.55|40575
+ozubulu|Ozubulu||NG|5.96|6.85|73812
+ozumba de alzate|Ozumba de Alzate||MX|19.04|-98.80|16700
+ozurgeti|Ozurgeti||GE|41.92|42.01|13935
+ozzano dellemilia|Ozzano dell'Emilia||IT|44.44|11.48|8825

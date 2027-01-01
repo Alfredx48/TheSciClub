@@ -14,8 +14,9 @@ import {
   stackedWith,
   stateOf,
 } from './grants';
-import { EVERY_ORGANIZATION } from './organizations';
-import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
+import { LINKED } from './linked';
+import { About } from './rich-text';
+import { HEADING, LINK, PageLink, suggestForGrants, WIDTH } from './shell';
 
 const NOT_SAID = 'They do not say';
 
@@ -186,7 +187,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
     campaign,
     grants,
   } = funder;
-  const organization = EVERY_ORGANIZATION.find((one) => one.id === funder.org);
+  const organization = LINKED[funder.org ?? ''];
   const camps = CAMPS.filter(({ by, to }) => by === id && to >= day);
   const campsBefore = CAMPS_BEFORE.filter(({ by }) => by === id);
   return (
@@ -197,7 +198,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
       <h1 className="mt-2 font-bold font-display text-[2.125rem] text-emphasis leading-[1.1] sm:text-[2.875rem]">
         {name}
       </h1>
-      <p className="mt-3 max-w-[42rem] text-[1.125rem]">{about}</p>
+      <About of={`GRANT-${id}`} words={about} className="mt-3 max-w-[42rem] text-[1.125rem]" />
       {place && <p className="mt-1.5 text-ink2">{place}</p>}
       <p className="mt-2 flex flex-wrap gap-x-6">
         <a href={website} className={`${LINK} inline-flex min-h-11 items-center`}>
@@ -257,7 +258,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
           </p>
         </div>
         <a
-          href={`${SUGGEST}?grant=${id}`}
+          href={suggestForGrants(id)}
           className="mt-4 flex min-h-13 items-center justify-center rounded-full border-2 border-emphasis px-7 font-bold text-[1.0625rem] text-emphasis hover:bg-tint lg:mt-0"
         >
           Add or update details

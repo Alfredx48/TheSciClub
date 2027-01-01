@@ -4,6 +4,12 @@ import { barsOf, type Listed, monthsFrom, partOf, placeOf, roundsAfter, STEPS } 
 import { HEADING, LINK, PageLink } from './shell';
 
 const percent = (part: number) => `${(part * 100).toFixed(2)}%`;
+/** The bars take the color that turns gold in the dark, where navy cannot be seen. */
+const POSTED = 'bg-emphasis';
+const USUAL = 'border-2 border-emphasis border-dashed bg-emphasis/20';
+const ANY_TIME = 'border border-emphasis/70 bg-tint';
+/** Today's line, which stands out from the bars in light and dark. */
+const TODAY = 'w-0.5 bg-gold ring-1 ring-canvas dark:bg-ink';
 const ROW = 'lg:grid lg:grid-cols-[17rem_1fr] lg:gap-x-6';
 
 function Months({ months }: { months: readonly string[] }) {
@@ -52,16 +58,12 @@ function Year({
             <span
               key={from}
               className={`absolute inset-y-1 min-w-2 rounded ${
-                grant.allYear
-                  ? 'border border-emphasis/40 bg-tint'
-                  : sure
-                    ? 'bg-navy'
-                    : 'border-2 border-navy border-dashed bg-navy/15'
+                grant.allYear ? ANY_TIME : sure ? POSTED : USUAL
               }`}
               style={{ left: percent(from), width: percent(to - from) }}
             />
           ))}
-          <span className="absolute inset-y-0 w-0.5 bg-gold" style={{ left: percent(now) }} />
+          <span className={`absolute inset-y-0 ${TODAY}`} style={{ left: percent(now) }} />
         </div>
         <p className="mt-1.5">
           <span className="font-bold">{words}</span>
@@ -106,12 +108,12 @@ export function GrantCalendar({ grants, day }: { grants: readonly Listed[]; day:
       </p>
       <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5">
         {[
-          { look: 'bg-navy', name: 'Dates they posted' },
+          { look: POSTED, name: 'Dates they posted' },
           {
-            look: 'border-2 border-navy border-dashed bg-navy/15',
+            look: USUAL,
             name: 'Usual time, dates not posted yet',
           },
-          { look: 'border border-emphasis/40 bg-tint', name: 'Any time' },
+          { look: ANY_TIME, name: 'Any time' },
         ].map(({ look, name }) => (
           <li key={name} className="flex items-center gap-2">
             <span aria-hidden="true" className={`h-5 w-8 rounded ${look}`} />
@@ -119,7 +121,7 @@ export function GrantCalendar({ grants, day }: { grants: readonly Listed[]; day:
           </li>
         ))}
         <li className="flex items-center gap-2">
-          <span aria-hidden="true" className="h-5 w-0.5 bg-gold" />
+          <span aria-hidden="true" className={`h-5 ${TODAY}`} />
           Today
         </li>
       </ul>

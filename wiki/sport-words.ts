@@ -1,3 +1,4 @@
+import { ACTIVITIES, type ActivityId } from './activities';
 import { inEnglish, plain } from './languages/words';
 import { isOpen, SPORTS, type SportId } from './sports';
 
@@ -19,12 +20,10 @@ const SPORT_WORDS: Readonly<Partial<Record<SportId, readonly string[]>>> = {
     'trike',
     'tricycle',
   ],
-  paddling: ['kayak', 'kayaking', 'canoe', 'canoeing', 'raft', 'rafting', 'rowing', 'paddle'],
+  paddling: ['paddle'],
   snow: [
     'ski',
     'skiing',
-    'snowboard',
-    'snowboarding',
     'monoski',
     'mono ski',
     'monoskiing',
@@ -34,38 +33,13 @@ const SPORT_WORDS: Readonly<Partial<Record<SportId, readonly string[]>>> = {
     'sitski',
     'sit ski',
     'sit skiing',
-    'cross country skiing',
     'snowshoe',
     'snowshoeing',
   ],
   trails: ['hiking', 'hike', 'camping', 'track chair', 'trackchair'],
-  court: [
-    'basketball',
-    'wheelchair basketball',
-    'tennis',
-    'wheelchair tennis',
-    'pickleball',
-    'rugby',
-    'wheelchair rugby',
-    'quad rugby',
-    'boccia',
-    'power soccer',
-    'softball',
-    'volleyball',
-  ],
   climbing: ['rock climbing', 'ice climbing', 'climb'],
-  fitness: ['gym', 'yoga', 'dance', 'dancing', 'fitness'],
-  surf: ['surfing', 'water ski', 'water skiing', 'waterskiing', 'wakeboard', 'wakeboarding'],
-  swimming: ['swim', 'swimming', 'scuba', 'scuba diving', 'diving', 'snorkeling'],
-  ice: [
-    'sled hockey',
-    'sledge hockey',
-    'para hockey',
-    'hockey',
-    'curling',
-    'ice skating',
-    'skating',
-  ],
+  fitness: ['gym', 'fitness'],
+  swimming: ['snorkeling'],
   running: ['wheelchair racing', 'triathlon', 'racing wheelchair', 'racing chair'],
   golf: ['golfing'],
   sailing: ['sail', 'sailing', 'boating', 'windsurfing'],
@@ -73,42 +47,67 @@ const SPORT_WORDS: Readonly<Partial<Record<SportId, readonly string[]>>> = {
   beach: ['beach wheelchair', 'beach chair', 'beach mat'],
 };
 
-/** Also part of the names of towns, such as Long Beach: they mean the sport only by themselves. */
+/**
+ * Also part of the names of towns, such as Long Beach (and Surf City: "surf" is in `sportIn`):
+ * they mean the sport only by themselves.
+ */
 const ALONE: Readonly<Record<string, SportId>> = {
   beach: 'beach',
   ice: 'ice',
   racing: 'running',
   running: 'running',
   snow: 'snow',
-  surf: 'surf',
   trail: 'trails',
 };
 
 /** The longest first, so that "water ski" is not skiing. */
-const PHRASES = SPORTS.filter(({ id }) => isOpen(id))
-  .flatMap(({ id, name }) =>
+const PHRASES: readonly { phrase: string; sport: SportId; activity?: ActivityId }[] = [
+  ...ACTIVITIES.filter(({ sport }) => isOpen(sport)).flatMap((one) =>
+    [one.name, ...('words' in one ? one.words : [])].flatMap((phrase) =>
+      (one.sport === 'court' ? [phrase, `wheelchair ${phrase}`] : [phrase]).map((said) => ({
+        phrase: said,
+        sport: one.sport,
+        activity: one.id,
+      })),
+    ),
+  ),
+  ...SPORTS.filter(({ id }) => isOpen(id)).flatMap(({ id, name }) =>
     [plain(name), ...(SPORT_WORDS[id] ?? [])].map((phrase) => ({ phrase, sport: id })),
-  )
-  .toSorted((a, b) => b.phrase.length - a.phrase.length);
+  ),
+].toSorted((a, b) => b.phrase.length - a.phrase.length);
 
 /** Says nothing about where. */
-const FILLER = new Set(['a', 'adaptive', 'and', 'around', 'for', 'in', 'lessons', 'me', 'near']);
+const FILLER = new Set(
+  'a adaptive and around club clubs court courts for group groups in lessons me near program programs team teams the'.split(
+    ' ',
+  ),
+);
+
+interface Meant {
+  sport: SportId;
+  /** The one of its activities they mean, such as tennis. */
+  activity?: ActivityId;
+  called: string;
+  rest: string;
+}
 
 /** The sport somebody asks for by its name or by what is used for it, and what else they say. */
-export function sportIn(words: string): { sport: SportId; called: string; rest: string } | null {
+export function sportIn(words: string): Meant | null {
   // "Kayaks" is "kayak": each word is taken in the singular too.
   const asked = plain(inEnglish(words));
   const single = asked.replaceAll(/(?<=\p{L}{3})s(?= |$)/gu, '');
+  if (single === 'surf' && isOpen('surf'))
+    return { sport: 'surf', activity: 'surfing', called: single, rest: '' };
   const alone = ALONE[single] ?? ALONE[asked];
   if (alone && isOpen(alone)) return { sport: alone, called: single, rest: '' };
   for (const text of [asked, single]) {
-    for (const { phrase, sport } of PHRASES) {
+    for (const { phrase, sport, activity } of PHRASES) {
       if (!` ${text} `.includes(` ${phrase} `)) continue;
       const rest = ` ${text} `
         .replace(` ${phrase} `, ' ')
         .split(' ')
         .filter((word) => word && !FILLER.has(word));
-      return { sport, called: phrase, rest: rest.join(' ') };
+      return { sport, ...(activity && { activity }), called: phrase, rest: rest.join(' ') };
     }
   }
   return null;

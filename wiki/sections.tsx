@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
+import { ACTIVITIES, type ActivityId } from './activities';
 import appStore from './badges/app-store.svg?url';
 import googlePlay from './badges/google-play.png';
 import { CampLists } from './camp-cards';
@@ -9,19 +10,38 @@ import { comingUp, forEquipment, GRANT_COUNT } from './grants';
 import { HEADING, LINK, PageLink } from './shell';
 import type { SportId } from './sports';
 
+/** A heading that opens the page it names. */
+const UNDERLINED = 'underline decoration-2 underline-offset-[0.2em] hover:decoration-4';
 const NEXT_CAMPS = 6;
 const NEXT_OF_SPORT = 4;
 
 /** The next camps with room, for one sport or for all, and the way to every one. */
-export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
+export function Camps({
+  day,
+  sport,
+  activity,
+}: {
+  day: string;
+  sport: SportId | null;
+  /** Only camps that name this one of the sport's activities. */
+  activity?: ActivityId;
+}) {
+  const said = ACTIVITIES.find(({ id }) => id === activity)?.said;
   // Hunting is not among the sports here, though it is on the list of camps.
-  const coming = campsFrom(day, sport).filter(({ name }) => !sport || !/hunt/i.test(name));
+  const coming = campsFrom(day, sport).filter(
+    ({ name, about }) =>
+      (!sport || !/hunt/i.test(name)) && (!said || said.test(`${name} ${about}`)),
+  );
   if (coming.length === 0) return null;
   const next = coming.filter(({ full }) => !full).slice(0, sport ? NEXT_OF_SPORT : NEXT_CAMPS);
-  const more = coming.length > next.length;
+  const more = !activity && coming.length > next.length;
   return (
     <section id="camps" className="mt-14 sm:mt-16">
-      <h2 className={HEADING}>Multi-day camps</h2>
+      <h2 className={HEADING}>
+        <PageLink page={`camps=${more ? (sport ?? '') : ''}`} className={UNDERLINED}>
+          Multi-day camps
+        </PageLink>
+      </h2>
       <CampLists coming={next} before={[]} />
       <PageLink
         page={`camps=${more ? (sport ?? '') : ''}`}
@@ -38,11 +58,15 @@ export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
 export function Grants({ day }: { day: string }) {
   return (
     <section id="grants" className="mt-14 sm:mt-16">
-      <h2 className={HEADING}>Grant guide</h2>
+      <h2 className={HEADING}>
+        <PageLink page="grants=" className={UNDERLINED}>
+          Grant guide
+        </PageLink>
+      </h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
-        Help paying for equipment, lessons, camps and therapy. Soonest deadlines first.
+        You can get grants for adaptive sports equipment such as a handcycle, and for lessons, camps
+        and therapy. See who can apply, the deadlines, and which grants you can combine.
       </p>
-      <Get1Help2 />
       <GrantCards grants={comingUp(day, 6)} />
       <PageLink
         page="grants="

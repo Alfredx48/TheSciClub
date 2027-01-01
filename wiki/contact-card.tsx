@@ -124,7 +124,7 @@ export function FillIn({ missing = [], href }: { missing?: readonly string[]; hr
   return (
     <section className="rounded-2xl border-2 border-gold bg-paper p-5 sm:p-6">
       <h2 className="font-bold font-display text-[1.375rem]">
-        {missing.length > 0 ? 'Can you fill these in?' : 'Know more?'}
+        {missing.length > 0 ? 'Can you fill these in?' : 'Help us stay up to date'}
       </h2>
       {missing.length > 0 && (
         <ul className="mt-2 list-disc space-y-1 pl-5">

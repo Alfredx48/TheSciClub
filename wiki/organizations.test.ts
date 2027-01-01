@@ -1,10 +1,15 @@
 import { expect, it } from 'vitest';
+import { pageInAddress } from './address';
 import pages from './data/organization-pages.json';
 import europe from './data/organization-pages-europe.json';
+import { everyDetailsOf as detailsOf } from './every-details';
+import { GAMES } from './games';
 import { guidesFor } from './guide-search';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
-import { detailsOf, withExample } from './organization-pages';
-import { EVERY_MAKER, EVERY_ORGANIZATION, makerOf, matching } from './organizations';
+import { EVERY_MAKER, makerOf } from './organization';
+import { withExample } from './organization-pages';
+import { EVERY_ORGANIZATION, matching } from './organizations';
+import { SAID } from './said';
 import { isOpen } from './sports';
 
 it('gives every organization a page of its own, about places it really has', () => {
@@ -48,6 +53,21 @@ it('finds a maker in its sport and by its models, and shows only sports that hav
   expect(new Set(found(null, 'kayaks')).size).toBeGreaterThan(100);
   expect(found(null, 'Monoski Colorado').length).toBeGreaterThan(5);
   expect(matching(null, 'monoski colorado').filter(({ region }) => region !== 'CO')).toEqual([]);
+  // "Tennis" showed every team and court sport, and then each table tennis club, by its name.
+  expect(new Set(found(null, 'tennis'))).toContain('bay-area-wheelchair-tennis');
+  expect(found(null, 'tennis')).not.toContain('gloucester-wheelchair-rugby-team');
+  expect(found(null, 'tennis')).not.toContain('4s-tours-tennis-de-table');
+  expect(found(null, 'Wheelchair tennis clubs near me')).toEqual(found(null, 'wheelchair tennis'));
+  // Wheelchair basketball opened the map of every team and court sport: each game's page has its own.
+  for (const { slug, activity, sport } of GAMES) {
+    const its = matching(sport, '', activity);
+    expect(its.length, slug).toBeGreaterThan(5);
+    expect(its.filter(({ maker, id }) => maker === true || !SAID[activity]?.includes(id))).toEqual(
+      [],
+    );
+    expect(pageInAddress(new URL(`https://wiki.example/sport/${slug}`))).toBe(`sport=${slug}`);
+  }
+  expect(guidesFor('wheelchair basketball')[0]?.page).toBe('sport=wheelchair-basketball');
   // A town with a sport in its name is still that town.
   expect(matching(null, 'long beach').every(({ city }) => city?.startsWith('Long'))).toBe(true);
   expect(guidesFor('monoski').map(({ page }) => page)).toEqual(

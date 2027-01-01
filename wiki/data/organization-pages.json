@@ -2488,12 +2488,6 @@
         "cycle": "top-end-force-3"
       },
       {
-        "name": "Top End Force G",
-        "style": "Road",
-        "picture": "/org-photos/top-end-force-g-photo-0e1a.webp",
-        "cycle": "top-end-force-g"
-      },
-      {
         "name": "Scrambler",
         "style": "Gravel",
         "eAssist": "yes",
@@ -2512,6 +2506,20 @@
         "name": "Top End XLT",
         "cycle": "top-end-excelerator-xlt",
         "picture": "/org-photos/top-end-excelerator-xlt.webp"
+      },
+      {
+        "name": "Reactive Adaptations Nuke",
+        "style": "Off-road, two wheels in front",
+        "picture": "/org-photos/reactive-adaptations-nuke-photo-26ff.webp",
+        "cycle": "reactive-adaptations-nuke",
+        "eAssist": "option"
+      },
+      {
+        "name": "Top End Force 3 with quad controls",
+        "style": "Gravel",
+        "picture": "/org-photos/top-end-force-3-photo-5dc8.webp",
+        "quad": true,
+        "cycle": "top-end-force-3"
       }
     ],
     "sports": {
@@ -6373,32 +6381,6 @@
             "link": "https://lgsrecreation.org/vasona-boating/"
           }
         ]
-      },
-      "sailing": {
-        "note": "Sailboat rentals at Vasona Lake.",
-        "link": "https://lgsrecreation.org/vasona-boating/",
-        "about": [
-          "Sailboats to rent if you have a sailing certificate. The page does not mention adapted boats."
-        ],
-        "facts": [
-          {
-            "name": "When",
-            "value": "Summer"
-          },
-          {
-            "name": "Where",
-            "value": "Vasona Lake"
-          },
-          {
-            "name": "Cost",
-            "value": "$45 an hour"
-          },
-          {
-            "name": "Sign up",
-            "value": "Online",
-            "link": "https://lgsrecreation.org/vasona-boating/"
-          }
-        ]
       }
     },
     "contact": "https://lgsrecreation.org/about-us/contact-us/"
@@ -9472,10 +9454,14 @@
   },
   "ORG-084": {
     "about": [
-      "Free fully accessible Yosemite Valley shuttle and an Accessibility Guide; the eastern part of the paved 1-mile Lower Yosemite Fall loop is wheelchair accessible when clear of snow/ice."
+      "Free fully accessible Yosemite Valley shuttle and an Accessibility Guide; the eastern part of the paved 1-mile Lower Yosemite Fall loop is wheelchair accessible when clear of snow/ice.",
+      "The Yosemite Accessibility Guide lists accessible services, buildings and activities in the park.",
+      "US citizens and residents with a permanent disability get a free Access Pass, which covers the entrance fee. It is given out at the entrance stations.",
+      "Mariposa Grove: when the road is open, cars with a disability placard may drive it. It is closed from about December to April.",
+      "Tioga Road and Glacier Point Road close from about November to late May or June."
     ],
     "phone": "209-372-0200",
-    "cost": "Park entry fee",
+    "cost": "Park entry fee. Free with an Access Pass.",
     "season": "Year-round (trail when snow-free)",
     "photos": [
       {
@@ -41765,7 +41751,11 @@
     "email": "inclusionsupport@sanjoseca.gov"
   },
   "ORG-549": {
-    "about": ["Therapeutic riding in Santa Rosa."],
+    "about": [
+      "Therapeutic riding in Santa Rosa for children and adults with disabilities.",
+      "Certified instructors adapt each lesson to the rider. Physical, occupational and speech therapists can be asked to help with an assessment.",
+      "Barn Academies are time with the horses without riding, and have their own sign-up."
+    ],
     "phone": "707-546-7737",
     "email": "info@equied.org",
     "offers": ["Lessons"],
@@ -41814,9 +41804,9 @@
     ],
     "sports": {
       "horses": {
-        "note": "Therapeutic horse riding.",
+        "note": "Therapeutic riding lessons in sessions of 6 to 8 weeks.",
         "link": "https://www.equi-ed.org/our-horses",
-        "about": ["Horse riding for people with disabilities. Ask for days and prices."],
+        "about": ["Therapeutic riding lessons in sessions of 6 to 8 weeks."],
         "facts": [
           {
             "name": "Sign up",
@@ -41826,6 +41816,14 @@
           {
             "name": "Where",
             "value": "Santa Rosa, California"
+          },
+          {
+            "name": "Days",
+            "value": "Monday mornings, Thursday afternoons and Saturday mornings"
+          },
+          {
+            "name": "New riders",
+            "value": "Lessons are full. Email to join the waitlist."
           }
         ]
       }
@@ -41883,7 +41881,11 @@
     "contact": "https://www.hagginoaks.com/contact/"
   },
   "ORG-551": {
-    "about": ["Therapeutic riding for children and adults with disabilities."],
+    "about": [
+      "Riding and time with horses for children and adults with disabilities, in the Nicasio Valley in Marin County.",
+      "The ranch began in 1977. Its youngest rider is 4 and its oldest 85, and most are between 4 and 21. Families come from seven Bay Area counties.",
+      "Besides riding, it has a horse skills program, summer horsemanship camps and a job and life skills program."
+    ],
     "phone": "415-662-2488",
     "email": "info@halleckcreekranch.org",
     "offers": ["Lessons"],
@@ -41943,9 +41945,11 @@
     ],
     "sports": {
       "horses": {
-        "note": "Adaptive horse riding.",
+        "note": "Adaptive riding in small groups or alone on weekdays, and in groups on Saturdays.",
         "link": "https://halleckcreekranch.org/programs/adaptive-riding/",
-        "about": ["Horse riding for people with disabilities, on a ranch."],
+        "about": [
+          "Adaptive riding in small groups or alone on weekdays, and in groups on Saturdays."
+        ],
         "facts": [
           {
             "name": "Sign up",
@@ -41955,6 +41959,18 @@
           {
             "name": "Where",
             "value": "Nicasio, California"
+          },
+          {
+            "name": "Weekdays",
+            "value": "Tuesday to Friday, 45 minutes, between 10 am and 4 pm"
+          },
+          {
+            "name": "Saturdays",
+            "value": "Three group sessions between 9 am and 3 pm"
+          },
+          {
+            "name": "New riders",
+            "value": "Enrollment is paused. There is a waitlist."
           }
         ]
       }
@@ -43163,7 +43179,10 @@
     "contact": "https://beaches.lacounty.gov/contact-us/"
   },
   "ORG-567": {
-    "about": ["Free beach wheelchairs at the Marine Safety Center at Moonlight Beach, first come."],
+    "about": [
+      "Free beach wheelchairs at the Marine Safety Center at Moonlight Beach, first come.",
+      "The beach wheelchairs cannot be reserved. The Marine Safety Center is normally staffed from 8 am until dusk, every day of the year."
+    ],
     "address": "400 B St, Encinitas, CA",
     "phone": "760-633-2749",
     "offers": ["Equipment to borrow or rent"],
@@ -43195,6 +43214,10 @@
           {
             "name": "Cost",
             "value": "Free"
+          },
+          {
+            "name": "Hours",
+            "value": "8 am to 5 pm, every day"
           }
         ]
       }
@@ -43598,7 +43621,11 @@
     "email": "aquarium@healthebay.org"
   },
   "ORG-575": {
-    "about": ["Beach wheelchairs for Ventura Harbor Cove, first come. Call ahead."],
+    "about": [
+      "Beach wheelchairs for Ventura Harbor Cove, first come. Call ahead.",
+      "The beach wheelchairs have large, wide wheels that roll over sand. They are meant for Harbor Cove. Ask if you want to use one somewhere else.",
+      "Harbor Patrol brings the wheelchair to the parking lot and picks it up there."
+    ],
     "phone": "805-642-8618",
     "offers": ["Equipment to borrow or rent"],
     "places": {
@@ -44013,7 +44040,9 @@
   },
   "ORG-583": {
     "about": [
-      "Horseback riding therapy for riders with disabilities, from learning disabilities to quadriplegia."
+      "Horseback riding therapy for riders with disabilities, from learning disabilities to quadriplegia.",
+      "Ride to Walk began in 1985 with one pony and now has twelve horses.",
+      "Each rider has a trained leader and two people walking beside the horse, and a physical therapist when needed. Riders include people with quadriplegia."
     ],
     "address": "2460 Delmar Ave, Penryn, CA",
     "phone": "916-791-2747",
@@ -44053,9 +44082,9 @@
     ],
     "sports": {
       "horses": {
-        "note": "Therapeutic riding.",
+        "note": "Therapeutic and recreational riding for children and adults.",
         "link": "https://ridetowalk.org/benefits-of-therapeutic-riding",
-        "about": ["Therapeutic horse riding. Ask for days and prices."],
+        "about": ["Therapeutic and recreational riding for children and adults."],
         "facts": [
           {
             "name": "Sign up",
@@ -44065,6 +44094,14 @@
           {
             "name": "Where",
             "value": "2460 Delmar Avenue, Penryn, California"
+          },
+          {
+            "name": "Lessons",
+            "value": "One 30-minute ride a week"
+          },
+          {
+            "name": "Days",
+            "value": "Thursdays and Saturday mornings. Hours change with the season."
           }
         ]
       }
@@ -84447,7 +84484,7 @@
   },
   "ORG-1135": {
     "about": ["Therapeutic riding for children and adults."],
-    "address": "1488 Beaver, Beeson, WV",
+    "address": "6400 Nubbins Ridge Rd, Beeson, WV 24714",
     "phone": "304-677-5834",
     "photos": [
       {
@@ -84465,7 +84502,7 @@
         "facts": [
           {
             "name": "Where",
-            "value": "1488 Beaver, Beeson, West Virginia"
+            "value": "6400 Nubbins Ridge Rd, Beeson, West Virginia"
           },
           {
             "name": "Sign up",
@@ -90309,7 +90346,8 @@
   },
   "ORG-1235": {
     "about": [
-      "Track chair to borrow from the city. Listed by the maker of the chair, so call first."
+      "A manual and a motorized beach wheelchair to borrow at Main Beach.",
+      "First come, first served, says the California Coastal Commission. Call the city before you go."
     ],
     "phone": "949-497-0310",
     "offers": ["Equipment to borrow or rent"],
@@ -90328,7 +90366,8 @@
         "example": "Action Trackchair ST"
       }
     ],
-    "email": "kbond@lagunabeachcity.net"
+    "email": "kbond@lagunabeachcity.net",
+    "hours": ["Every day, 7:30 am to 5:30 pm"]
   },
   "ORG-1236": {
     "about": [
@@ -91139,7 +91178,10 @@
     ]
   },
   "ORG-1257": {
-    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "about": [
+      "Fencing club in Bakersfield with a parafencing program for people with physical disabilities.",
+      "Parafencing is fencing in a wheelchair or seated. The club teaches amputees, people with partial paralysis and others with limited movement, from beginners to people who want to compete."
+    ],
     "address": "2030 18th Street, 2nd Floor, Bakersfield, CA",
     "email": "info@kernaff.org",
     "social": [
@@ -91151,7 +91193,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/kernathleticfencingfoundation"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Private and group parafencing lessons, with adapted equipment.",
+        "link": "https://www.kernaff.org/",
+        "about": ["Private and group parafencing lessons, with adapted equipment."],
+        "facts": [
+          {
+            "name": "New fencers",
+            "value": "Parafencing classes are forming. Contact the club for dates."
+          },
+          {
+            "name": "Club hours",
+            "value": "Monday to Friday, 4 to 9 pm, and Saturday, 10 am to 2 pm"
+          }
+        ]
+      }
+    }
   },
   "ORG-1258": {
     "about": [
@@ -91245,7 +91304,10 @@
     "email": "davisfencing@gmail.com"
   },
   "ORG-1262": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "Fencing club in El Cerrito that teaches wheelchair fencing and fencing for blind people.",
+      "The club opened in 2026. Its coach has taught fencing for 18 years and is an international referee in parafencing."
+    ],
     "address": "10036 San Pablo Ave, El Cerrito, CA",
     "phone": "510-256-3941"
   },
@@ -91265,7 +91327,9 @@
   },
   "ORG-1265": {
     "about": [
-      "A wheelchair basketball club in Hayward, going since 1976 and linked with the Golden State Warriors, with adult teams and a junior team."
+      "A wheelchair basketball club in Hayward, going since 1976 and linked with the Golden State Warriors, with adult teams and a junior team.",
+      "The team began in 1976 as the Golden State 76ers. It has won the national championship of the NWBA, the wheelchair basketball league.",
+      "It hosts the Bill Duncan Memorial Tournament on the first weekend of December, named for its founder."
     ],
     "address": "25555 Hesperian Blvd, Hayward, CA",
     "email": "pkjack22@aol.com",
@@ -91637,7 +91701,10 @@
   },
   "ORG-1282": {
     "about": [
-      "A wheelchair basketball team in San Diego for active duty service members and veterans, with national titles."
+      "A wheelchair basketball team in San Diego for active duty service members and veterans, with national titles.",
+      "The team began in 2012 at Naval Medical Center San Diego, when recovering service members asked for a sport to play together.",
+      "Its players are active duty members and veterans of the Army, Marine Corps and Navy, with injuries such as amputations, spinal cord injuries and brain injuries.",
+      "Warrior Foundation Freedom Station, a nonprofit, supports the team."
     ],
     "phone": "619-927-7467",
     "email": "produsn@yahoo.com",
@@ -91670,8 +91737,26 @@
     ]
   },
   "ORG-1283": {
-    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
-    "address": "2125 Powell St., San Francisco, CA"
+    "about": [
+      "Fencing school in San Francisco with classes for wheelchair fencers and blind fencers.",
+      "It teaches youth and adults, from beginners to competitors, and has students from age 6 to 87. You can start without buying equipment."
+    ],
+    "address": "2125 Powell St., San Francisco, CA",
+    "sports": {
+      "court": {
+        "note": "Wheelchair fencing and adaptive lessons for people with physical disabilities, and tactile fencing for blind people.",
+        "link": "https://www.sffencingacademy.com",
+        "about": [
+          "Wheelchair fencing and adaptive lessons for people with physical disabilities, and tactile fencing for blind people."
+        ],
+        "facts": [
+          {
+            "name": "Start",
+            "value": "Come and try a class"
+          }
+        ]
+      }
+    }
   },
   "ORG-1284": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91687,7 +91772,10 @@
     "phone": "408-794-6676"
   },
   "ORG-1286": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "Fencing club that teaches para fencing.",
+      "The coach who taught wheelchair fencing here opened One For All Fencing Academy in El Cerrito in 2026. Ask whether Delta still teaches it."
+    ],
     "phone": "209-507-2633",
     "email": "info@deltafencingcenter.com",
     "social": [
@@ -95747,9 +95835,21 @@
   },
   "ORG-1505": {
     "about": [
-      "Dance and community for women and girls with disabilities, with a yearly gathering in Los Angeles. Next gathering: July 8 to 11, 2027, in Burbank."
+      "Dance and community for women and girls with disabilities, with a yearly gathering in Los Angeles. Next gathering: July 8 to 11, 2027, in Burbank.",
+      "The Rollettes are a dance team of women in wheelchairs. The foundation has served women, girls and nonbinary people with disabilities since 2012.",
+      "The Rollettes Experience is four days each July, with dance classes, talks on health, relationships and work, a talent show and evening events. All ages are welcome, and you do not need to have danced before.",
+      "It also has a mentor program that goes on after the gathering."
     ],
-    "email": "info@rollettesfoundation.org"
+    "email": "info@rollettesfoundation.org",
+    "sports": {
+      "fitness": {
+        "note": "Adaptive dance classes, tutorials and masterclasses with the Rollettes and guest teachers.",
+        "link": "https://www.rollettesexperience.com/",
+        "about": [
+          "Adaptive dance classes, tutorials and masterclasses with the Rollettes and guest teachers."
+        ]
+      }
+    }
   },
   "ORG-1506": {
     "about": ["Adaptive training, one-to-one and in small groups."],
@@ -95863,7 +95963,9 @@
   },
   "ORG-1517": {
     "about": [
-      "Inclusive outdoor events for people with disabilities, up to 12 a year. Ask about the next event and wheelchair access."
+      "Inclusive outdoor events for people with disabilities, up to 12 a year. Ask about the next event and wheelchair access.",
+      "It began in 2021 with a monthly hike for people with intellectual and developmental disabilities, and now serves all of San Diego County.",
+      "Outings have included adaptive trails, kayaking, surfing and skiing."
     ],
     "email": "sdlimitlessadventures@gmail.com",
     "social": [

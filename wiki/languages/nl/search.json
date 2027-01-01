@@ -85,5 +85,18 @@
   "berlijn": "Berlin",
   "keulen": "Cologne",
   "wenen": "Vienna",
-  "warschau": "Warsaw"
+  "warschau": "Warsaw",
+  "rolstoelpickleball": "wheelchair pickleball",
+  "rolstoelsoftbal": "wheelchair softball",
+  "rolstoellacrosse": "wheelchair lacrosse",
+  "rolstoel-american football": "wheelchair football",
+  "bowlen": "bowling",
+  "rolstoelbadminton": "wheelchair badminton",
+  "rolstoelhandbal": "wheelchair handball",
+  "e-hockey": "power hockey",
+  "boksen": "boxing",
+  "suppen": "paddleboarding",
+  "vechtsport": "martial arts",
+  "vechtsporten": "martial arts",
+  "wakeboarden": "wakeboarding"
 }

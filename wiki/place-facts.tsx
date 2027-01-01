@@ -1,5 +1,5 @@
+import type { Place } from './organization';
 import type { Details } from './organization-pages';
-import type { Place } from './organizations';
 
 export const dial = (phone: string) => `tel:${phone.replaceAll(/(?!^\+)\D/g, '')}`;
 export const directions = (words: string) =>

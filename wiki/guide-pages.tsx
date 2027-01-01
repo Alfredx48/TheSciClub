@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react';
+import { COUNTED_SPORTS, countsOf, countsOfActivity, equipmentPagesOf } from './counted-sports';
 import { Dealers, Sources } from './dealers';
 import { Examples } from './examples';
 import { TagNote } from './facts';
-import { Find } from './find';
+import { GAMES } from './games';
 import {
   ItemCards,
   KEY_FACTS,
@@ -18,18 +19,13 @@ import { type EquipmentType, type Guide, inUse, priceText, typeNamed, typeSlug }
 import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
+import { Find } from './lazy-find';
+import { LINKED } from './linked';
 import { withGuide } from './load-guide';
 import { othersNear } from './order';
-import {
-  byOrganization,
-  COUNTED_SPORTS,
-  makerOf,
-  matching,
-  ORGANIZATIONS,
-  pageOf,
-} from './organizations';
+import { makerOf } from './organization';
 import { Photos } from './photos';
-import { Credit, RichText } from './rich-text';
+import { About, Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
 import { photosSentOf } from './sent';
 import { HEADING, LINK, PageLink, photosIn, suggestForItem, WIDTH } from './shell';
@@ -63,14 +59,50 @@ function OtherSports({ sport }: { sport: SportId }) {
   );
 }
 
+/** Skiing itself is what that page is about. */
+const GAMES_HEADING: Readonly<Partial<Record<SportId, string>>> = {
+  court: 'What you can play',
+  snow: 'Also on snow',
+};
+
 /** The sports a page is about, where it is about several, such as those played on a court. */
 function Games({ guide: { id: sport, sports = [] } }: { guide: Guide }) {
   return (
     <section id="games" className="mt-9 sm:mt-10">
-      <h2 className={HEADING}>{sport === 'court' ? 'What you can play' : 'What you can do'}</h2>
-      <ul className="mt-5 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <h2 className={HEADING}>{GAMES_HEADING[sport] ?? 'What you can do'}</h2>
+      <ul
+        className={`mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 ${sport === 'court' ? '' : 'items-start'}`}
+      >
         {sports.map(({ id, name, about, who, how, start }) => {
           const photo = inUse(sport, `game-${id}`);
+          const game = GAMES.find((one) => one.sport === sport && one.id === id);
+          if (game) {
+            const gear = equipmentPagesOf(game.slug);
+            return (
+              <li key={id}>
+                <PageLink
+                  page={`sport=${game.slug}`}
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
+                >
+                  {photo && <Shown picture={photo} sport={sport} className="h-48 w-full" />}
+                  <span className="flex grow flex-col p-4 sm:p-5">
+                    <span className="font-bold text-[1.1875rem] text-emphasis leading-snug underline underline-offset-4">
+                      {name}
+                    </span>
+                    <span className="mt-1">{about}</span>
+                    <span className="mt-auto pt-3 text-ink2">
+                      {countsOfActivity(game.activity).organizations} organizations
+                    </span>
+                    {gear > 0 && (
+                      <span className="text-ink2">
+                        {gear} equipment {gear === 1 ? 'page' : 'pages'}
+                      </span>
+                    )}
+                  </span>
+                </PageLink>
+              </li>
+            );
+          }
           return (
             <li key={id} className="overflow-hidden rounded-2xl border border-line bg-paper">
               {photo && <Shown picture={photo} sport={sport} className="h-48 w-full" />}
@@ -165,7 +197,6 @@ interface SportGuideProps {
 /** One sport: its types of equipment, how to begin, camps, and where to go. */
 function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
   const { lead, typesHeading, typesIntro, start, safety } = guide.page;
-  const all = matching(sport, '').filter(({ maker }) => !maker);
   const others = itemsOf(sport, null);
   const priced = guide.types.some(({ price }) => price);
   return (
@@ -174,7 +205,7 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
         All sports
       </PageLink>
       <SportTop sport={sport}>
-        {lead} Offered by {byOrganization(all).length} organizations.
+        {lead} Offered by {countsOf(sport).organizations} organizations.
       </SportTop>
       <section id="map" className="mt-9 sm:mt-10">
         <h2 className={`${HEADING} mb-4`}>Where to go</h2>
@@ -238,10 +269,11 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
   const { id, name, about, price, suits, quad, detail, examples = [], sources = [] } = type;
   const items = itemsOf(sport, id);
   const picture = pictureOf(type, sport);
+  const games = GAMES.filter((one) => one.sport === sport && one.types.some((is) => is === id));
   const makers = [...new Set(items.map(({ maker }) => maker))].flatMap(
     (slug) => makerOf(slug) ?? [],
   );
-  const all = ORGANIZATIONS.find((one) => one.id === type.at);
+  const all = LINKED[type.at ?? ''];
   const photos = [
     ...photosSentOf(`item-${typeSlug(sport, id)}`),
     ...(type.photos ?? []).map(({ src, from, page, alt }) => ({
@@ -319,8 +351,8 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
         <section className={SECTION}>
           <h2 className={HEADING}>Where to try one</h2>
           <p className="mt-3">
-            <PageLink page={pageOf(all)} className={LINK}>
-              {all.name}: a map of {all.places.length} places that have one
+            <PageLink page={`org=${all.slug}`} className={LINK}>
+              {all.name}: a map of {all.places} places that have one
             </PageLink>
           </p>
         </section>
@@ -351,11 +383,22 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
       {makers.length > 0 && (
         <Where title={`${type.name}: makers`} riding={[]} makers={makers} makersOnly />
       )}
-      <p className="mt-8">
-        <PageLink page={`sport=${sport}`} part="#map" className={LINK}>
-          See where to try {sportName(sport).toLowerCase()}
-        </PageLink>
-      </p>
+      <ul className="mt-8 grid gap-2">
+        {games.map((game) => (
+          <li key={game.slug}>
+            <PageLink page={`sport=${game.slug}`} part="#map" className={LINK}>
+              See where to try {game.name.toLowerCase()}
+            </PageLink>
+          </li>
+        ))}
+        {games.length === 0 && (
+          <li>
+            <PageLink page={`sport=${sport}`} part="#map" className={LINK}>
+              See where to try {sportName(sport).toLowerCase()}
+            </PageLink>
+          </li>
+        )}
+      </ul>
       <Paying day={day} />
       {from.length > 0 && (
         <section className={SECTION}>
@@ -433,7 +476,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
             <QuadTag quad={quad} explain />
           </div>
           {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
-          {about && <p className="mt-4">{about}</p>}
+          <About of={`item-${item.slug}`} words={about} className="mt-4" />
           <div className="mt-5 flex flex-wrap gap-3">
             {link && (
               <a

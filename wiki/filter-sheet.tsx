@@ -1,14 +1,11 @@
 import { HandCoins, Search, Wrench } from 'lucide-react';
 import { type ComponentType, type ReactNode, useId, useMemo, useState } from 'react';
+import type { ActivityId } from './activities';
+import { COUNTED_SPORTS } from './counted-sports';
 import { type Cost, type Filters, howMany, type List, NO_FILTERS, type Offer } from './filters';
+import { byOrganization, type Kind, type Organization } from './organization';
 import type * as Known from './organization-filters';
-import {
-  byOrganization,
-  COUNTED_SPORTS,
-  type Kind,
-  matching,
-  type Organization,
-} from './organizations';
+import { matching } from './organizations';
 import { Sheet } from './sheet';
 import { HANDCYCLING_ONLY } from './sports';
 
@@ -133,6 +130,8 @@ interface Props {
   /** The map is always about this sport, so there is none to choose. */
   fixed: boolean;
   kind: Kind;
+  /** And only about this one of its activities. */
+  activity: ActivityId | undefined;
   words: string;
   filters: Filters;
   onKind: (kind: Kind) => void;
@@ -156,7 +155,7 @@ export function FilterSheet(props: Props) {
 }
 
 function Choices(props: Props & { known: typeof Known }) {
-  const { known, fixed, kind, words, filters, onKind, onFilters, onClose } = props;
+  const { known, fixed, kind, activity, words, filters, onKind, onFilters, onClose } = props;
   const [every, setEvery] = useState(false);
   const [everyKind, setEveryKind] = useState(false);
   const [looking, setLooking] = useState('');
@@ -164,9 +163,9 @@ function Choices(props: Props & { known: typeof Known }) {
 
   const at = useMemo(() => {
     const listed = (of: Kind) =>
-      byOrganization(matching(of, words).filter(({ maker, office }) => !maker && !office)).map(
-        ([one]) => one,
-      );
+      byOrganization(
+        matching(of, words, activity).filter(({ maker, office }) => !maker && !office),
+      ).map(([one]) => one);
     const here = listed(kind);
     /** How many each choice of a list would show, given what is chosen in the others. */
     const counter = (list: List) => {
@@ -195,7 +194,7 @@ function Choices(props: Props & { known: typeof Known }) {
         .length,
       shown: here.filter((one) => passes(one, kind, filters)).length,
     };
-  }, [kind, words, filters, EQUIPMENT, passes]);
+  }, [kind, activity, words, filters, EQUIPMENT, passes]);
 
   const makers = kind === 'makers' || kind === 'grants';
   const sports = every
