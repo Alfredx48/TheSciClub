@@ -180,6 +180,28 @@ export function cohostsFrom(payload, priorRows) {
 }
 
 /**
+ * Writes co-hosts, trying three times: the run's own retry cannot, as the events then have
+ * their host and cohostsFrom leaves them alone. It would only hide the failure, so `final`.
+ */
+export async function addCohosts(supabase, rows, { pauseMs = 5_000 } = {}) {
+  if (rows.length === 0) return;
+  for (let attempt = 1; ; attempt++) {
+    const { error } = await supabase
+      .from('event_cohosts')
+      .upsert(rows, { onConflict: 'event_id,organization_id', ignoreDuplicates: true });
+    if (!error) return;
+    if (attempt === 3) {
+      const events = [...new Set(rows.map((row) => row.event_id))].join(', ');
+      throw Object.assign(
+        new Error(`Could not add co-hosts, add them by hand to ${events}: ${error.message}`),
+        { final: true },
+      );
+    }
+    await new Promise((resolve) => setTimeout(resolve, pauseMs));
+  }
+}
+
+/**
  * Whether the scraped copy differs from what is on file.
  *
  * Only the fields a source can actually change. `updated_at` is excluded
@@ -550,11 +572,48 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
     return { scraped: scraped.length, written: 0, changed };
   }
 
+  // Added, never taken away: an organizer may have added others by hand. Chosen and read before
+  // the events are written: once an event has its host, the next run leaves its co-hosts alone.
+  const goneIds = new Set(gone);
+  const kept = priorRows.filter((row) => !goneIds.has(row.id));
+  const wanted = usable.flatMap((event, i) => {
+    const ids = cohostIds(event, payloads[i], organizations);
+    const from = ids.length > 0 ? cohostsFrom(payloads[i], kept) : null;
+    if (!from) return [];
+    return ids.map((organization_id) => ({
+      external_id: event.external_id,
+      organization_id,
+      from,
+    }));
+  });
+  const datesBefore = [...new Set(wanted.map((row) => row.from))].filter((id) => id !== 'reader');
+  const theirs = new Set();
+  if (datesBefore.length > 0) {
+    const { data, error } = await supabase
+      .from('event_cohosts')
+      .select('event_id, organization_id')
+      .in('event_id', datesBefore);
+    if (error) throw new Error(`Could not read co-hosts: ${error.message}`);
+    for (const row of data) theirs.add(`${row.event_id} ${row.organization_id}`);
+  }
+
   const { data: written, error: upsertError } = await supabase
     .from('events')
     .upsert(payloads, { onConflict: 'feed_id,external_id' })
     .select('id, external_id');
   if (upsertError) throw new Error(`Upsert failed: ${upsertError.message}`);
+  const idByExternalId = new Map(written.map((row) => [row.external_id, row.id]));
+
+  // Straight after the events, before the tags and series, whose failure would lose them.
+  await addCohosts(
+    supabase,
+    wanted
+      .filter((row) => row.from === 'reader' || theirs.has(`${row.from} ${row.organization_id}`))
+      .map((row) => ({
+        event_id: idByExternalId.get(row.external_id),
+        organization_id: row.organization_id,
+      })),
+  );
 
   // Grouped after the write and over the feed's whole calendar, not only the
   // rows this run touched: a weekly event whose title drifts once would
@@ -586,41 +645,10 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
     log(`  ! could not group into series: ${e instanceof Error ? e.message : String(e)}`);
   }
 
-  const idByExternalId = new Map(written.map((row) => [row.external_id, row.id]));
   for (const event of usable) {
     const eventId = idByExternalId.get(event.external_id);
     if (!eventId) continue;
     await syncTags(supabase, eventId, classifyTags(event), tagIdsBySlug);
-  }
-
-  // Added, never taken away: an organizer may have added others by hand.
-  const goneIds = new Set(gone);
-  const kept = priorRows.filter((row) => !goneIds.has(row.id));
-  const wanted = usable.flatMap((event, i) => {
-    const ids = cohostIds(event, payloads[i], organizations);
-    const from = ids.length > 0 ? cohostsFrom(payloads[i], kept) : null;
-    if (!from) return [];
-    const event_id = idByExternalId.get(event.external_id);
-    return ids.map((organization_id) => ({ event_id, organization_id, from }));
-  });
-  const datesBefore = [...new Set(wanted.map((row) => row.from))].filter((id) => id !== 'reader');
-  const theirs = new Set();
-  if (datesBefore.length > 0) {
-    const { data, error } = await supabase
-      .from('event_cohosts')
-      .select('event_id, organization_id')
-      .in('event_id', datesBefore);
-    if (error) throw new Error(`Could not read co-hosts: ${error.message}`);
-    for (const row of data) theirs.add(`${row.event_id} ${row.organization_id}`);
-  }
-  const cohosts = wanted
-    .filter((row) => row.from === 'reader' || theirs.has(`${row.from} ${row.organization_id}`))
-    .map(({ event_id, organization_id }) => ({ event_id, organization_id }));
-  if (cohosts.length > 0) {
-    const { error: cohostError } = await supabase
-      .from('event_cohosts')
-      .upsert(cohosts, { onConflict: 'event_id,organization_id', ignoreDuplicates: true });
-    if (cohostError) throw new Error(`Could not add co-hosts: ${cohostError.message}`);
   }
 
   await touchFeed(supabase, feed);
@@ -646,6 +674,7 @@ export async function withOneRetry(run, { pauseMs = 30_000, onRetry = () => {} }
   try {
     return await run();
   } catch (error) {
+    if (error.final) throw error;
     onRetry(error);
     await new Promise((resolve) => setTimeout(resolve, pauseMs));
     return run();

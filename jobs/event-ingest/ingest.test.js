@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addCohosts,
   eventChanged,
   eventCity,
   keepPriorPlace,
@@ -253,6 +254,34 @@ describe('withOneRetry', () => {
     let calls = 0;
     await withOneRetry(async () => calls++, { pauseMs: 0 });
     expect(calls).toBe(1);
+  });
+});
+
+describe('addCohosts', () => {
+  const rows = [{ event_id: 'e1', organization_id: 'o1' }];
+  const failing = (times) => {
+    const saved = [];
+    let tries = 0;
+    const upsert = async (given) => {
+      if (++tries <= times) return { error: { message: 'timeout' } };
+      saved.push(...given);
+      return { error: null };
+    };
+    return { saved, supabase: { from: () => ({ upsert }) } };
+  };
+
+  it('keeps co-hosts through a write that fails, and names the events when it never works', async () => {
+    const brief = failing(2);
+    await addCohosts(brief.supabase, rows, { pauseMs: 0 });
+    expect(brief.saved).toEqual(rows);
+    let runs = 0;
+    const run = () => {
+      runs += 1;
+      return addCohosts(failing(3).supabase, rows, { pauseMs: 0 });
+    };
+    const night = withOneRetry(run, { pauseMs: 0 });
+    await expect(night).rejects.toThrow('e1');
+    expect(runs).toBe(1);
   });
 });
 
