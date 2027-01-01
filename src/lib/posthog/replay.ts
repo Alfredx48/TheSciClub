@@ -356,7 +356,7 @@ export function captureGeometryBlocks(
     if (!kind) continue;
     const rect = el.getBoundingClientRect();
     const width = clampPos(rect.width);
-    const height = clampPos(rect.height);
+    let height = clampPos(rect.height);
     if (width < 2 || height < 2) continue;
     // Limit geometry to the viewport and one screen around it. Avoid style and ancestor checks for the rest of a long feed.
     if (
@@ -374,10 +374,16 @@ export function captureGeometryBlocks(
       continue;
     }
     const x = clampCoord(rect.left);
-    const y = clampCoord(rect.top);
     const inScroller = hasScrollerBounds && activeScroller?.contains(el) === true;
     const bandTop = inScroller ? scrollerTop : 0;
     const bandBottom = inScroller ? scrollerBottom : viewportHeight;
+    // A replay flattens the DOM, losing the scroll pane's overflow clipping.
+    // Keep cards inside the pane so they cannot paint over the header or tabs.
+    const y = clampCoord(inScroller ? Math.max(rect.top, bandTop) : rect.top);
+    if (inScroller) {
+      height = clampPos(Math.min(rect.top + rect.height, bandBottom) - y);
+      if (height < 2) continue;
+    }
     const vGap =
       y + height < bandTop ? bandTop - (y + height) : y > bandBottom ? y - bandBottom : 0;
     const hGap = x + width < 0 ? -(x + width) : x > viewportWidth ? x - viewportWidth : 0;

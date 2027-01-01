@@ -247,6 +247,29 @@ describe('transport batching and single retry', () => {
     expect(fetchSpy).toHaveBeenCalledTimes(3);
   });
 
+  it('clips replay cards at both edges of the feed, leaving fixed navigation clear', () => {
+    const host = document.createElement('main');
+    const feed = document.createElement('div');
+    feed.className = 'flex-1 overflow-y-auto';
+    Object.defineProperty(feed, 'clientHeight', { value: 600 });
+    feed.getBoundingClientRect = () => new DOMRect(0, 60, 390, 600);
+    host.append(feed);
+    document.body.append(host);
+    try {
+      for (const top of [-120, 20, 610, 680]) {
+        const card = document.createElement('article');
+        card.getBoundingClientRect = () => new DOMRect(0, top, 390, 100);
+        feed.append(card);
+      }
+      expect(captureGeometryBlocks(host).map(({ y, height }) => [y, height])).toEqual([
+        [60, 60],
+        [610, 50],
+      ]);
+    } finally {
+      host.remove();
+    }
+  });
+
   it('captures the visible end of a long feed without storing distant rows', () => {
     const host = document.createElement('main');
     document.body.append(host);

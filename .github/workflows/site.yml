@@ -133,6 +133,7 @@ jobs:
           TRIAL_MEMBER_SECRET: ${{ secrets.TRIAL_MEMBER_SECRET }}
           TRIAL_TEST_JWKS: ${{ vars.TRIAL_TEST_JWKS }}
           TRIAL_RECORDERS: ${{ secrets.TRIAL_RECORDERS }}
+          TRIAL_DEMO_RECORDER: ${{ secrets.TRIAL_DEMO_RECORDER }}
           TRIAL_MAP_KEY: ${{ secrets.TRIAL_MAP_KEY }}
           TRIAL_MAP_PROJECT: ${{ vars.TRIAL_MAP_PROJECT }}
           TRIAL_TESTERS: ${{ secrets.TRIAL_TESTERS }}
@@ -161,6 +162,11 @@ jobs:
           // tester list or credential cannot survive the next deployment.
           const keys = ['POSTHOG_PROJECT_TOKEN', 'TRIAL_MEMBER_SECRET', 'TRIAL_TEST_JWKS', 'TRIAL_TESTERS', 'TRIAL_RECORDERS', 'TRIAL_MAP_KEY', 'TRIAL_MAP_PROJECT'];
           const settings = Object.fromEntries(keys.map(key => [key, process.env[key] || 'disabled']));
+          // One test bot, independent of existing approvals. Never passed to the live pilot.
+          const demo = process.env.TRIAL_DEMO_RECORDER;
+          if (/^m_[a-f0-9]{64}$/.test(demo)) {
+            settings.TRIAL_RECORDERS = [process.env.TRIAL_RECORDERS, demo].filter(Boolean).join(',');
+          }
           writeFileSync(process.argv[2], JSON.stringify(settings));
           const scripts = readdirSync('dist/assets').filter(file => /^[a-zA-Z0-9_-]{1,96}\.js$/.test(file))
             .map(file => 'assets/' + file);
