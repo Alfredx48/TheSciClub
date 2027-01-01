@@ -50,7 +50,8 @@ jobs:
         with:
           node-version: 24
           check-latest: true
-          cache: pnpm
+          # No cache: off, nothing is installed, and saving a cache that is not there fails the job.
+          package-manager-cache: false
 
       # Before the install, so no package runs with the secrets in reach.
       - name: Check the settings
