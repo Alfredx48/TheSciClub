@@ -83,3 +83,15 @@
 .flow-tree > li::after {
   display: none;
 }
+
+/* Keep both navigation rows on one axis while preserving pinch zoom. */
+.admin-navigation [role="tablist"] {
+  overflow-y: hidden;
+  overscroll-behavior-y: none;
+  touch-action: pan-x pinch-zoom;
+}
+
+/* The nested underline's negative margin otherwise leaves a pixel of vertical travel. */
+.admin-navigation [role="tabpanel"] [role="tab"] {
+  margin-bottom: 0;
+}
