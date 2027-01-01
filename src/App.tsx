@@ -622,23 +622,12 @@ function MapAccess() {
 
 function MapRequest() {
   const enabled = useHeatmapMode();
-  const { search, pathname, state } = useLocation() as {
-    search: string;
-    pathname: string;
-    state: { closeMap?: boolean } | null;
-  };
+  const { search, pathname } = useLocation();
   const requested = new URLSearchParams(search).get('heatmap') === '1';
-  // Keep the overlay when opening a card from the Events list.
-  const [events, setEvents] = useState(false);
   const detail = /^\/events\/(?:organizations\/)?[a-f0-9-]{36}\/?$/i.test(pathname);
-  useEffect(() => {
-    if (!detail) setEvents(requested && pathname === '/events');
-  }, [detail, pathname, requested]);
   const supported =
     detail || /^\/(home|events|peers|wheelie-points|about|terms|privacy)\/?$/.test(pathname);
-  return supported && (enabled || requested || (events && detail && !state?.closeMap)) ? (
-    <MapAccess />
-  ) : null;
+  return supported && (enabled || requested) ? <MapAccess /> : null;
 }
 
 export default function App() {

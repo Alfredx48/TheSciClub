@@ -35,13 +35,14 @@ export function useHeatmapMode() {
   return useSyncExternalStore(subscribe, current, () => false);
 }
 
-export function setHeatmapMode(next: boolean) {
+export function setHeatmapMode(next: boolean, scope: 'tab' | 'browser' = 'browser') {
   enabled = next;
-  try {
-    if (next) localStorage.setItem(key, '1');
-    else localStorage.removeItem(key);
-  } catch {
-    // Still works in this tab when browser storage is unavailable.
-  }
+  if (scope === 'browser')
+    try {
+      if (next) localStorage.setItem(key, '1');
+      else localStorage.removeItem(key);
+    } catch {
+      // Still works in this tab when browser storage is unavailable.
+    }
   for (const listener of listeners) listener();
 }

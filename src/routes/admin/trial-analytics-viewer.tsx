@@ -7,12 +7,8 @@ import { findActiveScroller, hasSensitiveOverlay } from '@/lib/posthog/replay';
 import { classifyTrialScreen, isHeatmapScreen } from '@/lib/posthog/screens';
 import { getSupabase } from '@/lib/supabase';
 
-interface Point {
-  count: number;
-  x: number;
-  y: number;
-  fixed: boolean;
-}
+import { groupTaps, type Point } from './trial-analytics-spots';
+
 interface Result {
   points: Point[];
   partial: boolean;
@@ -35,10 +31,17 @@ function Spots({ points, header }: { points: Point[]; header: boolean }) {
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
     let frame = 0;
-    const peak = Math.max(1, ...points.map((p) => p.count));
+    let width = 0;
+    let spots: Point[] = [];
+    let peak = 1;
     function paint() {
       frame = 0;
       if (!canvas || !ctx) return;
+      if (width !== innerWidth) {
+        width = innerWidth;
+        spots = groupTaps(points, width);
+        peak = spots.at(-1)?.count ?? 1;
+      }
       canvas.width = innerWidth;
       canvas.height = innerHeight;
       const region = header
@@ -52,20 +55,39 @@ function Spots({ points, header }: { points: Point[]; header: boolean }) {
         ctx.rect(region.left, region.top, region.width, region.height);
         ctx.clip();
       }
-      for (const point of points) {
+      for (const point of spots) {
         const x = point.x * innerWidth;
         const y = point.y - (point.fixed ? 0 : scrollY + (holder?.scrollTop ?? 0));
         if (y < 0 || y > innerHeight || (!point.fixed && box && (y < box.top || y > box.bottom)))
           continue;
-        const strength = Math.sqrt(point.count / peak);
-        const radius = 12 + strength * 15;
+        const ratio = peak === 1 ? 0 : (point.count - 1) / (peak - 1);
+        const color =
+          ratio === 1
+            ? '#ef233c'
+            : ratio >= 0.65
+              ? '#fa681e'
+              : ratio >= 0.35
+                ? '#ffbf19'
+                : ratio > 0
+                  ? '#08b7ad'
+                  : '#2477f3';
+        const radius = 18 + ratio * 13;
         const glow = ctx.createRadialGradient(x, y, 0, x, y, radius);
-        glow.addColorStop(0, '#e61936ed');
-        glow.addColorStop(0.28, '#ff712dd1');
-        glow.addColorStop(0.55, '#ffd93888');
-        glow.addColorStop(1, '#ffac0000');
+        glow.addColorStop(0, color);
+        glow.addColorStop(0.42, color + 'cd');
+        glow.addColorStop(1, color + '00');
         ctx.fillStyle = glow;
         ctx.fillRect(x - radius, y - radius, 2 * radius, 2 * radius);
+        ctx.font = 'bold 12px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.lineWidth = 3;
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = '#0c1938';
+        ctx.fillStyle = 'white';
+        const label = String(point.count);
+        ctx.strokeText(label, x, y, 24);
+        ctx.fillText(label, x, y, 24);
       }
     }
     function schedule() {
@@ -155,6 +177,15 @@ export default function Viewer() {
   const enabled = useHeatmapMode();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
+  // Consume old viewer links once, so Back cannot override Settings. A link
+  // alone should not change the saved preference on a shared browser.
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    if (params.get('heatmap') !== '1') return;
+    if (!enabled) setHeatmapMode(true, 'tab');
+    params.delete('heatmap');
+    void navigate({ pathname, search: params.toString() }, { replace: true });
+  }, [enabled, navigate, pathname, search]);
   const [bottom, setBottom] = useState(true);
   const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -187,15 +218,6 @@ export default function Viewer() {
     days,
     width: width || String(actual),
   }).toString();
-  function close() {
-    setHeatmapMode(false);
-    const params = new URLSearchParams(search);
-    params.delete('heatmap');
-    void navigate(
-      { pathname, search: params.toString() },
-      { replace: true, state: { closeMap: true } },
-    );
-  }
   const control =
     'min-h-10 rounded-xl border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-900';
   return (
@@ -242,9 +264,6 @@ export default function Viewer() {
           {bottom ? '↑' : '↓'}
         </button>
         <Layer key={query + ':' + String(retry)} query={query} visible={visible} header={header} />
-        <button type="button" className="min-h-9 px-2" onClick={close}>
-          Close
-        </button>
       </div>
       {open && (
         <div className="mt-1 grid gap-2" style={{ width: 'min(336px, calc(100vw - 40px))' }}>
@@ -253,7 +272,7 @@ export default function Viewer() {
               className={control}
               aria-label="Screen"
               value={route}
-              onChange={(e) => void navigate(e.target.value + (enabled ? '' : '?heatmap=1'))}
+              onChange={(e) => void navigate(e.target.value)}
             >
               {Object.entries(pages).map(([path, label]) => (
                 <option key={path} value={path}>
@@ -304,8 +323,18 @@ export default function Viewer() {
               ))}
             </select>
           </div>
+          <div className="flex items-center gap-2 px-1 text-xs font-semibold">
+            Fewer taps
+            <span
+              className="h-2 flex-1 rounded-full"
+              style={{
+                background: 'linear-gradient(90deg,#2477f3,#08b7ad,#ffbf19,#fa681e,#ef233c)',
+              }}
+            />
+            More taps
+          </div>
           <p className="px-1 text-xs leading-5">
-            Bigger spots mean more taps.{' '}
+            Numbers show taps grouped by location.{' '}
             {width ? 'Positions may shift across layouts. ' : 'Positions are approximate. '}
             {header
               ? 'Only the unfiltered list header is mapped.'
