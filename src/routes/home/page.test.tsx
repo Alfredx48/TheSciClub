@@ -233,6 +233,25 @@ it('has the notifications bell after Filter', () => {
   expect(filter.compareDocumentPosition(bell) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });
 
+it('opens web addresses in Home titles separately from the post, with or without a photo', () => {
+  db.topics = db.topics.map((topic) => ({
+    ...topic,
+    title: topic.id === 'photo' ? 'https://example.org/photo/' : 'See https://example.org/news',
+  }));
+  renderPage();
+  for (const path of ['photo/', 'news']) {
+    const link = screen.getByRole('link', { name: `example.org/${path}` });
+    expect(link).toHaveAttribute('href', `https://example.org/${path}`);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link.parentElement?.closest('a')).toBeNull();
+  }
+  expect(
+    screen
+      .getAllByRole('link', { name: 'Open the post' })
+      .find((link) => link.getAttribute('href')?.endsWith('/photo')),
+  ).toHaveAttribute('href', '/chat/rooms/bowel/topics/photo');
+});
+
 describe('likes on Home', () => {
   it('offers Like on both the reader’s own topic and photograph, with zero counts', async () => {
     db.posts = db.posts.map((post) => ({ ...post, authorId: 'me' }));

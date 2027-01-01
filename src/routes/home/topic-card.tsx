@@ -16,9 +16,9 @@ import type { PostVote } from '@/lib/chat/likes';
 import { chatTime } from '@/lib/chat/time';
 import type { ChatAuthor, ChatRoom } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
+import { hasTitleLinks } from '@/lib/home/title-links';
 import type { HomeReply, HomeReplyKind, HomeTopic } from '@/lib/home/types';
 import { markdownToPlain } from '@/lib/markdown';
-import { splitMentions } from '@/lib/mentions';
 import { useOrganizations } from '@/lib/organizations';
 import { trackAction } from '@/lib/posthog';
 import { ROOM_ICON_COLOUR } from '@/routes/chat/continue-in-room';
@@ -86,7 +86,7 @@ export function TopicCard({
   const organizationId = topic.opening?.organizationAuthorId;
   const { organizations } = useOrganizations(Boolean(organizationId) || topic.title.includes('@'));
   const organization = organizations.find(({ id }) => id === organizationId);
-  const mentioned = splitMentions(topic.title, organizations).some((part) => part.kind !== 'text');
+  const linkedTitle = hasTitleLinks(topic.title, organizations);
   // No author: anonymous, or a member who has left (20261120100000).
   // Home's posts carry the flag; asked for only when the opening post did not come.
   const found = useAnonymity('topic', topic.authorId === null && !topic.opening ? topic.id : null);
@@ -118,8 +118,8 @@ export function TopicCard({
       ) : null}
       <RoomTag room={topic.room} linkState={linkState} />
 
-      {mentioned ? (
-        /* A title with @people or @Organizations (the owner, 2026-11-17): its
+      {linkedTitle ? (
+        /* A title with links or mentions: its
            words with their links above the card's stretched link, which is
            then named for what it does rather than reading the title twice. */
         <div

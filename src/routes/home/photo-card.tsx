@@ -14,9 +14,9 @@ import { chatTime } from '@/lib/chat/time';
 import type { ChatAuthor } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
 import { repeatsTitle } from '@/lib/home/repeats-title';
+import { hasTitleLinks } from '@/lib/home/title-links';
 import type { HomeTopic } from '@/lib/home/types';
 import { markdownToPlain } from '@/lib/markdown';
-import { splitMentions } from '@/lib/mentions';
 import { useOrganizations } from '@/lib/organizations';
 import { trackAction } from '@/lib/posthog';
 import { AttachmentGrid } from '@/routes/chat/attachment-grid';
@@ -156,8 +156,8 @@ export function PhotoCard({
         </div>
       </div>
 
-      {/* A title's @people and @Organizations open their pages (the owner, 2026-11-17). */}
-      {splitMentions(topic.title, organizations).some((part) => part.kind !== 'text') ? (
+      {/* Keep links and mentions above the card's stretched link. */}
+      {hasTitleLinks(topic.title, organizations) ? (
         <>
           <Link
             to={to}
