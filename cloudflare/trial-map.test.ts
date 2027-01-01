@@ -71,11 +71,18 @@ it('rechecks active admins on cache hits and keeps member credentials and privat
     expect(url).toContain('viewport_width_min=384&viewport_width_max=384');
     expect(new URL(url).searchParams.get('url_exact')).toBe(origin + '/events');
     expect(options?.headers).toEqual({ Authorization: 'Bearer read-only' });
-    expect(options?.redirect).toBe('error');
+    expect(options?.redirect).toBe('manual');
     net.mockResolvedValueOnce(Response.json(true)).mockResolvedValueOnce(Response.json(false));
     expect((await read()).status).toBe(200);
     expect((await read()).status).toBe(403);
     expect(net).toHaveBeenCalledTimes(5);
+    expect(net.mock.calls[1]?.[1]?.redirect).toBe('manual');
+    const redirect = Response.redirect('https://example.org');
+    net.mockResolvedValueOnce(redirect);
+    expect((await read()).status).toBe(403);
+    net.mockResolvedValueOnce(Response.json(true)).mockResolvedValueOnce(redirect);
+    expect((await read('/home')).status).toBe(502);
+    expect(net).toHaveBeenCalledTimes(8);
   } finally {
     net.mockRestore();
   }

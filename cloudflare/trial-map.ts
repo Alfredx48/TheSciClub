@@ -55,10 +55,11 @@ export async function trialMap(request: Request, env: MapEnv) {
     )
       return reply(429);
     if (!env.VITE_SUPABASE_URL || !env.VITE_SUPABASE_ANON_KEY) return reply(503);
+    // Workers only supports manual or follow. Reject 3xx via ok on both credentialed requests.
     // Recheck active admin status on every read, including cache hits.
     const admin = await fetch(env.VITE_SUPABASE_URL + '/rest/v1/rpc/is_admin', {
       method: 'POST',
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(5000),
       headers: {
         authorization,
@@ -84,7 +85,7 @@ export async function trialMap(request: Request, env: MapEnv) {
     const hit = cache.get(endpoint);
     if (hit && hit.until > Date.now()) return reply(200, hit.body);
     const upstream = await fetch(endpoint, {
-      redirect: 'error',
+      redirect: 'manual',
       signal: AbortSignal.timeout(10000),
       headers: { Authorization: 'Bearer ' + key },
     });

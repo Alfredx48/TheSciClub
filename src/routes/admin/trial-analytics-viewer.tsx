@@ -156,7 +156,7 @@ export default function Viewer() {
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const [bottom, setBottom] = useState(true);
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [visible, setVisible] = useState(true);
   const [type, setType] = useState('click');
   const [days, setDays] = useState('7');
@@ -205,7 +205,8 @@ export default function Viewer() {
       style={{
         position: 'fixed',
         zIndex: 1001,
-        right: 10,
+        right: open || !bottom ? 10 : undefined,
+        left: !open && bottom ? 10 : undefined,
         top: bottom ? undefined : 'calc(env(safe-area-inset-top) + 10px)',
         bottom: bottom ? 'calc(env(safe-area-inset-bottom) + 76px)' : undefined,
         maxWidth: 'calc(100vw - 20px)',
