@@ -4,7 +4,7 @@
 # of its own. The address is a custom domain added to the Worker in Cloudflare's dashboard.
 
 name = "thesciclub-admin"
-main = "worker.ts"
+main = "reports.ts"
 compatibility_date = "2026-10-01"
 # /app-status fetches thesciclub.com from inside the same zone: without this, Cloudflare sends a
 # Worker's fetch of its own zone past the app's Worker to the zone's origin (the old Netlify site),
@@ -22,9 +22,17 @@ TESTS_ORIGIN = "https://tests.thesciclub.com"
 directory = "../../dist-admin"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
-run_worker_first = ["/app-status", "/on-tests/*"]
+run_worker_first = ["/app-status", "/on-tests/*", "/posthog-report"]
+
+[[ratelimits]]
+name = "REPORT_LIMIT"
+namespace_id = "4018"
+[ratelimits.simple]
+limit = 60
+period = 60
 
 [env.tests]
+main = "worker.ts"
 name = "thesciclub-admin-tests"
 
 [env.tests.vars]
