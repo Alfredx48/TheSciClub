@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { setHeatmapMode, useHeatmapMode } from '@/lib/heatmap-mode';
 import { usePauseTrialReplay } from '@/lib/posthog';
 import { findActiveScroller, hasSensitiveOverlay } from '@/lib/posthog/replay';
 import { classifyTrialScreen, isHeatmapScreen } from '@/lib/posthog/screens';
@@ -151,6 +152,7 @@ function Layer({ query, visible, header }: { query: string; visible: boolean; he
 
 export default function Viewer() {
   usePauseTrialReplay(true);
+  const enabled = useHeatmapMode();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const [bottom, setBottom] = useState(true);
@@ -186,6 +188,7 @@ export default function Viewer() {
     width: width || String(actual),
   }).toString();
   function close() {
+    setHeatmapMode(false);
     const params = new URLSearchParams(search);
     params.delete('heatmap');
     void navigate(
@@ -249,7 +252,7 @@ export default function Viewer() {
               className={control}
               aria-label="Screen"
               value={route}
-              onChange={(e) => void navigate(e.target.value + '?heatmap=1')}
+              onChange={(e) => void navigate(e.target.value + (enabled ? '' : '?heatmap=1'))}
             >
               {Object.entries(pages).map(([path, label]) => (
                 <option key={path} value={path}>

@@ -26,6 +26,7 @@ import { AnnounceProvider } from '@/lib/announce';
 import { tabTipsDue } from '@/lib/app-intro';
 import { useUpdateRequired } from '@/lib/app-update';
 import { nameScreen } from '@/lib/back-trail';
+import { useHeatmapMode } from '@/lib/heatmap-mode';
 import { LeaveHomeScreenHandoff } from '@/lib/home-screen-handoff';
 import { currentInstallPlatform, isHandheld } from '@/lib/install';
 import {
@@ -620,6 +621,7 @@ function MapAccess() {
 }
 
 function MapRequest() {
+  const enabled = useHeatmapMode();
   const { search, pathname, state } = useLocation() as {
     search: string;
     pathname: string;
@@ -632,7 +634,11 @@ function MapRequest() {
   useEffect(() => {
     if (!detail) setEvents(requested && pathname === '/events');
   }, [detail, pathname, requested]);
-  return requested || (events && detail && !state?.closeMap) ? <MapAccess /> : null;
+  const supported =
+    detail || /^\/(home|events|peers|wheelie-points|about|terms|privacy)\/?$/.test(pathname);
+  return supported && (enabled || requested || (events && detail && !state?.closeMap)) ? (
+    <MapAccess />
+  ) : null;
 }
 
 export default function App() {

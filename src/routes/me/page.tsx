@@ -23,7 +23,7 @@ import { appFeedbackRoom } from '@/routes/home/feedback-card';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
 import { BlockedMembers } from '@/routes/me/blocked-members';
 import { ConfirmEmailBanner } from '@/routes/me/confirm-email-banner';
-import { DebugMode } from '@/routes/me/debug-mode';
+import { DebugMode, HeatmapMode } from '@/routes/me/debug-mode';
 import { DeckVisibility } from '@/routes/me/deck-visibility';
 import { DeleteAccount } from '@/routes/me/delete-account';
 import { DisplaySummary } from '@/routes/me/display-summary';
@@ -540,7 +540,12 @@ export default function MePage() {
                     >
                       For administrators
                     </h2>
-                    <DebugMode />
+                    <div className="grid gap-2.5">
+                      <DebugMode />
+                      {import.meta.env.VITE_POSTHOG_TRIAL === '1' &&
+                        import.meta.env.VITE_LIVE_ANALYTICS !== '1' &&
+                        !isNative() && <HeatmapMode />}
+                    </div>
                   </section>
                 ) : null}
                 <TrialSettingsSection />

@@ -23,7 +23,6 @@ import { describeThrown } from '@/lib/describe-error';
 import { useRequestNotes } from '@/lib/invite-request-notes';
 import { useJoiningSetting } from '@/lib/joining';
 import { useOrganizations } from '@/lib/organizations';
-import { isNative } from '@/lib/standalone';
 import { strikePath } from '@/lib/strike-conversations';
 import { ruleName, type StrikeRule } from '@/lib/strike-rules';
 import { cn } from '@/lib/utils';
@@ -536,16 +535,6 @@ export default function AdminPage() {
         {/* The same measure as the panels below, so the heading and the tabs
             line up with the rows they govern on a desktop. */}
         <div className={cn('mx-auto w-full', ADMIN_MEASURE)}>
-          {import.meta.env.VITE_POSTHOG_TRIAL === '1' &&
-            import.meta.env.VITE_LIVE_ANALYTICS !== '1' &&
-            !isNative() && (
-              <Link
-                to="/events?heatmap=1"
-                className="float-right rounded-full bg-ink px-4 py-2 text-sm font-bold text-white"
-              >
-                View heatmaps
-              </Link>
-            )}
           <BackLink to="/me" label="Me" />
           <h1 className="mt-1 font-extrabold font-display text-[1.5625rem] text-ink tracking-[-0.01em]">
             Admin
