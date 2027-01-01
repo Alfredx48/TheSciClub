@@ -1,5 +1,5 @@
 import { trialHeatmapScreens } from '../src/lib/trial-contract.ts';
-import type { TrialEnv } from './trial-gateway.ts';
+import { type TrialEnv, testAnalyticsAddresses } from './trial-gateway.ts';
 import { verifiedMember } from './trial-identity.ts';
 import type { Env } from './worker.ts';
 
@@ -26,7 +26,7 @@ export async function trialMap(request: Request, env: MapEnv) {
   const url = new URL(request.url);
   if (
     env.TRIAL_ENABLED !== '1' ||
-    url.origin !== origin ||
+    !testAnalyticsAddresses.includes(url.origin) ||
     request.method !== 'POST' ||
     request.headers.get('Origin') !== origin
   )

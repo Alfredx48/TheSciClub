@@ -26,11 +26,11 @@ it('rechecks active admins on cache hits and keeps member credentials and privat
     .setIssuedAt()
     .setExpirationTime('1h')
     .sign(privateKey);
-  function read(screen = '/events', token = jwt, host = origin) {
+  function read(screen = '/events', token = jwt, host = origin, browser = origin) {
     return worker.fetch(
       new Request(host + '/analytics/map?days=7&type=click&width=390&screen=' + screen, {
         method: 'POST',
-        headers: { origin: host, authorization: 'Bearer ' + token, cookie: 'private' },
+        headers: { origin: browser, authorization: 'Bearer ' + token, cookie: 'private' },
       }),
       env,
     );
@@ -58,7 +58,9 @@ it('rechecks active admins on cache hits and keeps member credentials and privat
         ],
       }),
     );
-    const response = await read();
+    const proxy = 'https://thesciclub-tests.sciclub.workers.dev';
+    expect((await read('/events', jwt, proxy, proxy)).status).toBe(404);
+    const response = await read('/events', jwt, proxy);
     expect(response.headers.get('cache-control')).toContain('no-store');
     expect(await response.json()).toEqual({
       points: [{ x: 0.5, y: 32, count: 3, fixed: true }],

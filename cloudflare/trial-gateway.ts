@@ -56,9 +56,14 @@ export interface GatewaySite extends AnalyticsSite {
   /** Whether a visit is the club's own testing, from whether its member is listed. */
   qa(listed: boolean): boolean;
 }
+// The Pages proxy rewrites the host but keeps the browser origin.
+export const testAnalyticsAddresses = [
+  `https://${testsSite.host}`,
+  'https://thesciclub-tests.sciclub.workers.dev',
+];
 const tests: GatewaySite = {
   ...testsSite,
-  addresses: [`https://${testsSite.host}`, 'https://thesciclub-tests.sciclub.workers.dev'],
+  addresses: testAnalyticsAddresses,
   trialTools: true,
   accountConsent: true,
   // Unknown visits, including all pre-login traffic, are QA by default.
