@@ -9,18 +9,24 @@
     "start": [
       "Try an event first. Groups bring rods, reels, boats and helpers.",
       "Pick a pier or a dock with a rail, near parking and a restroom.",
-      "Ask your state wildlife agency about licenses and permits for people with disabilities."
+      "Ask your state wildlife agency about licenses and permits for people with disabilities.",
+      "For hunting, take the safety course, and practice at a range with your mount and your winter clothes."
     ],
     "safety": [
       "Go with a partner and carry a charged phone.",
       "Wear a life jacket on boats and docks.",
-      "Lock your brakes, and use anti-tippers on any slope."
+      "Lock your brakes, and use anti-tippers on any slope.",
+      "Know how to unload any weapon, or have someone with you who does."
     ]
   },
   "groups": [
     {
       "id": "fish",
       "name": "Fishing"
+    },
+    {
+      "id": "hunt",
+      "name": "Hunting"
     }
   ],
   "types": [
@@ -217,9 +223,131 @@
           "fills": true
         }
       ]
+    },
+    {
+      "id": "shooting-rest",
+      "group": "hunt",
+      "name": "Balanced shooting rest",
+      "about": "An arm on your wheelchair that carries the weight of a rifle, shotgun or crossbow.",
+      "good": "Paraplegics, and arms that tire",
+      "mind": "You aim and fire yourself, so grip still matters",
+      "pros": ["The weapon feels almost weightless", "Moves in every direction"],
+      "cons": ["No trigger help included", "Must be fastened to the seat"],
+      "suits": "People with some arm movement who can not hold a weapon up.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Add a powered trigger if your fingers do not work."
+      },
+      "price": {
+        "from": 840,
+        "to": 1000,
+        "currency": "USD",
+        "note": "new.",
+        "sources": ["lm"]
+      },
+      "examples": [
+        {
+          "name": "LM100",
+          "maker": "Be Adaptive Equipment",
+          "url": "https://beadaptive.com/product/limited-mobility-shooting-mount/",
+          "price": 840
+        }
+      ],
+      "detail": "The post slides into a plate under your cushion. The maker warns that a plate that is not attached can slide out and hurt you. There are also mounts for a compound bow.",
+      "sources": ["lm", "bh"],
+      "picture": {
+        "src": "/guide/69150f10a3c6323f.webp",
+        "from": "Be Adaptive Equipment",
+        "page": "https://beadaptive.com/product/limited-mobility-shooting-mount/",
+        "alt": "A black arm with a rest on top and a plate that goes under the cushion"
+      }
+    },
+    {
+      "id": "powered-mount",
+      "group": "hunt",
+      "name": "Powered shooting mount",
+      "about": "Motors aim the weapon. You steer with your chin or hand and fire with a sip, a bite or two buttons.",
+      "good": "No use of arms or hands",
+      "mind": "A trained helper loads, unloads and stands by",
+      "pros": [
+        "You aim and fire yourself",
+        "Works with rifle, shotgun or crossbow",
+        "A second safety switch can be added"
+      ],
+      "cons": ["Costly", "Slow to aim at moving animals", "Needs 12-volt power"],
+      "suits": "High quadriplegics who can move their head.",
+      "quad": {
+        "ok": "yes",
+        "how": "Made for this. Order the extra safety switch with a sip or bite trigger."
+      },
+      "price": {
+        "from": 2590,
+        "to": 2842,
+        "currency": "USD",
+        "note": "new.",
+        "sources": ["hq"]
+      },
+      "examples": [
+        {
+          "name": "HQ100",
+          "maker": "Be Adaptive Equipment",
+          "url": "https://beadaptive.com/product/high-quad-shooting-mount/",
+          "price": 2590
+        }
+      ],
+      "detail": "Hunters who use one say it takes practice, like any new rifle. Some add a small camera on the scope, so that they do not need to put an eye to it. One bowhunter points his mount to where he expects the deer to walk, and tilts his wheelchair seat to aim up and down.\n\nSome groups lend a mount or give grants for one.",
+      "sources": ["hq", "bh", "nmh", "bu"],
+      "picture": {
+        "src": "/guide/b8b0c00dfa049a0c.webp",
+        "from": "Bowhunting.com",
+        "page": "https://www.bowhunting.com/?p=123478",
+        "alt": "A man in a power wheelchair with a rifle on a powered mount in front of him",
+        "fills": true
+      }
+    },
+    {
+      "id": "accessible-blind",
+      "group": "hunt",
+      "name": "Accessible blind",
+      "about": "A small hut or tent to hide in, with a wide door and windows at sitting height.",
+      "good": "Staying warm and out of sight",
+      "mind": "Try the way there before the day of the hunt",
+      "pros": [
+        "Room for a chair and a helper",
+        "Shelter from wind and rain",
+        "Some states have them for free"
+      ],
+      "cons": ["Heavy ones stay in one place", "Normal blinds have windows too high"],
+      "suits": "Anyone who hunts from a chair.",
+      "quad": {
+        "ok": "yes",
+        "how": "Combine it with a mount, and bring heat if you do not feel the cold."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "North Carolina has wooden blinds on public land with a ramp, an accessible door and shooting shelves on three sides. A guide with quadriplegia says to check that the windows are low and large enough.",
+      "sources": ["nc", "de", "ah"],
+      "photos": [
+        {
+          "src": "/guide/bbe311bd20967a5d.webp",
+          "from": "Savannah District, U.S. Army Corps of Engineers on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/savannahcorps/6544576093/",
+          "alt": "A hunter aims through the window of a blind.",
+          "fills": true
+        }
+      ]
     }
   ],
   "accessories": [
+    {
+      "id": "power-trigger",
+      "name": "Powered trigger",
+      "about": "Fits on the trigger guard. You fire with a sip, a bite or two buttons.",
+      "quad": true,
+      "url": "https://beadaptive.com/product/tm100-trigger-mechanism/",
+      "price": 425,
+      "sources": ["tm"]
+    },
     {
       "id": "ability-switch",
       "name": "Big button or breath switch",
@@ -257,6 +385,15 @@
       "sources": ["tg"]
     },
     {
+      "id": "scope-camera",
+      "name": "Scope camera",
+      "about": "Shows what the scope sees on a small screen.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["nmh"]
+    },
+    {
       "id": "tracked-chair",
       "name": "Tracked wheelchair",
       "about": "Gets you over mud, sand and rough ground. See the trails guide.",
@@ -269,7 +406,7 @@
   "who": [
     {
       "who": "Paraplegia",
-      "text": "Normal rods, plus a holder.",
+      "text": "Normal rods, plus a holder. A shooting rest if you need your arms for balance.",
       "sources": ["tg", "lm"]
     },
     {
@@ -284,14 +421,14 @@
     },
     {
       "who": "Low vision",
-      "text": "A rod with a sound signal.",
+      "text": "A rod with a sound signal. In hunting, a partner who aims with you.",
       "sources": ["tp", "mdc"]
     }
   ],
   "detail": [
     {
       "heading": "Permits",
-      "text": "Rules differ by state. Colorado gives accommodation permits, which you must request at least 30 days before the season, and does not accept those of other states. You still need a normal license.",
+      "text": "Rules differ by state. Colorado gives accommodation permits, which you must request at least 30 days before the season, and does not accept those of other states. North Carolina and Delaware have blinds and hunts for people with disabilities. Some states let you hunt from a parked vehicle with a permit. You still need a normal license.",
       "sources": ["co", "nc", "de", "bu"]
     },
     {
@@ -301,8 +438,13 @@
     },
     {
       "heading": "Who can help you begin",
-      "text": "Fishing Has No Boundaries has chapters in several states. Project Healing Waters teaches fly-fishing to veterans.",
+      "text": "Fishing Has No Boundaries has chapters in several states. Project Healing Waters teaches fly-fishing to veterans. For hunting, the Wheelin’ Sportsmen program of the National Wild Turkey Federation has hunts in many states.",
       "sources": ["us", "phw", "nra"]
+    },
+    {
+      "heading": "Planning a hunt with others",
+      "text": "Talk early about three things: how you get there and back, the ground, and how you shoot.",
+      "sources": ["ah"]
     }
   ],
   "videos": [
@@ -313,6 +455,22 @@
       "about": "A man with a C3-4 injury is lifted into his boat by a small crane.",
       "checked": true,
       "poster": "/guide/60a8804045df2011.webp"
+    },
+    {
+      "title": "Quadriplegics Hunt Again, Be Adaptive",
+      "by": "George Bolender",
+      "url": "https://www.youtube.com/watch?v=-7NULUwgt3M",
+      "about": "The maker of the powered mount and people who use it.",
+      "checked": true,
+      "poster": "/guide/e6dbe8fccd3af2fb.webp"
+    },
+    {
+      "title": "Robotic Gun Wheelchairs, Be Adaptive",
+      "by": "MultiViewGoodCompany",
+      "url": "https://www.youtube.com/watch?v=GsjC-gVV_8U",
+      "about": "How the mounts work.",
+      "checked": true,
+      "poster": "/guide/0cdf55e9ac85941d.webp"
     }
   ],
   "links": [
@@ -327,6 +485,12 @@
       "by": "Project Healing Waters",
       "url": "https://projecthealingwaters.org",
       "about": "Fly-fishing for veterans."
+    },
+    {
+      "title": "Hunting Resources for People with Disabilities",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.christopherreeve.org/wp-content/uploads/2024/01/Hunting-Resources-for-People-with-Disabilities-1-24-A.pdf",
+      "about": "A list of groups. Free PDF."
     },
     {
       "title": "Adaptive Fishing",
@@ -439,6 +603,83 @@
       "title": "Accessible Power Boats for Fishing",
       "by": "New Mobility",
       "url": "https://newmobility.com/accessible-power-boats-fishing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lm",
+      "title": "Limited Mobility Shooting Mount",
+      "by": "Be Adaptive Equipment",
+      "url": "https://beadaptive.com/product/limited-mobility-shooting-mount/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hq",
+      "title": "High Quad Shooting Mount",
+      "by": "Be Adaptive Equipment",
+      "url": "https://beadaptive.com/product/high-quad-shooting-mount/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tm",
+      "title": "Trigger Mechanism",
+      "by": "Be Adaptive Equipment",
+      "url": "https://beadaptive.com/product/tm100-trigger-mechanism/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bh",
+      "title": "Be Adaptive Equipment",
+      "by": "Bowhunting.com",
+      "url": "https://www.bowhunting.com/?p=123478",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmh",
+      "title": "Sip-and-Puff Hunting",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/sip-and-puff-hunting/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bu",
+      "title": "Accessible Bowhunting",
+      "by": "Bowhunters United",
+      "url": "https://bowhuntersunited.com/?p=96532",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ah",
+      "title": "Hunting with Disabilities",
+      "by": "American Hunter",
+      "url": "https://www.americanhunter.org/content/hunting-with-disabilities",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nc",
+      "title": "Accessible Hunting Opportunities",
+      "by": "North Carolina Wildlife Resources Commission",
+      "url": "https://www.ncwildlife.gov/outdoors/disabled-access/accessible-hunting-opportunities",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "co",
+      "title": "Hunters with Disabilities",
+      "by": "Colorado Parks and Wildlife",
+      "url": "https://cpw.state.co.us/hunting/hunters-disabilities",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "de",
+      "title": "Hunting for People with Disabilities",
+      "by": "Delaware DNREC",
+      "url": "https://dnrec.delaware.gov/fish-wildlife/hunting/disabilities/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nra",
+      "title": "A Helping Hand for the Disabled Hunter",
+      "by": "NRA Family",
+      "url": "https://www.nrafamily.org/articles/2017/12/26/a-helping-hand-for-the-disabled-hunter",
       "read": "2026-12-23"
     }
   ]

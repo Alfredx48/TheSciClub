@@ -2862,7 +2862,6 @@
   "Handisport swimming. Ask for times.": "Плавание Handisport. Спросите о времени.",
   "A tennis club in Chevigny-Saint-Sauveur, near Dijon, with wheelchair tennis.": "Теннисный клуб из Шевиньи-Сен-Совёра, возле Дижона, с теннисом на колясках.",
   "Wheelchair tennis. The club has hosted national wheelchair tournaments.": "Теннис на колясках. Клуб принимал национальные турниры на колясках.",
-  "An archery club in Fontaine, near Grenoble, for archers with and without a disability.": "Клуб стрельбы из лука из Фонтена, возле Гренобля, для лучников с инвалидностью и без.",
   "Archery for fun or competition.": "Стрельба из лука для удовольствия или на соревнованиях.",
   "From age 11": "С 11 лет",
   "A riding center in Tarbes for people with a physical, mental or social difficulty, in a green setting.": "Конный центр из Тарба для людей с физическими, психическими или социальными трудностями, среди зелени.",
@@ -3746,5 +3745,13 @@
   "Lends track chairs free of charge, at home and at South Carolina beaches and parks. Chairs can be reserved at Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms and Myrtle Beach.": "Бесплатно выдаёт гусеничные коляски, на дом, а также на пляжах и в парках Южной Каролины. Коляску можно забронировать в Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms и Myrtle Beach.",
   "Wheelchair fitness classes and personal training, in person, at home and online.": "Фитнес на коляске и персональные тренировки, в зале, дома и онлайн.",
   "How to borrow": "Как взять напрокат",
-  "Call first": "Сначала позвоните"
+  "Call first": "Сначала позвоните",
+  "shooting sports": "спортивная стрельба",
+  "Shooting.": "Стрельба.",
+  "Blowgun.": "Духовая трубка.",
+  "Blowgun and shooting.": "Духовая трубка и стрельба.",
+  "Also blowgun.": "Также духовая трубка.",
+  "Also shooting.": "Также стрельба.",
+  "Archery and shooting.": "Стрельба из лука и по мишеням.",
+  "An archery club in Fontaine, near Grenoble, for archers with and without a disability. It also has blowgun.": "Клуб стрельбы из лука из Фонтена, возле Гренобля, для лучников с инвалидностью и без. Есть и духовая трубка."
 }

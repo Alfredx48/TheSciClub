@@ -54,8 +54,8 @@ export const SPORTS = [
   },
   {
     id: 'shooting',
-    name: 'Archery',
-    about: 'Bows and releases for every kind of hand',
+    name: 'Archery and shooting',
+    about: 'Bows, air rifles and shooting mounts',
     icon: BowArrow,
   },
   {
@@ -80,8 +80,8 @@ export const SPORTS = [
   { id: 'golf', name: 'Golf', about: 'Adaptive golf', icon: LandPlot },
   {
     id: 'fishing',
-    name: 'Fishing',
-    about: 'Piers, boats, adapted gear',
+    name: 'Fishing and hunting',
+    about: 'Piers, boats, blinds, adapted gear',
     icon: FishingRod,
   },
   {

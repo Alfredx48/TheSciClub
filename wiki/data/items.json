@@ -3814,6 +3814,261 @@
     "sources": ["https://inclusiveinc.org/products/air-shock-wheelchair-fishing-rod-holder"]
   },
   {
+    "slug": "growler-huntmaster-wheelchair-accessible-hunting-blind",
+    "name": "Growler Huntmaster wheelchair-accessible hunting blind",
+    "sport": "fishing",
+    "type": "accessible-blind",
+    "checked": "December 2026",
+    "link": "https://growlerme.com/fun-stuff",
+    "pictures": [
+      {
+        "src": "/guide/07186fe2dbe7d1aa.webp",
+        "from": "growlerme.com",
+        "page": "https://growlerme.com/fun-stuff",
+        "fills": true
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-hq100-high-quad-shooting-mount",
+    "name": "Be Adaptive Equipment HQ100 High Quad Shooting Mount",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "type": "powered-mount",
+    "about": "Powered gun mount.",
+    "price": "$2,590 to $2,842",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/high-quad-shooting-mount/",
+    "pictures": [
+      {
+        "src": "/guide/6534c60adc1d5cb2.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/high-quad-shooting-mount/"
+      },
+      {
+        "src": "/guide/b12858fd99487c35.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/high-quad-shooting-mount/"
+      }
+    ]
+  },
+  {
+    "slug": "inclusive-powershooter-powered-gun-mount",
+    "name": "Inclusive Powershooter powered gun mount",
+    "maker": "inclusive-inc",
+    "sport": "fishing",
+    "type": "powered-mount",
+    "about": "Powered gun mount.",
+    "price": "$2,835",
+    "checked": "December 2026",
+    "specs": {
+      "Weight": "54.9 lb"
+    },
+    "link": "https://inclusiveinc.org/products/gun",
+    "pictures": [
+      {
+        "src": "/guide/edc713aadac8f9df.webp",
+        "from": "inclusiveinc.org",
+        "page": "https://inclusiveinc.org/products/gun",
+        "fills": true
+      },
+      {
+        "src": "/guide/22ac79c774a9aae5.webp",
+        "from": "inclusiveinc.org",
+        "page": "https://inclusiveinc.org/products/powershooter",
+        "fills": true
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-ae100-aimeasy-shooting-stick",
+    "name": "Be Adaptive Equipment AE100 AimEasy Shooting Stick",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "type": "shooting-rest",
+    "about": "One-arm gun rest.",
+    "price": "$195 to $223",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/aimeasy/",
+    "pictures": [
+      {
+        "src": "/guide/4f7d5d990d4eeab3.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/compound-bow-mount/",
+        "fills": true
+      },
+      {
+        "src": "/guide/71d2139de1275d40.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/aimeasy/",
+        "fills": true
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-cb100-compound-bow-mount",
+    "name": "Be Adaptive Equipment CB100 Compound Bow Mount",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "type": "shooting-rest",
+    "price": "$740 to $1,150",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/compound-bow-mount/",
+    "pictures": [
+      {
+        "src": "/guide/b08850f4ed38a9cc.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/limited-mobility-shooting-mount/"
+      },
+      {
+        "src": "/guide/1c5ae7ac45f76f4e.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/compound-bow-mount/"
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-lm100-limited-mobility-shooting-mount",
+    "name": "Be Adaptive Equipment LM100 Limited Mobility Shooting Mount",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "type": "shooting-rest",
+    "price": "$840 to $1,000",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/limited-mobility-shooting-mount/",
+    "pictures": [
+      {
+        "src": "/guide/452e37864fcf9c7e.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/limited-mobility-shooting-mount/"
+      },
+      {
+        "src": "/guide/de83830f500fd25b.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/limited-mobility-shooting-mount/"
+      }
+    ]
+  },
+  {
+    "slug": "inclusive-compound-bow-crossbow-wheelchair-mount",
+    "name": "Inclusive Compound bow / crossbow wheelchair mount",
+    "maker": "inclusive-inc",
+    "sport": "fishing",
+    "type": "shooting-rest",
+    "price": "$1,198",
+    "checked": "December 2026",
+    "link": "https://inclusiveinc.org/products/compound-bow-mount",
+    "pictures": [
+      {
+        "src": "/guide/64ea72e867df209d.webp",
+        "from": "inclusiveinc.org",
+        "page": "https://inclusiveinc.org/products/compound-bow-mount",
+        "fills": true
+      },
+      {
+        "src": "/guide/e6519382138defb7.webp",
+        "from": "inclusiveinc.org",
+        "page": "https://inclusiveinc.org/products/compound-bow-mount"
+      }
+    ]
+  },
+  {
+    "slug": "inclusive-sharpshooter-limited-arm-gun-mount",
+    "name": "Inclusive Sharpshooter limited-arm gun mount",
+    "maker": "inclusive-inc",
+    "sport": "fishing",
+    "type": "shooting-rest",
+    "price": "$995",
+    "checked": "December 2026",
+    "specs": {
+      "Weight": "34.9 lb"
+    },
+    "link": "https://inclusiveinc.org/products/sharpshooter",
+    "pictures": [
+      {
+        "src": "/guide/0b8abac1c0ce8e34.webp",
+        "from": "inclusiveinc.org",
+        "page": "https://inclusiveinc.org/products/sharpshooter",
+        "fills": true
+      },
+      {
+        "src": "/guide/1f51ac662d05303a.webp",
+        "from": "inclusiveinc.org",
+        "page": "https://inclusiveinc.org/products/sharpshooter",
+        "fills": true
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-bt100-mechanical-bite-trigger",
+    "name": "Be Adaptive Equipment BT100 Mechanical Bite Trigger",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "about": "Bite trigger.",
+    "price": "$400",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/bite-trigger/",
+    "pictures": [
+      {
+        "src": "/guide/293c285f2a789550.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/bite-trigger/",
+        "fills": true
+      },
+      {
+        "src": "/guide/8a6b31414cd58911.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/bite-trigger/"
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-scopemate-ii",
+    "name": "Be Adaptive Equipment Scopemate II",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "about": "Scope aid.",
+    "price": "$420",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/scopemate-ii/",
+    "pictures": [
+      {
+        "src": "/guide/01d1856af8edcc02.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/scopemate-ii/"
+      },
+      {
+        "src": "/guide/df790084b427b119.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/scopemate-ii/",
+        "fills": true
+      }
+    ]
+  },
+  {
+    "slug": "be-adaptive-equipment-tm100-trigger-mechanism",
+    "name": "Be Adaptive Equipment TM100 Trigger Mechanism",
+    "maker": "be-adaptive-equipment",
+    "sport": "fishing",
+    "about": "Sip/puff trigger.",
+    "price": "$425 to $517",
+    "checked": "December 2026",
+    "link": "https://beadaptive.com/product/tm100-trigger-mechanism/",
+    "pictures": [
+      {
+        "src": "/guide/c6da2aa296d4eeb2.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/tm100-trigger-mechanism/",
+        "fills": true
+      },
+      {
+        "src": "/guide/2aff952c5d4a99a8.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/tm100-trigger-mechanism/"
+      }
+    ]
+  },
+  {
     "slug": "per4max-x-fit",
     "name": "PER4MAX X-Fit",
     "maker": "per4max",

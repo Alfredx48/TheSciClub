@@ -2862,7 +2862,6 @@
   "Handisport swimming. Ask for times.": "Handisport-zwemmen. Vraag naar de tijden.",
   "A tennis club in Chevigny-Saint-Sauveur, near Dijon, with wheelchair tennis.": "Een tennisclub in Chevigny-Saint-Sauveur, bij Dijon, met rolstoeltennis.",
   "Wheelchair tennis. The club has hosted national wheelchair tournaments.": "Rolstoeltennis. De club hield nationale rolstoeltoernooien.",
-  "An archery club in Fontaine, near Grenoble, for archers with and without a disability.": "Een handboogclub in Fontaine, bij Grenoble, voor schutters met en zonder beperking.",
   "Archery for fun or competition.": "Handboogschieten voor je plezier of in wedstrijden.",
   "From age 11": "Vanaf 11 jaar",
   "A riding center in Tarbes for people with a physical, mental or social difficulty, in a green setting.": "Een manege in Tarbes voor mensen met een lichamelijke, psychische of sociale moeilijkheid, in een groene omgeving.",
@@ -3746,5 +3745,13 @@
   "Lends track chairs free of charge, at home and at South Carolina beaches and parks. Chairs can be reserved at Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms and Myrtle Beach.": "Leent gratis rupsrolstoelen uit, thuis en op stranden en in parken in South Carolina. Reserveren kan bij Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms en Myrtle Beach.",
   "Wheelchair fitness classes and personal training, in person, at home and online.": "Rolstoelfitness en personal training, ter plaatse, thuis en online.",
   "How to borrow": "Zo leen je hem",
-  "Call first": "Bel eerst"
+  "Call first": "Bel eerst",
+  "shooting sports": "schietsport",
+  "Shooting.": "Schieten.",
+  "Blowgun.": "Blaaspijp.",
+  "Blowgun and shooting.": "Blaaspijp en schieten.",
+  "Also blowgun.": "Ook blaaspijp.",
+  "Also shooting.": "Ook schieten.",
+  "Archery and shooting.": "Handboogschieten en schieten.",
+  "An archery club in Fontaine, near Grenoble, for archers with and without a disability. It also has blowgun.": "Een handboogclub in Fontaine, bij Grenoble, voor schutters met en zonder beperking. Ook blaaspijp."
 }

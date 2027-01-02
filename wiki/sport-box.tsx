@@ -1,5 +1,6 @@
 import type { Details } from './organization-pages';
 import { PageLink } from './shell';
+import { nameThere } from './sport-there';
 import { isOpen, SPORTS, type SportId } from './sports';
 
 /** Names that fit two beside each other on a phone. */
@@ -23,16 +24,18 @@ interface SportBoxProps {
   told: boolean;
   /** What its page says of each. */
   details: Details['sports'];
+  /** What it says of itself. */
+  about: Details['about'];
 }
 
 /** The sports of an organization at a glance, each a link to where its page tells of it, or to the sport's own guide. */
-export function SportBox({ organization, sports, told, details }: SportBoxProps) {
+export function SportBox({ organization, sports, told, details, about }: SportBoxProps) {
   const shown = SPORTS.filter(({ id }) => sports.includes(id) && isOpen(id));
   if (shown.length === 0) return null;
   return (
     <nav aria-label="Sports here" className="mt-5 rounded-2xl bg-white/10 px-4 py-2">
       <ul className="grid grid-cols-[auto_auto] gap-x-3 sm:grid-cols-3">
-        {shown.map(({ id, name, icon: Icon }) => (
+        {shown.map(({ id, icon: Icon }) => (
           <li key={id}>
             <PageLink
               page={told ? `org=${organization}` : `sport=${id}`}
@@ -41,7 +44,7 @@ export function SportBox({ organization, sports, told, details }: SportBoxProps)
             >
               <Icon aria-hidden="true" className="h-5.5 w-7 shrink-0 text-gold-hi" />
               <span className="min-w-0 hyphens-auto break-words">
-                {details?.[id]?.called ?? SHORT[id] ?? name}
+                {SHORT[id] ?? nameThere(id, details?.[id], about)}
               </span>
             </PageLink>
           </li>

@@ -2862,7 +2862,6 @@
   "Handisport swimming. Ask for times.": "Κολύμβηση Handisport. Ρωτήστε τις ώρες.",
   "A tennis club in Chevigny-Saint-Sauveur, near Dijon, with wheelchair tennis.": "Σύλλογος τένις στο Chevigny-Saint-Sauveur, κοντά στην Ντιζόν, με τένις με αμαξίδιο.",
   "Wheelchair tennis. The club has hosted national wheelchair tournaments.": "Τένις με αμαξίδιο. Ο σύλλογος έχει φιλοξενήσει εθνικά τουρνουά με αμαξίδιο.",
-  "An archery club in Fontaine, near Grenoble, for archers with and without a disability.": "Σύλλογος τοξοβολίας στο Fontaine, κοντά στην Γκρενόμπλ, για τοξότες με και χωρίς αναπηρία.",
   "Archery for fun or competition.": "Τοξοβολία για διασκέδαση ή αγώνες.",
   "From age 11": "Από 11 ετών",
   "A riding center in Tarbes for people with a physical, mental or social difficulty, in a green setting.": "Κέντρο ιππασίας στην Tarbes για άτομα με σωματικές, ψυχικές ή κοινωνικές δυσκολίες, σε πράσινο περιβάλλον.",
@@ -3746,5 +3745,13 @@
   "Lends track chairs free of charge, at home and at South Carolina beaches and parks. Chairs can be reserved at Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms and Myrtle Beach.": "Δανείζει δωρεάν αμαξίδια με ερπύστριες, στο σπίτι και σε παραλίες και πάρκα της South Carolina. Κρατήσεις σε Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms και Myrtle Beach.",
   "Wheelchair fitness classes and personal training, in person, at home and online.": "Μαθήματα γυμναστικής με αμαξίδιο και προσωπική προπόνηση, από κοντά, στο σπίτι και online.",
   "How to borrow": "Πώς να το δανειστείς",
-  "Call first": "Τηλεφώνησε πρώτα"
+  "Call first": "Τηλεφώνησε πρώτα",
+  "shooting sports": "σκοποβολή",
+  "Shooting.": "Σκοποβολή.",
+  "Blowgun.": "Φυσοκάλαμο.",
+  "Blowgun and shooting.": "Φυσοκάλαμο και σκοποβολή.",
+  "Also blowgun.": "Επίσης φυσοκάλαμο.",
+  "Also shooting.": "Επίσης σκοποβολή.",
+  "Archery and shooting.": "Τοξοβολία και σκοποβολή.",
+  "An archery club in Fontaine, near Grenoble, for archers with and without a disability. It also has blowgun.": "Σύλλογος τοξοβολίας στο Fontaine, κοντά στην Γκρενόμπλ, για τοξότες με και χωρίς αναπηρία. Έχει και φυσοκάλαμο."
 }

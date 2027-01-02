@@ -2688,5 +2688,14 @@
         "url": "https://stateparks.utah.gov/wp-json/tribe/events/v1/events"
       }
     ]
+  },
+  "ORG-6930": {
+    "link": "https://texaspva.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://texaspva.org/wp-json/tribe/events/v1/events"
+      }
+    ]
   }
 }

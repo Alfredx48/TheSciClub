@@ -147,6 +147,44 @@ export const ACTIVITIES = [
     said: /danc(?:e|ing)/i,
   },
   {
+    id: 'archery',
+    sport: 'shooting',
+    name: 'archery',
+    words: ['bow and arrow', 'para archery'],
+    said: /archer|\bbows?\b|tir à l['’]arc/i,
+    usual: true,
+  },
+  {
+    id: 'target-shooting',
+    sport: 'shooting',
+    name: 'shooting',
+    words: ['target shooting', 'air rifle', 'rifle', 'trap shooting', 'trapshooting', 'gun'],
+    // Not an archery shoot, and not Germany's shooting clubs that are there for their archery.
+    said: /(?<!archery |3D )shoot|rifle|pistol|\bguns?\b|\bclays?\b|trapshoot|tir sportif/i,
+  },
+  {
+    id: 'blowgun',
+    sport: 'shooting',
+    name: 'blowgun',
+    words: ['blow gun', 'sarbacane'],
+    said: /blow ?gun|sarbacane/i,
+  },
+  {
+    id: 'fishing',
+    sport: 'fishing',
+    name: 'fishing',
+    words: ['fish', 'angling'],
+    said: /fish|angling/i,
+    usual: true,
+  },
+  {
+    id: 'hunting',
+    sport: 'fishing',
+    name: 'hunting',
+    words: ['hunt', 'deer hunting', 'turkey hunting'],
+    said: /\bhunt(?:s|ing|ers)?\b/i,
+  },
+  {
     id: 'boxing',
     sport: 'fitness',
     name: 'boxing',
@@ -228,7 +266,7 @@ interface Page {
 }
 
 /** Every text in it but addresses, and where photos came from. */
-function textsIn(value: unknown): string[] {
+export function textsIn(value: unknown): string[] {
   if (typeof value === 'string') return [value];
   if (Array.isArray(value)) return value.flatMap(textsIn);
   if (!value || typeof value !== 'object') return [];

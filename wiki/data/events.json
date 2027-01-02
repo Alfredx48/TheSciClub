@@ -1,7 +1,7 @@
 {
   "ORG-018": {
     "link": "https://adaptivefreedomfoundation.org/events/charity-golf-tournament-2027",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Charity Golf Tournament",
@@ -13,7 +13,7 @@
   },
   "ORG-021": {
     "link": "https://angelcitysports.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive Functional Fitness Class",
@@ -41,7 +41,8 @@
         ],
         "time": "10:30",
         "place": "Westchester Golf Course, Los Angeles",
-        "link": "https://angelcitysports.org/event/adaptive-golf-clinic-12-2/"
+        "link": "https://angelcitysports.org/event/adaptive-golf-clinic-12-2/",
+        "more": true
       },
       {
         "title": "2027 LA Abilities Expo Adaptive Pickleball Tournament",
@@ -69,7 +70,7 @@
   },
   "ORG-037": {
     "link": "https://www.challengedsailors.org/calendar",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Martin 16 Sailing",
@@ -89,7 +90,7 @@
   },
   "ORG-069": {
     "link": "https://sharedadventures.org/our-adventures/events-activities/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive Fitness - Felton!!!",
@@ -228,24 +229,17 @@
   },
   "ORG-075": {
     "link": "https://teampossabilities.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Head Injury& Trauma Spinal Support Group",
-        "days": ["2026-12-28", "2027-01-25", "2027-02-22", "2027-03-22"],
-        "time": "18:00",
-        "place": "11406 Loma Linda Dr, Loma Linda, CA 92354, USA Conference room 201A",
-        "link": "https://teampossabilities.org/wp-content/uploads/2021/07/MS-149-18-HITSS-Flyer-NC-PRESS.pdf"
-      },
       {
         "title": "Stretching and Exercise Class",
         "days": [
-          "2026-12-29",
           "2027-01-05",
           "2027-01-12",
           "2027-01-19",
           "2027-01-26",
-          "2027-02-02"
+          "2027-02-02",
+          "2027-02-09"
         ],
         "time": "10:00",
         "place": "Drayson Center, Loma Linda, CA 92354",
@@ -264,12 +258,19 @@
         "days": ["2027-01-20", "2027-02-17", "2027-03-17"],
         "time": "12:00",
         "place": "25455 Barton Rd suite 109a, Loma Linda, CA 92354"
+      },
+      {
+        "title": "Head Injury& Trauma Spinal Support Group",
+        "days": ["2027-01-25", "2027-02-22", "2027-03-22"],
+        "time": "18:00",
+        "place": "11406 Loma Linda Dr, Loma Linda, CA 92354, USA Conference room 201A",
+        "link": "https://teampossabilities.org/wp-content/uploads/2021/07/MS-149-18-HITSS-Flyer-NC-PRESS.pdf"
       }
     ]
   },
   "ORG-081": {
     "link": "https://www.usarc.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "USARC Training: new adaptive instructors",
@@ -296,6 +297,16 @@
         "link": "https://www.usarc.org/calendar/"
       },
       {
+        "title": "USARC SoCal TetraSki Express practice",
+        "days": ["2027-02-04"],
+        "link": "https://www.usarc.org/calendar/"
+      },
+      {
+        "title": "USARC SoCal TetraSki Express",
+        "days": ["2027-02-05"],
+        "link": "https://www.usarc.org/calendar/"
+      },
+      {
         "title": "USARC Ski-a-thon",
         "days": ["2027-03-06"],
         "link": "https://www.usarc.org/calendar/"
@@ -309,7 +320,7 @@
   },
   "ORG-096": {
     "link": "https://challengeaspen.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "2027 Limitless Mountain Challenge",
@@ -322,7 +333,7 @@
   },
   "ORG-1002": {
     "link": "https://columbusrecparks.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Angels-4-Autism",
@@ -335,7 +346,7 @@
   },
   "ORG-1015": {
     "link": "https://hammerheads.hockey/schedule/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Hammerheads - Practice",
@@ -410,7 +421,7 @@
   },
   "ORG-1022": {
     "link": "https://pennstatehealthnews.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Inclusion Academy, Experiential Learning: Best Practices for Inclusive Care of Autistic Patients",
@@ -430,7 +441,7 @@
   },
   "ORG-1024": {
     "link": "https://gofightingscots.com/sports/softball/schedule",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Edinboro University At University of Charleston",
@@ -506,7 +517,7 @@
   },
   "ORG-1027": {
     "link": "https://philadelphiapowerplay.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "CADES – Powerhockey Demo",
@@ -554,7 +565,7 @@
   },
   "ORG-1050": {
     "link": "https://www.ableyouth.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Big Peach Wheelchair Basketball Tournament",
@@ -564,11 +575,54 @@
         "link": "https://www.ableyouth.org/event/big-peach-wheelchair-basketball-tournament-2/"
       },
       {
+        "title": "Achilles International Weekly Run",
+        "days": [
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10",
+          "2027-02-17"
+        ],
+        "time": "17:30",
+        "place": "McCabe Community Center, Nashville",
+        "link": "https://www.ableyouth.org/event/achilles-international-weekly-run-78/",
+        "more": true
+      },
+      {
+        "title": "Adaptive Climbing at Climb Nashville West",
+        "days": [
+          "2027-01-14",
+          "2027-02-11",
+          "2027-03-11",
+          "2027-04-08",
+          "2027-05-13",
+          "2027-06-10"
+        ],
+        "time": "18:00",
+        "place": "Climb Nashville, Nashville",
+        "link": "https://www.ableyouth.org/event/adaptive-climbing-at-climb-nashville-west-13/"
+      },
+      {
         "title": "Super Sports Saturday – Adaptive Climbing at The Crag",
-        "days": ["2027-01-02"],
+        "days": ["2027-01-16"],
         "time": "10:00",
         "place": "The Crag, Nashville",
         "link": "https://www.ableyouth.org/event/super-sports-saturday-adaptive-climbing-at-the-crag-3/"
+      },
+      {
+        "title": "Adaptive Climbing at Climb Murfreesboro",
+        "days": [
+          "2027-01-19",
+          "2027-02-16",
+          "2027-03-16",
+          "2027-04-20",
+          "2027-05-18",
+          "2027-06-15"
+        ],
+        "time": "17:00",
+        "place": "Climb Murfreesboro, Murfreesboro",
+        "link": "https://www.ableyouth.org/event/adaptive-climbing-at-climb-murfreesboro-32/"
       },
       {
         "title": "King Of The Bluegrass Wheelchair Basketball Tournament",
@@ -585,8 +639,15 @@
         "link": "https://www.ableyouth.org/event/independence-camp-series-around-the-house-edition/"
       },
       {
+        "title": "Adaptive Climbing at The Crag",
+        "days": ["2027-02-06", "2027-03-06", "2027-04-03", "2027-05-01", "2027-06-05"],
+        "time": "10:00",
+        "place": "The Crag, Nashville",
+        "link": "https://www.ableyouth.org/event/adaptive-climbing-at-the-crag-45/"
+      },
+      {
         "title": "Super Sports Saturday",
-        "days": ["2027-02-27", "2027-03-20", "2027-04-17", "2027-05-15", "2027-06-19"],
+        "days": ["2027-02-27", "2027-03-20", "2027-04-17", "2027-05-15"],
         "time": "09:00",
         "place": "Williamson County Recreation Center, Franklin",
         "link": "https://www.ableyouth.org/event/super-sports-saturday-28/"
@@ -616,7 +677,7 @@
   },
   "ORG-1054": {
     "link": "https://www.covenanthealth.com/events/month/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "2025 Fort Loudoun Stroke Support Group",
@@ -636,13 +697,19 @@
   },
   "ORG-1066": {
     "link": "https://www.roundrocktexas.gov/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive and Inclusive Family Winter Ball",
         "days": ["2027-01-30"],
         "time": "18:00",
         "link": "https://www.roundrocktexas.gov/event/adaptive-inclusive-family-winter-ball/"
+      },
+      {
+        "title": "Adaptive and Inclusive Egg Hunt",
+        "days": ["2027-03-20"],
+        "time": "10:00",
+        "link": "https://www.roundrocktexas.gov/event/play-for-all-special-needs-easter-egg-hunt-2/"
       },
       {
         "title": "Adaptive and Inclusive Spring Fling Dance",
@@ -654,7 +721,7 @@
   },
   "ORG-1072": {
     "link": "https://www.lonestarparalysis.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "7th Annual Walk N Roll",
@@ -675,30 +742,12 @@
   },
   "ORG-1089": {
     "link": "https://unitedspinal.org",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Rolling Through Parenthood",
-        "days": ["2026-12-28"],
+        "days": ["2027-01-02"],
         "link": "https://unitedspinal.org/events/rolling-through-parenthood/"
-      },
-      {
-        "title": "Partners and Spouses Social Hour",
-        "days": ["2026-12-28"],
-        "time": "14:00",
-        "link": "https://unitedspinal.org/events/partners-and-spouses-social-hour/"
-      },
-      {
-        "title": "Walking Rollers",
-        "days": ["2026-12-28"],
-        "time": "14:00",
-        "link": "https://unitedspinal.org/events/walking-rollers/"
-      },
-      {
-        "title": "SCIboston Nutrition Group",
-        "days": ["2026-12-29"],
-        "time": "07:00",
-        "link": "https://unitedspinal.org/events/lunch-learn-sci-nutrition-group-offered-by-greater-boston-chapter/"
       },
       {
         "title": "United Spinal Iowa Virtual Peer Group",
@@ -711,6 +760,12 @@
         "days": ["2027-01-04"],
         "time": "10:30",
         "link": "https://unitedspinal.org/events/hnp-meeting-1/"
+      },
+      {
+        "title": "SCIboston Nutrition Group",
+        "days": ["2027-01-05"],
+        "time": "07:00",
+        "link": "https://unitedspinal.org/events/lunch-learn-sci-nutrition-group-offered-by-greater-boston-chapter/"
       },
       {
         "title": "Adaptive Rec Talks",
@@ -741,12 +796,24 @@
         "days": ["2027-01-07"],
         "time": "15:00",
         "link": "https://unitedspinal.org/events/united-spinal-social-hour-night/"
+      },
+      {
+        "title": "Community Game Night",
+        "days": ["2027-01-08"],
+        "time": "13:30",
+        "link": "https://unitedspinal.org/events/community-game-night/"
+      },
+      {
+        "title": "Caregiver Connection",
+        "days": ["2027-01-11"],
+        "time": "12:00",
+        "link": "https://unitedspinal.org/events/caregiver-connection/"
       }
     ]
   },
   "ORG-1100": {
     "link": "https://www.utahsledhockey.com/event-details/reno-rumble-sled-hockey-tournament",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Reno Rumble Sled Hockey Tournament",
@@ -759,7 +826,7 @@
   },
   "ORG-1117": {
     "link": "https://centralvermontpioneers.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Central Vermont Pioneers Practice",
@@ -781,7 +848,7 @@
   },
   "ORG-1125": {
     "link": "https://www.jccmilwaukee.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive Yoga",
@@ -794,15 +861,8 @@
   },
   "ORG-1202": {
     "link": "https://www.adaptiveadventures.ca/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Banff Mountain Film Festival World Tour",
-        "days": ["2026-12-27"],
-        "time": "18:30",
-        "place": "Kelowna Community Theatre",
-        "link": "https://www.adaptiveadventures.ca/events"
-      },
       {
         "title": "Polar Bear Dip",
         "days": ["2027-01-01"],
@@ -814,7 +874,7 @@
   },
   "ORG-1410": {
     "link": "https://www.nwfencing.org/schedule/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Para Fencing Class",
@@ -846,7 +906,7 @@
   },
   "ORG-145": {
     "link": "https://blazesports.org/events/month/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Big Peach Slam Jam",
@@ -860,6 +920,96 @@
         "days": ["2027-01-02"],
         "place": "LakePoint Sports, 261 Stars Way, Cartersville, GA 30121",
         "link": "https://blazesports.org/event/blazetots-hot-shot-and-play-day/"
+      },
+      {
+        "title": "Air Rifle",
+        "days": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08"
+        ],
+        "time": "10:00",
+        "place": "Arc Marksmanship Academy, 4300 Buford Dr Ste 1-A, Buford, GA 30518",
+        "link": "https://blazesports.org/event/air-rifle/2027-01-04/",
+        "more": true
+      },
+      {
+        "title": "Archery",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "10:00",
+        "place": "Jason T. Harper Event Center, 95 Lake Dow Rd, McDonough, Georgia 30252",
+        "link": "https://blazesports.org/event/archery-2/2027-01-05/",
+        "more": true
+      },
+      {
+        "title": "Bowling",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "12:00",
+        "place": "Bowlero Bowling Alley, 3835 Lawrenceville Hwy, Lawrenceville, GA 30044",
+        "link": "https://blazesports.org/event/bowling/2027-01-06/",
+        "more": true
+      },
+      {
+        "title": "Rowing Wednesdays",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "16:00",
+        "place": "Atlanta Rowing Club, 500 Azalea Dr, Roswell, GA 30075",
+        "link": "https://blazesports.org/event/rowing-wednesdays-2/2027-01-06/",
+        "more": true
+      },
+      {
+        "title": "Adaptive Fitness",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "18:30",
+        "place": "CrossFit Iconz, 5345 Five Forks Trickum Rd SW, Lilburn, GA 30047",
+        "link": "https://blazesports.org/event/adaptive-fitness-3/2027-01-06/",
+        "more": true
+      },
+      {
+        "title": "Water Aerobics",
+        "days": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11"
+        ],
+        "time": "12:00",
+        "place": "Mountain Park Aquatic Center, 1063 Rockbridge Rd SW, Stone Mountain, GA 30087",
+        "link": "https://blazesports.org/event/water-aerobics/2027-01-07/",
+        "more": true
       },
       {
         "title": "Wheelchair Basketball",
@@ -877,93 +1027,18 @@
         "more": true
       },
       {
-        "title": "Bowling",
-        "days": [
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03",
-          "2027-02-10",
-          "2027-02-17"
-        ],
-        "time": "12:00",
-        "place": "Bowlero Bowling Alley, 3835 Lawrenceville Hwy, Lawrenceville, GA 30044",
-        "link": "https://blazesports.org/event/bowling/2027-01-13/",
-        "more": true
-      },
-      {
-        "title": "Rowing Wednesdays",
-        "days": [
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03",
-          "2027-02-10",
-          "2027-02-17"
-        ],
-        "time": "16:00",
-        "place": "Atlanta Rowing Club, 500 Azalea Dr, Roswell, GA 30075",
-        "link": "https://blazesports.org/event/rowing-wednesdays-2/2027-01-13/",
-        "more": true
-      },
-      {
-        "title": "Adaptive Fitness",
-        "days": [
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03",
-          "2027-02-10",
-          "2027-02-17"
-        ],
-        "time": "18:30",
-        "place": "CrossFit Iconz, 5345 Five Forks Trickum Rd SW, Lilburn, GA 30047",
-        "link": "https://blazesports.org/event/adaptive-fitness-3/2027-01-13/",
-        "more": true
-      },
-      {
-        "title": "Water Aerobics",
-        "days": [
-          "2027-01-14",
-          "2027-01-21",
-          "2027-01-28",
-          "2027-02-04",
-          "2027-02-11",
-          "2027-02-18"
-        ],
-        "time": "12:00",
-        "place": "Mountain Park Aquatic Center, 1063 Rockbridge Rd SW, Stone Mountain, GA 30087",
-        "link": "https://blazesports.org/event/water-aerobics/2027-01-14/",
-        "more": true
-      },
-      {
         "title": "Rowing Saturdays",
         "days": [
+          "2027-01-09",
           "2027-01-16",
           "2027-01-23",
           "2027-01-30",
           "2027-02-06",
-          "2027-02-13",
-          "2027-02-20"
+          "2027-02-13"
         ],
         "time": "09:00",
         "place": "Atlanta Rowing Club, 500 Azalea Dr, Roswell, GA 30075",
-        "link": "https://blazesports.org/event/rowing-saturdays/2027-01-16/",
-        "more": true
-      },
-      {
-        "title": "Archery",
-        "days": [
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02",
-          "2027-02-09",
-          "2027-02-16",
-          "2027-02-23"
-        ],
-        "time": "10:00",
-        "place": "Jason T. Harper Event Center, 95 Lake Dow Rd, McDonough, Georgia 30252",
-        "link": "https://blazesports.org/event/archery-2/2027-01-19/",
+        "link": "https://blazesports.org/event/rowing-saturdays/2027-01-09/",
         "more": true
       },
       {
@@ -983,37 +1058,24 @@
       },
       {
         "title": "Wheelchair Tennis (Southside)",
-        "days": ["2027-03-25", "2027-04-01", "2027-04-08", "2027-04-15", "2027-04-22"],
+        "days": [
+          "2027-03-25",
+          "2027-04-01",
+          "2027-04-08",
+          "2027-04-15",
+          "2027-04-22",
+          "2027-04-29"
+        ],
         "time": "17:30",
         "place": "Peachtree City Tennis Center, 10 Planterra Way, Peachtree City, ga 30269",
         "link": "https://blazesports.org/event/wheelchair-tennis-southside/2027-03-25/"
-      },
-      {
-        "title": "Wheelchair Tennis (Northside)",
-        "days": ["2027-03-25", "2027-04-01", "2027-04-08", "2027-04-15", "2027-04-22"],
-        "time": "18:00",
-        "place": "Hudlow Tennis Center, 6224 Jimmy Carter Blvd., Norcross, GA 30071",
-        "link": "https://blazesports.org/event/wheelchair-tennis-northside/2027-03-25/"
       }
     ]
   },
   "ORG-1482": {
     "link": "https://oregonsci.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Portland SCI Meet-up",
-        "days": [
-          "2026-12-28",
-          "2027-01-25",
-          "2027-02-22",
-          "2027-03-29",
-          "2027-04-26",
-          "2027-05-31"
-        ],
-        "time": "18:00",
-        "place": "Lucky Labrador Beer Hall, QUIMBY 1945, 1945 NW Quimby St, Portland, OR 97209"
-      },
       {
         "title": "Salem SCI Meet-up",
         "days": [
@@ -1025,19 +1087,6 @@
           "2027-06-01"
         ],
         "time": "18:00"
-      },
-      {
-        "title": "Encuentro Virtual",
-        "days": [
-          "2027-01-06",
-          "2027-02-03",
-          "2027-03-03",
-          "2027-04-07",
-          "2027-05-05",
-          "2027-06-02"
-        ],
-        "time": "18:00",
-        "place": "Zoom - Enlace de registro en la descripción del evento"
       },
       {
         "title": "Klamath Falls SCI Meet-up",
@@ -1077,12 +1126,31 @@
         ],
         "time": "16:00",
         "place": "Jackson Creek Pizza Co, 700 Biddle Rd, Medford, OR 97504"
+      },
+      {
+        "title": "Portland SCI Meet-up",
+        "days": [
+          "2027-01-25",
+          "2027-02-22",
+          "2027-03-29",
+          "2027-04-26",
+          "2027-05-31",
+          "2027-06-28"
+        ],
+        "time": "18:00",
+        "place": "Lucky Labrador Beer Hall, QUIMBY 1945, 1945 NW Quimby St, Portland, OR 97209"
+      },
+      {
+        "title": "Encuentro Virtual",
+        "days": ["2027-02-03", "2027-03-03", "2027-04-07", "2027-05-05", "2027-06-02"],
+        "time": "18:00",
+        "place": "Zoom - Enlace de registro en la descripción del evento"
       }
     ]
   },
   "ORG-1495": {
     "link": "https://lovingthunder.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Riding Lessons Begin – First Session of 2027",
@@ -1094,7 +1162,7 @@
   },
   "ORG-1507": {
     "link": "https://www.camphighhopes.com/event-details-registration/whiskey-wildflowers",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Whiskey & Wildflowers",
@@ -1106,7 +1174,7 @@
   },
   "ORG-1527": {
     "link": "https://www.safescuba.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Dive Buddy Training",
@@ -1131,33 +1199,25 @@
   },
   "ORG-159": {
     "link": "https://glasa.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
+        "title": "Powerlifting",
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23"],
+        "time": "12:00",
+        "place": "GLASA Office, Lake Forest",
+        "link": "https://glasa.org/event/powerlifting-7-3-2/2027-01-02/"
+      },
+      {
         "title": "Youth Tennis",
-        "days": [
-          "2027-01-02",
-          "2027-01-09",
-          "2027-01-16",
-          "2027-01-23",
-          "2027-01-30",
-          "2027-02-06"
-        ],
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23"],
         "time": "13:00",
         "place": "A.C. Nielsen Tennis Center, Winnetka",
-        "link": "https://glasa.org/event/youth-tennis-3/2027-01-02/",
-        "more": true
+        "link": "https://glasa.org/event/youth-tennis-3/2027-01-02/"
       },
       {
         "title": "Adult/Competitive Tennis",
-        "days": [
-          "2027-01-02",
-          "2027-01-09",
-          "2027-01-16",
-          "2027-01-23",
-          "2027-01-30",
-          "2027-02-06"
-        ],
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23"],
         "time": "14:00",
         "place": "A.C. Nielsen Tennis Center, Winnetka",
         "link": "https://glasa.org/event/adult-competitive-tennis-2-2/2027-01-02/"
@@ -1170,108 +1230,75 @@
         "link": "https://glasa.org/event/sled-hockey-8/2027-01-03/"
       },
       {
-        "title": "Archery",
+        "title": "Conditioning (Live or Virtual)",
         "days": [
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02",
-          "2027-02-09"
+          "2027-01-04",
+          "2027-01-06",
+          "2027-01-11",
+          "2027-01-13",
+          "2027-01-18",
+          "2027-01-20"
         ],
+        "time": "17:00",
+        "place": "GLASA Office, Lake Forest",
+        "link": "https://glasa.org/event/conditioning-live-or-virtual-9/2027-01-04/",
+        "more": true
+      },
+      {
+        "title": "Roller Workout (Virtual)",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
+        "time": "18:00",
+        "place": "Zoom",
+        "link": "https://glasa.org/event/roller-workout-virtual-8/2027-01-04/"
+      },
+      {
+        "title": "Archery",
+        "days": ["2027-01-05", "2027-01-12", "2027-01-19", "2027-01-26"],
         "time": "17:30",
         "place": "Big Foot Archery, Lake Geneva",
         "link": "https://glasa.org/event/archery-8/2027-01-05/"
       },
       {
+        "title": "Powerlifting",
+        "days": ["2027-01-06", "2027-01-13", "2027-01-20"],
+        "time": "18:00",
+        "place": "GLASA Office, Lake Forest",
+        "link": "https://glasa.org/event/powerlifting-9/2027-01-06/"
+      },
+      {
         "title": "Pickleball (Ages 16+)",
-        "days": [
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03",
-          "2027-02-10"
-        ],
+        "days": ["2027-01-06", "2027-01-13", "2027-01-20"],
         "time": "18:00",
         "place": "Brick House Pickleball, Lake Forest",
         "link": "https://glasa.org/event/pickleball-ages-16-2/2027-01-06/"
       },
       {
         "title": "Power Soccer",
-        "days": [
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03",
-          "2027-02-10"
-        ],
+        "days": ["2027-01-06", "2027-01-13", "2027-01-20"],
         "time": "19:30",
         "place": "Donato Foundation Gym, Bannockburn",
         "link": "https://glasa.org/event/power-soccer-15/2027-01-06/"
       },
       {
         "title": "Volt Hockey",
-        "days": [
-          "2027-01-09",
-          "2027-01-16",
-          "2027-01-23",
-          "2027-01-30",
-          "2027-02-06",
-          "2027-02-13"
-        ],
+        "days": ["2027-01-09", "2027-01-16", "2027-01-23"],
         "time": "11:00",
         "place": "College of Lake County: Athletic and Fitness Center (Bldg F), Grayslake",
         "link": "https://glasa.org/event/volt-hockey/2027-01-09/"
       },
       {
-        "title": "Boccia",
-        "days": ["2027-01-16", "2027-01-23", "2027-01-30", "2027-02-06", "2027-02-13"],
-        "time": "10:30",
-        "place": "GLASA Office, Lake Forest",
-        "link": "https://glasa.org/event/boccia-6/2027-01-16/"
-      },
-      {
-        "title": "Wheelchair Basketball",
-        "days": ["2027-01-17", "2027-01-24", "2027-02-07"],
-        "time": "16:00",
-        "place": "Donato Foundation Gym, Bannockburn",
-        "link": "https://glasa.org/event/wheelchair-basketball-8/2027-01-17/"
-      },
-      {
-        "title": "Para Track & Field",
-        "days": ["2027-01-24"],
-        "time": "14:00",
-        "link": "https://glasa.org/event/track-field-6/2027-01-24/"
-      },
-      {
-        "title": "Sleds Are Coming",
-        "days": ["2027-02-07"],
-        "time": "14:00",
-        "place": "Lake Forest College Alumni Memorial Fieldhouse & Ice Rink, Lake Forest",
-        "link": "https://glasa.org/event/sleds-are-coming-3/"
+        "title": "Swim",
+        "days": ["2027-01-14", "2027-01-21"],
+        "time": "19:30",
+        "place": "Fountain View Rec Center, Carol Stream",
+        "link": "https://glasa.org/event/swim-5/2027-01-14/"
       }
     ]
   },
   "ORG-177": {
     "link": "https://www.dasasports.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Competition Soccer",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
-        ],
-        "time": "18:00",
-        "place": "Gotsch Intermediate School, 8348 S Laclede Station Rd, St. Louis, MO 63123",
-        "more": true
-      },
       {
         "title": "DASA Carshield Sled Hockey Practice",
         "days": [
@@ -1284,6 +1311,20 @@
         ],
         "time": "08:30",
         "place": "CarShield Sportsplex, 530 N Eatherton Rd, Chesterfield, MO 63005",
+        "more": true
+      },
+      {
+        "title": "Competition Soccer",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "18:00",
+        "place": "Gotsch Intermediate School, 8348 S Laclede Station Rd, St. Louis, MO 63123",
         "more": true
       },
       {
@@ -1371,7 +1412,7 @@
   },
   "ORG-194": {
     "link": "https://www.gounlimited.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Mobility Solutions Support Group",
@@ -1391,7 +1432,7 @@
   },
   "ORG-197": {
     "link": "https://rochesteraccessibleadventures.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Youth Sled Hockey!",
@@ -1411,22 +1452,8 @@
   },
   "ORG-199": {
     "link": "https://adaptivesportsconnection.org/events-at-a-glance/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Lodge: Yoga with Gabrielle",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "09:30",
-        "place": "Adaptive Sports Connections, 6000 Harriott Rd, Powell, OH 43065",
-        "more": true
-      },
       {
         "title": "Snow Sports: ST Lessons",
         "days": [
@@ -1453,6 +1480,20 @@
         ],
         "time": "08:30",
         "place": "Mad River Mountain, 1000 Snow Valley Rd, Zanesfield, OH 43360",
+        "more": true
+      },
+      {
+        "title": "Lodge: Yoga with Gabrielle",
+        "days": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08"
+        ],
+        "time": "09:30",
+        "place": "Adaptive Sports Connections, 6000 Harriott Rd, Powell, OH 43065",
         "more": true
       },
       {
@@ -1529,14 +1570,8 @@
   },
   "ORG-200": {
     "link": "https://adaptivesportsohio.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Cloverleaf Colts vs Norwayne Bobcats Game",
-        "days": ["2026-12-27"],
-        "time": "18:00",
-        "place": "Cloverleaf High School, 7540 Buffham Road, Seville, Ohio 44273"
-      },
       {
         "title": "Walleye Sled Hockey Practice",
         "days": [
@@ -1611,6 +1646,12 @@
         "more": true
       },
       {
+        "title": "Austintown Falcons vs Tallmadge Blue Devils Game",
+        "days": ["2027-01-06"],
+        "time": "18:30",
+        "place": "Austintown Middle School, 800 S. Raccoon Road, Austintown, OH 44515"
+      },
+      {
         "title": "Wooster Generals vs Triway Titans Game",
         "days": ["2027-01-06"],
         "time": "18:30",
@@ -1621,12 +1662,6 @@
         "days": ["2027-01-06"],
         "time": "18:30",
         "place": "Wadsworth Intermediate School, 675 Broad Street, Wadsworth, Ohio 44281"
-      },
-      {
-        "title": "Austintown Falcons vs Tallmadge Blue Devils Game",
-        "days": ["2027-01-06"],
-        "time": "18:30",
-        "place": "Austintown Middle School, 800 S. Raccoon Road, Austintown, OH 44515"
       },
       {
         "title": "Wildcats Sled Hockey Practice",
@@ -1641,32 +1676,66 @@
         "time": "17:50",
         "place": "815 Oldman Road, Wooster, Ohio 44691",
         "more": true
+      },
+      {
+        "title": "Beavercreek Beavers vs Centerville Elks Game",
+        "days": ["2027-01-08", "2027-01-19"],
+        "time": "18:30",
+        "place": "Beavercreek High School, 2660 Dayton Xenia Road, Dayton, OH 45434"
       }
     ]
   },
   "ORG-205": {
     "link": "https://adaptivesportsnw.org/our-events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
-        "title": "Power Soccer team practice",
-        "days": ["2026-12-27"],
-        "time": "12:00",
-        "place": "East Portland Community Center",
-        "link": "https://adaptivesportsnw.org/mc-events/power-soccer-team-practice-3/?mc_id=1384"
-      },
-      {
         "title": "Recreational Power Soccer",
-        "days": ["2027-01-02"],
+        "days": ["2027-01-02", "2027-01-16", "2027-02-06"],
         "time": "14:30",
         "place": "Mittleman Jewish Community Center",
         "link": "https://adaptivesportsnw.org/mc-events/recreational-power-soccer-4/?mc_id=1236"
+      },
+      {
+        "title": "Power Soccer team practice",
+        "days": ["2027-01-03", "2027-01-17"],
+        "time": "12:00",
+        "place": "Mittleman Jewish Community Center",
+        "link": "https://adaptivesportsnw.org/mc-events/power-soccer-team-practice-2/?mc_id=1381"
+      },
+      {
+        "title": "Drop In Adaptive Sports - Basketball and Pickleball",
+        "days": ["2027-01-05", "2027-01-19"],
+        "time": "18:00",
+        "place": "Lake Oswego Recreation & Aquatic Center",
+        "link": "https://adaptivesportsnw.org/mc-events/drop-in-adaptive-sports-basketball-and-pickleball/?mc_id=1403"
+      },
+      {
+        "title": "Adaptive Archery",
+        "days": ["2027-01-10"],
+        "time": "16:30",
+        "place": "Archers Afield",
+        "link": "https://adaptivesportsnw.org/mc-events/adaptive-archery-3/?mc_id=1319"
+      },
+      {
+        "title": "Swimming practice",
+        "days": ["2027-01-24", "2027-01-31"],
+        "time": "14:00",
+        "place": "Parkrose Pool",
+        "link": "https://adaptivesportsnw.org/mc-events/swimming-practice-6/?mc_id=1285"
+      },
+      {
+        "title": "Sit Volleyball practice",
+        "days": ["2027-02-03"],
+        "time": "18:00",
+        "place": "East Portland Community Center",
+        "link": "https://adaptivesportsnw.org/mc-events/sit-volleyball-practice-4/?mc_id=1414"
       }
     ]
   },
   "ORG-206": {
     "link": "https://oregonadaptivesports.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Community Nordic",
@@ -1746,7 +1815,7 @@
   },
   "ORG-2152": {
     "link": "https://haute-garonne.apf-francehandicap.org/agenda",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "création de couronne et quizz",
@@ -1849,7 +1918,7 @@
   },
   "ORG-217": {
     "link": "https://www.riseadaptivesports.org/events.html",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "2027 USWRA Wheelchair Rugby Semifinal",
@@ -1862,32 +1931,20 @@
   },
   "ORG-224": {
     "link": "https://sportable.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Advanced Pickleball",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-17",
           "2027-01-24",
-          "2027-01-31"
+          "2027-01-31",
+          "2027-02-07"
         ],
         "time": "18:00",
-        "more": true
-      },
-      {
-        "title": "Advaced Cycling, Virtual",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "18:00",
+        "place": "Bangers and Dinks Indoor Pickleball, 1516 Koger Center Blvd, Richmond, VA 23235",
         "more": true
       },
       {
@@ -1904,6 +1961,19 @@
         "more": true
       },
       {
+        "title": "Advaced Cycling, Virtual",
+        "days": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08"
+        ],
+        "time": "18:00",
+        "more": true
+      },
+      {
         "title": "Erging",
         "days": [
           "2027-01-04",
@@ -1917,7 +1987,7 @@
         "more": true
       },
       {
-        "title": "Rock Climbing",
+        "title": "Youth Wheelchair Basketball",
         "days": [
           "2027-01-05",
           "2027-01-12",
@@ -1930,7 +2000,7 @@
         "more": true
       },
       {
-        "title": "Youth Wheelchair Basketball",
+        "title": "Rock Climbing",
         "days": [
           "2027-01-05",
           "2027-01-12",
@@ -2010,17 +2080,17 @@
   },
   "ORG-2277": {
     "link": "https://www.cah63.fr",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Fitness",
         "days": [
-          "2026-12-28",
           "2027-01-04",
           "2027-01-11",
           "2027-01-18",
           "2027-01-25",
-          "2027-02-01"
+          "2027-02-01",
+          "2027-02-08"
         ],
         "time": "10:00",
         "place": "Association Valentin Haüy, 24 Av. des Paulines, 63000 Clermont-Ferrand, France",
@@ -2029,12 +2099,12 @@
       {
         "title": "Entrainement au showdown loisir & compétition",
         "days": [
-          "2026-12-29",
           "2027-01-05",
           "2027-01-12",
           "2027-01-19",
           "2027-01-26",
-          "2027-02-02"
+          "2027-02-02",
+          "2027-02-09"
         ],
         "time": "16:15",
         "place": "Centre de Rééducation pour Déficients Visuels, 30 Rue Sainte-Rose, 63000 Clermont-Ferra…",
@@ -2043,12 +2113,12 @@
       {
         "title": "Entrainement au basket-fauteuil loisir",
         "days": [
-          "2026-12-29",
           "2027-01-05",
           "2027-01-12",
           "2027-01-19",
           "2027-01-26",
-          "2027-02-02"
+          "2027-02-02",
+          "2027-02-09"
         ],
         "time": "18:00",
         "place": "Gymnase René Soulier, 17 Bd Robert Schuman, 63000 Clermont-Ferrand, France",
@@ -2057,12 +2127,12 @@
       {
         "title": "Entrainement au torball loisir & compétition",
         "days": [
-          "2026-12-30",
           "2027-01-06",
           "2027-01-13",
           "2027-01-20",
           "2027-01-27",
-          "2027-02-03"
+          "2027-02-03",
+          "2027-02-10"
         ],
         "time": "17:30",
         "place": "Gymnase Verlaguet, Rue Pierre Besset, 63000 Clermont-Ferrand, France",
@@ -2071,12 +2141,12 @@
       {
         "title": "Entrainement à la natation pour niveaux débutants",
         "days": [
-          "2026-12-30",
           "2027-01-06",
           "2027-01-13",
           "2027-01-20",
           "2027-01-27",
-          "2027-02-03"
+          "2027-02-03",
+          "2027-02-10"
         ],
         "time": "18:30",
         "place": "Centre Aquatique Les Hautes Roches, Avenue Première Armée Française Rhin et Danube, 634…",
@@ -2086,7 +2156,7 @@
   },
   "ORG-228": {
     "link": "https://www.vermontadaptive.org/events-outreach/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "BCBS Snow Days",
@@ -2118,7 +2188,7 @@
   },
   "ORG-2340": {
     "link": "https://www.grandr.fr/agenda/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Séjour sports d’hiver #1",
@@ -2152,7 +2222,7 @@
   },
   "ORG-2416": {
     "link": "https://www.handisport-valence.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Championnat de France de goalball masculin — Division 1",
@@ -2164,7 +2234,7 @@
   },
   "ORG-2502": {
     "link": "https://www.rfctpm.com/matchs",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Ruck & Roule au Vélodrome",
@@ -2180,7 +2250,7 @@
   },
   "ORG-2636": {
     "link": "https://www.cbf-suedpfalz.de/termine/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Treff im Clubhaus",
@@ -2215,15 +2285,8 @@
   },
   "ORG-2776": {
     "link": "https://www.rolling-chocolate.de/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Rolli-Day 2027: Sport, Gemeinschaft & jede Menge Spaß im Rollstuhl!",
-        "days": ["2027-01-16"],
-        "time": "10:00",
-        "place": "Halle 1 Sportzentrum Süd",
-        "link": "https://www.rolling-chocolate.de/event/rolli-day-2027-sport-gemeinschaft-jede-menge-spass-im-rollstuhl/"
-      },
       {
         "title": "RC1 – RSKV Tübingen",
         "days": ["2027-01-23"],
@@ -2300,22 +2363,29 @@
         "time": "11:00",
         "place": "Halle 1 Sportzentrum Süd",
         "link": "https://www.rolling-chocolate.de/event/rc2-tsv-ellwangen-2/"
+      },
+      {
+        "title": "RC2 – RSV Lahn-Dill Youngsters",
+        "days": ["2027-03-20"],
+        "time": "15:00",
+        "place": "Halle 1 Sportzentrum Süd",
+        "link": "https://www.rolling-chocolate.de/event/rc2-rsv-lahn-dill-youngsters-2/"
       }
     ]
   },
   "ORG-2955": {
     "link": "https://at-para.nl",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Training",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-24",
           "2027-01-31",
-          "2027-02-07"
+          "2027-02-07",
+          "2027-02-14"
         ],
         "time": "12:45",
         "place": "Amsterdam Tigers",
@@ -2324,12 +2394,12 @@
       {
         "title": "Training Para",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-17",
           "2027-01-24",
-          "2027-01-31"
+          "2027-01-31",
+          "2027-02-07"
         ],
         "time": "13:15",
         "place": "Amsterdam Tigers",
@@ -2381,7 +2451,7 @@
   },
   "ORG-3171": {
     "link": "https://cfrjura.ch/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Café Rencontre dans la Vallée.",
@@ -2407,21 +2477,21 @@
   },
   "ORG-3184": {
     "link": "https://www.rc-sg.ch/club/termine/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Training Powerchair Hockey",
         "days": [
-          "2026-12-30",
           "2027-01-06",
           "2027-01-13",
           "2027-01-20",
           "2027-01-27",
-          "2027-02-03"
+          "2027-02-03",
+          "2027-02-10"
         ],
         "time": "16:00",
         "place": "Athletik Zentrum St. Gallen, Parkstrasse 2, St. Gallen, St. Gallen, 9000",
-        "link": "https://www.rc-sg.ch/veranstaltung/training-powerchair-hockey/2026-12-30/",
+        "link": "https://www.rc-sg.ch/veranstaltung/training-powerchair-hockey/2027-01-06/",
         "more": true
       },
       {
@@ -2487,7 +2557,7 @@
   },
   "ORG-3187": {
     "link": "https://www.rczentralschweiz.ch/homepage/kalender.html",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Präsident/-innentreffen Nottwil",
@@ -2526,7 +2596,7 @@
   },
   "ORG-3189": {
     "link": "https://www.rc-zuerich.ch/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Iron Cats Youngsters",
@@ -2574,7 +2644,7 @@
   },
   "ORG-3192": {
     "link": "https://www.rtca.ch/Kalender/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "SPV: Präsidententreffen Nottwil",
@@ -2642,8 +2712,15 @@
   },
   "ORG-3511": {
     "link": "https://www.fundacjaavalon.pl/wydarzenia/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
+      {
+        "title": "Wielkie emocje, mały człowiek – jak pomóc dziecku neuroatypowemu radzić sobie z emocjami?",
+        "days": ["2027-01-12"],
+        "time": "17:00",
+        "place": "Online",
+        "link": "https://www.fundacjaavalon.pl/wydarzenie/wielkie-emocje-maly-czlowiek-jak-pomoc-dziecku-neuroatypowemu-radzic-sobie-z-emocjami/"
+      },
       {
         "title": "„Usłysz siebie” — czas na rozmowę i wzajemne wsparcie",
         "days": ["2027-01-12"],
@@ -2655,17 +2732,17 @@
   },
   "ORG-3697": {
     "link": "https://www.balanske.be/kalender",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "United by Wheels",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-17",
           "2027-01-24",
-          "2027-01-31"
+          "2027-01-31",
+          "2027-02-07"
         ],
         "time": "14:00",
         "place": "Sport'O'droom, Kerkomsesteenweg 45, 3370 Boutersem, België",
@@ -2674,12 +2751,12 @@
       {
         "title": "G-basket",
         "days": [
-          "2026-12-30",
           "2027-01-06",
           "2027-01-13",
           "2027-01-20",
           "2027-01-27",
-          "2027-02-03"
+          "2027-02-03",
+          "2027-02-10"
         ],
         "time": "18:30",
         "place": "Sint-Pieterscollege, Minderbroedersstraat 13, 3000 Leuven, België",
@@ -2742,29 +2819,29 @@
   },
   "ORG-3709": {
     "link": "https://www.kastelsekayakklub.be/kalender.html",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "10u training jeugd en G-sport jeugd",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-17",
           "2027-01-24",
-          "2027-01-31"
+          "2027-01-31",
+          "2027-02-07"
         ],
         "more": true
       },
       {
         "title": "14u training jeugd en G-sport jeugd",
         "days": [
-          "2026-12-30",
           "2027-01-06",
           "2027-01-13",
           "2027-01-20",
           "2027-01-27",
-          "2027-02-03"
+          "2027-02-03",
+          "2027-02-10"
         ],
         "more": true
       }
@@ -2772,7 +2849,7 @@
   },
   "ORG-3822": {
     "link": "https://asclehavrenatation.jimdofree.com/agenda/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Handinat",
@@ -2792,7 +2869,7 @@
   },
   "ORG-3873": {
     "link": "https://www.badminton-castanet.fr",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Entrainement Para – 05/01/2027",
@@ -2816,7 +2893,7 @@
   },
   "ORG-3875": {
     "link": "https://www.lesvolantsdecergy.fr/p/agenda-et-evenements-badminton-cergy.html",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "CDF P (Championnat de France Parabadminton)",
@@ -2827,7 +2904,7 @@
   },
   "ORG-3925": {
     "link": "https://www.cap-arverne-plongee.com/calendrier-du-cap",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Formation Handi, Codep63",
@@ -2840,92 +2917,8 @@
   },
   "ORG-4150": {
     "link": "https://sep-rhone-alpes-dauphine.fr/nosactivites/agenda/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "APA (MSS-Unis)",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "11:15",
-        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
-        "more": true
-      },
-      {
-        "title": "APA (MSS-Unis)",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "14:15",
-        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
-        "more": true
-      },
-      {
-        "title": "APA (MSS-Unis)",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
-        ],
-        "time": "14:30",
-        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
-        "more": true
-      },
-      {
-        "title": "APA (MSS-Unis)",
-        "days": [
-          "2026-12-30",
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03"
-        ],
-        "time": "11:00",
-        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
-        "more": true
-      },
-      {
-        "title": "APA (MSS-Unis)",
-        "days": [
-          "2026-12-30",
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03"
-        ],
-        "time": "14:00",
-        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
-        "more": true
-      },
-      {
-        "title": "APA (MSS-Unis)",
-        "days": [
-          "2026-12-31",
-          "2027-01-07",
-          "2027-01-14",
-          "2027-01-21",
-          "2027-01-28",
-          "2027-02-04"
-        ],
-        "time": "10:00",
-        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
-        "more": true
-      },
       {
         "title": "APA (MSS-Unis)",
         "days": [
@@ -2952,6 +2945,90 @@
         ],
         "time": "10:00",
         "place": "Croisement des rues Billerey et Jean-Jaurès à Grenoble.",
+        "more": true
+      },
+      {
+        "title": "APA (MSS-Unis)",
+        "days": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08"
+        ],
+        "time": "11:15",
+        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
+        "more": true
+      },
+      {
+        "title": "APA (MSS-Unis)",
+        "days": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08"
+        ],
+        "time": "14:15",
+        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
+        "more": true
+      },
+      {
+        "title": "APA (MSS-Unis)",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "14:30",
+        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
+        "more": true
+      },
+      {
+        "title": "APA (MSS-Unis)",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "11:00",
+        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
+        "more": true
+      },
+      {
+        "title": "APA (MSS-Unis)",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "14:00",
+        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
+        "more": true
+      },
+      {
+        "title": "APA (MSS-Unis)",
+        "days": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11"
+        ],
+        "time": "10:00",
+        "place": "7 Bd de la Chantourne, 38700 La Tronche, France",
         "more": true
       },
       {
@@ -2996,7 +3073,7 @@
   },
   "ORG-4197": {
     "link": "https://tt-gresivaudan.com/saison2026-2027/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Entrainement enfant & sport adapté - Lumbin",
@@ -3015,7 +3092,7 @@
   },
   "ORG-423": {
     "link": "https://handbikeverenigingbocht18.nl/clubinfo/agenda",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "trainen",
@@ -3034,7 +3111,7 @@
   },
   "ORG-4247": {
     "link": "https://usonhb.fr",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Handfauteuil : Entente Saône-et-Loire ▰ Hand’y 58",
@@ -3054,7 +3131,7 @@
   },
   "ORG-4251": {
     "link": "https://vercorshandisport.org",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Marathon de Bessans",
@@ -3108,7 +3185,7 @@
   },
   "ORG-4255": {
     "link": "https://www.ycbl.fr/le-club/calendrier-vie-de-club/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Session Handi-valide",
@@ -3132,12 +3209,12 @@
   },
   "ORG-439": {
     "link": "https://www.rsctu.at/termine/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Tiroler Meisterschaft Ski Alpin 2027",
         "days": ["2027-03-19"],
-        "end": "2027-03-23",
+        "end": "2027-03-22",
         "place": "Speickboden, Hotel Mair in Kematen, Sand in Taufers (BZ)",
         "link": "https://www.rsctu.at/termine/tiroler-meisterschaft-ski-alpin-2027/"
       }
@@ -3145,7 +3222,7 @@
   },
   "ORG-441": {
     "link": "https://rcwsh.ch/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "SCHLUSSHÖCK bei Keller Weinbau",
@@ -3158,204 +3235,231 @@
   },
   "ORG-4435": {
     "link": "https://gympanzees.org/appeal/get-involved/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
-        "title": "Together Karting | Family Go-Karting Sessions, Age 6+ | Absolutely Karting, Clay Hill BS5 7EY | Free | Booking required",
+        "title": "SEND Garden Play | Knowle Family Hub | 0-5 years old | Drop in (R)",
         "days": [
-          "2026-12-27",
-          "2027-01-03",
-          "2027-01-10",
-          "2027-01-17",
-          "2027-01-24",
-          "2027-01-31"
-        ],
-        "time": "09:00",
-        "more": true
-      },
-      {
-        "title": "Jumpin Fun | SEN Inflatable trampoline session | Booking Required (R)",
-        "days": [
-          "2026-12-27",
-          "2027-01-31",
-          "2027-02-28",
-          "2027-03-28",
-          "2027-04-25",
-          "2027-05-30"
-        ],
-        "time": "09:00"
-      },
-      {
-        "title": "Felix Road Adventure Playground | Quiet Hour | Play session | Felix Road BS5 0JW",
-        "days": [
-          "2026-12-27",
-          "2027-01-03",
-          "2027-01-10",
-          "2027-01-17",
-          "2027-01-24",
-          "2027-01-31"
-        ],
-        "time": "13:00",
-        "more": true
-      },
-      {
-        "title": "Bristol Penguins | Para swim lessons for early swimmers | Henbury Leisure Centre | BS10 7NG | Booking Required",
-        "days": [
-          "2026-12-27",
-          "2027-01-03",
-          "2027-01-10",
-          "2027-01-17",
-          "2027-01-24",
-          "2027-01-31"
-        ],
-        "time": "16:00",
-        "more": true
-      },
-      {
-        "title": "Bristol Family Hubs | Young Parents Group | Hartcliffe Children's centre | BS13 0JW",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "13:00",
-        "more": true
-      },
-      {
-        "title": "Soundabout | Online Music Session | Booking Required | (R)",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "17:00",
-        "more": true
-      },
-      {
-        "title": "Bright Stars Sports Club - a sports group for 8 - 16 year olds with a learning disability and autism | Booking Requir…",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "18:00",
-        "more": true
-      },
-      {
-        "title": "Gloucestershire Cricket Foundation | Super1s : SEND cricket | (Suggested age 12 - 25) | Frenchay Cricket Club | Seat…",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "18:00",
-        "more": true
-      },
-      {
-        "title": "Rainbows: Stay and play group for pre-school children with additional needs and their families | Avonmouth Children's…",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
         ],
         "time": "09:30",
         "more": true
       },
       {
-        "title": "Play & Shine | Stay & Play for Children 0-5 years old with SEND & emerging needs | Drop in | (R) | Term-time Only",
+        "title": "Bristol Umbrella Singers | SEND choir | The Old Library | BS5 6XP | Booking required",
         "days": [
-          "2026-12-29",
-          "2026-12-31",
-          "2027-01-05",
-          "2027-01-07",
-          "2027-01-12",
-          "2027-01-14"
-        ],
-        "time": "09:30",
-        "more": true
-      },
-      {
-        "title": "Disability Family Swim Session | Longwell Green Active Lifestyle Centre | BS15 9LA",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
         ],
         "time": "10:30",
         "more": true
       },
       {
-        "title": "Incredible Kids: Muddy Boots & Mince Pies | Booking Required",
-        "days": ["2026-12-29"],
-        "time": "10:30"
+        "title": "Robins Foundation | YOUTH PAN DISABILITY FOOTBALL | Bradley Stoke School | BS32 9BS | Ages 5-16 | (R)",
+        "days": [
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
+        ],
+        "time": "17:00",
+        "more": true
+      },
+      {
+        "title": "Bristol Penguins | Disability swimming lessons - Early / Non-swimmers | Easton Leisure Centre | BS5 0SW | Booking Req…",
+        "days": [
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
+        ],
+        "time": "19:00",
+        "more": true
+      },
+      {
+        "title": "Bristol Penguins | Para swimming for fitness and competition | Easton Leisure Centre | BS5 0SW | Booking Required",
+        "days": [
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
+        ],
+        "time": "19:30",
+        "more": true
+      },
+      {
+        "title": "Super Saturday Club | A social club for children 5-18 years old with learning disabilities and autism | Booking requi…",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "10:00",
+        "more": true
+      },
+      {
+        "title": "Redcatch Community Garden | Knitting & Crochet Carers Group | Redcatch Park | BS4 2RD",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "11:00",
+        "more": true
+      },
+      {
+        "title": "I Knitting Group I Redcatch Community Garden I BS4 2RD",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "11:30",
+        "more": true
+      },
+      {
+        "title": "Redcatch Park Tennis | For d/Deaf, disabled & neurodivergent young people and adults | Redcatch Park Tennis Courts |…",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "12:30",
+        "more": true
+      },
+      {
+        "title": "Soundabout | Themed music session for families | Online | Booking Required",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "14:00",
+        "more": true
+      },
+      {
+        "title": "Disability Family Swim Session | Longwell Green Active Lifestyle Centre | BS15 9LA",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "15:30",
+        "more": true
+      },
+      {
+        "title": "Circadian Trust | Autistic Family Fun Session | Kingswood Leisure Centre (Small and Main Pools) | Booking required",
+        "days": [
+          "2027-01-02",
+          "2027-02-06",
+          "2027-03-06",
+          "2027-04-03",
+          "2027-05-01",
+          "2027-06-05"
+        ],
+        "time": "17:00"
       }
     ]
   },
   "ORG-502": {
     "link": "https://www.paracycling.sg/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
-        "title": "Pre-Development Training Ride at Seletar/Mandai",
-        "days": ["2026-12-27"],
-        "time": "07:00",
-        "link": "https://www.paracycling.sg/event/pre-development-training-ride-at-seletar-mandai-52/"
-      },
-      {
-        "title": "Bike Mechanics",
-        "days": ["2026-12-28", "2026-12-29"],
-        "time": "10:00",
-        "link": "https://www.paracycling.sg/event/bike-mechanics-205/"
-      },
-      {
-        "title": "Strength and Conditioning Training with NCSF Gym",
-        "days": ["2026-12-28"],
-        "time": "17:00",
-        "link": "https://www.paracycling.sg/event/strength-and-conditioning-training-with-ncsf-gym-83/"
-      },
-      {
-        "title": "PCFS Pre-Development Training",
-        "days": ["2026-12-29", "2026-12-31", "2027-01-12"],
-        "time": "18:00",
-        "link": "https://www.paracycling.sg/event/pcfs-pre-development-training-138/"
-      },
-      {
-        "title": "PCFS Training Session",
-        "days": ["2026-12-30"],
-        "time": "18:00",
-        "place": "Jurong West Stadium",
-        "link": "https://www.paracycling.sg/event/pcfs-training-session-57/2026-12-30/"
-      },
-      {
-        "title": "PCFS Training Session",
-        "days": ["2027-01-09"],
+        "title": "Community Saturday Training Session",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-02-13",
+          "2027-02-20"
+        ],
         "time": "15:00",
         "place": "Jurong West Stadium",
-        "link": "https://www.paracycling.sg/event/pcfs-training-session-82/"
+        "link": "https://www.paracycling.sg/event/community-saturday-training-session/2027-01-02/",
+        "more": true
+      },
+      {
+        "title": "Community Wednesday Training Session",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "18:00",
+        "place": "Jurong West Stadium",
+        "link": "https://www.paracycling.sg/event/community-wednesday-training-session/2027-01-06/",
+        "more": true
+      },
+      {
+        "title": "Pre Development Training Session",
+        "days": [
+          "2027-01-10",
+          "2027-01-17",
+          "2027-01-24",
+          "2027-01-31",
+          "2027-02-14",
+          "2027-02-21"
+        ],
+        "time": "07:00",
+        "place": "Seletar",
+        "link": "https://www.paracycling.sg/event/pre-development-training-session/2027-01-10/",
+        "more": true
+      },
+      {
+        "title": "2027 UCI Paracycling Road World Cup Round 1 (Thailand)",
+        "days": ["2027-01-28"],
+        "end": "2027-01-31",
+        "place": "Chiang Mai Thailand",
+        "link": "https://www.paracycling.sg/event/2027-uci-paracycling-road-world-cup-round-1/"
+      },
+      {
+        "title": "Tandem SNEC Outreach Event",
+        "days": ["2027-02-27"],
+        "link": "https://www.paracycling.sg/event/tandem-snec-outreach-event/"
       }
     ]
   },
   "ORG-554": {
     "link": "https://projectride.org/events/crab-feed-fundraiser/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Crab Feed Fundraiser",
@@ -3368,7 +3472,7 @@
   },
   "ORG-589": {
     "link": "https://davidschair.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "2027 Texas Dinner & Auction Fundraiser",
@@ -3381,17 +3485,17 @@
   },
   "ORG-604": {
     "link": "https://www.seattleadaptivesports.org/our-programs/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Women's WC Bball Practice",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-24",
           "2027-01-31",
-          "2027-02-07"
+          "2027-02-07",
+          "2027-02-14"
         ],
         "time": "11:00",
         "place": "Boys & Girls Clubs of South Puget Sound, 3875 S 66th St #101, Tacoma, WA 98409",
@@ -3400,12 +3504,12 @@
       {
         "title": "Drop-In Wheelchair Basketball",
         "days": [
-          "2026-12-29",
           "2027-01-05",
           "2027-01-12",
           "2027-01-19",
           "2027-01-26",
-          "2027-02-02"
+          "2027-02-02",
+          "2027-02-09"
         ],
         "time": "18:00",
         "place": "Miller Community Center, 330 19th Ave E, Seattle, WA 98112",
@@ -3513,7 +3617,7 @@
   },
   "ORG-6054": {
     "link": "https://onewiththewater.org/swim-lessons-schedule/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adults w Special Needs Swimming Lessons",
@@ -3533,7 +3637,7 @@
   },
   "ORG-6097": {
     "link": "https://wheelchairdancers.org/class-schedule/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Inclusive Ballroom w/ Jason Rivers",
@@ -3558,7 +3662,7 @@
   },
   "ORG-6102": {
     "link": "https://www.sanjosepowersoccer.com/flash/schedule",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Practice",
@@ -3607,19 +3711,19 @@
   },
   "ORG-6107": {
     "link": "https://www.militaryadaptivecourtsports.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Colorado Springs Clinic every Wednesday – Colorado Springs, CO",
-        "days": ["2026-12-30", "2027-01-06"],
+        "days": ["2027-01-06"],
         "time": "10:30",
-        "link": "https://www.militaryadaptivecourtsports.org/events/zmpay4573y7ebj4-ejkej-fabl4-l5ry8-aw38k-lfwfs-kmhft-84288-8b2yh-atmkk-6amcs-wt54z"
+        "link": "https://www.militaryadaptivecourtsports.org/events/zmpay4573y7ebj4-ejkej-fabl4-l5ry8-aw38k-lfwfs-kmhft-84288-8b2yh-atmkk-6amcs-wt54z-6z6xt"
       },
       {
         "title": "Harker Heights Pickleball Clinic every Thursday– Killeen, TX",
-        "days": ["2026-12-31", "2027-01-07"],
+        "days": ["2027-01-07"],
         "time": "08:30",
-        "link": "https://www.militaryadaptivecourtsports.org/events/flma8k479cjmyte-g3fmy-lznxc-g6kj3-tgg6a-9k398-f62n6-yawzh-3m2ww"
+        "link": "https://www.militaryadaptivecourtsports.org/events/flma8k479cjmyte-g3fmy-lznxc-g6kj3-tgg6a-9k398-f62n6-yawzh-3m2ww-p6a2b"
       },
       {
         "title": "Paddle Play with Veterans — Houston, TX",
@@ -3631,7 +3735,7 @@
   },
   "ORG-611": {
     "link": "https://www.littlebit.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Reins of Life Gala Auction",
@@ -3644,7 +3748,7 @@
   },
   "ORG-613": {
     "link": "https://www.biparks.org/aquatics/schedule",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Beach & River Swim (low sensory)",
@@ -3663,7 +3767,7 @@
   },
   "ORG-6139": {
     "link": "https://www.shepardmeadows.org/event-details/functional-movement-from-the-barn-to-the-saddle",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Functional Movement: From the Barn to the Saddle",
@@ -3675,7 +3779,7 @@
   },
   "ORG-6175": {
     "link": "https://whisperingmanes.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Bonanza at Whispering Ranch",
@@ -3688,7 +3792,7 @@
   },
   "ORG-6178": {
     "link": "https://www.quantumleapfarm.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Valentine’s Family Fun Day | January 31",
@@ -3715,7 +3819,7 @@
   },
   "ORG-6200": {
     "link": "https://focus-ga.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Buford Share Group",
@@ -3780,6 +3884,12 @@
         "link": "https://focus-ga.org/event/40th-annual-education-conference/"
       },
       {
+        "title": "Peachtree City Share Group",
+        "days": ["2027-01-30", "2027-02-27"],
+        "time": "10:00",
+        "link": "https://focus-ga.org/event/peachtree-city-share-group-17-2-3/2027-01-30/"
+      },
+      {
         "title": "Family Valentine’s Dance",
         "days": ["2027-02-14"],
         "time": "14:00",
@@ -3791,18 +3901,12 @@
         "time": "18:00",
         "place": "Greek Orthodox Cathedral, Thalia N.Carlos Center, Atlanta",
         "link": "https://focus-ga.org/event/for-the-love-of-children-dinner-dance-and-auction-2/"
-      },
-      {
-        "title": "Spring Family Camp",
-        "days": ["2027-04-02"],
-        "end": "2027-04-04",
-        "link": "https://focus-ga.org/event/spring-family-camp-3/"
       }
     ]
   },
   "ORG-6211": {
     "link": "https://www.strideahead.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "New Volunteer Orientation",
@@ -3814,7 +3918,7 @@
   },
   "ORG-6226": {
     "link": "https://parkwoodfarms.org/calendar",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "New Volunteer Oreintation",
@@ -3857,7 +3961,7 @@
   },
   "ORG-6231": {
     "link": "https://espyouandme.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Athens- January Food Bank",
@@ -3946,7 +4050,7 @@
   },
   "ORG-6350": {
     "link": "https://www.windrushfarm.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Fill-a-Trailer for Windrush Farm at the Essex County Co-op in Topsfield",
@@ -3959,7 +4063,7 @@
   },
   "ORG-6385": {
     "link": "https://pgparks.com/things-to-do/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Capital Wheelchair Basketball Tournament",
@@ -3971,7 +4075,7 @@
   },
   "ORG-6401": {
     "link": "https://hestovinstables.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Horses In The Moment",
@@ -4019,7 +4123,7 @@
   },
   "ORG-6417": {
     "link": "https://equestcenter.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "1st riding session",
@@ -4047,6 +4151,12 @@
         "end": "2027-03-23",
         "place": "Equest Center For Therapeutic Riding, INC, 3777 Rector Ave NE, Rockford, MI 49341",
         "link": "https://equestcenter.org/event/2nd-riding-session-3/"
+      },
+      {
+        "title": "Book Event and Cocoa Bar with Ponies",
+        "days": ["2027-02-20"],
+        "time": "12:00",
+        "link": "https://equestcenter.org/event/book-event-and-cocoa-bar-with-ponies/"
       },
       {
         "title": "March is READING MONTH at Equest",
@@ -4104,7 +4214,7 @@
   },
   "ORG-646": {
     "link": "https://sunlightmtn.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Special Olympics Regional Event",
@@ -4115,22 +4225,9 @@
       }
     ]
   },
-  "ORG-6483": {
-    "link": "https://www.asheville-equinetherapy.org/event-details/pal-around-pony-school",
-    "read": "2026-12-28",
-    "events": [
-      {
-        "title": "Pal Around Pony School",
-        "days": ["2027-02-03"],
-        "end": "2027-02-24",
-        "time": "13:00",
-        "place": "Keenan Hill Farm"
-      }
-    ]
-  },
   "ORG-6574": {
     "link": "https://beautifulpeoplesports.org/calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "SENSORY-FRIENDLY MOVIE OUTING",
@@ -4205,7 +4302,7 @@
   },
   "ORG-6597": {
     "link": "https://dancingwheels.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Lecture Performance at St. Richard’s Episcopal School, Indianapolis, IN",
@@ -4236,21 +4333,21 @@
   },
   "ORG-661": {
     "link": "https://highcountryadaptive.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "New Heights Indoor Rock Climbing",
         "days": [
-          "2026-12-30",
           "2027-01-06",
           "2027-01-13",
           "2027-01-20",
           "2027-01-27",
-          "2027-02-03"
+          "2027-02-03",
+          "2027-02-10"
         ],
         "time": "16:00",
         "place": "Flagstaff Climbing, Flagstaff",
-        "link": "https://highcountryadaptive.org/ca-events/new-heights-indoor-rock-climbing/2026-12-30/",
+        "link": "https://highcountryadaptive.org/ca-events/new-heights-indoor-rock-climbing/2027-01-06/",
         "more": true
       },
       {
@@ -4274,71 +4371,8 @@
   },
   "ORG-663": {
     "link": "https://rec2connect.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Razorsharks Practice",
-        "days": ["2026-12-28", "2027-01-04", "2027-01-11", "2027-01-18"],
-        "time": "17:00",
-        "place": "Beachwood High School, Beachwood",
-        "link": "https://rec2connect.org/event/razorsharks-practice-10/2026-12-28/"
-      },
-      {
-        "title": "Razorsharks practice",
-        "days": ["2026-12-28", "2027-01-04", "2027-01-11"],
-        "time": "18:00",
-        "place": "Beachwood High School, Beachwood",
-        "link": "https://rec2connect.org/event/razorsharks-practice-11/2026-12-28/"
-      },
-      {
-        "title": "Razorsharks practice",
-        "days": ["2026-12-28", "2027-01-04", "2027-01-11"],
-        "time": "19:00",
-        "place": "Beachwood High School, Beachwood",
-        "link": "https://rec2connect.org/event/razorsharks-practice-12/2026-12-28/"
-      },
-      {
-        "title": "Fit Friends",
-        "days": ["2026-12-29", "2027-01-05", "2027-01-12"],
-        "time": "17:00",
-        "place": "Seven Hills Parks and Rec Center, Seven HIlls",
-        "link": "https://rec2connect.org/event/fit-friends/2026-12-29/"
-      },
-      {
-        "title": "Cardio Drumming",
-        "days": ["2026-12-29", "2027-01-05", "2027-01-12"],
-        "time": "18:15",
-        "place": "Seven Hills Parks and Rec Center, Seven HIlls",
-        "link": "https://rec2connect.org/event/cardio-drumming-9/2026-12-29/"
-      },
-      {
-        "title": "Razorsharks Masters Practice",
-        "days": ["2026-12-30", "2027-01-06", "2027-01-13"],
-        "time": "10:00",
-        "place": "North Olmsted Recreation Center, North Olmsted",
-        "link": "https://rec2connect.org/event/razorsharks-masters-practice-2/2026-12-30/"
-      },
-      {
-        "title": "Cardio Drumming",
-        "days": ["2026-12-31", "2027-01-07", "2027-01-14"],
-        "time": "16:30",
-        "place": "Gemini Center (Fairview), Cleveland",
-        "link": "https://rec2connect.org/event/cardio-drumming-18/2026-12-31/"
-      },
-      {
-        "title": "Pedal Power",
-        "days": ["2026-12-31", "2027-01-07", "2027-01-14"],
-        "time": "17:30",
-        "place": "Gemini Center (Fairview), Cleveland",
-        "link": "https://rec2connect.org/event/pedal-power/2026-12-31/"
-      },
-      {
-        "title": "Fit Friends",
-        "days": ["2026-12-31", "2027-01-07", "2027-01-14"],
-        "time": "18:30",
-        "place": "Gemini Center (Fairview), Cleveland",
-        "link": "https://rec2connect.org/event/fit-friends-2/2026-12-31/"
-      },
       {
         "title": "Razorsharks Practice",
         "days": ["2027-01-01", "2027-01-08", "2027-01-15"],
@@ -4359,26 +4393,76 @@
         "time": "10:00",
         "place": "Seven Hills Parks and Rec Center, Seven HIlls",
         "link": "https://rec2connect.org/event/cardio-drumming/2027-01-02/"
+      },
+      {
+        "title": "Razorsharks practice",
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16"],
+        "time": "10:00",
+        "place": "North Olmsted Recreation Center, North Olmsted",
+        "link": "https://rec2connect.org/event/razorsharks-practice-13/2027-01-02/"
+      },
+      {
+        "title": "Razorsharks practice",
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16"],
+        "time": "11:00",
+        "place": "North Olmsted Recreation Center, North Olmsted",
+        "link": "https://rec2connect.org/event/razorsharks-practice-14/2027-01-02/"
+      },
+      {
+        "title": "Razorsharks Practice",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18"],
+        "time": "17:00",
+        "place": "Beachwood High School, Beachwood",
+        "link": "https://rec2connect.org/event/razorsharks-practice-10/2027-01-04/"
+      },
+      {
+        "title": "Razorsharks practice",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18"],
+        "time": "18:00",
+        "place": "Beachwood High School, Beachwood",
+        "link": "https://rec2connect.org/event/razorsharks-practice-11/2027-01-04/"
+      },
+      {
+        "title": "Razorsharks practice",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18"],
+        "time": "19:00",
+        "place": "Beachwood High School, Beachwood",
+        "link": "https://rec2connect.org/event/razorsharks-practice-12/2027-01-04/"
+      },
+      {
+        "title": "Fit Friends",
+        "days": ["2027-01-05", "2027-01-12", "2027-01-19"],
+        "time": "17:00",
+        "place": "Seven Hills Parks and Rec Center, Seven HIlls",
+        "link": "https://rec2connect.org/event/fit-friends/2027-01-05/"
+      },
+      {
+        "title": "Rock Climbing – Shaker Rocks",
+        "days": ["2027-01-05", "2027-01-19"],
+        "time": "17:00",
+        "place": "Shaker Rocks",
+        "link": "https://rec2connect.org/event/rock-climbing-shaker-rocks-6/2027-01-05/"
+      },
+      {
+        "title": "Cardio Drumming",
+        "days": ["2027-01-05", "2027-01-12", "2027-01-19"],
+        "time": "18:15",
+        "place": "Seven Hills Parks and Rec Center, Seven HIlls",
+        "link": "https://rec2connect.org/event/cardio-drumming-9/2027-01-05/"
+      },
+      {
+        "title": "Razorsharks Masters Practice",
+        "days": ["2027-01-06", "2027-01-13", "2027-01-20"],
+        "time": "10:00",
+        "place": "North Olmsted Recreation Center, North Olmsted",
+        "link": "https://rec2connect.org/event/razorsharks-masters-practice-2/2027-01-06/"
       }
     ]
   },
   "ORG-666": {
     "link": "https://wheelsinmotion.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "United Spinal Walking Rollers Support Group",
-        "days": [
-          "2026-12-28",
-          "2027-01-25",
-          "2027-02-22",
-          "2027-03-22",
-          "2027-04-26",
-          "2027-05-24"
-        ],
-        "time": "19:00",
-        "link": "https://wheelsinmotion.org/event/united-spinal-walking-rollers-support-group/2026-12-28/"
-      },
       {
         "title": "RIM SCI Roundtable Support Group",
         "days": [
@@ -4406,12 +4490,25 @@
         "time": "12:00",
         "place": "RIM, Detroit",
         "link": "https://wheelsinmotion.org/event/rim-roundtable-support-group/2027-01-20/"
+      },
+      {
+        "title": "United Spinal Walking Rollers Support Group",
+        "days": [
+          "2027-01-25",
+          "2027-02-22",
+          "2027-03-22",
+          "2027-04-26",
+          "2027-05-24",
+          "2027-06-28"
+        ],
+        "time": "19:00",
+        "link": "https://wheelsinmotion.org/event/united-spinal-walking-rollers-support-group/2027-01-25/"
       }
     ]
   },
   "ORG-6679": {
     "link": "https://www.specialequestrians.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "2027 Calendar Sale",
@@ -4432,28 +4529,28 @@
   },
   "ORG-6682": {
     "link": "https://gnomesurf.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Gnome Surf Fit & Wellness: Newport",
         "days": [
-          "2026-12-27",
           "2027-01-03",
           "2027-01-10",
           "2027-01-24",
           "2027-01-31",
-          "2027-02-07"
+          "2027-02-07",
+          "2027-02-14"
         ],
         "time": "09:30",
         "place": "Newport County YMCA, Middletown",
-        "link": "https://gnomesurf.org/event/gnome-surf-fit-wellness-newport-6/",
+        "link": "https://gnomesurf.org/event/gnome-surf-fit-wellness-newport-4/",
         "more": true
       }
     ]
   },
   "ORG-6692": {
     "link": "https://www.ucagnow.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "4th Annual TPC Myrtle Beach Presidents Day Captain's Choice Benefit",
@@ -4466,7 +4563,7 @@
   },
   "ORG-6732": {
     "link": "https://campforall.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Rolling Out The Red Carpet",
@@ -4484,7 +4581,7 @@
   },
   "ORG-677": {
     "link": "https://bamaadapted.com/sports/wheelchair-track/schedule",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "At San Diego State",
@@ -4520,7 +4617,7 @@
   },
   "ORG-6782": {
     "link": "https://www.campfirecreek.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Cowboy Ball",
@@ -4533,7 +4630,7 @@
   },
   "ORG-681": {
     "link": "https://www.azadaptivewatersports.org/event-calendar",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Breakfast Fundraiser",
@@ -4546,7 +4643,7 @@
   },
   "ORG-6813": {
     "link": "https://www.aidanother.com/event-details-registration/ballers-basketball-27",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Ballers Basketball 27",
@@ -4558,32 +4655,20 @@
   },
   "ORG-6814": {
     "link": "https://ainsleysangels.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Madison, WI Never Miss a Monday! with Fleet Feet",
         "days": [
-          "2026-12-28",
           "2027-01-04",
           "2027-01-11",
           "2027-01-18",
           "2027-01-25",
-          "2027-02-01"
+          "2027-02-01",
+          "2027-02-08"
         ],
-        "link": "https://ainsleysangels.org/single-event/madison-wi-never-miss-a-monday-with-fleet-feet/2026-12-28/",
+        "link": "https://ainsleysangels.org/single-event/madison-wi-never-miss-a-monday-with-fleet-feet/2027-01-04/",
         "more": true
-      },
-      {
-        "title": "The Great New Year’s Eve 5k",
-        "days": ["2026-12-31"],
-        "time": "04:00",
-        "link": "https://ainsleysangels.org/single-event/the-great-new-years-eve-5k/"
-      },
-      {
-        "title": "Connectability 5K – Dahlonega",
-        "days": ["2026-12-31"],
-        "time": "12:00",
-        "link": "https://ainsleysangels.org/single-event/connectability-5k-dahlonega/"
       },
       {
         "title": "The Lost Elves 5K – Oakwood GA",
@@ -4640,12 +4725,19 @@
         "days": ["2027-04-10"],
         "place": "The Hudson Gardens and Event Center, Littleton",
         "link": "https://ainsleysangels.org/single-event/rockin-on-the-river-5k/"
+      },
+      {
+        "title": "High Line Canal Run 5k",
+        "days": ["2027-05-08"],
+        "time": "08:00",
+        "place": "deKoevend Park, Centennial",
+        "link": "https://ainsleysangels.org/single-event/high-line-canal-run-5k/"
       }
     ]
   },
   "ORG-6850": {
     "link": "https://county.milwaukee.gov/EN/News--Events/Events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "JCC Inclusion Expo - Open Gym",
@@ -4657,7 +4749,7 @@
   },
   "ORG-6854": {
     "link": "https://www.beaminginc.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Fellowship at the Barn: Be Still",
@@ -4698,34 +4790,34 @@
   },
   "ORG-699": {
     "link": "https://brooksadaptivesports.org/our-events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
-        "title": "Wheelchair Rugby Practice with the Brooks Bandits",
-        "days": ["2026-12-29", "2027-01-05", "2027-01-12", "2027-01-19"],
-        "time": "18:00",
-        "place": "Cuba Hunter Community Center and Gymnasium",
-        "link": "https://brooksadaptivesports.org/event/wheelchair-rugby-practice-2-4-2-2/2026-12-29/"
-      },
-      {
-        "title": "Wheelchair Basketball Practice with the Brooks Ballers",
-        "days": ["2026-12-31", "2027-01-07", "2027-01-14"],
-        "time": "18:00",
-        "place": "Brooks Family YMCA, Jacksonville",
-        "link": "https://brooksadaptivesports.org/event/wheelchair-basketball-practice-with-the-brooks-ballers/2026-12-31/"
-      },
-      {
         "title": "Boccia",
-        "days": ["2027-01-02", "2027-01-09", "2027-01-16"],
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23"],
         "time": "10:30",
         "place": "Brooks Family YMCA, Jacksonville",
         "link": "https://brooksadaptivesports.org/event/boccia-3-3-2-4-2/2027-01-02/"
+      },
+      {
+        "title": "Wheelchair Rugby Practice with the Brooks Bandits",
+        "days": ["2027-01-05", "2027-01-12", "2027-01-19"],
+        "time": "18:00",
+        "place": "Cuba Hunter Community Center and Gymnasium",
+        "link": "https://brooksadaptivesports.org/event/wheelchair-rugby-practice-2-4-2-2/2027-01-05/"
+      },
+      {
+        "title": "Wheelchair Basketball Practice with the Brooks Ballers",
+        "days": ["2027-01-07", "2027-01-14", "2027-01-21"],
+        "time": "18:00",
+        "place": "Brooks Family YMCA, Jacksonville",
+        "link": "https://brooksadaptivesports.org/event/wheelchair-basketball-practice-with-the-brooks-ballers/2027-01-07/"
       }
     ]
   },
   "ORG-719": {
     "link": "https://www.costasurf.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Buddy Surf",
@@ -4752,7 +4844,7 @@
   },
   "ORG-744": {
     "link": "https://shiftinggearsunited.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Water Aerobics",
@@ -4795,15 +4887,8 @@
   },
   "ORG-764": {
     "link": "https://kylepeasefoundation.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "ConnectAbility's Noon Year's Eve 5k",
-        "days": ["2026-12-31"],
-        "time": "12:00",
-        "place": "Yahoola Creek Park",
-        "link": "https://kylepeasefoundation.org/events/2026/noon-years-eve-5k"
-      },
       {
         "title": "Atlanta Half Marathon Training Run",
         "days": ["2027-01-30"],
@@ -4880,26 +4965,33 @@
         "time": "18:30",
         "place": "McCaysville Visitor Center",
         "link": "https://kylepeasefoundation.org/events/2027/trout-trot-5k"
+      },
+      {
+        "title": "Spark 5K",
+        "days": ["2027-05-06"],
+        "time": "07:00",
+        "place": "Piedmont Park Active Oval",
+        "link": "https://kylepeasefoundation.org/events/2027/spark-5k"
       }
     ]
   },
   "ORG-765": {
     "link": "https://waltonoptions.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "wheelchair tennis clinics",
         "days": [
-          "2026-12-31",
           "2027-01-07",
           "2027-01-14",
           "2027-01-21",
           "2027-01-28",
-          "2027-02-04"
+          "2027-02-04",
+          "2027-02-11"
         ],
         "time": "18:30",
         "place": "Riverview Tennis Center, North Augusta",
-        "link": "https://waltonoptions.org/event/wheelchair-tennis-clinics/2026-12-31/",
+        "link": "https://waltonoptions.org/event/wheelchair-tennis-clinics/2027-01-07/",
         "more": true
       },
       {
@@ -4983,7 +5075,7 @@
   },
   "ORG-766": {
     "link": "https://www.accessurf.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "2027 January Day at the Beach",
@@ -5061,7 +5153,7 @@
   },
   "ORG-795": {
     "link": "https://www.wdsra.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "The Bash – Supporting Participants & Families",
@@ -5080,7 +5172,7 @@
   },
   "ORG-796": {
     "link": "https://fortwaynecurling.com/index.php/calendar-heading/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive Curling",
@@ -5104,7 +5196,7 @@
   },
   "ORG-803": {
     "link": "https://turnstone.org/about/events/casino-night",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Turnstone's 50th Casino Night",
@@ -5117,23 +5209,8 @@
   },
   "ORG-821": {
     "link": "https://adaptivesportsne.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Group Run – Achilles (Boston)",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
-        ],
-        "time": "18:00",
-        "place": "276 Newbury St, Boston",
-        "link": "https://adaptivesportsne.org/event/achilles-international-runs-aib-boston/2026-12-29/",
-        "more": true
-      },
       {
         "title": "Group Run – Achilles (Boston)",
         "days": [
@@ -5208,90 +5285,105 @@
         "place": "Waltham YMCA, Waltham",
         "link": "https://adaptivesportsne.org/event/adaptive-youth-basketball-waltham-asne/2027-01-04/",
         "more": true
+      },
+      {
+        "title": "Group Run – Achilles (Boston)",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "18:00",
+        "place": "276 Newbury St, Boston",
+        "link": "https://adaptivesportsne.org/event/achilles-international-runs-aib-boston/2027-01-05/",
+        "more": true
       }
     ]
   },
   "ORG-868": {
     "link": "https://www.mindbodysolutions.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
-        "title": "Seated Adaptive Yoga and Meditation Sun AM / Amanda and Melinda",
-        "days": ["2026-12-27", "2027-01-03"],
-        "time": "11:00",
-        "link": "https://www.mindbodysolutions.org/event/seated-adaptive-yoga-and-meditation-sun-am/2026-12-27/"
-      },
-      {
-        "title": "Live Support",
-        "days": ["2026-12-28", "2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
-        "time": "08:45",
-        "link": "https://www.mindbodysolutions.org/event/live-support/2026-12-28/"
-      },
-      {
-        "title": "Seated Adaptive Yoga – With Matthew Sanford",
-        "days": ["2026-12-28", "2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
-        "time": "10:00",
-        "link": "https://www.mindbodysolutions.org/event/monday-seated-adaptive-with-matthew-sanford/2026-12-28/"
-      },
-      {
-        "title": "Seated Adaptive Yoga Monday PM / Halen and Sarah",
-        "days": ["2026-12-28", "2027-01-04", "2027-01-11", "2027-01-18"],
-        "time": "17:00",
-        "link": "https://www.mindbodysolutions.org/event/seated-adaptive-yoga-monday-pm-chris-and-sarah/2026-12-28/"
-      },
-      {
-        "title": "Ambulatory Adaptive Yoga Tues 9:15AM / Amy",
-        "days": ["2026-12-29", "2027-01-05", "2027-01-12", "2027-01-19"],
-        "time": "09:15",
-        "link": "https://www.mindbodysolutions.org/event/tuesdays-ongoing-ambulatory-adaptive-yoga-9am/2026-12-29/"
-      },
-      {
-        "title": "Ambulatory Adaptive Yoga Tues 11AM / Bethany",
-        "days": ["2026-12-29", "2027-01-05", "2027-01-12", "2027-01-19"],
-        "time": "11:00",
-        "link": "https://www.mindbodysolutions.org/event/tuesdays-ambulatory-adaptive-yoga/2026-12-29/"
-      },
-      {
-        "title": "Seated Adaptive Yoga Wed AM / Sarah & Angelique",
-        "days": ["2026-12-30", "2027-01-06", "2027-01-13", "2027-01-20"],
-        "time": "10:00",
-        "link": "https://www.mindbodysolutions.org/event/wednesdays-seated-adaptive-yoga/2026-12-30/"
-      },
-      {
-        "title": "Chat Amongst Ourselves – Monthly Meet Up",
-        "days": ["2026-12-30"],
-        "time": "13:00",
-        "link": "https://www.mindbodysolutions.org/event/chat-amongst-ourselves-monthly-meet-up/2026-12-30/"
-      },
-      {
-        "title": "Ambulatory Adaptive Yoga Wed PM / Wendy",
-        "days": ["2026-12-30", "2027-01-06", "2027-01-13", "2027-01-20"],
-        "time": "18:00",
-        "link": "https://www.mindbodysolutions.org/event/wednesdays-ambulatory-adaptive-yoga/2026-12-30/"
-      },
-      {
-        "title": "Seated Adaptive Yoga Thurs AM / Molly & Angelique",
-        "days": ["2026-12-31", "2027-01-07", "2027-01-14", "2027-01-21"],
-        "time": "11:00",
-        "link": "https://www.mindbodysolutions.org/event/thursdays-seated-adaptive-yoga/2026-12-31/"
-      },
-      {
         "title": "Adaptive – Low Sensory Yoga Friday AM / Audrey",
-        "days": ["2027-01-01", "2027-01-08", "2027-01-15", "2027-01-22"],
+        "days": ["2027-01-01", "2027-01-08", "2027-01-15", "2027-01-22", "2027-01-29"],
         "time": "10:00",
         "link": "https://www.mindbodysolutions.org/event/adaptive-low-sensory-yoga-friday-am-audrey/2027-01-01/"
       },
       {
         "title": "Seated Adaptive Yoga Sat AM / Rodrigo and Angelique",
-        "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23"],
+        "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30"],
         "time": "10:00",
         "link": "https://www.mindbodysolutions.org/event/seated-adaptive-yoga-sat-am-rodrigo-and-angelique/2027-01-02/"
+      },
+      {
+        "title": "Seated Adaptive Yoga and Meditation Sun AM / Amanda and Melinda",
+        "days": ["2027-01-03"],
+        "time": "11:00",
+        "link": "https://www.mindbodysolutions.org/event/seated-adaptive-yoga-and-meditation-sun-am/2027-01-03/"
+      },
+      {
+        "title": "Live Support",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
+        "time": "08:45",
+        "link": "https://www.mindbodysolutions.org/event/live-support/2027-01-04/"
+      },
+      {
+        "title": "Seated Adaptive Yoga – With Matthew Sanford",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
+        "time": "10:00",
+        "link": "https://www.mindbodysolutions.org/event/monday-seated-adaptive-with-matthew-sanford/2027-01-04/"
+      },
+      {
+        "title": "Seated Adaptive Yoga Monday PM / Halen and Sarah",
+        "days": ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"],
+        "time": "17:00",
+        "link": "https://www.mindbodysolutions.org/event/seated-adaptive-yoga-monday-pm-chris-and-sarah/2027-01-04/"
+      },
+      {
+        "title": "Ambulatory Adaptive Yoga Tues 9:15AM / Amy",
+        "days": ["2027-01-05", "2027-01-12", "2027-01-19", "2027-01-26"],
+        "time": "09:15",
+        "link": "https://www.mindbodysolutions.org/event/tuesdays-ongoing-ambulatory-adaptive-yoga-9am/2027-01-05/"
+      },
+      {
+        "title": "Ambulatory Adaptive Yoga Tues 11AM / Bethany",
+        "days": ["2027-01-05", "2027-01-12", "2027-01-19", "2027-01-26"],
+        "time": "11:00",
+        "link": "https://www.mindbodysolutions.org/event/tuesdays-ambulatory-adaptive-yoga/2027-01-05/"
+      },
+      {
+        "title": "Seated Adaptive Yoga Wed AM / Sarah & Angelique",
+        "days": ["2027-01-06", "2027-01-13", "2027-01-20", "2027-01-27"],
+        "time": "10:00",
+        "link": "https://www.mindbodysolutions.org/event/wednesdays-seated-adaptive-yoga/2027-01-06/"
+      },
+      {
+        "title": "Ambulatory Adaptive Yoga Wed PM / Wendy",
+        "days": ["2027-01-06", "2027-01-13", "2027-01-20", "2027-01-27"],
+        "time": "18:00",
+        "link": "https://www.mindbodysolutions.org/event/wednesdays-ambulatory-adaptive-yoga/2027-01-06/"
+      },
+      {
+        "title": "Seated Adaptive Yoga Thurs AM / Molly & Angelique",
+        "days": ["2027-01-07", "2027-01-14", "2027-01-21", "2027-01-28"],
+        "time": "11:00",
+        "link": "https://www.mindbodysolutions.org/event/thursdays-seated-adaptive-yoga/2027-01-07/"
+      },
+      {
+        "title": "Yoga for People with Intellectual Disabilities / Bethany & Haley",
+        "days": ["2027-01-08", "2027-01-15", "2027-01-22", "2027-01-29"],
+        "time": "09:45",
+        "link": "https://www.mindbodysolutions.org/event/fridays-class-for-people-with-intellectual-disabilities/2027-01-08/"
       }
     ]
   },
   "ORG-879": {
     "link": "https://www.midwestadaptivesports.org/event-details-registration/adaptive-pickleball-2027-01-18-18-00",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive Pickleball",
@@ -5303,7 +5395,7 @@
   },
   "ORG-896": {
     "link": "https://www.beechmountainresort.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adaptive Ski Week | January 24–28, 2027",
@@ -5316,14 +5408,8 @@
   },
   "ORG-898": {
     "link": "https://www.bridge2sports.org/calendar",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Goalball Practice",
-        "days": ["2026-12-27"],
-        "time": "13:00",
-        "place": "Barwell Road Community Center, 5857 Barwell Park Dr, Raleigh, NC 27610"
-      },
       {
         "title": "Open Gym - Adaptive Sports",
         "days": [
@@ -5382,7 +5468,7 @@
   },
   "ORG-902": {
     "link": "https://hurricanessledhockey.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "HSH Practice",
@@ -5402,50 +5488,8 @@
   },
   "ORG-925": {
     "link": "https://www.nebraskaadaptivesports.org/calendar",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Nebraska Ballers Adult Wheelchair Basketball",
-        "days": [
-          "2026-12-28",
-          "2027-01-04",
-          "2027-01-11",
-          "2027-01-18",
-          "2027-01-25",
-          "2027-02-01"
-        ],
-        "time": "18:30",
-        "place": "10242 Mockingbird Dr, Omaha, NE 68127",
-        "more": true
-      },
-      {
-        "title": "Nebraska Ballers Wheelchair Basketball practice",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
-        ],
-        "time": "18:30",
-        "place": "10242 Mockingbird Dr, Omaha, NE 68127",
-        "more": true
-      },
-      {
-        "title": "Omaha Owls Sled (Ice) Hockey",
-        "days": [
-          "2026-12-31",
-          "2027-01-07",
-          "2027-01-14",
-          "2027-01-21",
-          "2027-01-28",
-          "2027-02-04"
-        ],
-        "time": "18:00",
-        "place": "5015 S 45th St, Omaha, NE 68117",
-        "more": true
-      },
       {
         "title": "Nebraska Red Dawg Junior Wheelchair Basketball practice",
         "days": [
@@ -5458,6 +5502,48 @@
         ],
         "time": "09:00",
         "place": "10242 Mockingbird Dr, Omaha, NE 68127",
+        "more": true
+      },
+      {
+        "title": "Nebraska Ballers Adult Wheelchair Basketball",
+        "days": [
+          "2027-01-04",
+          "2027-01-11",
+          "2027-01-18",
+          "2027-01-25",
+          "2027-02-01",
+          "2027-02-08"
+        ],
+        "time": "18:30",
+        "place": "10242 Mockingbird Dr, Omaha, NE 68127",
+        "more": true
+      },
+      {
+        "title": "Nebraska Ballers Wheelchair Basketball practice",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "18:30",
+        "place": "10242 Mockingbird Dr, Omaha, NE 68127",
+        "more": true
+      },
+      {
+        "title": "Omaha Owls Sled (Ice) Hockey",
+        "days": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11"
+        ],
+        "time": "18:00",
+        "place": "5015 S 45th St, Omaha, NE 68117",
         "more": true
       },
       {
@@ -5497,7 +5583,7 @@
   },
   "ORG-931": {
     "link": "https://nehsa.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "New England Winter Sports Clinic for Veterans with Disabilities",
@@ -5532,7 +5618,7 @@
   },
   "ORG-940": {
     "link": "https://www.jccotp.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Rubin Run: Running for Inclusion",
@@ -5545,22 +5631,8 @@
   },
   "ORG-982": {
     "link": "https://lisledhockey.org/schedule/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Practice — LISH RoughRiders",
-        "days": [
-          "2026-12-29",
-          "2027-01-05",
-          "2027-01-12",
-          "2027-01-19",
-          "2027-01-26",
-          "2027-02-02"
-        ],
-        "time": "17:30",
-        "place": "TOB Bethpage Ice Rink, 1001 Stewart Avenue, Bethpage, NY",
-        "more": true
-      },
       {
         "title": "Practice — LISH RoughRiders",
         "days": [
@@ -5572,6 +5644,20 @@
           "2027-02-20"
         ],
         "time": "08:50",
+        "place": "TOB Bethpage Ice Rink, 1001 Stewart Avenue, Bethpage, NY",
+        "more": true
+      },
+      {
+        "title": "Practice — LISH RoughRiders",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "17:30",
         "place": "TOB Bethpage Ice Rink, 1001 Stewart Avenue, Bethpage, NY",
         "more": true
       },
@@ -5603,7 +5689,7 @@
   },
   "ORG-987": {
     "link": "https://swain.com/event/winter-carnival/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Winter Carnival",
@@ -5614,7 +5700,7 @@
   },
   "ORG-999": {
     "link": "https://buckeyepva.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Buckeye Wheelchair Games",
@@ -5636,7 +5722,7 @@
   },
   "ORG-QX1284": {
     "link": "https://handisport-savoie.org/agenda/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Boccia",
@@ -5752,15 +5838,8 @@
   },
   "ORG-080": {
     "link": "https://triumph-foundation.org/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "Cheers to 2026: A Triumph Year-End Celebration!",
-        "days": ["2026-12-28"],
-        "time": "19:00",
-        "place": "Triumph Foundation Headquarters, 27811 Avenue Hopkins Unit 5, Valencia, CA 91355",
-        "link": "https://triumph-foundation.org/tf-event/cheers-to-2026-a-triumph-year-end-celebration/"
-      },
       {
         "title": "North County Santa Barbara SCI Life Series New Year Outreach Party",
         "days": ["2027-01-05"],
@@ -5805,17 +5884,39 @@
         "link": "https://triumph-foundation.org/tf-event/handcycle012327/"
       },
       {
+        "title": "Adaptive Shooting Clinic",
+        "days": ["2027-02-06", "2027-04-11", "2027-06-13"],
+        "time": "16:00",
+        "place": "Apple Valley Gun Club, 16699 Stoddard Wells Road, Victorville, CA 92395",
+        "link": "https://triumph-foundation.org/tf-event/adaptive-shooting-020627/"
+      },
+      {
         "title": "Handcycle Clinic – Buellton",
         "days": ["2027-02-27"],
         "time": "10:00",
         "place": "River View Park, 151 Sycamore Dr., Buellton, CA 93427",
         "link": "https://triumph-foundation.org/tf-event/handcycle-clinic-022727/"
+      },
+      {
+        "title": "Roll & Rally Sports Blast",
+        "days": ["2027-03-20"],
+        "time": "11:00",
+        "place": "The Claremont Club, 1777 Monte Vista Ave, Claremont, CA 91711",
+        "link": "https://triumph-foundation.org/tf-event/roll-rally-2027/"
+      },
+      {
+        "title": "Wheelchair Sports Festival",
+        "days": ["2027-04-24"],
+        "end": "2027-04-25",
+        "time": "09:00",
+        "place": "Santa Clarita Sports Complex, 20870 Centre Pointe Parkway, Santa Clarita, CA 91350",
+        "link": "https://triumph-foundation.org/tf-event/wsf2027/"
       }
     ]
   },
   "ORG-1266": {
     "link": "https://socaladaptivesports.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Wheelchair Football Team",
@@ -5824,22 +5925,6 @@
         "time": "11:00",
         "place": "Miracle League Field, Pioneer Park, 2565 East Underhill Avenue, Anaheim, CA, 92806",
         "link": "https://socaladaptivesports.org/events/https/socaladaptivesportsappneoncrmcom/eventregjspevent1158-hxgx9-7ksyb-sa9x8-95byt-8tnbj-8p9b9-lzljl-sd26n-xr4f4-5cbjr"
-      },
-      {
-        "title": "December Yucca Bowl",
-        "days": ["2026-12-01"],
-        "end": "2026-12-29",
-        "time": "16:30",
-        "place": "Yucca Bowl, 58146 29 Palms Hwy, Yucca Valley, CA 92284",
-        "link": "https://socaladaptivesports.org/events/ttps/socaladaptivesportsappneoncrmcom/eventregjspevent1083-jcxj9-g45g4-eee89-xn4zw-7jccd-22dha-9cga5-zdjwr-sjl6h-pljcz-39zn5-38hdy-wdeyt-5623f-b393h"
-      },
-      {
-        "title": "December Fantasy Springs Bowl",
-        "days": ["2026-12-02"],
-        "end": "2026-12-30",
-        "time": "12:30",
-        "place": "Fantasy Springs Lanes, 84245 Indio Springs Parkway, Indio, CA, 92203",
-        "link": "https://socaladaptivesports.org/events/https/socaladaptivesportsappneoncrmcom/eventregjspevent1088-a84h8-fcbjb-yx8fm-pdzjg-7mdjj-cdf5m-beg6s-h82mj-r757e-kyhhe-5ng2d-8ew92-6cbed-b3c68"
       },
       {
         "title": "January Burbank Boccia",
@@ -5901,50 +5986,8 @@
   },
   "ORG-059": {
     "link": "https://norcalsci.org/events",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "The Lionheart Community’s Weekly Wednesdays",
-        "days": [
-          "2026-12-30",
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03"
-        ],
-        "time": "15:00",
-        "link": "https://norcalsci.org/events/4c7pynf2r4b2nz3-7xnpm-8kxs9-sgswb-whj5w-zm3gs-4fmfh-bzewt-t5j6n-yjkx7-6jxg6-mhj2s-lf7yc-bjs2l-eepgd",
-        "more": true
-      },
-      {
-        "title": "Staying Driven Wheelchair Fitness",
-        "days": [
-          "2026-12-30",
-          "2027-01-01",
-          "2027-01-06",
-          "2027-01-08",
-          "2027-01-13",
-          "2027-01-15"
-        ],
-        "time": "16:00",
-        "link": "https://norcalsci.org/events/zsdr8xg5bwbbj2g-ahby3-np27z-w2c8m-k97fx-7zgxe-jajyc-lgyjh-g4d7h-arkhw-6rzd3-7kzya",
-        "more": true
-      },
-      {
-        "title": "NorCal SCI’s Friday Happy Hour",
-        "days": [
-          "2027-01-01",
-          "2027-01-08",
-          "2027-01-15",
-          "2027-01-22",
-          "2027-01-29",
-          "2027-02-05"
-        ],
-        "time": "18:00",
-        "link": "https://norcalsci.org/events/fyjbf8j9234k23r-dp6xm-k2a5m-c5h5s-zraaf-xp3fk-p3sb8-lkabn-2np8j-ktbfk-f73h5-slj42-3lbm9",
-        "more": true
-      },
       {
         "title": "Caregiver MeetUp",
         "days": [
@@ -5959,10 +6002,52 @@
         "link": "https://norcalsci.org/events/4n7bg7ccrf9zmry-4bbnk-cwwnk-2bzmn"
       },
       {
+        "title": "The Lionheart Community’s Weekly Wednesdays",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "15:00",
+        "link": "https://norcalsci.org/events/4c7pynf2r4b2nz3-7xnpm-8kxs9-sgswb-whj5w-zm3gs-4fmfh-bzewt-t5j6n-yjkx7-6jxg6-mhj2s-lf7yc-bjs2l-fhj3w-gtgtf",
+        "more": true
+      },
+      {
+        "title": "Staying Driven Wheelchair Fitness",
+        "days": [
+          "2027-01-06",
+          "2027-01-08",
+          "2027-01-13",
+          "2027-01-15",
+          "2027-01-20",
+          "2027-01-22"
+        ],
+        "time": "16:00",
+        "link": "https://norcalsci.org/events/zsdr8xg5bwbbj2g-ahby3-np27z-w2c8m-k97fx-7zgxe-jajyc-lgyjh-g4d7h-arkhw-6rzd3-2tbw5-8585r",
+        "more": true
+      },
+      {
         "title": "Central Valley Peer Support",
         "days": ["2027-01-07", "2027-02-04", "2027-03-04"],
         "time": "16:00",
         "link": "https://norcalsci.org/events/tzsf01jxckbyhxp9gnsmmmeinnve1l"
+      },
+      {
+        "title": "NorCal SCI’s Friday Happy Hour",
+        "days": [
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05",
+          "2027-02-12"
+        ],
+        "time": "18:00",
+        "link": "https://norcalsci.org/events/fyjbf8j9234k23r-dp6xm-k2a5m-c5h5s-zraaf-xp3fk-p3sb8-lkabn-2np8j-ktbfk-f73h5-slj42-3lbm9-fh8nr-8m3yl-jjcm9-xxhw9",
+        "more": true
       },
       {
         "title": "Free Monthly Wheelchair Repair Clinic",
@@ -6013,38 +6098,8 @@
   },
   "ORG-060": {
     "link": "https://www.paracliffhangers.org/indoor",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "ParaCliffHangers climbing meetup in San Diego — adult",
-        "days": [
-          "2026-12-30",
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03"
-        ],
-        "time": "18:00",
-        "place": "Mesa Rim Mission Valley, 405 Camino del Rio S, San Diego, CA 92108",
-        "link": "https://account.mesarim.com/missionvalley/programs/paracliffhangers-community-night",
-        "more": true
-      },
-      {
-        "title": "ParaCliffHangers climbing meetup in Long Island City",
-        "days": [
-          "2026-12-30",
-          "2027-01-06",
-          "2027-01-13",
-          "2027-01-20",
-          "2027-01-27",
-          "2027-02-03"
-        ],
-        "time": "19:00",
-        "place": "Movement LIC, 11-11 44th Dr, Long Island City, NY 11101",
-        "link": "https://goo.gl/maps/6oVqMeSt4wcxQgDA6",
-        "more": true
-      },
       {
         "title": "ParaCliffHangers climbing meetup in Berkeley",
         "days": [
@@ -6072,7 +6127,8 @@
         ],
         "time": "14:00",
         "place": "ASCEND Point Breeze, 7443 Thomas Blvd, Pittsburgh, PA 15208",
-        "link": "https://www.ascendclimbing.com/programs/climbing/adaptive-climbing"
+        "link": "https://www.ascendclimbing.com/programs/climbing/adaptive-climbing",
+        "more": true
       },
       {
         "title": "ParaCliffHangers climbing meetup in Brooklyn",
@@ -6115,6 +6171,36 @@
         "time": "18:00",
         "place": "The Post, 1100 N Fair Oaks Ave, Pasadena, CA 91103",
         "link": "https://goo.gl/maps/WHSw2BjsR3Yw2rD59"
+      },
+      {
+        "title": "ParaCliffHangers climbing meetup in San Diego — adult",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "18:00",
+        "place": "Mesa Rim Mission Valley, 405 Camino del Rio S, San Diego, CA 92108",
+        "link": "https://account.mesarim.com/missionvalley/programs/paracliffhangers-community-night",
+        "more": true
+      },
+      {
+        "title": "ParaCliffHangers climbing meetup in Long Island City",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "19:00",
+        "place": "Movement LIC, 11-11 44th Dr, Long Island City, NY 11101",
+        "link": "https://goo.gl/maps/6oVqMeSt4wcxQgDA6",
+        "more": true
       },
       {
         "title": "ParaCliffHangers climbing meetup in Grapevine",
@@ -6176,7 +6262,7 @@
   },
   "ORG-785": {
     "link": "https://diveheart.org",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Oaklawn DSE",
@@ -6196,7 +6282,7 @@
   },
   "ORG-040": {
     "link": "https://anc.apm.activecommunities.com/cityofsacparksandrec/activity/search",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Adult Social Game Night",
@@ -6286,14 +6372,8 @@
   },
   "ORG-6867": {
     "link": "https://www.thelionheart.community/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
-      {
-        "title": "TLC Weekly Wednesdays on Zoom",
-        "days": ["2026-12-30", "2027-01-06"],
-        "time": "15:00",
-        "link": "https://www.thelionheart.community/events/tlc-weekly-wednesdays-on-zoom-2025-09-10-2025-09-17-2025-09-24-2025-10-01-2025-10-08-2025-10-15-2025-10-22-2025-10-29-2025-11-05-2025-11-12-2025-11-19-2025-11-26-2025-12-03-2025-12-10-20-23-2026-12-30/"
-      },
       {
         "title": "H.E.A.L. Basketball Program",
         "days": [
@@ -6308,6 +6388,12 @@
         "place": "Andy Morin Sports Complex, 66 Clarksville Road, Folsom, CA, 95630, Sacramento Metropoli…",
         "link": "https://www.thelionheart.community/events/h-e-a-l-basketball-program-2026-01-03-2026-01-10-2026-01-17-2026-01-24-2026-01-31-2026-02-07-2026-02-14-2026-02-21-2026-02-28-2026-03-07-2026-03-14-2026-03-21-2026-03-28-2026-04-04-2026-26-2027-01-02/",
         "more": true
+      },
+      {
+        "title": "TLC Weekly Wednesdays on Zoom",
+        "days": ["2027-01-06"],
+        "time": "15:00",
+        "link": "https://www.thelionheart.community/events/tlc-weekly-wednesdays-on-zoom-2025-09-10-2025-09-17-2025-09-24-2025-10-01-2025-10-08-2025-10-15-2025-10-22-2025-10-29-2025-11-05-2025-11-12-2025-11-19-2025-11-26-2025-12-03-2025-12-10-20-30-2027-01-06/"
       },
       {
         "title": "Sutter Roseville SCI Support Group",
@@ -6353,7 +6439,7 @@
   },
   "ORG-694": {
     "link": "https://destateparks.com/events/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Sensory Hike",
@@ -6365,13 +6451,116 @@
   },
   "ORG-6798": {
     "link": "https://www.cloverleafequinecenter.org/events-calendar/",
-    "read": "2026-12-28",
+    "read": "2027-01-02",
     "events": [
       {
         "title": "Reining in Anxiety",
         "days": ["2027-02-08"],
         "end": "2027-04-19",
         "link": "https://www.cloverleafequinecenter.org/event/reining-in-anxiety-2/"
+      }
+    ]
+  },
+  "ORG-6930": {
+    "link": "https://texaspva.org/events/",
+    "read": "2027-01-02",
+    "events": [
+      {
+        "title": "Air Guns SA",
+        "days": [
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
+        ],
+        "time": "10:00",
+        "place": "San Antonio VA, San Antonio",
+        "link": "https://texaspva.org/event/air-guns/2027-01-01/",
+        "more": true
+      },
+      {
+        "title": "9 Ball & Table Tennis",
+        "days": [
+          "2027-01-01",
+          "2027-01-08",
+          "2027-01-15",
+          "2027-01-22",
+          "2027-01-29",
+          "2027-02-05"
+        ],
+        "time": "13:00",
+        "place": "San Antonio VA, San Antonio",
+        "link": "https://texaspva.org/event/9-ball-table-tennis/2027-01-01/",
+        "more": true
+      },
+      {
+        "title": "Coffee Days",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "09:00",
+        "place": "San Antonio VA, San Antonio",
+        "link": "https://texaspva.org/event/coffee-days/2027-01-05/",
+        "more": true
+      },
+      {
+        "title": "Archery",
+        "days": [
+          "2027-01-05",
+          "2027-01-12",
+          "2027-01-19",
+          "2027-01-26",
+          "2027-02-02",
+          "2027-02-09"
+        ],
+        "time": "13:00",
+        "place": "Archery HQ, New Braunfels",
+        "link": "https://texaspva.org/event/archery/2027-01-05/",
+        "more": true
+      },
+      {
+        "title": "Boccia SA",
+        "days": [
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03",
+          "2027-02-10"
+        ],
+        "time": "13:00",
+        "place": "San Antonio VA, San Antonio",
+        "link": "https://texaspva.org/event/boccia-sa/2027-01-06/",
+        "more": true
+      },
+      {
+        "title": "Bowling SA",
+        "days": [
+          "2027-01-07",
+          "2027-01-14",
+          "2027-01-21",
+          "2027-01-28",
+          "2027-02-04",
+          "2027-02-11"
+        ],
+        "time": "10:00",
+        "place": "The Lanes at Oak HIlls, San Antonio",
+        "link": "https://texaspva.org/event/sa-bowling/2027-01-07/",
+        "more": true
+      },
+      {
+        "title": "Trap/Sporting Clays Practice",
+        "days": ["2027-01-21", "2027-01-28", "2027-02-18"],
+        "time": "09:00",
+        "place": "National Shooting Complex, San Antonio",
+        "link": "https://texaspva.org/event/trap-sporting-clays-practice/2027-01-21/"
       }
     ]
   }

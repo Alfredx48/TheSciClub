@@ -2862,7 +2862,6 @@
   "Handisport swimming. Ask for times.": "Nuoto Handisport. Chiedi gli orari.",
   "A tennis club in Chevigny-Saint-Sauveur, near Dijon, with wheelchair tennis.": "Una società di tennis di Chevigny-Saint-Sauveur, vicino a Digione, con tennis in carrozzina.",
   "Wheelchair tennis. The club has hosted national wheelchair tournaments.": "Tennis in carrozzina. La società ha ospitato tornei nazionali in carrozzina.",
-  "An archery club in Fontaine, near Grenoble, for archers with and without a disability.": "Una società di tiro con l’arco di Fontaine, vicino a Grenoble, per arcieri con e senza disabilità.",
   "Archery for fun or competition.": "Tiro con l’arco per divertimento o per gareggiare.",
   "From age 11": "Dagli 11 anni",
   "A riding center in Tarbes for people with a physical, mental or social difficulty, in a green setting.": "Un centro ippico di Tarbes, immerso nel verde, per persone con difficoltà fisiche, mentali o sociali.",
@@ -3746,5 +3745,13 @@
   "Lends track chairs free of charge, at home and at South Carolina beaches and parks. Chairs can be reserved at Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms and Myrtle Beach.": "Presta gratis carrozzine cingolate, a casa e in spiagge e parchi della South Carolina. Si possono prenotare a Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms e Myrtle Beach.",
   "Wheelchair fitness classes and personal training, in person, at home and online.": "Corsi di fitness in carrozzina e personal training, in presenza, a casa e online.",
   "How to borrow": "Come prenderla in prestito",
-  "Call first": "Chiama prima"
+  "Call first": "Chiama prima",
+  "shooting sports": "tiro sportivo",
+  "Shooting.": "Tiro a segno.",
+  "Blowgun.": "Cerbottana.",
+  "Blowgun and shooting.": "Cerbottana e tiro a segno.",
+  "Also blowgun.": "Anche cerbottana.",
+  "Also shooting.": "Anche tiro a segno.",
+  "Archery and shooting.": "Tiro con l’arco e a segno.",
+  "An archery club in Fontaine, near Grenoble, for archers with and without a disability. It also has blowgun.": "Una società di tiro con l’arco di Fontaine, vicino a Grenoble, per arcieri con e senza disabilità. Ha anche la cerbottana."
 }

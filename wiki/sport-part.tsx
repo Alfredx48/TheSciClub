@@ -8,6 +8,7 @@ import { AddPhotos, type Photo, Photos } from './photos';
 import { isWebAddress, RichText } from './rich-text';
 import type { Sent, SentPhoto } from './sent';
 import { LINK, PageLink } from './shell';
+import { nameThere } from './sport-there';
 import { SPORTS, type SportId } from './sports';
 
 export function Checks({ offers }: { offers: readonly string[] }) {
@@ -96,16 +97,9 @@ export function SportPart({
   add,
   children,
 }: SportPartProps) {
-  const { name: usual, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
-  const {
-    called,
-    note,
-    link,
-    about = note ? [note] : [],
-    facts = [],
-    programs = [],
-  } = details ?? {};
-  const name = called ?? usual;
+  const { icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
+  const { note, link, about = note ? [note] : [], facts = [], programs = [] } = details ?? {};
+  const name = nameThere(sport, details);
   return (
     <section
       id={sport}
@@ -117,11 +111,9 @@ export function SportPart({
         className="flex items-center gap-3 font-bold font-display text-[1.5rem] leading-tight"
       >
         <Icon aria-hidden="true" className="h-7 w-7 shrink-0 text-emphasis" />
-        {called ?? (
-          <PageLink page={`sport=${sport}`} className="hover:underline">
-            {name}
-          </PageLink>
-        )}
+        <PageLink page={`sport=${sport}`} className="hover:underline">
+          {name}
+        </PageLink>
       </h3>
       {/* Written over the wiki's own words, which the form had filled in. */}
       {sent?.notes ? (
