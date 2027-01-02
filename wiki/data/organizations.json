@@ -98535,6 +98535,23 @@
     ]
   },
   {
+    "id": "ORG-6869",
+    "slug": "apple-valley-gun-club",
+    "name": "Apple Valley Gun Club",
+    "website": "https://applevalleygunclub.com/",
+    "places": [
+      {
+        "id": "ORG-6869",
+        "city": "Victorville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.5538,
+        "longitude": -117.2876,
+        "sports": ["shooting"]
+      }
+    ]
+  },
+  {
     "id": "ORG-6870",
     "slug": "baton-rouge-wheelchair-tennis-association",
     "name": "Baton Rouge Wheelchair Tennis Association",

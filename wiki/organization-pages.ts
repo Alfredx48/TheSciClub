@@ -62,6 +62,8 @@ export interface SportProgram {
 export interface SportDetails {
   note: string;
   link: string;
+  /** What it is there, where the sport's own name says something else, such as shooting under archery. */
+  called?: string;
   /** More than the note says, which it then takes the place of. */
   about?: readonly string[];
   facts?: readonly SportFact[];

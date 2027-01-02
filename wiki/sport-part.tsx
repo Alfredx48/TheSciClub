@@ -96,8 +96,16 @@ export function SportPart({
   add,
   children,
 }: SportPartProps) {
-  const { name, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
-  const { note, link, about = note ? [note] : [], facts = [], programs = [] } = details ?? {};
+  const { name: usual, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
+  const {
+    called,
+    note,
+    link,
+    about = note ? [note] : [],
+    facts = [],
+    programs = [],
+  } = details ?? {};
+  const name = called ?? usual;
   return (
     <section
       id={sport}
@@ -109,9 +117,11 @@ export function SportPart({
         className="flex items-center gap-3 font-bold font-display text-[1.5rem] leading-tight"
       >
         <Icon aria-hidden="true" className="h-7 w-7 shrink-0 text-emphasis" />
-        <PageLink page={`sport=${sport}`} className="hover:underline">
-          {name}
-        </PageLink>
+        {called ?? (
+          <PageLink page={`sport=${sport}`} className="hover:underline">
+            {name}
+          </PageLink>
+        )}
       </h3>
       {/* Written over the wiki's own words, which the form had filled in. */}
       {sent?.notes ? (

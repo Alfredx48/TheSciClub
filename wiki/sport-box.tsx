@@ -1,3 +1,4 @@
+import type { Details } from './organization-pages';
 import { PageLink } from './shell';
 import { isOpen, SPORTS, type SportId } from './sports';
 
@@ -20,10 +21,12 @@ interface SportBoxProps {
   sports: readonly SportId[];
   /** Its page tells more of some of them, further down. */
   told: boolean;
+  /** What its page says of each. */
+  details: Details['sports'];
 }
 
 /** The sports of an organization at a glance, each a link to where its page tells of it, or to the sport's own guide. */
-export function SportBox({ organization, sports, told }: SportBoxProps) {
+export function SportBox({ organization, sports, told, details }: SportBoxProps) {
   const shown = SPORTS.filter(({ id }) => sports.includes(id) && isOpen(id));
   if (shown.length === 0) return null;
   return (
@@ -37,7 +40,9 @@ export function SportBox({ organization, sports, told }: SportBoxProps) {
               className="flex min-h-11 items-center gap-2 font-bold underline-offset-4 hover:underline"
             >
               <Icon aria-hidden="true" className="h-5.5 w-7 shrink-0 text-gold-hi" />
-              <span className="min-w-0 hyphens-auto break-words">{SHORT[id] ?? name}</span>
+              <span className="min-w-0 hyphens-auto break-words">
+                {details?.[id]?.called ?? SHORT[id] ?? name}
+              </span>
             </PageLink>
           </li>
         ))}
