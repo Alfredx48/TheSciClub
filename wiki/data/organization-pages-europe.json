@@ -84607,5 +84607,641 @@
       }
     ],
     "contact": "https://www.thelionheart.community/contact/"
+  },
+  "ORG-6868": {
+    "about": [
+      "Tennis leagues across metro Atlanta, with a wheelchair league and a Run/Roll league that pairs a wheelchair player with a runner.",
+      "New to wheelchair tennis? Start with one of the seasonal clinics of The ALTA Foundation. The dates are on the ALTA calendar."
+    ],
+    "address": "300 Colonial Center Parkway, Suite 140, Roswell, GA",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/AtlantaLawnTennisAssociation"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/alta_tennis"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis leagues for all levels, in doubles. Wheelchair players get two bounces.",
+        "link": "https://www.altatennis.org/PlayersAndLeagues/League.aspx?league=Wheelchair",
+        "about": [
+          "Wheelchair tennis leagues for all levels, in doubles. Wheelchair players get two bounces."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesdays at 6:30 pm. Wheelchair league in spring and fall, Run/Roll in summer"
+          },
+          {
+            "name": "Who",
+            "value": "Ages 12 and up"
+          },
+          {
+            "name": "Cost",
+            "value": "An ALTA membership"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/alta-atlanta-lawn-tennis-association-13.webp",
+        "from": "altatennis.org",
+        "page": "https://www.altatennis.org/PlayersAndLeagues/League.aspx?league=Wheelchair",
+        "description": "Four wheelchair tennis players touch hands over the net",
+        "sport": "court"
+      }
+    ],
+    "email": "specialprogramsvp@altatennis.org",
+    "phone": "770-399-5788",
+    "contact": "https://www.altatennis.org/Contact.aspx"
+  },
+  "ORG-6870": {
+    "about": [
+      "An all-volunteer nonprofit that runs wheelchair tennis and pickleball events in Baton Rouge.",
+      "Its Cajun Classic, every March, draws the best wheelchair tennis players in the world and has draws for every level. In the fall come the Hallowheel tennis and pickleball tournaments, and a tennis carnival for beginners."
+    ],
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/people/Cajun-Classic-Wheelchair-Tennis-Tournament/100064480701079/"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis and pickleball tournaments, and a tennis carnival for beginners.",
+        "link": "https://brwta.org/",
+        "about": [
+          "Wheelchair tennis and pickleball tournaments, and a tennis carnival for beginners."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Cajun Classic in March, Hallowheel events in the fall"
+          },
+          {
+            "name": "Where",
+            "value": "The 2026 Cajun Classic was at the Paula G. Manship YMCA"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-6871": {
+    "about": [
+      "Free fishing trips on the Chicago River and Lake Michigan for people with disabilities, on a fully accessible pontoon boat. The program is called Chicago No Limits Fishing.",
+      "Its website also lists where to play adaptive basketball, softball, sled hockey, tennis and pickleball around Chicago. Those teams are run by others."
+    ],
+    "address": "111 N. Lake Shore Drive, Chicago, IL",
+    "offers": ["Equipment to borrow or rent"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/chicagonolimitsfishing"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Free trips of three to four hours from DuSable Harbor, run by volunteers. You can bring up to two family members or companions.",
+        "link": "https://www.chicagoadaptivesports.com/chicagonolimitsfishing",
+        "about": [
+          "Free trips of three to four hours from DuSable Harbor, run by volunteers. You can bring up to two family members or companions."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Most Wednesday and Saturday mornings, June to the end of September"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Life jackets, electric reels, rod holders and cuffs"
+          },
+          {
+            "name": "Where",
+            "value": "H dock, DuSable Harbor, 111 N. Lake Shore Drive"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/chicago-adaptive-sports-0.webp",
+        "from": "chicagoadaptivesports.com",
+        "page": "https://www.chicagoadaptivesports.com/chicagonolimitsfishing",
+        "description": "The accessible pontoon boat in the harbor",
+        "sport": "fishing"
+      }
+    ],
+    "email": "chicagonolimitsfishing@gmail.com"
+  },
+  "ORG-6872": {
+    "about": [
+      "Free tennis in Cookeville for children from age 8 and adults with physical or intellectual disabilities.",
+      "It trains people who are new to wheelchair tennis and para-standing tennis."
+    ],
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/gameontennis4all"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Free tennis, with training for beginners in wheelchair and standing tennis.",
+        "link": "https://www.gameontennis.org/",
+        "about": ["Free tennis, with training for beginners in wheelchair and standing tennis."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who",
+            "value": "Age 8 and up"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/game-on-accessible-tennis-10.webp",
+        "from": "gameontennis.org",
+        "page": "https://www.gameontennis.org/",
+        "description": "A player reaches for the ball",
+        "sport": "court"
+      }
+    ],
+    "email": "gameontennis4all@gmail.com"
+  },
+  "ORG-6873": {
+    "about": [
+      "A sports club near Sacramento with weekly wheelchair tennis, and tennis for blind and low-vision players.",
+      "It hosts the SacTown Classic Wheelchair Championships, with accessible parking and on-site support. Special Olympics tennis runs in April and May."
+    ],
+    "address": "2201 Gold Rush Drive, Gold River, CA",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/GoldRiverSportsClub"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/goldriver_stc"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "A weekly wheelchair tennis group, and blind and low-vision tennis twice a week with coaches.",
+        "link": "https://www.sparetimesportsclubs.com/clubs/gold-river/tennis/",
+        "about": [
+          "A weekly wheelchair tennis group, and blind and low-vision tennis twice a week with coaches."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wheelchair tennis on Fridays, 6:30 to 8:30 pm. Blind and low-vision tennis on Mondays and Wednesdays, 6:30 to 8 pm"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/gold-river-sports-club-25.webp",
+        "from": "sparetimesportsclubs.com",
+        "page": "https://www.sparetimesportsclubs.com/clubs/gold-river/tennis/",
+        "description": "Two wheelchair tennis players bump fists at the net",
+        "sport": "court"
+      }
+    ],
+    "phone": "916-619-3995",
+    "contact": "https://www.sparetimesportsclubs.com/contact-us/"
+  },
+  "ORG-6874": {
+    "about": [
+      "Free tennis clinics for adults who play from a wheelchair or standing, with the parks departments of Greensboro and High Point."
+    ],
+    "address": "1525 Skeet Club Road, High Point, NC",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/greta_nc_tennis"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Free clinics for adults in wheelchair and standing tennis, in two 8-week sessions a year.",
+        "link": "https://www.gretanc.com/adapted_tennis/",
+        "about": [
+          "Free clinics for adults in wheelchair and standing tennis, in two 8-week sessions a year."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesdays, 11 am to 1 pm: April 6 to May 25 and September 7 to October 26, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Deep River Recreation Center, 1525 Skeet Club Road, High Point"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/guilford-regional-tennis-association-greta-17.webp",
+        "from": "gretanc.com",
+        "page": "https://www.gretanc.com/adapted_tennis/",
+        "description": "Wheelchair tennis on outdoor courts",
+        "sport": "court"
+      }
+    ],
+    "phone": "336-777-6540",
+    "contact": "https://www.gretanc.com/contact-us/"
+  },
+  "ORG-6875": {
+    "about": [
+      "Free weekly wheelchair tennis lessons in Fort Myers, with sport chairs to borrow. New players are welcome."
+    ],
+    "address": "6500 South Pointe Boulevard, Fort Myers, FL",
+    "offers": ["Lessons", "Equipment to borrow or rent"],
+    "sports": {
+      "court": {
+        "note": "Free weekly lessons with a tennis pro. Sport chairs are there to borrow.",
+        "link": "https://www.leecountytennis.com/pages/index.cfm?siteid=15419",
+        "about": ["Free weekly lessons with a tennis pro. Sport chairs are there to borrow."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wednesdays, 10 am to 1 pm. In summer, Thursdays, 8:30 to 11:30 am"
+          },
+          {
+            "name": "Where",
+            "value": "Rutenberg Park, 6500 South Pointe Boulevard"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who",
+            "value": "People with a diagnosed mobility disability"
+          }
+        ]
+      }
+    },
+    "email": "wheelchairtennis@yahoo.com",
+    "phone": "239-565-5300",
+    "contact": "https://www.leecountytennis.com/pages/index.cfm?action=contactclub"
+  },
+  "ORG-6876": {
+    "about": [
+      "Wheelchair tennis clinics, tournaments and events in Oregon and Washington, for juniors and adults from first-time players to Paralympians.",
+      "It began in Portland in 1986 as the Oregon Wheelchair Tennis Association."
+    ],
+    "offers": ["Lessons", "Equipment to borrow or rent", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/nwwheelchairtennis/"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Clinics with professional coaches, tournaments and special events.",
+        "link": "https://nwwheelchairtennis.org/about-us/",
+        "about": ["Clinics with professional coaches, tournaments and special events."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Members try to help with sports chairs and rackets when they can"
+          },
+          {
+            "name": "Who",
+            "value": "Juniors and adults, all levels"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-6877": {
+    "about": [
+      "A gym in Fairfield with weekly adaptive gymnastics classes for children, in small groups or one-on-one.",
+      "Classes run at quiet times, with a visual schedule and a calming tent."
+    ],
+    "address": "1745 Enterprise Drive, Suite 1C, Fairfield, CA",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/pacificedgesports"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/pacificedgesports"
+      }
+    ],
+    "sports": {
+      "fitness": {
+        "note": "Weekly adaptive gymnastics classes for children, in small groups or one-on-one.",
+        "link": "https://www.pacificedgesports.com/adaptive-gymnastics",
+        "about": [
+          "Weekly adaptive gymnastics classes for children, in small groups or one-on-one."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 3 to 5, and 6 and up"
+          },
+          {
+            "name": "Length",
+            "value": "30 to 45 minutes"
+          }
+        ]
+      }
+    },
+    "email": "support@pacificedgesports.com",
+    "phone": "707-639-7107",
+    "contact": "https://www.pacificedgesports.com/contact"
+  },
+  "ORG-6878": {
+    "about": [
+      "A curling club near Atlanta in an accessible building. Wheelchair curlers play alongside everybody else in all of its leagues."
+    ],
+    "address": "4880 Lower Roswell Road, Suite 910, Marietta, GA",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/PeachtreeCurling"
+      }
+    ],
+    "sports": {
+      "ice": {
+        "note": "Wheelchair curling in all of the club's leagues. Email the club to plan a first class.",
+        "link": "https://peachtreecurlingassociation.org/index.php/try-curling/wheelchair-curling-clinic",
+        "about": [
+          "Wheelchair curling in all of the club's leagues. Email the club to plan a first class."
+        ]
+      }
+    },
+    "email": "info@peachtreecurlingassociation.org"
+  },
+  "ORG-6879": {
+    "about": [
+      "An indoor tennis center in Seattle with weekly wheelchair tennis classes for beginners and intermediate players, run with the nonprofit Access Tennis Seattle."
+    ],
+    "address": "7135 Sportsfield Drive NE, Seattle, WA",
+    "offers": ["Lessons", "Equipment to borrow or rent"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/TennisCenterSandPoint"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/tcsp"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Weekly wheelchair tennis classes at two levels, in 8-week sessions.",
+        "link": "https://tenniscentersandpoint.com/classes-programs/adaptive-tennis/wheelchair-tennis-2/",
+        "about": ["Weekly wheelchair tennis classes at two levels, in 8-week sessions."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Thursdays: beginners 6:15 to 7:30 pm, intermediate 7:30 to 8:45 pm"
+          },
+          {
+            "name": "Cost",
+            "value": "$20 a class"
+          },
+          {
+            "name": "Equipment",
+            "value": "Access Tennis Seattle can provide sports chairs and rackets"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/tennis-center-sand-point-32.webp",
+        "from": "tenniscentersandpoint.com",
+        "page": "https://tenniscentersandpoint.com/classes-programs/adaptive-tennis/wheelchair-tennis-2/",
+        "description": "A wheelchair tennis player hits a ball overhead",
+        "sport": "court"
+      }
+    ],
+    "email": "info@tenniscentersandpoint.com"
+  },
+  "ORG-6880": {
+    "about": [
+      "A tennis center in Lincoln with wheelchair tennis for juniors and adults, together with Madonna Rehabilitation Hospital.",
+      "It also has tennis groups for people with intellectual and developmental disabilities."
+    ],
+    "address": "401 S. 33rd Street, Lincoln, NE",
+    "offers": ["Lessons"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/woodstenniscenter"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/woodstenniscenter"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis for juniors and adults, with Madonna Rehabilitation Hospital.",
+        "link": "https://www.woodstenniscenter.com/adaptedtennis",
+        "about": ["Wheelchair tennis for juniors and adults, with Madonna Rehabilitation Hospital."]
+      }
+    },
+    "email": "woodsleagues@gmail.com",
+    "phone": "402-441-7095"
+  },
+  "ORG-6881": {
+    "about": [
+      "A nonprofit for adaptive sports in the Quad Cities of Iowa and Illinois, since 2011: tennis, pickleball, basketball, lacrosse, softball, rowing, racing, weightlifting and water skiing.",
+      "Everybody can come to the open gym on Thursday evenings in Davenport."
+    ],
+    "address": "4515 N. Fairmount Street, Davenport, IA",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/profile.php?id=100064518857259"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis, pickleball, wheelchair basketball with the Rolling Warriors, lacrosse and softball.",
+        "link": "https://qcaadaptivesports.com/",
+        "about": [
+          "Wheelchair tennis, pickleball, wheelchair basketball with the Rolling Warriors, lacrosse and softball."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Open gym on Thursdays, 6 to 8 pm. Junior wheelchair tennis clinic in April, tennis tournament in June"
+          },
+          {
+            "name": "Where",
+            "value": "QC Veterans Outreach Center, 4515 N. Fairmount Street, Davenport, Iowa"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Adaptive rowing.",
+        "link": "https://qcaadaptivesports.com/",
+        "about": ["Adaptive rowing."]
+      },
+      "surf": {
+        "note": "Adaptive water ski clinics with the Backwater Gamblers.",
+        "link": "https://qcaadaptivesports.com/",
+        "about": ["Adaptive water ski clinics with the Backwater Gamblers."]
+      },
+      "running": {
+        "note": "Road racing and triathlon.",
+        "link": "https://qcaadaptivesports.com/",
+        "about": ["Road racing and triathlon."]
+      },
+      "fitness": {
+        "note": "Weightlifting.",
+        "link": "https://qcaadaptivesports.com/",
+        "about": ["Weightlifting."]
+      }
+    },
+    "contact": "https://qcaadaptivesports.com/contact/"
+  },
+  "ORG-6882": {
+    "about": ["Free wheelchair tennis clinics at the Rock Hill Tennis Center, south of Charlotte."],
+    "address": "897 Maplewood Lane, Rock Hill, SC",
+    "offers": ["Lessons"],
+    "sports": {
+      "court": {
+        "note": "A free weekly wheelchair tennis clinic.",
+        "link": "https://playtennis.usta.com/MidCarolinaTennisAssociation",
+        "about": ["A free weekly wheelchair tennis clinic."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Saturdays, 3 to 4:30 pm in the last schedule we saw, so call for current dates"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Where",
+            "value": "Rock Hill Tennis Center"
+          }
+        ]
+      }
+    },
+    "phone": "803-326-3842"
+  },
+  "ORG-6883": {
+    "about": [
+      "The city of Plantation's tennis center has wheelchair tennis twice a month, with sport wheelchairs that anybody can use."
+    ],
+    "address": "9101 NW 2nd Street, Plantation, FL",
+    "offers": ["Lessons", "Equipment to borrow or rent"],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis twice a month. Sport wheelchairs are there for the public to use.",
+        "link": "https://www.plantation.org/government/departments/parks-recreation/veltri-tennis-center/wheelchair-tennis",
+        "about": [
+          "Wheelchair tennis twice a month. Sport wheelchairs are there for the public to use."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "The first and third Thursday of the month, 6:30 pm"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sport wheelchairs to use"
+          }
+        ]
+      }
+    },
+    "phone": "954-513-3540"
+  },
+  "ORG-6884": {
+    "about": [
+      "A nonprofit tennis center in Tacoma with wheelchair tennis, tennis for people with autism, and doubles for people playing with their dog beside them.",
+      "There are scholarships for people who cannot afford it."
+    ],
+    "address": "1680 S. Mildred Street, Suite B, Tacoma, WA",
+    "offers": ["Lessons"],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis, with a coach. Call for days and times.",
+        "link": "https://www.ustapnw.org/pnw-tennis-centers/galbraith/adapted-tennis/",
+        "about": ["Wheelchair tennis, with a coach. Call for days and times."]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/galbraith-tennis-center-41.webp",
+        "from": "ustapnw.org",
+        "page": "https://www.ustapnw.org/pnw-tennis-centers/galbraith/adapted-tennis/",
+        "description": "Wheelchair tennis players listen to a coach at the net",
+        "sport": "court"
+      }
+    ],
+    "phone": "253-533-1145"
+  },
+  "ORG-6885": {
+    "about": [
+      "A nonprofit tennis center in Vancouver, Washington, with tennis for blind and low-vision players, people with autism and, in spring, wheelchair users.",
+      "There are scholarships for people who cannot afford it."
+    ],
+    "address": "5300 E. 18th Street, Vancouver, WA",
+    "offers": ["Lessons"],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis for youth and adults of all levels, and blind and low-vision tennis.",
+        "link": "https://www.ustapnw.org/pnw-tennis-centers/vancouver/adapted-tennis/",
+        "about": [
+          "Wheelchair tennis for youth and adults of all levels, and blind and low-vision tennis."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wheelchair tennis is in spring; the next dates were not out in January 2027"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/vancouver-tennis-center-40.webp",
+        "from": "ustapnw.org",
+        "page": "https://www.ustapnw.org/pnw-tennis-centers/vancouver/adapted-tennis/",
+        "description": "A player in a sports wheelchair holds up a racket",
+        "sport": "court"
+      }
+    ],
+    "phone": "360-773-5038"
   }
 }

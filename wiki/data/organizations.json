@@ -98516,5 +98516,295 @@
         ]
       }
     ]
+  },
+  {
+    "id": "ORG-6868",
+    "slug": "alta-atlanta-lawn-tennis-association",
+    "name": "ALTA (Atlanta Lawn Tennis Association)",
+    "website": "https://www.altatennis.org/",
+    "places": [
+      {
+        "id": "ORG-6868",
+        "city": "Roswell",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 34.044,
+        "longitude": -84.3266,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6870",
+    "slug": "baton-rouge-wheelchair-tennis-association",
+    "name": "Baton Rouge Wheelchair Tennis Association",
+    "website": "https://brwta.org/",
+    "places": [
+      {
+        "id": "ORG-6870",
+        "city": "Baton Rouge",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.4494,
+        "longitude": -91.187,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6871",
+    "slug": "chicago-adaptive-sports",
+    "name": "Chicago Adaptive Sports",
+    "website": "https://www.chicagoadaptivesports.com/",
+    "places": [
+      {
+        "id": "ORG-6871",
+        "city": "Chicago",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.8857,
+        "longitude": -87.6115,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6872",
+    "slug": "game-on-accessible-tennis",
+    "name": "Game On Accessible Tennis",
+    "website": "https://www.gameontennis.org/",
+    "places": [
+      {
+        "id": "ORG-6872",
+        "city": "Cookeville",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 36.1624,
+        "longitude": -85.4997,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6873",
+    "slug": "gold-river-sports-club",
+    "name": "Gold River Sports Club",
+    "website": "https://www.sparetimesportsclubs.com/clubs/gold-river/",
+    "places": [
+      {
+        "id": "ORG-6873",
+        "city": "Gold River",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.6238,
+        "longitude": -121.2587,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6874",
+    "slug": "guilford-regional-tennis-association-greta",
+    "name": "Guilford Regional Tennis Association (GRETA)",
+    "website": "https://www.gretanc.com/",
+    "places": [
+      {
+        "id": "ORG-6874",
+        "city": "High Point",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.0379,
+        "longitude": -79.9796,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6875",
+    "slug": "lee-county-community-tennis-association",
+    "name": "Lee County Community Tennis Association",
+    "website": "https://www.leecountytennis.com/",
+    "places": [
+      {
+        "id": "ORG-6875",
+        "city": "Fort Myers",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 26.5473,
+        "longitude": -81.9077,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6876",
+    "slug": "northwest-wheelchair-tennis-association",
+    "name": "Northwest Wheelchair Tennis Association",
+    "website": "https://nwwheelchairtennis.org/",
+    "places": [
+      {
+        "id": "ORG-6876",
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.5152,
+        "longitude": -122.6784,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6877",
+    "slug": "pacific-edge-sports-academy",
+    "name": "Pacific Edge Sports Academy",
+    "website": "https://www.pacificedgesports.com/",
+    "places": [
+      {
+        "id": "ORG-6877",
+        "city": "Fairfield",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.243,
+        "longitude": -122.0627,
+        "sports": ["fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6878",
+    "slug": "peachtree-curling-association",
+    "name": "Peachtree Curling Association",
+    "website": "https://peachtreecurlingassociation.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-6878",
+        "city": "Marietta",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 33.966,
+        "longitude": -84.4093,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6879",
+    "slug": "tennis-center-sand-point",
+    "name": "Tennis Center Sand Point",
+    "website": "https://tenniscentersandpoint.com/",
+    "places": [
+      {
+        "id": "ORG-6879",
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.6811,
+        "longitude": -122.2611,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6880",
+    "slug": "woods-tennis-center",
+    "name": "Woods Tennis Center",
+    "website": "https://www.woodstenniscenter.com/",
+    "places": [
+      {
+        "id": "ORG-6880",
+        "city": "Lincoln",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 40.8104,
+        "longitude": -96.6729,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6881",
+    "slug": "qca-adaptive-sports-association",
+    "name": "QCA Adaptive Sports Association",
+    "website": "https://qcaadaptivesports.com/",
+    "places": [
+      {
+        "id": "ORG-6881",
+        "city": "Davenport",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.5661,
+        "longitude": -90.6294,
+        "sports": ["court", "paddling", "surf", "running", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6882",
+    "slug": "mid-carolina-tennis-association",
+    "name": "Mid-Carolina Tennis Association",
+    "website": "https://playtennis.usta.com/MidCarolinaTennisAssociation",
+    "places": [
+      {
+        "id": "ORG-6882",
+        "city": "Rock Hill",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 34.9594,
+        "longitude": -81.0039,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6883",
+    "slug": "veltri-racquet-center",
+    "name": "Veltri Racquet Center",
+    "website": "https://www.plantation.org/",
+    "places": [
+      {
+        "id": "ORG-6883",
+        "city": "Plantation",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 26.123,
+        "longitude": -80.2697,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6884",
+    "slug": "galbraith-tennis-center",
+    "name": "Galbraith Tennis Center",
+    "website": "https://www.ustapnw.org/pnw-tennis-centers/galbraith/",
+    "places": [
+      {
+        "id": "ORG-6884",
+        "city": "Tacoma",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.2458,
+        "longitude": -122.5264,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6885",
+    "slug": "vancouver-tennis-center",
+    "name": "Vancouver Tennis Center",
+    "website": "https://www.ustapnw.org/pnw-tennis-centers/vancouver/",
+    "places": [
+      {
+        "id": "ORG-6885",
+        "city": "Vancouver",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 45.6349,
+        "longitude": -122.6164,
+        "sports": ["court"]
+      }
+    ]
   }
 ]
