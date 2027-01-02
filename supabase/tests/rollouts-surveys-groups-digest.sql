@@ -201,17 +201,20 @@ set local request.jwt.claims = '{"sub":"ffffffff-f1f1-0000-0000-00000000000f","r
 set local role authenticated;
 
 \echo ''
-\echo '== 5. lifecycle: M active last week and this, F only last week, N new this week =='
+\echo '== 5. lifecycle: M active last week and this, F only last week, S back after a break =='
 set local role postgres;
 insert into public.sign_ins (session_id, user_id, method, at) values
   (gen_random_uuid(), 'aaaaaaaa-f1f1-0000-0000-00000000000a', 'email', date_trunc('week', now() at time zone 'America/Los_Angeles') at time zone 'America/Los_Angeles' - interval '3 days'),
   (gen_random_uuid(), 'aaaaaaaa-f1f1-0000-0000-00000000000a', 'email', now() - interval '1 minute'),
-  (gen_random_uuid(), 'dddddddd-f1f1-0000-0000-00000000000d', 'email', date_trunc('week', now() at time zone 'America/Los_Angeles') at time zone 'America/Los_Angeles' - interval '3 days');
+  (gen_random_uuid(), 'dddddddd-f1f1-0000-0000-00000000000d', 'email', date_trunc('week', now() at time zone 'America/Los_Angeles') at time zone 'America/Los_Angeles' - interval '3 days'),
+  (gen_random_uuid(), 'cccccccc-f1f1-0000-0000-00000000000c', 'email', date_trunc('week', now() at time zone 'America/Los_Angeles') at time zone 'America/Los_Angeles' - interval '10 days'),
+  (gen_random_uuid(), 'cccccccc-f1f1-0000-0000-00000000000c', 'email', now() - interval '1 minute');
 set local role authenticated;
-\echo '   expect: 8 | t | t'
+\echo '   expect: 8 | t | t | t'
 select jsonb_array_length(l) as weeks,
        (l -> -1 ->> 'returning')::int >= 1 as m_returning,
-       (l -> -1 ->> 'quiet')::int >= 1 as f_quiet
+       (l -> -1 ->> 'quiet')::int >= 1 as f_quiet,
+       (l -> -1 ->> 'back')::int >= 1 as s_back
   from (select public.admin_club_lifecycle() as l) x;
 
 \echo ''
