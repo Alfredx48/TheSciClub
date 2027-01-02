@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { findLinks, hrefFor, LABEL_LENGTH, labelFor } from '@/lib/links';
 

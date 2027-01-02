@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { expandIcs, parseIcs } from './ics.js';
 import { asHtml, icsEvents } from './ics-events.js';

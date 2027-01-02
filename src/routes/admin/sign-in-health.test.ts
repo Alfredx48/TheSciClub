@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { appleHealth, daysBetween, defaultExpiry, todayIso } from '@/routes/admin/sign-in-health';
 import { appleSummary } from '@/routes/admin/sign-in-section';

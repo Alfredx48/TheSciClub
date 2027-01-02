@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { type BrowseMemberRow, toMember } from '@/lib/members';
 import { makeMember } from '@/test/factory';

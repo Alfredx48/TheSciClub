@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, it } from 'vitest';
 import { hrefOf, pageInAddress } from './address';
 import { EVERY_ORGANIZATION } from './organizations';

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { addressInPlace, addressInText, placeInOwnWords } from './address.js';
 

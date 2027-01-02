@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, it } from 'vitest';
 import { pageInAddress } from './address';
 import pages from './data/organization-pages.json';

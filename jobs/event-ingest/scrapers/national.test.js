@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { toEvent as activeNetEvent, parseHours as activeNetHours } from './activenet-events.js';
 import { allDayInstants, parseDayRange } from './day-ranges.js';

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { ChangeComment } from './change-comments';
 import { ALL_TALK, discussionThreads, forYouToAnswer, type Known } from './discussion';

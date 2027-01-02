@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { cityInLocation, mapsUrl, placeLine, tidyLocation, venueName } from '@/routes/events/place';
 

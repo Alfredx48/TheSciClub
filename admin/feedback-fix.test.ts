@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { Change, Release } from './change-log';
 import { fixOf, inTheApp, told, versionAtLeast } from './feedback-fix';
