@@ -133,7 +133,7 @@ describe('asking from Home', () => {
       expect(db.created).toEqual([['general', 'Best cushion?', 'Best cushion?', [], true, false]]);
     });
     expect(
-      screen.getByText(
+      await screen.findByText(
         'at /chat/rooms/general/topics/new-topic with {"from":"home","segment":"topics"}',
       ),
     ).toBeInTheDocument();
