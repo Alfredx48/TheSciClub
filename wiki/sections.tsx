@@ -27,10 +27,8 @@ export function Camps({
   activity?: ActivityId;
 }) {
   const said = ACTIVITIES.find(({ id }) => id === activity)?.said;
-  // Hunting is not among the sports here, though it is on the list of camps.
   const coming = campsFrom(day, sport).filter(
-    ({ name, about }) =>
-      (!sport || !/hunt/i.test(name)) && (!said || said.test(`${name} ${about}`)),
+    ({ name, about }) => !said || said.test(`${name} ${about}`),
   );
   if (coming.length === 0) return null;
   const next = coming.filter(({ full }) => !full).slice(0, sport ? NEXT_OF_SPORT : NEXT_CAMPS);

@@ -31,7 +31,14 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/sportunion.at"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://www.obsv.at/finde-deinen-verein/",
+        "about": ["Shooting."]
+      }
+    }
   },
   "ORG-2003": {
     "about": [
@@ -43,7 +50,14 @@
         "link": "https://www.obsv.at/finde-deinen-verein/"
       }
     ],
-    "email": "gerlinde.hoffmann@bsvi.at"
+    "email": "gerlinde.hoffmann@bsvi.at",
+    "sports": {
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://www.obsv.at/finde-deinen-verein/",
+        "about": ["Shooting."]
+      }
+    }
   },
   "ORG-2004": {
     "about": [
@@ -881,6 +895,11 @@
             "value": "Children and teens"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://www.gsportvlaanderen.be/sportclubs/wapper",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -1513,6 +1532,11 @@
         "note": "Gymnastics, from October each winter.",
         "link": "https://www.godtgaaet.dk/",
         "about": ["Gymnastics, from October each winter."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://parasport.dk/klubber/klubsoegning/",
+        "about": ["Shooting."]
       }
     }
   },
@@ -1654,7 +1678,14 @@
         "link": "https://parasport.dk/klubber/klubsoegning/"
       }
     ],
-    "email": "formand@parasportaalborg.dk"
+    "email": "formand@parasportaalborg.dk",
+    "sports": {
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://parasport.dk/klubber/klubsoegning/",
+        "about": ["Shooting."]
+      }
+    }
   },
   "ORG-2091": {
     "about": [
@@ -1874,7 +1905,7 @@
     }
   },
   "ORG-2100": {
-    "about": ["Boccia, bowling, showdown and more. Listed by Parasport Danmark."],
+    "about": ["Boccia, bowling, shooting sports, showdown and more. Listed by Parasport Danmark."],
     "links": [
       {
         "name": "Parasport Danmark: list of clubs",
@@ -1903,7 +1934,14 @@
         "link": "https://parasport.dk/klubber/klubsoegning/"
       }
     ],
-    "email": "oteglgaard@gmail.com"
+    "email": "oteglgaard@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://parasport.dk/klubber/klubsoegning/",
+        "about": ["Shooting."]
+      }
+    }
   },
   "ORG-2103": {
     "about": ["Boccia. Listed by Parasport Danmark."],
@@ -2029,7 +2067,7 @@
   },
   "ORG-2112": {
     "about": [
-      "Boccia, martial arts, pétanque and more. Listed by the French Handisport Federation."
+      "Boccia, martial arts, blowgun, pétanque and more. Listed by the French Handisport Federation."
     ],
     "links": [
       {
@@ -2141,7 +2179,7 @@
     "email": "asso-du-handisport-toulon83@outlook.fr"
   },
   "ORG-2117": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 553042370",
     "links": [
       {
@@ -2163,7 +2201,7 @@
   },
   "ORG-2120": {
     "about": [
-      "Wheelchair basketball, power soccer and boccia. Listed by the French Handisport Federation."
+      "Wheelchair basketball, power soccer, boccia and blowgun. Listed by the French Handisport Federation."
     ],
     "links": [
       {
@@ -2202,7 +2240,14 @@
         "link": "https://extranet.handisport.org/public/structures/1189"
       }
     ],
-    "email": "veliamarielourdes@gmail.com"
+    "email": "veliamarielourdes@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1189",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2122": {
     "about": [
@@ -2240,6 +2285,11 @@
             "value": "€300 a season for soccer"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5760",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -2465,7 +2515,7 @@
     ]
   },
   "ORG-2134": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -2537,6 +2587,11 @@
             "value": "Maison des Arts de Combat"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5917",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -2629,7 +2684,7 @@
     }
   },
   "ORG-2139": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -2706,7 +2761,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/Amicale"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1133",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2145": {
     "about": [
@@ -2877,7 +2939,7 @@
     ]
   },
   "ORG-2150": {
-    "about": ["Boccia, fitness and hiking. Listed by the French Handisport Federation."],
+    "about": ["Boccia, blowgun, fitness and hiking. Listed by the French Handisport Federation."],
     "phone": "+33 549442061",
     "links": [
       {
@@ -2889,7 +2951,7 @@
   },
   "ORG-2151": {
     "about": [
-      "Wheelchair basketball, boccia and swimming. Listed by the French Handisport Federation."
+      "Wheelchair basketball, boccia, swimming and blowgun. Listed by the French Handisport Federation."
     ],
     "phone": "+33 323632733",
     "links": [
@@ -2962,6 +3024,11 @@
             "value": "June (June 5 in 2026)"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6748",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -2973,7 +3040,7 @@
     ]
   },
   "ORG-2153": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -3044,7 +3111,14 @@
         "link": "https://extranet.handisport.org/public/structures/2240"
       }
     ],
-    "email": "asiemcharlesisautier@gmail.com"
+    "email": "asiemcharlesisautier@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/2240",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2157": {
     "about": ["Wheelchair basketball. Listed by the French Handisport Federation."],
@@ -3153,7 +3227,14 @@
         "link": "https://extranet.handisport.org/public/structures/1161"
       }
     ],
-    "email": "jlucmorin@hotmail.fr"
+    "email": "jlucmorin@hotmail.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1161",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2163": {
     "about": ["Power soccer. Listed by the French Handisport Federation."],
@@ -3212,7 +3293,7 @@
     "email": "rennes@asptt.com"
   },
   "ORG-2168": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 477747228",
     "links": [
       {
@@ -3258,7 +3339,7 @@
     "email": "vannes@asptt.com"
   },
   "ORG-2172": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -3287,7 +3368,9 @@
     "email": "association.aquaegav@gmail.com"
   },
   "ORG-2175": {
-    "about": ["Boccia, cycling, fitness and more. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, cycling, blowgun, fitness and more. Listed by the French Handisport Federation."
+    ],
     "phone": "+33 565644408",
     "links": [
       {
@@ -3299,7 +3382,7 @@
     "contact": "https://www.brunodipalma.fr/nous-contacter"
   },
   "ORG-2176": {
-    "about": ["Boccia and table tennis. Listed by the French Handisport Federation."],
+    "about": ["Boccia, blowgun and table tennis. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -3388,7 +3471,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/fraternite.chretienne.pf"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6127",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2181": {
     "about": [
@@ -3479,7 +3569,14 @@
         "link": "https://extranet.handisport.org/public/structures/1399"
       }
     ],
-    "email": "ahps974@gmail.com"
+    "email": "ahps974@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1399",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2184": {
     "about": ["Boccia and dance. Listed by the French Handisport Federation."],
@@ -3521,7 +3618,14 @@
         "link": "https://extranet.handisport.org/public/structures/3402"
       }
     ],
-    "email": "handfeminine@gmail.com"
+    "email": "handfeminine@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/3402",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2188": {
     "about": ["Boccia. Listed by the French Handisport Federation."],
@@ -3562,7 +3666,14 @@
         "link": "https://extranet.handisport.org/public/structures/1388"
       }
     ],
-    "email": "hoareaumfrance@gmail.com"
+    "email": "hoareaumfrance@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1388",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2191": {
     "about": [
@@ -3588,7 +3699,7 @@
     ]
   },
   "ORG-2192": {
-    "about": ["Power soccer and boccia. Listed by the French Handisport Federation."],
+    "about": ["Power soccer, boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -3634,6 +3745,11 @@
         "note": "Sled hockey. Ask for this season's times.",
         "link": "https://amhcotentin.sportsregions.fr/equipes/para-hockey-sur-glace-112361",
         "about": ["Sled hockey. Ask for this season's times."]
+      },
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/5441",
+        "about": ["Blowgun and shooting."]
       }
     },
     "photos": [
@@ -3666,7 +3782,7 @@
     "email": "contact.poleexcellence@gmail.com"
   },
   "ORG-2196": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -3736,6 +3852,11 @@
             "value": "Ski chairs, warm covers, mittens and snowshoes included"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4589",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -3777,7 +3898,7 @@
     "email": "papou.pascal@sfr.fr"
   },
   "ORG-2200": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -3922,7 +4043,14 @@
         "link": "https://extranet.handisport.org/public/structures/6981"
       }
     ],
-    "email": "associationsportsanteouestcreuse@outlook.com"
+    "email": "associationsportsanteouestcreuse@outlook.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6981",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2204": {
     "about": [
@@ -3971,10 +4099,19 @@
         "link": "https://extranet.handisport.org/public/structures/1062"
       }
     ],
-    "email": "varennes.joel@orange.fr"
+    "email": "varennes.joel@orange.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1062",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2208": {
-    "about": ["Boccia, curling, swimming and more. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, curling, swimming, blowgun and more. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -4057,6 +4194,11 @@
             "value": "From €30 a season"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6737",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -4070,7 +4212,14 @@
         "link": "https://extranet.handisport.org/public/structures/1428"
       }
     ],
-    "email": "cedrickparsy@gmail.com"
+    "email": "cedrickparsy@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1428",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2213": {
     "about": ["Boccia. Listed by the French Handisport Federation."],
@@ -4122,7 +4271,14 @@
         "link": "https://extranet.handisport.org/public/structures/7300"
       }
     ],
-    "email": "ashpi95@outlook.fr"
+    "email": "ashpi95@outlook.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/7300",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2217": {
     "about": [
@@ -4319,7 +4475,14 @@
         "link": "https://extranet.handisport.org/public/structures/5344"
       }
     ],
-    "email": "epssagebien@gmail.com"
+    "email": "epssagebien@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5344",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2221": {
     "about": [
@@ -4332,7 +4495,14 @@
         "link": "https://extranet.handisport.org/public/structures/7384"
       }
     ],
-    "email": "equipeanimation-lecourbe@fondation-sjd.fr"
+    "email": "equipeanimation-lecourbe@fondation-sjd.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/7384",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2222": {
     "about": [
@@ -4535,7 +4705,7 @@
   },
   "ORG-2226": {
     "about": [
-      "Wheelchair basketball, boccia, track and field and more. Listed by the French Handisport Federation."
+      "Wheelchair basketball, boccia, track and field, blowgun and more. Listed by the French Handisport Federation."
     ],
     "email": "contact@athlepaysredon.org",
     "links": [
@@ -4665,7 +4835,9 @@
     ]
   },
   "ORG-2233": {
-    "about": ["Boccia, badminton, dance and more. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, badminton, dance, blowgun and more. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -4766,7 +4938,14 @@
         "link": "https://extranet.handisport.org/public/structures/5671"
       }
     ],
-    "email": "bigorhandisport@gmail.com"
+    "email": "bigorhandisport@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5671",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2242": {
     "about": ["Boccia. Listed by the French Handisport Federation."],
@@ -4868,7 +5047,7 @@
     "email": "danydaniel.66@orange.fr"
   },
   "ORG-2250": {
-    "about": ["Boccia, fitness and archery. Listed by the French Handisport Federation."],
+    "about": ["Boccia, fitness, blowgun and archery. Listed by the French Handisport Federation."],
     "phone": "+33 383428264",
     "links": [
       {
@@ -5004,7 +5183,9 @@
     "email": "cabsectiontennis@bbox.fr"
   },
   "ORG-2258": {
-    "about": ["Wheelchair basketball and boccia. Listed by the French Handisport Federation."],
+    "about": [
+      "Wheelchair basketball, boccia and blowgun. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -5121,7 +5302,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/handisport.castel"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1101",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2264": {
     "about": ["Power soccer. Listed by the French Handisport Federation."],
@@ -5226,6 +5414,11 @@
             "value": "€2 or €3"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4400",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -5371,7 +5564,7 @@
     "email": "charlotte@escrime-sarrebourg.fr"
   },
   "ORG-2272": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 516854288",
     "links": [
       {
@@ -5419,7 +5612,9 @@
     ]
   },
   "ORG-2275": {
-    "about": ["Boccia, curling, badminton and more. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, curling, badminton, blowgun and more. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -5445,7 +5640,14 @@
         "link": "https://extranet.handisport.org/public/structures/1100"
       }
     ],
-    "email": "chl28@wanadoo.fr"
+    "email": "chl28@wanadoo.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1100",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2277": {
     "about": [
@@ -5525,7 +5727,14 @@
         "link": "https://extranet.handisport.org/public/structures/5489"
       }
     ],
-    "email": "club-avenir.stgeorges@wanadoo.fr"
+    "email": "club-avenir.stgeorges@wanadoo.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5489",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2280": {
     "about": [
@@ -5620,7 +5829,14 @@
         "link": "https://extranet.handisport.org/public/structures/5536"
       }
     ],
-    "email": "club.handisport.les.lions.57@gmail.com"
+    "email": "club.handisport.les.lions.57@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/5536",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2286": {
     "about": [
@@ -5721,6 +5937,11 @@
             "value": "€120 a year, plus membership"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5374",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -5737,7 +5958,9 @@
     "email": "pandasmh@gmail.com"
   },
   "ORG-2291": {
-    "about": ["Boccia and wheelchair rugby league. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, wheelchair rugby league and blowgun. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -5929,7 +6152,14 @@
         "link": "https://extranet.handisport.org/public/structures/1114"
       }
     ],
-    "email": "schussskiclub@aol.com"
+    "email": "schussskiclub@aol.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1114",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2297": {
     "about": ["Wheelchair basketball and boccia. Listed by the French Handisport Federation."],
@@ -6129,6 +6359,11 @@
             "link": "https://www.edsdubocage.fr/page/1917400-handicap"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5823",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -6448,6 +6683,11 @@
             "value": "Fencing: Saturdays, 10 am to noon, except school holidays"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4220",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -6461,7 +6701,14 @@
         "link": "https://extranet.handisport.org/public/structures/5642"
       }
     ],
-    "email": "ensemblesport14@gmail.com"
+    "email": "ensemblesport14@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5642",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2318": {
     "about": ["Handcycling, padel and tennis. Listed by the French Handisport Federation."],
@@ -6530,7 +6777,7 @@
   },
   "ORG-2321": {
     "about": [
-      "Wheelchair basketball, boccia and table tennis. Listed by the French Handisport Federation."
+      "Wheelchair basketball, boccia, blowgun and table tennis. Listed by the French Handisport Federation."
     ],
     "phone": "+33 471500498",
     "links": [
@@ -6646,7 +6893,14 @@
         "link": "https://extranet.handisport.org/public/structures/4161"
       }
     ],
-    "email": "cerignataetoiles@gmail.com"
+    "email": "cerignataetoiles@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4161",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2327": {
     "about": [
@@ -7044,7 +7298,14 @@
       }
     ],
     "email": "gemdijon@gmail.com",
-    "phone": "0777701658"
+    "phone": "0777701658",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/7265",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2343": {
     "about": [
@@ -7056,7 +7317,14 @@
         "link": "https://extranet.handisport.org/public/structures/6680"
       }
     ],
-    "email": "hantraide@gmail.com"
+    "email": "hantraide@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6680",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2344": {
     "about": ["Wheelchair handball. Listed by the French Handisport Federation."],
@@ -7098,7 +7366,14 @@
         "link": "https://extranet.handisport.org/public/structures/7194"
       }
     ],
-    "email": "handiactioncastelnaudary@gmail.com"
+    "email": "handiactioncastelnaudary@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/7194",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2347": {
     "about": [
@@ -7221,7 +7496,7 @@
   },
   "ORG-2353": {
     "about": [
-      "Power soccer, boccia and track and field. Listed by the French Handisport Federation."
+      "Power soccer, boccia, track and field and blowgun. Listed by the French Handisport Federation."
     ],
     "links": [
       {
@@ -7264,7 +7539,7 @@
     ]
   },
   "ORG-2355": {
-    "about": ["Boccia and torball. Listed by the French Handisport Federation."],
+    "about": ["Boccia, blowgun and torball. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7284,10 +7559,17 @@
       }
     ],
     "email": "handi.multisports68@gmail.com",
-    "phone": "06 45 46 00 34"
+    "phone": "06 45 46 00 34",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6646",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2357": {
-    "about": ["Boccia and hiking. Listed by the French Handisport Federation."],
+    "about": ["Boccia, blowgun and hiking. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7359,7 +7641,7 @@
       "shooting": {
         "note": "A yearly archery open for fun.",
         "link": "https://www.handisport-nievre.fr/comite/open-loisirs-tir-a-larc-handisport/",
-        "about": ["A yearly archery open for fun."],
+        "about": ["A yearly archery open for fun.", "Also blowgun."],
         "facts": [
           {
             "name": "When",
@@ -7386,7 +7668,7 @@
     "email": "handiracingclubhdf@gmail.com"
   },
   "ORG-2360": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7449,7 +7731,7 @@
     ]
   },
   "ORG-2362": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7477,7 +7759,7 @@
     "email": "handicapsports52@gmail.com"
   },
   "ORG-2364": {
-    "about": ["Boccia and joëlette hiking. Listed by the French Handisport Federation."],
+    "about": ["Boccia, joëlette hiking and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 973451860",
     "links": [
       {
@@ -7497,7 +7779,14 @@
         "link": "https://extranet.handisport.org/public/structures/6686"
       }
     ],
-    "email": "handifun.limoges@gmail.com"
+    "email": "handifun.limoges@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6686",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2366": {
     "about": [
@@ -7575,7 +7864,7 @@
     ]
   },
   "ORG-2369": {
-    "about": ["Boccia and cycling. Listed by the French Handisport Federation."],
+    "about": ["Boccia, cycling and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7616,10 +7905,17 @@
         "link": "https://extranet.handisport.org/public/structures/1097"
       }
     ],
-    "email": "vincent.le-vot@laposte.net"
+    "email": "vincent.le-vot@laposte.net",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1097",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2373": {
-    "about": ["Boccia and dance. Listed by the French Handisport Federation."],
+    "about": ["Boccia, dance and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7646,7 +7942,7 @@
   },
   "ORG-2375": {
     "about": [
-      "Wheelchair basketball, boccia and table tennis. Listed by the French Handisport Federation."
+      "Wheelchair basketball, boccia, table tennis and blowgun. Listed by the French Handisport Federation."
     ],
     "links": [
       {
@@ -7669,7 +7965,7 @@
     ]
   },
   "ORG-2377": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -7698,6 +7994,11 @@
         "about": [
           "Power soccer, with a team since 2011, and boccia up to the French championships."
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/3237",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -7743,6 +8044,11 @@
             "value": "Gymnase des 4 Chênes, Amiens"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1015",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -7982,6 +8288,11 @@
             "value": "University sports center"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1072",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -7995,7 +8306,14 @@
         "link": "https://extranet.handisport.org/public/structures/5507"
       }
     ],
-    "email": "handisportcatalan@gmail.com"
+    "email": "handisportcatalan@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5507",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2387": {
     "about": [
@@ -8107,7 +8425,7 @@
     "email": "edymoth93@gmail.com"
   },
   "ORG-2390": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 494398883",
     "links": [
       {
@@ -8128,7 +8446,14 @@
         "link": "https://extranet.handisport.org/public/structures/3244"
       }
     ],
-    "email": "handisportdhoc@gmail.com"
+    "email": "handisportdhoc@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/3244",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2392": {
     "about": [
@@ -8148,7 +8473,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/HandisportCornouailleQuimper"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1333",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2393": {
     "about": [
@@ -8173,7 +8505,14 @@
         "link": "https://extranet.handisport.org/public/structures/1209"
       }
     ],
-    "email": "handisport.lehavre@gmail.com"
+    "email": "handisport.lehavre@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1209",
+        "about": ["Shooting."]
+      }
+    }
   },
   "ORG-2395": {
     "about": [
@@ -8187,10 +8526,17 @@
     ],
     "email": "handisport-lp@gmail.com",
     "phone": "0631041875",
-    "contact": "https://handisport-pithiverais.sportsregions.fr/contactez-nous"
+    "contact": "https://handisport-pithiverais.sportsregions.fr/contactez-nous",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/6040",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2396": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -8276,10 +8622,19 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/handisport"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/5742",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2399": {
-    "about": ["Boccia, curling, swimming and more. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, curling, swimming, blowgun and more. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -8364,7 +8719,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/HandisportMajouraou"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4082",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2402": {
     "about": ["Boccia, swimming and table tennis. Listed by the French Handisport Federation."],
@@ -8464,7 +8826,7 @@
       "shooting": {
         "note": "Archery.",
         "link": "https://www.handisport-montelimar.fr/activites-proposees/",
-        "about": ["Archery."],
+        "about": ["Archery.", "Also blowgun."],
         "facts": [
           {
             "name": "Sign up",
@@ -8535,7 +8897,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/handisportpaysbasque"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1018",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2406": {
     "about": ["Handcycling. Listed by the French Handisport Federation."],
@@ -8558,7 +8927,14 @@
         "link": "https://extranet.handisport.org/public/structures/1326"
       }
     ],
-    "email": "yvan.bailly448@orange.fr"
+    "email": "yvan.bailly448@orange.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1326",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2408": {
     "about": [
@@ -8592,6 +8968,11 @@
             "value": "Calvaire stadium club house, Cahors; Salle Artefact, Figeac"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/6258",
+        "about": ["Blowgun and shooting."]
       }
     }
   },
@@ -8606,7 +8987,14 @@
         "link": "https://extranet.handisport.org/public/structures/1340"
       }
     ],
-    "email": "handisportrennesclub@gmail.com"
+    "email": "handisportrennesclub@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1340",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2410": {
     "about": ["Boccia. Listed by the French Handisport Federation."],
@@ -8649,7 +9037,7 @@
   },
   "ORG-2413": {
     "about": [
-      "Wheelchair basketball, boccia and cycling. Listed by the French Handisport Federation."
+      "Wheelchair basketball, boccia, cycling and blowgun. Listed by the French Handisport Federation."
     ],
     "phone": "+33 562656612",
     "links": [
@@ -8670,7 +9058,7 @@
     "email": "handisportsalisien@free.fr"
   },
   "ORG-2415": {
-    "about": ["Boccia, dance and archery. Listed by the French Handisport Federation."],
+    "about": ["Boccia, dance, blowgun and archery. Listed by the French Handisport Federation."],
     "phone": "+33 558414415",
     "links": [
       {
@@ -8735,6 +9123,11 @@
             "value": "Gymnase Denis Maurin, Valence"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1427",
+        "about": ["Blowgun and shooting."]
       }
     },
     "photos": [
@@ -8960,7 +9353,14 @@
         "link": "https://extranet.handisport.org/public/structures/1164"
       }
     ],
-    "email": "asimc95@yahoo.fr"
+    "email": "asimc95@yahoo.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1164",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2426": {
     "about": [
@@ -8996,6 +9396,11 @@
             "value": "139 rue du Concours, Mâcon"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/5981",
+        "about": ["Blowgun and shooting."]
       }
     }
   },
@@ -9056,6 +9461,11 @@
             "value": "€213 a year"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4100",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -9069,7 +9479,14 @@
         "link": "https://extranet.handisport.org/public/structures/4242"
       }
     ],
-    "email": "myriam.millasseau4@gmail.com"
+    "email": "myriam.millasseau4@gmail.com",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4242",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2430": {
     "about": [
@@ -9145,6 +9562,11 @@
             "value": "€50 a year, with 5 sessions included"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/5347",
+        "about": ["Blowgun and shooting."]
       }
     },
     "photos": [
@@ -9542,7 +9964,7 @@
     ]
   },
   "ORG-2439": {
-    "about": ["Boccia and curling. Listed by the French Handisport Federation."],
+    "about": ["Boccia, curling and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -9552,7 +9974,7 @@
     "email": "cthomas@aftc-bfc.fr"
   },
   "ORG-2440": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -9617,7 +10039,7 @@
   },
   "ORG-2443": {
     "about": [
-      "Power soccer, boccia, fitness and more. Listed by the French Handisport Federation."
+      "Power soccer, boccia, blowgun, fitness and more. Listed by the French Handisport Federation."
     ],
     "links": [
       {
@@ -9679,7 +10101,7 @@
       "shooting": {
         "note": "Archery days, for people sitting or standing.",
         "link": "https://leshandispensables86.fr/tir-a-larc/",
-        "about": ["Archery days, for people sitting or standing."],
+        "about": ["Archery days, for people sitting or standing.", "Also blowgun."],
         "facts": [
           {
             "name": "When",
@@ -9773,6 +10195,11 @@
             "link": "https://leskeepcool79.blogspot.com/p/adhesion.html"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/3870",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -10037,7 +10464,7 @@
     ]
   },
   "ORG-2457": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 153192121",
     "links": [
       {
@@ -10301,7 +10728,7 @@
       "shooting": {
         "note": "Archery, for fun or competition.",
         "link": "https://nimeshandisport.fr/les-activites/",
-        "about": ["Archery, for fun or competition."],
+        "about": ["Archery, for fun or competition.", "Also blowgun."],
         "facts": [
           {
             "name": "When",
@@ -10484,6 +10911,11 @@
             "value": "Sports wheelchairs on loan from the county's Handisport committee"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6080",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -10571,6 +11003,11 @@
         "note": "Adaptive sports such as boccia and para badminton.",
         "link": "https://www.officedessports-saintmeenmontauban.fr/sport-santé-handicap/handisport",
         "about": ["Adaptive sports such as boccia and para badminton."]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4711",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -10622,6 +11059,11 @@
         "note": "Boccia, with a yearly county competition in Redon.",
         "link": "https://ots-paysderedon.bzh/poles/sport-et-inclusion/",
         "about": ["Boccia, with a yearly county competition in Redon."]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4155",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -10709,6 +11151,11 @@
             "value": "Provided by the club"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4376",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -10823,6 +11270,11 @@
             "value": "€87 a year for fun; competition from €87"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/2364",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -10946,10 +11398,19 @@
         "link": "https://extranet.handisport.org/public/structures/4790"
       }
     ],
-    "email": "marivier@gmx.fr"
+    "email": "marivier@gmx.fr",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/4790",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2486": {
-    "about": ["Handcycling and track and field. Listed by the French Handisport Federation."],
+    "about": [
+      "Handcycling, track and field and shooting sports. Listed by the French Handisport Federation."
+    ],
     "phone": "+33 251275990",
     "links": [
       {
@@ -11039,6 +11500,11 @@
             "value": "Four sports wheelchairs"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/3331",
+        "about": ["Blowgun."]
       }
     }
   },
@@ -11200,7 +11666,14 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/reims_handisport"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1339",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2497": {
     "about": ["Power soccer. Listed by the French Handisport Federation."],
@@ -11430,7 +11903,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/saintbrieuchandisport"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1378",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2508": {
     "about": [
@@ -11553,6 +12033,11 @@
             "value": "Competition: Thursdays, 10:30 to 11:45 am. Fun: Fridays, 10 to 11 am"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/6130",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -11622,6 +12107,11 @@
             "value": "Salle de la Cauquière, Six-Fours"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/3625",
+        "about": ["Blowgun."]
       }
     },
     "photos": [
@@ -11786,7 +12276,14 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/sa_merignac"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/2897",
+        "about": ["Blowgun and shooting."]
+      }
+    }
   },
   "ORG-2521": {
     "about": [
@@ -11911,7 +12408,7 @@
   },
   "ORG-2523": {
     "about": [
-      "Boccia, track and field and football (soccer). Listed by the French Handisport Federation."
+      "Boccia, track and field, football (soccer) and blowgun. Listed by the French Handisport Federation."
     ],
     "phone": "+33 321090211",
     "links": [
@@ -11935,7 +12432,7 @@
     "phone": "+33628250432"
   },
   "ORG-2525": {
-    "about": ["Boccia, swimming and hiking. Listed by the French Handisport Federation."],
+    "about": ["Boccia, swimming, blowgun and hiking. Listed by the French Handisport Federation."],
     "phone": "+33 381410883",
     "links": [
       {
@@ -11965,7 +12462,7 @@
     "email": "assoslt@yahoo.fr"
   },
   "ORG-2527": {
-    "about": ["Power soccer and boccia. Listed by the French Handisport Federation."],
+    "about": ["Power soccer, boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -12126,7 +12623,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/SudOiseSportsetHandicaps"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1123",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-2532": {
     "about": ["Boccia and fitness. Listed by the French Handisport Federation."],
@@ -12345,7 +12849,7 @@
     ]
   },
   "ORG-2538": {
-    "about": ["Boccia, swimming and archery. Listed by the French Handisport Federation."],
+    "about": ["Boccia, swimming, blowgun and archery. Listed by the French Handisport Federation."],
     "phone": "+33 247380600",
     "links": [
       {
@@ -12438,7 +12942,7 @@
     "email": "asso.titan@hotmail.fr"
   },
   "ORG-2542": {
-    "about": ["Power soccer and boccia. Listed by the French Handisport Federation."],
+    "about": ["Power soccer, boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 175357607",
     "email": "contact@tremblayathletiqueclub.fr",
     "links": [
@@ -12546,7 +13050,7 @@
     ]
   },
   "ORG-2544": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "phone": "+33 321439719",
     "links": [
       {
@@ -12557,7 +13061,7 @@
     "email": "triosport62@gmail.com"
   },
   "ORG-2545": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia and blowgun. Listed by the French Handisport Federation."],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -12713,7 +13217,7 @@
       "shooting": {
         "note": "Para archery.",
         "link": "https://usg91.fr/handi-tir-a-larc/",
-        "about": ["Para archery."]
+        "about": ["Para archery.", "Also blowgun."]
       }
     },
     "photos": [
@@ -12869,6 +13373,11 @@
             "value": "Weightlifting: Mondays, Wednesdays and Fridays, 5:30 to 8 pm. Sports school: Saturdays, 10:30 am to noon"
           }
         ]
+      },
+      "shooting": {
+        "note": "Blowgun and shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1433",
+        "about": ["Blowgun and shooting."]
       }
     },
     "photos": [
@@ -13140,7 +13649,9 @@
     ]
   },
   "ORG-2571": {
-    "about": ["Boccia, billiards, swimming and more. Listed by the French Handisport Federation."],
+    "about": [
+      "Boccia, billiards, swimming, blowgun and more. Listed by the French Handisport Federation."
+    ],
     "phone": "+33 254234192",
     "links": [
       {
@@ -13216,7 +13727,7 @@
     "email": "assovolcup@gmail.com"
   },
   "ORG-2575": {
-    "about": ["Boccia. Listed by the French Handisport Federation."],
+    "about": ["Boccia, blowgun and shooting sports. Listed by the French Handisport Federation."],
     "phone": "+33 160029924",
     "links": [
       {
@@ -14051,7 +14562,7 @@
     ]
   },
   "ORG-2600": {
-    "about": ["Sailing. Listed by the German Wheelchair Sports Federation."],
+    "about": ["Sailing and shooting sports. Listed by the German Wheelchair Sports Federation."],
     "links": [
       {
         "name": "The German Wheelchair Sports Federation: list of clubs",
@@ -15911,7 +16422,7 @@
   },
   "ORG-2667": {
     "about": [
-      "Handcycling, swimming and table tennis. Listed by the German Wheelchair Sports Federation."
+      "Handcycling, shooting sports, swimming and table tennis. Listed by the German Wheelchair Sports Federation."
     ],
     "links": [
       {
@@ -17797,7 +18308,14 @@
         "link": "https://drs.org/verein-finden/"
       }
     ],
-    "email": "karl.wiesler@gmx.de"
+    "email": "karl.wiesler@gmx.de",
+    "sports": {
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://drs.org/verein-finden/",
+        "about": ["Shooting."]
+      }
+    }
   },
   "ORG-2728": {
     "about": [
@@ -17856,6 +18374,11 @@
             "value": "Jugendzentrum Ronneburg"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://drs.org/verein-finden/",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -19828,7 +20351,9 @@
     ]
   },
   "ORG-2806": {
-    "about": ["Boccia and archery. Listed by the German Disabled Sports Association."],
+    "about": [
+      "Boccia, shooting sports and archery. Listed by the German Disabled Sports Association."
+    ],
     "links": [
       {
         "name": "The German Disabled Sports Association: list of clubs",
@@ -25256,7 +25781,7 @@
     ]
   },
   "ORG-3005": {
-    "about": ["Boccia, showdown, bowling and more. Listed by Uniek Sporten."],
+    "about": ["Boccia, showdown, bowling, shooting sports and more. Listed by Uniek Sporten."],
     "links": [
       {
         "name": "Uniek Sporten: list of clubs",
@@ -30775,7 +31300,10 @@
       "shooting": {
         "note": "Archery, with members who have been to world championships and the Paralympics.",
         "link": "https://www.rollstuhlclub-oberwallis.ch/rollstuhlsport/bogenschiessen",
-        "about": ["Archery, with members who have been to world championships and the Paralympics."]
+        "about": [
+          "Archery, with members who have been to world championships and the Paralympics.",
+          "Also shooting."
+        ]
       },
       "snow": {
         "note": "Skiing in a mono-ski.",
@@ -30972,6 +31500,11 @@
             "value": "Youth: Wednesday afternoons"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://www.spv.ch/de/trainingsfinder",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -35745,6 +36278,11 @@
         "note": "Track and field, also for children and teenagers.",
         "link": "https://start.zgora.pl/",
         "about": ["Track and field, also for children and teenagers."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/",
+        "about": ["Shooting."]
       }
     }
   },
@@ -35829,6 +36367,11 @@
             "value": "Stadium gym at ul. Litewska 20"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -35878,7 +36421,7 @@
   },
   "ORG-3573": {
     "about": [
-      "Boccia, track and field, archery, swimming and alpine skiing. Listed by the Polish Paralympic Committee."
+      "Boccia, track and field, archery, swimming, shooting sports and alpine skiing. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -35969,7 +36512,7 @@
   },
   "ORG-3577": {
     "about": [
-      "Boccia, kayaking, track and field, swimming, table tennis, rowing and powerlifting. Listed by the Polish Paralympic Committee."
+      "Boccia, kayaking, track and field, swimming, shooting sports, table tennis, rowing and powerlifting. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36037,6 +36580,11 @@
         "note": "Ask about cycling.",
         "link": "https://skorpion-polkowice.pl/",
         "about": ["Ask about cycling."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/",
+        "about": ["Shooting."]
       }
     }
   },
@@ -36082,7 +36630,7 @@
   },
   "ORG-3586": {
     "about": [
-      "Kayaking, cycling, track and field and swimming. Listed by the Polish Paralympic Committee."
+      "Kayaking, cycling, track and field, swimming and shooting sports. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36094,7 +36642,7 @@
   },
   "ORG-3587": {
     "about": [
-      "Cycling. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+      "Cycling and shooting sports. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36141,7 +36689,7 @@
   },
   "ORG-3590": {
     "about": [
-      "Cycling. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+      "Cycling and shooting sports. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36464,7 +37012,7 @@
     "email": "cfrenegat.inowroclaw@wp.pl"
   },
   "ORG-3619": {
-    "about": ["Swimming. Listed by the Polish Paralympic Committee."],
+    "about": ["Swimming and shooting sports. Listed by the Polish Paralympic Committee."],
     "links": [
       {
         "name": "The Polish Paralympic Committee: list of clubs",
@@ -36475,7 +37023,7 @@
   },
   "ORG-3620": {
     "about": [
-      "Kayaking, track and field and nordic skiing. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+      "Kayaking, track and field, shooting sports and nordic skiing. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36487,7 +37035,7 @@
   },
   "ORG-3621": {
     "about": [
-      "Kayaking, track and field and nordic skiing. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+      "Kayaking, track and field, shooting sports and nordic skiing. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36523,7 +37071,7 @@
   },
   "ORG-3625": {
     "about": [
-      "Kayaking and swimming. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+      "Kayaking, swimming and shooting sports. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -36576,6 +37124,11 @@
         "note": "Track and field, up to national championships.",
         "link": "https://www.bbsv-burgenland.at/archiv",
         "about": ["Track and field, up to national championships."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://www.obsv.at/finde-deinen-verein/",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -39327,7 +39880,8 @@
         "note": "Archery for fun or competition, standing or from a manual or power wheelchair. Parking near the outdoor range is kept for people with a disability.",
         "link": "https://acpa-sainte-julie.sportsregions.fr/en-savoir-plus/handisport-65200",
         "about": [
-          "Archery for fun or competition, standing or from a manual or power wheelchair. Parking near the outdoor range is kept for people with a disability."
+          "Archery for fun or competition, standing or from a manual or power wheelchair. Parking near the outdoor range is kept for people with a disability.",
+          "Also blowgun."
         ]
       }
     },
@@ -40230,7 +40784,7 @@
   },
   "ORG-3824": {
     "about": [
-      "Football (soccer) and more. Wheelchair users can join. Listed by the French Handisport Federation."
+      "Football (soccer), blowgun and more. Wheelchair users can join. Listed by the French Handisport Federation."
     ],
     "links": [
       {
@@ -40911,6 +41465,11 @@
         "note": "Fencing for blind, visually impaired and sighted fencers.",
         "link": "https://en.escrimenonetmalvoyant.com/creer-une-section-dv",
         "about": ["Fencing for blind, visually impaired and sighted fencers."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://extranet.handisport.org/public/structures/4128",
+        "about": ["Shooting."]
       }
     }
   },
@@ -42682,7 +43241,7 @@
   },
   "ORG-3917": {
     "about": [
-      "An archery club in Fontaine, near Grenoble, for archers with and without a disability."
+      "An archery club in Fontaine, near Grenoble, for archers with and without a disability. It also has blowgun."
     ],
     "links": [
       {
@@ -42696,7 +43255,7 @@
       "shooting": {
         "note": "Archery for fun or competition.",
         "link": "https://www.archersdudrac.fr/archers_WP/inscriptions/",
-        "about": ["Archery for fun or competition."],
+        "about": ["Archery for fun or competition.", "Also blowgun."],
         "facts": [
           {
             "name": "Who",
@@ -43815,6 +44374,11 @@
         "note": "Weight training and Viet Vo Dao, a Vietnamese martial art.",
         "link": "https://csini.fr/en-savoir-plus/presentation-du-csini-140748",
         "about": ["Weight training and Viet Vo Dao, a Vietnamese martial art."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1316",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -43826,7 +44390,9 @@
     ]
   },
   "ORG-3962": {
-    "about": ["Darts. Wheelchair users can join. Listed by the French Handisport Federation."],
+    "about": [
+      "Blowgun and darts. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -45413,6 +45979,11 @@
             "value": "Wheelchairs and adapted equipment at the pool if needed"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1128",
+        "about": ["Shooting."]
       }
     }
   },
@@ -45902,6 +46473,11 @@
         "note": "Swimming, as part of pentathlon.",
         "link": "https://pentathlon-pennois.fr/",
         "about": ["Swimming, as part of pentathlon."]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://extranet.handisport.org/public/structures/6134",
+        "about": ["Shooting."]
       }
     },
     "photos": [
@@ -46408,7 +46984,9 @@
     ]
   },
   "ORG-4080": {
-    "about": ["Swimming. Wheelchair users can join. Listed by the French Handisport Federation."],
+    "about": [
+      "Swimming and blowgun. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -47948,7 +48526,9 @@
     "phone": "+33 681823437"
   },
   "ORG-4143": {
-    "about": ["Archery. Wheelchair users can join. Listed by the French Handisport Federation."],
+    "about": [
+      "Blowgun and archery. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
     "links": [
       {
         "name": "The French Handisport Federation: list of clubs",
@@ -56003,6 +56583,11 @@
             "link": "https://start.gorzow.pl/sekcja-boccia/"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/",
+        "about": ["Shooting."]
       }
     },
     "email": "start.gorzowwlkp@gmail.com",
@@ -56250,7 +56835,7 @@
   },
   "ORG-3496": {
     "about": [
-      "Boccia, wheelchair basketball, kayaking, track and field, swimming, table tennis and nordic skiing. Listed by the Polish Paralympic Committee."
+      "Boccia, wheelchair basketball, kayaking, track and field, swimming, shooting sports, table tennis and nordic skiing. Listed by the Polish Paralympic Committee."
     ],
     "links": [
       {
@@ -56772,6 +57357,19 @@
             "name": "Sign up",
             "value": "Reserve ahead, depending on availability",
             "link": "https://www.outdoorabilityfoundation.com/alabama"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Grants that pay for adaptive hunting and fishing equipment, such as crossbow cocking aids, blinds and fishing gear.",
+        "link": "https://www.outdoorabilityfoundation.com",
+        "about": [
+          "Grants that pay for adaptive hunting and fishing equipment, such as crossbow cocking aids, blinds and fishing gear."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 19 with a physical disability"
           }
         ]
       }
@@ -59027,6 +59625,17 @@
         "facts": [
           {
             "name": "Who",
+            "value": "Veterans with a spinal cord injury or disease"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Air guns and trapshooting. Ask for the dates.",
+        "link": "https://www.caldiegopva.org/",
+        "about": ["Air guns and trapshooting. Ask for the dates."],
+        "facts": [
+          {
+            "name": "Who can come",
             "value": "Veterans with a spinal cord injury or disease"
           }
         ]
@@ -62839,6 +63448,17 @@
           {
             "name": "Who",
             "value": "Veterans with a spinal cord injury or disease"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "A yearly trapshoot, one stop of the Paralyzed Veterans of America series.",
+        "link": "https://pva.org/sports-recreation/trapshooting/",
+        "about": ["A yearly trapshoot, one stop of the Paralyzed Veterans of America series."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June 25 to 27, 2027"
           }
         ]
       }
@@ -74397,17 +75017,24 @@
     ],
     "sports": {
       "fishing": {
-        "note": "Fishing outings.",
-        "link": "https://ncpva.org/",
-        "about": ["Fishing outings."],
+        "note": "A yearly pheasant hunt for members.",
+        "link": "https://www.ncpva.org/",
+        "about": ["A yearly pheasant hunt for members."],
         "facts": [
           {
-            "name": "Cost",
-            "value": "Membership is free"
-          },
-          {
-            "name": "Who",
+            "name": "Who can come",
             "value": "Veterans with a spinal cord injury or disease"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "A yearly trapshoot, one stop of the Paralyzed Veterans of America series.",
+        "link": "https://ncpva.org/mike-olson-memorial-trapshoot/",
+        "about": ["A yearly trapshoot, one stop of the Paralyzed Veterans of America series."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "September. The last one was September 11 to 13, 2026"
           }
         ]
       }
@@ -76790,9 +77417,12 @@
     ],
     "sports": {
       "fishing": {
-        "note": "Fishing trips.",
-        "link": "https://www.doutah.org/",
-        "about": ["Fishing trips."]
+        "note": "Fishing trips and hunts in Utah.",
+        "link": "https://www.doutah.org",
+        "about": [
+          "Fishing trips and hunts in Utah.",
+          "A free day every June for young people with a disability to look for shed antlers."
+        ]
       }
     }
   },
@@ -81768,6 +82398,17 @@
             "value": "Veterans with a spinal cord injury, MS or ALS"
           }
         ]
+      },
+      "shooting": {
+        "note": "A yearly trapshoot, one stop of the Paralyzed Veterans of America series.",
+        "link": "https://pva.org/sports-recreation/trapshooting/",
+        "about": ["A yearly trapshoot, one stop of the Paralyzed Veterans of America series."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June 11 to 13, 2027"
+          }
+        ]
       }
     },
     "phone": "414-328-8910",
@@ -85275,14 +85916,13 @@
           },
           {
             "name": "When",
-            "value": "No clinic was on the calendar in early January 2027, so check it or call"
+            "value": "Triumph Foundation holds its next clinic there on February 6, 2027. For others, check the calendar or call"
           },
           {
             "name": "Also",
             "value": "An archery range with a monthly open clinic"
           }
-        ],
-        "called": "Adaptive shooting"
+        ]
       }
     },
     "photos": [
@@ -85296,5 +85936,1887 @@
     ],
     "phone": "760-245-8702",
     "contact": "https://applevalleygunclub.com/contact-us/"
+  },
+  "ORG-2743": {
+    "about": [
+      "Multi-sport and shooting sports. Listed by the German Wheelchair Sports Federation."
+    ],
+    "links": [
+      {
+        "name": "The German Wheelchair Sports Federation: list of clubs",
+        "link": "https://drs.org/verein-finden/"
+      }
+    ],
+    "email": "info@rsc-amberg.de",
+    "contact": "https://www.rsc-amberg.de/contact"
+  },
+  "ORG-2772": {
+    "about": ["Shooting sports. Listed by the German Wheelchair Sports Federation."],
+    "links": [
+      {
+        "name": "The German Wheelchair Sports Federation: list of clubs",
+        "link": "https://drs.org/verein-finden/"
+      }
+    ],
+    "email": "sgi.mengshausen@googlemail.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/sgi_mengshausen"
+      }
+    ]
+  },
+  "ORG-2773": {
+    "about": ["Shooting sports. Listed by the German Wheelchair Sports Federation."],
+    "links": [
+      {
+        "name": "The German Wheelchair Sports Federation: list of clubs",
+        "link": "https://drs.org/verein-finden/"
+      }
+    ]
+  },
+  "ORG-2775": {
+    "about": ["Shooting sports. Listed by the German Wheelchair Sports Federation."],
+    "links": [
+      {
+        "name": "The German Wheelchair Sports Federation: list of clubs",
+        "link": "https://drs.org/verein-finden/"
+      }
+    ],
+    "email": "vorstand@alperbrueck.de",
+    "phone": "02262751477",
+    "contact": "https://www.alperbrueck.de/kontakt_anfahrt/"
+  },
+  "ORG-2896": {
+    "about": ["Shooting sports. Listed by the German Wheelchair Sports Federation."],
+    "links": [
+      {
+        "name": "The German Wheelchair Sports Federation: list of clubs",
+        "link": "https://drs.org/verein-finden/"
+      }
+    ],
+    "email": "info@sv-wissen.de",
+    "phone": "02742/5805",
+    "contact": "https://sv-wissen.de/kontakt/",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wissener.schuetzenverein"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/wissener_schuetzenverein"
+      }
+    ]
+  },
+  "ORG-3181": {
+    "about": ["Multi-sport and shooting sports. Listed by the Swiss Paraplegics Association."],
+    "links": [
+      {
+        "name": "The Swiss Paraplegics Association: list of clubs",
+        "link": "https://www.spv.ch/de/trainingsfinder"
+      }
+    ],
+    "email": "rollstuhlclubgr@gmail.com"
+  },
+  "ORG-3593": {
+    "about": ["Shooting sports. Listed by the Polish Paralympic Committee."],
+    "links": [
+      {
+        "name": "The Polish Paralympic Committee: list of clubs",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/"
+      }
+    ]
+  },
+  "ORG-3601": {
+    "about": ["Shooting sports. Listed by the Polish Paralympic Committee."],
+    "links": [
+      {
+        "name": "The Polish Paralympic Committee: list of clubs",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/"
+      }
+    ],
+    "email": "kontakt@strzelectwo-legia.pl"
+  },
+  "ORG-3618": {
+    "about": ["Shooting sports. Listed by the Polish Paralympic Committee."],
+    "links": [
+      {
+        "name": "The Polish Paralympic Committee: list of clubs",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/"
+      }
+    ]
+  },
+  "ORG-3622": {
+    "about": [
+      "Shooting sports. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+    ],
+    "links": [
+      {
+        "name": "The Polish Paralympic Committee: list of clubs",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/"
+      }
+    ]
+  },
+  "ORG-3624": {
+    "about": [
+      "Shooting sports. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+    ],
+    "links": [
+      {
+        "name": "The Polish Paralympic Committee: list of clubs",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/"
+      }
+    ]
+  },
+  "ORG-3627": {
+    "about": [
+      "Shooting sports. For blind and partially sighted people. Listed by the Polish Paralympic Committee."
+    ],
+    "links": [
+      {
+        "name": "The Polish Paralympic Committee: list of clubs",
+        "link": "https://paralympic.org.pl/gdzie-uprawiac-sport/"
+      }
+    ],
+    "email": "jutrzenka3@op.pl"
+  },
+  "ORG-3799": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/4263"
+      }
+    ]
+  },
+  "ORG-3806": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/3293"
+      }
+    ],
+    "email": "president@astircreil.com",
+    "phone": "+33 344251453"
+  },
+  "ORG-3932": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/3691"
+      }
+    ],
+    "email": "contact@tirsportifparthenaisien.fr",
+    "phone": "+33 549952737"
+  },
+  "ORG-4029": {
+    "about": ["Blowgun. Wheelchair users can join. Listed by the French Handisport Federation."],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/1375"
+      }
+    ],
+    "phone": "+33 546231910"
+  },
+  "ORG-4035": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/7357"
+      }
+    ],
+    "email": "handyschooting06@gmail.com"
+  },
+  "ORG-4052": {
+    "about": ["Blowgun. Wheelchair users can join. Listed by the French Handisport Federation."],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/3326"
+      }
+    ],
+    "email": "sarbacane.bessay@gmail.com",
+    "phone": "+33 470202337"
+  },
+  "ORG-4158": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/2468"
+      }
+    ]
+  },
+  "ORG-4159": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/2899"
+      }
+    ],
+    "phone": "+33 323611308"
+  },
+  "ORG-4161": {
+    "about": [
+      "Shooting sports. Wheelchair users can join. Listed by the French Handisport Federation."
+    ],
+    "links": [
+      {
+        "name": "The French Handisport Federation: list of clubs",
+        "link": "https://extranet.handisport.org/public/structures/7365"
+      }
+    ]
+  },
+  "ORG-4367": {
+    "about": ["Shooting sports. Wheelchair users can join. Listed by Uniek Sporten."],
+    "links": [
+      {
+        "name": "Uniek Sporten: list of clubs",
+        "link": "https://www.unieksporten.nl/sportaanbieder/6234/s-v--tubantia"
+      }
+    ],
+    "email": "info@svtubantia.nl"
+  },
+  "ORG-4370": {
+    "about": ["Shooting sports. Wheelchair users can join. Listed by Uniek Sporten."],
+    "links": [
+      {
+        "name": "Uniek Sporten: list of clubs",
+        "link": "https://www.unieksporten.nl/sportaanbieder/3206/schietsportvereniging-robin-hood"
+      }
+    ],
+    "email": "info@ssvrobinhood.nl",
+    "phone": "+31 348432400"
+  },
+  "ORG-6004": {
+    "about": [
+      "Deer and wild hog hunts and paintball near Dothan for veterans, active-duty military and first responders.",
+      "It has adaptive equipment for every level of spinal cord injury and for people with low vision."
+    ],
+    "address": "2149 Denton Road, Suite 1, Dothan, AL",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/WarHawgs22Heroes"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Deer and wild hog hunts with adaptive equipment, within an hour and a half of Dothan.",
+        "link": "https://warhawgs.org/",
+        "about": [
+          "Deer and wild hog hunts with adaptive equipment, within an hour and a half of Dothan."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Veterans, active-duty military and first responders"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive equipment for spinal cord injuries of every level"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/warhawgs-0.webp",
+        "from": "warhawgs.org",
+        "page": "https://warhawgs.org/",
+        "description": "Two hunters at sunset",
+        "sport": "fishing"
+      }
+    ],
+    "phone": "855-927-4294"
+  },
+  "ORG-6886": {
+    "about": [
+      "A five-day hunt and camp every year for wheelchair users, at a ranch in Dunphy, Nevada. The group has run it since 2008."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Nevada-Outdoorsmen-in-Wheelchairs-305086046199810"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "A yearly five-day hunt and camp for wheelchair users, with fishing.",
+        "link": "https://nvoutdoorsmen.org/hunt-2027/",
+        "about": ["A yearly five-day hunt and camp for wheelchair users, with fishing."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People who use a wheelchair"
+          },
+          {
+            "name": "Cost",
+            "value": "The organization pays for hunter education and the license"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply by April 15, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Dunphy, Nevada"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/nevada-outdoorsmen-in-wheelchairs-0.webp",
+        "from": "nvoutdoorsmen.org",
+        "page": "https://nvoutdoorsmen.org/",
+        "description": "A volunteer helps a wheelchair user across a meadow",
+        "sport": "fishing"
+      }
+    ],
+    "contact": "https://nvoutdoorsmen.org/"
+  },
+  "ORG-6887": {
+    "about": [
+      "Hunts in southeast Wyoming for people who use a wheelchair, are blind or are terminally ill. Volunteers help with transport, meals and equipment."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/chairboundhunters"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunts from accessible pickups or ground blinds, with volunteers and landowners who help.",
+        "link": "http://www.chairboundhunters.com/",
+        "about": [
+          "Hunts from accessible pickups or ground blinds, with volunteers and landowners who help."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People who use a wheelchair, are blind or are terminally ill"
+          },
+          {
+            "name": "Sign up",
+            "value": "Ask for an application"
+          }
+        ]
+      }
+    },
+    "phone": "763-242-9359"
+  },
+  "ORG-6888": {
+    "about": [
+      "Takes children who would not get the chance, people with a disability and disabled veterans hunting and fishing. It started in Michigan."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/passingalongtheheritage"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Guided hunts and charter fishing for young people, people with a disability and disabled veterans.",
+        "link": "https://passingalongtheheritage.com/apply.php",
+        "about": [
+          "Guided hunts and charter fishing for young people, people with a disability and disabled veterans."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "phone": "231-942-9003"
+  },
+  "ORG-6889": {
+    "about": [
+      "Free bow hunts for its members who have a disability, run by volunteers who are experienced bow hunters."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/groups/134316576612156"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Free yearly bow hunts for members with a disability.",
+        "link": "http://www.uffdaclub.com/",
+        "about": ["Free yearly bow hunts for members with a disability."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Members with a physical disability"
+          },
+          {
+            "name": "Cost",
+            "value": "The hunts are free"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join and apply on the website"
+          }
+        ]
+      }
+    },
+    "email": "uffdasocial@gmail.com",
+    "phone": "320-634-3660",
+    "contact": "http://www.uffdaclub.com/contact-us"
+  },
+  "ORG-6890": {
+    "about": [
+      "Deer, dove and turkey hunts and fishing trips in southeast Georgia for people with a physical disability."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/TheKTTeam/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/thektteam/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Guided deer, dove and turkey hunts, and fishing. Beginners are welcome.",
+        "link": "https://www.thektteam.org/deer-hunting/",
+        "about": ["Guided deer, dove and turkey hunts, and fishing. Beginners are welcome."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a physical disability"
+          }
+        ]
+      }
+    },
+    "phone": "912-978-1213"
+  },
+  "ORG-6891": {
+    "about": [
+      "Guided deer hunts in southwest Arkansas for adults and young people with a severe mobility impairment or a life-threatening illness."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/pages/Southern-Sportsmen-Foundation/137148829636100"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Guided three-day deer hunts, one for adults and one for young people.",
+        "link": "https://www.sharingtheoutdoors.com/hunts/",
+        "about": ["Guided three-day deer hunts, one for adults and one for young people."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a severe mobility impairment or a life-threatening illness"
+          },
+          {
+            "name": "Cost",
+            "value": "Lodging, meals and license are included"
+          },
+          {
+            "name": "When",
+            "value": "The last adult hunt was November 17 to 20, 2026, with applications due by August 31"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.sharingtheoutdoors.com/contact/"
+  },
+  "ORG-6892": {
+    "about": [
+      "Hunting and fishing trips for children with a serious illness or a disability that limits them. It has six chapters."
+    ],
+    "address": "107 North Parkway, Hueytown, AL",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/kidzoutdoors/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunting and fishing trips for children with a debilitating illness.",
+        "link": "https://www.kidzoutdoors.org/",
+        "about": ["Hunting and fishing trips for children with a debilitating illness."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 6 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "phone": "205-410-3779"
+  },
+  "ORG-6893": {
+    "about": [
+      "Turkey hunts for young people with a mobility disability, in Indiana and Michigan, in memory of a young hunter who had ALS."
+    ],
+    "address": "20 State Road 23, Knox, IN",
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Spring turkey hunts, with equipment for hunters who use a wheelchair.",
+        "link": "https://www.turkeytracks.org/",
+        "about": ["Spring turkey hunts, with equipment for hunters who use a wheelchair."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Young people with a mobility disability. Some hunts are for all ages"
+          },
+          {
+            "name": "When",
+            "value": "April 30 to May 2, 2027, and other spring dates on the website"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/turkey-tracks-hunt-eric-corey-foundation-0.webp",
+        "from": "turkeytracks.org",
+        "page": "https://www.turkeytracks.org/",
+        "description": "A hunter in a wheelchair gets help with their gear",
+        "sport": "fishing"
+      }
+    ],
+    "email": "turkeytrackshunt09@gmail.com"
+  },
+  "ORG-6894": {
+    "about": [
+      "A two-day deer hunt every September in North Carolina for children and adults who use a wheelchair or have another physical disability. A bull rider who was paralyzed helped start it in 2011."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "A yearly two-day deer hunt, with guides and landowners who volunteer.",
+        "link": "https://backinthewoodsagain.com/apply/",
+        "about": ["A yearly two-day deer hunt, with guides and landowners who volunteer."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Children and adults with a physical disability"
+          },
+          {
+            "name": "When",
+            "value": "From the third Friday of September"
+          },
+          {
+            "name": "Sign up",
+            "value": "Applications for 2026 are closed"
+          }
+        ]
+      }
+    },
+    "email": "backinthewoodsagain2024@gmail.com",
+    "contact": "https://backinthewoodsagain.com/contact/"
+  },
+  "ORG-6895": {
+    "about": [
+      "Hunts in North Carolina and beyond for children, adults and veterans with a disability, and their families."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Hands-of-a-Sportsman-1670300426585696/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/handsofasportsman/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Small hunts with lodging, meals, license and equipment included.",
+        "link": "http://www.handsofasportsman.org/upcoming-events",
+        "about": ["Small hunts with lodging, meals, license and equipment included."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Children, adults and veterans with a disability. Most hunts can take wheelchairs and power chairs"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, except getting there"
+          },
+          {
+            "name": "Sign up",
+            "value": "Each hunt has its own deadline on the website"
+          }
+        ]
+      }
+    },
+    "phone": "704-798-4669"
+  },
+  "ORG-6896": {
+    "about": [
+      "A three-day deer hunt every October near Ekalaka, Montana, for up to six hunters with a disability, each with a companion."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/BCRendezvous"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "A yearly three-day deer hunt for up to six hunters and their companions.",
+        "link": "https://www.beavercreekrendezvous.com/events",
+        "about": ["A yearly three-day deer hunt for up to six hunters and their companions."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "October 21 to 24, 2027"
+          },
+          {
+            "name": "Who",
+            "value": "Hunters with a disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "email": "bcrhunt@gmail.com",
+    "phone": "406-775-6276"
+  },
+  "ORG-6897": {
+    "about": [
+      "A free weekend every September for 12 people with a physical disability, each with a companion: pheasant hunting, trap shooting and archery near Pine River, Minnesota."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/MNBrokenWing"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "A yearly weekend of upland bird hunting in rigs made for it.",
+        "link": "https://www.minnesotabrokenwing.org/application/",
+        "about": ["A yearly weekend of upland bird hunting in rigs made for it."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a physical disability, with one companion"
+          },
+          {
+            "name": "When",
+            "value": "The weekend after Labor Day"
+          },
+          {
+            "name": "Where",
+            "value": "Pine River, Minnesota"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with lodging and meals"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Trap shooting and archery at the same weekend.",
+        "link": "https://www.minnesotabrokenwing.org/about-us/",
+        "about": ["Trap shooting and archery at the same weekend."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "The weekend after Labor Day"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/minnesota-broken-wing-connection-0.webp",
+        "from": "minnesotabrokenwing.org",
+        "page": "https://www.minnesotabrokenwing.org/application/",
+        "description": "Hunters in orange rest at the range",
+        "sport": "fishing"
+      }
+    ],
+    "email": "mnbrokenwing@gmail.com"
+  },
+  "ORG-6898": {
+    "about": [
+      "Hunting, fishing and shooting on the Texas coast for people with a disability, veterans, young people and seniors. It runs its own shooting range."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunting and fishing trips with volunteers.",
+        "link": "http://www.serveoutdoorsmbc.org/hunting",
+        "about": ["Hunting and fishing trips with volunteers."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a disability, veterans, young people and seniors"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Shooting at its own range, with help where it is needed.",
+        "link": "http://www.serveoutdoorsmbc.org/about",
+        "about": ["Shooting at its own range, with help where it is needed."]
+      }
+    },
+    "email": "serve.outdoors@yahoo.com"
+  },
+  "ORG-6899": {
+    "about": [
+      "Free hunts and fishing trips across Mississippi for children with any disability, and a yearly deer hunt for adults."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Deer, turkey and alligator hunts and fishing for children, and a Reunion Hunt for adults.",
+        "link": "https://southernoutdoorsunlimited.org/",
+        "about": [
+          "Deer, turkey and alligator hunts and fishing for children, and a Reunion Hunt for adults."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 6 to 17. The Reunion Hunt is for 18 and over"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online. The 2027 Reunion Hunt is open"
+          }
+        ]
+      }
+    },
+    "email": "info@southernoutdoorsunlimited.org"
+  },
+  "ORG-6900": {
+    "about": [
+      "Year-round outdoor days in northeast Pennsylvania for disabled veterans and first responders and their families: hunting, shooting, fishing, hiking and biking."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/campfreedompa/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/campfreedompa/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunts and fishing, each with its own application.",
+        "link": "https://campfreedompa.org/",
+        "about": ["Hunts and fishing, each with its own application."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Disabled veterans, first responders and their families"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Shooting sports through the year.",
+        "link": "https://campfreedompa.org/events/",
+        "about": ["Shooting sports through the year."]
+      },
+      "trails": {
+        "note": "Hiking in the camp’s woods.",
+        "link": "https://campfreedompa.org/",
+        "about": ["Hiking in the camp’s woods."]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/camp-freedom-0.webp",
+        "from": "campfreedompa.org",
+        "page": "https://campfreedompa.org/",
+        "description": "A hunter with a crossbow",
+        "sport": "fishing"
+      }
+    ],
+    "email": "info@campfreedompa.org",
+    "phone": "570-536-6000",
+    "contact": "https://campfreedompa.org/contact/"
+  },
+  "ORG-6901": {
+    "about": [
+      "A dove hunting and fishing weekend every October in the Rio Grande Valley of Texas. Each hunter with a mobility disability brings a friend or relative and gets a volunteer."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "The Wing & Water Weekend: dove hunting and fishing with a volunteer beside you.",
+        "link": "https://www.challengedsportsmenofamerica.org/events",
+        "about": [
+          "The Wing & Water Weekend: dove hunting and fishing with a volunteer beside you."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a mobility disability"
+          },
+          {
+            "name": "When",
+            "value": "October"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "A yearly clay shooting tournament that raises money for the hunts.",
+        "link": "https://www.challengedsportsmenofamerica.org/events",
+        "about": ["A yearly clay shooting tournament that raises money for the hunts."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Coyote Arms Range, Edinburg (2026)"
+          },
+          {
+            "name": "When",
+            "value": "The 2026 one was on February 28"
+          }
+        ]
+      }
+    },
+    "email": "rgvcsa@yahoo.com",
+    "phone": "956-994-8800"
+  },
+  "ORG-6902": {
+    "about": [
+      "A Wisconsin club for people with a physical disability who hunt, fish and shoot. Anybody can join."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/AdaptiveSportsmen"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Turkey, deer and pheasant hunts through the year, and fishing from accessible piers.",
+        "link": "http://adaptivesportsmen.org/applications.html",
+        "about": [
+          "Turkey, deer and pheasant hunts through the year, and fishing from accessible piers."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a physical disability; everybody can be a member"
+          },
+          {
+            "name": "Sign up",
+            "value": "Each hunt has an application on the website"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "A 3D archery shoot every June, and trap shooting before a hunt.",
+        "link": "http://adaptivesportsmen.org/calendar.html",
+        "about": ["A 3D archery shoot every June, and trap shooting before a hunt."]
+      }
+    },
+    "contact": "http://adaptivesportsmen.org/contact.html"
+  },
+  "ORG-6903": {
+    "about": [
+      "Hunting, fishing and other outdoor trips in Wyoming for disabled veterans, run by veterans."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Hunting-with-Heroes-Wyoming-1385520468346312/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/huntingwithheroeswyoming/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Guided hunts and fishing trips.",
+        "link": "https://huntingwithheroes.org/",
+        "about": ["Guided hunts and fishing trips."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Veterans with a VA disability rating of 50% or more"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "contact": "https://huntingwithheroes.org/"
+  },
+  "ORG-6904": {
+    "about": [
+      "Georgia’s Department of Natural Resources runs hunting, fishing and guided hikes for people of every ability."
+    ],
+    "address": "2070 U.S. Highway 278 SE, Social Circle, GA",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/gadnr"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Adaptive hunting and fishing events.",
+        "link": "https://gadnr.org/OBB",
+        "about": ["Adaptive hunting and fishing events."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "See the events on the website"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Guided outdoor hikes for every ability.",
+        "link": "https://gadnr.org/OBB",
+        "about": ["Guided outdoor hikes for every ability."]
+      }
+    },
+    "contact": "https://gadnr.org/OBB"
+  },
+  "ORG-6905": {
+    "about": [
+      "Free hunting and fishing trips for people with a disability or a terminal illness. This Christian group has 18 chapters in seven states."
+    ],
+    "offers": ["Equipment to borrow or rent", "Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunts and fishing with track chairs and shooting mounts.",
+        "link": "https://www.hopeoutdoors.org/",
+        "about": ["Hunts and fishing with track chairs and shooting mounts."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a disability or a terminal illness, and their families"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Track chairs and shooting mounts"
+          },
+          {
+            "name": "Sign up",
+            "value": "Through the chapter near you"
+          }
+        ]
+      }
+    },
+    "phone": "251-769-5642"
+  },
+  "ORG-6906": {
+    "about": ["Deer hunts in several states for wounded and disabled veterans."],
+    "address": "590 Pettit Cabin Road, Spencer, TN",
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Group deer hunts in fall and winter.",
+        "link": "https://www.whitetailwarriorproject.com/",
+        "about": ["Group deer hunts in fall and winter."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Wounded and disabled veterans"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register on the website, then pick a hunt"
+          }
+        ]
+      }
+    },
+    "phone": "334-390-0390"
+  },
+  "ORG-6907": {
+    "about": [
+      "A Christian group that takes veterans, people with a disability and people with a serious illness hunting, fishing and kayaking.",
+      "Its Lodge of Hope in Sheldon, Missouri, is fully accessible, with a private lake."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunts and a yearly fishing program from an accessible lodge.",
+        "link": "https://petersonoutdoors.org/lodge-of-hope-campus",
+        "about": ["Hunts and a yearly fishing program from an accessible lodge."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Veterans, and people with a disability or a serious illness"
+          },
+          {
+            "name": "Where",
+            "value": "Lodge of Hope, Sheldon, Missouri"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking on the lodge’s private lake.",
+        "link": "https://petersonoutdoors.org/lodge-of-hope-campus",
+        "about": ["Kayaking on the lodge’s private lake."]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/peterson-outdoors-ministries-mo-0.webp",
+        "from": "petersonoutdoors.org",
+        "page": "https://petersonoutdoors.org/",
+        "description": "A wheelchair user on a pontoon fishing boat",
+        "sport": "fishing"
+      }
+    ],
+    "phone": "417-622-8652",
+    "contact": "https://petersonoutdoors.org/contact-us"
+  },
+  "ORG-6908": {
+    "about": [
+      "Hunting and fishing trips for young people with a life-threatening illness or a disability, and for injured veterans. It is based in Fargo."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/The-Outdoor-Adventure-Foundation-Inc-267283842235/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunting and fishing trips in North Dakota and beyond.",
+        "link": "https://outdooradventurefoundation.org/",
+        "about": ["Hunting and fishing trips in North Dakota and beyond."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People under 25 with a life-threatening illness or a disability, and injured veterans"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply for a trip on the website"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/the-outdoor-adventure-foundation-0.webp",
+        "from": "outdooradventurefoundation.org",
+        "page": "https://outdooradventurefoundation.org/",
+        "description": "A hunter gets help with a rifle on a rest",
+        "sport": "fishing"
+      }
+    ],
+    "contact": "https://outdooradventurefoundation.org/contact-us/"
+  },
+  "ORG-6909": {
+    "about": [
+      "Outdoor days for people who use a wheelchair or a walking aid, together with their family: handcycling, kayaking and turkey hunting in Maryland and nearby."
+    ],
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/3blessingsdisabledadventures"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/3blessingsdisabledadventures"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Spring turkey hunts.",
+        "link": "https://www.threeblessingsdisabledadventures.org/upcomingevents",
+        "about": ["Spring turkey hunts."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "April 17 and April 24 to May 22, 2027"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "A handcycling clinic.",
+        "link": "https://www.threeblessingsdisabledadventures.org/upcomingevents",
+        "about": ["A handcycling clinic."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "April 24, 2027"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Adaptive kayaking.",
+        "link": "https://www.threeblessingsdisabledadventures.org/upcomingevents",
+        "about": ["Adaptive kayaking."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 15, 2027"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/three-blessings-disabled-adventures-0.webp",
+        "from": "threeblessingsdisabledadventures.org",
+        "page": "https://www.threeblessingsdisabledadventures.org/",
+        "description": "Kayakers between the rocks",
+        "sport": "paddling"
+      }
+    ],
+    "email": "info@3bda.org",
+    "phone": "410-808-6173"
+  },
+  "ORG-6910": {
+    "about": [
+      "Free hunting and fishing trips in Texas for combat veterans and for children with a life-threatening illness."
+    ],
+    "address": "17503 La Cantera Parkway, Suite 104-512, San Antonio, TX",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/TrinityOaksOutdoors"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunts and fishing, with a track chair for people who need one.",
+        "link": "https://trinityoaks.org/programs/",
+        "about": ["Hunts and fishing, with a track chair for people who need one."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Combat veterans, and children with a life-threatening illness"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "A track chair"
+          }
+        ]
+      }
+    },
+    "email": "info@trinityoaks.org"
+  },
+  "ORG-6911": {
+    "about": [
+      "Free guided deer hunts with a crossbow for wheelchair users, on 529 acres in Florence County, Wisconsin.",
+      "Guests stay in an accessible cabin."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Guided crossbow deer hunts from more than 15 accessible ground blinds, on groomed trails.",
+        "link": "https://www.wheelchairwhitetails.org/hunt",
+        "about": [
+          "Guided crossbow deer hunts from more than 15 accessible ground blinds, on groomed trails."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Hunters who use a wheelchair"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with lodging and meals"
+          },
+          {
+            "name": "Sign up",
+            "value": "From March 1, on the website"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/wheelchair-whitetails-0.webp",
+        "from": "wheelchairwhitetails.org",
+        "page": "https://www.wheelchairwhitetails.org/",
+        "description": "Hunters in the back of an all-terrain vehicle",
+        "sport": "fishing"
+      }
+    ],
+    "email": "wheelchairwhitetails@gmail.com",
+    "phone": "920-621-2827"
+  },
+  "ORG-6912": {
+    "about": [
+      "A volunteer club in the Twin Cities that pairs people with a disability with able-bodied partners to hunt and fish together."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Deer hunts with bow or crossbow at wildlife refuges, other hunts, and guided fishing trips.",
+        "link": "https://www.capablepartners.org/",
+        "about": [
+          "Deer hunts with bow or crossbow at wildlife refuges, other hunts, and guided fishing trips."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a disability and their partners; join as a member"
+          },
+          {
+            "name": "Where",
+            "value": "Sherburne and Minnesota Valley wildlife refuges, and Maple Grove"
+          }
+        ]
+      }
+    },
+    "phone": "612-597-1600"
+  },
+  "ORG-6913": {
+    "about": [
+      "The National Wild Turkey Federation’s program for people with a mobility disability. Its local chapters across the country hold hunts, shooting days and fishing trips."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/THENWTF/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/official_nwtf"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunts and fishing trips held by local chapters.",
+        "link": "https://www.nwtf.org/programs/wheelin-sportsmen",
+        "about": ["Hunts and fishing trips held by local chapters."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a mobility disability or an injury"
+          },
+          {
+            "name": "Sign up",
+            "value": "Find a chapter on the website"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Shooting days held by local chapters.",
+        "link": "https://www.nwtf.org/programs/wheelin-sportsmen",
+        "about": ["Shooting days held by local chapters."]
+      }
+    },
+    "contact": "https://www.nwtf.org/programs/wheelin-sportsmen"
+  },
+  "ORG-6914": {
+    "about": [
+      "A volunteer club in Green Bay for people with a disability who hunt, fish and shoot. Its board includes members with a disability."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/groups/challengetheoutdoorswi/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Turkey, pheasant and deer hunts, and fishing.",
+        "link": "https://ctoforme.org/hunting",
+        "about": ["Turkey, pheasant and deer hunts, and fishing."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Members with a disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join first; the form is on the website"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Clay and trap shooting. Members with a disability can get up to $50 a year toward a gun club membership.",
+        "link": "https://ctoforme.org/hunting",
+        "about": [
+          "Clay and trap shooting. Members with a disability can get up to $50 a year toward a gun club membership."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Sporting clays fundraiser on April 10, 2027, in Navarino"
+          }
+        ]
+      }
+    },
+    "email": "ctoforme@yahoo.com",
+    "contact": "https://ctoforme.org/contact"
+  },
+  "ORG-6915": {
+    "about": [
+      "Free big game hunts in Arizona for disabled veterans, with donated tags, guides and volunteers."
+    ],
+    "address": "7773 W. Golden Lane, Peoria, AZ",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/ArizonaElkSociety"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/arizonaelksociety"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Free big game hunts with guides and volunteers.",
+        "link": "https://www.arizonaelksociety.org/heroes-rising-outdoors",
+        "about": ["Free big game hunts with guides and volunteers."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Disabled veterans"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "email": "hro@arizonaelksociety.org",
+    "phone": "623-444-4147",
+    "contact": "https://www.arizonaelksociety.org/contact"
+  },
+  "ORG-6916": {
+    "about": [
+      "Hunting and fishing in Arizona for children with a life-threatening condition and for disabled veterans."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/oe4all/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Guided hunts for children and for disabled veterans.",
+        "link": "https://outdoorexperienceforall.org/",
+        "about": ["Guided hunts for children and for disabled veterans."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 10 to 17 with a life-threatening condition, and disabled veterans"
+          },
+          {
+            "name": "Sign up",
+            "value": "“Become a Hunter” on the website"
+          }
+        ]
+      }
+    },
+    "phone": "480-529-8340"
+  },
+  "ORG-6917": {
+    "about": [
+      "Bowhunters in Pennsylvania who send hunters with a disability on a guided hunt and pay back the license and travel."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Disabledhuntersprogram"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Guided hunts for people with a disability who live in Pennsylvania.",
+        "link": "http://www.ubpdhp.org/about.php",
+        "about": ["Guided hunts for people with a disability who live in Pennsylvania."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Residents of Pennsylvania with a disability"
+          },
+          {
+            "name": "Cost",
+            "value": "License and travel costs are paid back"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "email": "ubpdhp@gmail.com",
+    "contact": "http://www.ubpdhp.org/contact.php"
+  },
+  "ORG-6918": {
+    "about": [
+      "Volunteers in Spokane who open hunting land to people with a disability: they build wheelchair platforms and ramps and arrange access with landowners."
+    ],
+    "address": "6116 N Market Street, Spokane, WA",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wildlifecouncil/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Hunting platforms for wheelchairs and routes kept open for hunters with a disability, in northeast Washington.",
+        "link": "https://www.inwc.org/disabled-access-team/",
+        "about": [
+          "Hunting platforms for wheelchairs and routes kept open for hunters with a disability, in northeast Washington."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Hunters with Washington’s disability status"
+          },
+          {
+            "name": "Also",
+            "value": "The team explains how to get that status"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/disabled-access-team-inland-northwest-wildlife-council-0.webp",
+        "from": "inwc.org",
+        "page": "https://www.inwc.org/",
+        "description": "A hunter in a wheelchair looks out from a wooden platform",
+        "sport": "fishing"
+      }
+    ],
+    "email": "access@inwc.org",
+    "phone": "509-487-8552"
+  },
+  "ORG-6919": {
+    "about": [
+      "Three days of shooting lessons and a match every year for people with a disability, at every skill level. It is called the Adaptive Defensive Shooting Summit."
+    ],
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/AdaptiveShoot"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/adaptive_shooting_summit/"
+      }
+    ],
+    "sports": {
+      "shooting": {
+        "note": "A yearly three-day shooting course and match with professional instructors.",
+        "link": "https://adaptive-defense.org/",
+        "about": ["A yearly three-day shooting course and match with professional instructors."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Shooters with a disability, all levels"
+          },
+          {
+            "name": "Where",
+            "value": "Epping, New Hampshire, and Grand Junction, Colorado, in 2026"
+          },
+          {
+            "name": "When",
+            "value": "The 2027 dates are not out yet"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/adaptive-defense-0.webp",
+        "from": "adaptive-defense.org",
+        "page": "https://adaptive-defense.org/",
+        "description": "A shooter in a wheelchair at an indoor range",
+        "sport": "shooting"
+      }
+    ],
+    "contact": "https://adaptive-defense.org/"
+  },
+  "ORG-6920": {
+    "about": [
+      "Grants a dream hunting or fishing trip to young people with a life-threatening illness or disability."
+    ],
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/huntofalifetime.org"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "A dream hunting or fishing trip.",
+        "link": "https://huntofalifetime.org/",
+        "about": ["A dream hunting or fishing trip."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Age 21 and under, with a life-threatening illness or disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Youth registration on the website"
+          }
+        ]
+      }
+    },
+    "email": "info@huntofalifetime.org",
+    "phone": "814-572-4387"
+  },
+  "ORG-6921": {
+    "about": [
+      "A deer hunting and fishing weekend every September in Logansport, Indiana, for children with special needs."
+    ],
+    "address": "200 4th Street, Logansport, IN",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/freedom.hunt2006"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "A weekend of deer hunting and fishing, each child with a guide.",
+        "link": "https://www.freedomhunt.com/application",
+        "about": ["A weekend of deer hunting and fishing, each child with a guide."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 7 to 17 with special needs"
+          },
+          {
+            "name": "When",
+            "value": "September. The last one was September 25 to 27, 2026"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.freedomhunt.com/contact"
+  },
+  "ORG-6922": {
+    "about": [
+      "Outdoor adventures in Iowa for people who love hunting and have a disability or a terminal illness."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunts for people whose disability or illness keeps them from going on their own.",
+        "link": "http://www.huntsofhopesanddreams.com/",
+        "about": [
+          "Hunts for people whose disability or illness keeps them from going on their own."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "The application is on the website"
+          }
+        ]
+      }
+    },
+    "phone": "641-512-1842"
+  },
+  "ORG-6923": {
+    "about": [
+      "Helps people with a disability and veterans in Michigan get outdoors with track chairs, guides and accessible blinds."
+    ],
+    "address": "11800 Merriman Road, Suite 510684, Livonia, MI",
+    "offers": ["Equipment to borrow or rent", "Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunting from accessible blinds, fishing and ice fishing, with a guide and a track chair.",
+        "link": "https://miofo.org/individual-adventures",
+        "about": [
+          "Hunting from accessible blinds, fishing and ice fishing, with a guide and a track chair."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Track chairs"
+          },
+          {
+            "name": "When",
+            "value": "Ice fishing on February 20, 2027; single trips on request"
+          },
+          {
+            "name": "Sign up",
+            "value": "Send the “Request an Adventure” form"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/miofo-michigan-operation-freedom-outdoors-0.webp",
+        "from": "miofo.org",
+        "page": "https://miofo.org/",
+        "description": "A hunter in a track chair in the woods",
+        "sport": "fishing"
+      }
+    ],
+    "email": "info@miofo.org",
+    "phone": "734-612-6677"
+  },
+  "ORG-6924": {
+    "about": ["Hunts in Wisconsin for people with a disability or a life-threatening illness."],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Guided hunts for people with a disability.",
+        "link": "https://empowereddreamhuntsinc.org/",
+        "about": ["Guided hunts for people with a disability."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "contact": "https://empowereddreamhuntsinc.org/"
+  },
+  "ORG-6925": {
+    "about": [
+      "Hunting and fishing trips for children with a life-threatening or terminal illness."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "A hunting or fishing trip for a child and the family.",
+        "link": "https://www.outdoordream.org/",
+        "about": ["A hunting or fishing trip for a child and the family."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Children with a life-threatening illness"
+          }
+        ]
+      }
+    },
+    "email": "theoutdoordreamfoundation@gmail.com",
+    "phone": "864-226-8775"
+  },
+  "ORG-6926": {
+    "about": ["Takes wheelchair users in Utah hunting and fishing, since 2009."],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunting and fishing for people who use a wheelchair.",
+        "link": "https://chairboundsportsman.org/",
+        "about": ["Hunting and fishing for people who use a wheelchair."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People who use a wheelchair"
+          }
+        ]
+      }
+    },
+    "contact": "https://chairboundsportsman.org/contact-us"
+  },
+  "ORG-6927": {
+    "about": [
+      "Free, fully guided hunts on 1,600 acres in Middle Tennessee for people with special needs, critically ill children, veterans and first responders."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Free guided hunts from accessible blinds.",
+        "link": "https://bucklakeoutdoors.org/",
+        "about": ["Free guided hunts from accessible blinds."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with special needs, critically ill children, veterans and first responders"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website"
+          }
+        ]
+      }
+    },
+    "email": "bucklakeoutdoorstn@gmail.com"
+  },
+  "ORG-6928": {
+    "about": [
+      "Hunting and fishing trips for veterans with a service-connected disability, active-duty military and first responders, around western Washington."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunts on private land and with guides, fishing trips and rod building classes.",
+        "link": "https://outdoorsforourheroes.org/",
+        "about": ["Hunts on private land and with guides, fishing trips and rod building classes."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Veterans with a service-connected disability, active-duty military and first responders"
+          },
+          {
+            "name": "Sign up",
+            "value": "Applications for 2027 hunts open soon"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/outdoors-for-our-heroes-0.webp",
+        "from": "outdoorsforourheroes.org",
+        "page": "https://outdoorsforourheroes.org/",
+        "description": "Building a fishing rod",
+        "sport": "fishing"
+      }
+    ],
+    "contact": "https://outdoorsforourheroes.org/"
+  },
+  "ORG-6929": {
+    "about": [
+      "The Chicago area chapter of Paralyzed Veterans of America, for veterans with a spinal cord injury or disease. It hosts a trapshoot every year."
+    ],
+    "address": "2225 Enterprise Drive, Suite 2502, Westchester, IL",
+    "offers": ["Events"],
+    "sports": {
+      "shooting": {
+        "note": "A yearly trapshoot in Elburn, with singles, doubles and handicaps, one stop of the national series.",
+        "link": "https://vaughanpva.org/sports-events/trap-shooting/",
+        "about": [
+          "A yearly trapshoot in Elburn, with singles, doubles and handicaps, one stop of the national series."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 21 to 23, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "St. Charles Sportsmen’s Club, Elburn"
+          }
+        ]
+      }
+    },
+    "phone": "708-947-9790"
+  },
+  "ORG-6930": {
+    "about": [
+      "The Texas chapter of Paralyzed Veterans of America, for veterans with a spinal cord injury or disease. Trap and clay shooting practice runs through the year."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "shooting": {
+        "note": "Trap and sporting clays practice twice a month in San Antonio.",
+        "link": "https://texaspva.org/venue/national-shooting-complex/",
+        "about": ["Trap and sporting clays practice twice a month in San Antonio."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "The last two Thursdays of the month, 9 to 11 am"
+          },
+          {
+            "name": "Where",
+            "value": "National Shooting Complex, San Antonio"
+          },
+          {
+            "name": "Equipment",
+            "value": "Bring your own shotgun, ammunition and safety gear. Beginners get ammunition"
+          }
+        ]
+      }
+    },
+    "phone": "713-520-8782"
   }
 }

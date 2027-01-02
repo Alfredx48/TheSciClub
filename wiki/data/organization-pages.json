@@ -670,10 +670,10 @@
         ]
       },
       "shooting": {
-        "note": "A six-week archery season. Blind archers can aim by sound, and there is a device for people with weak arms.",
+        "note": "A six-week season of archery, rifle and pistol. Blind shooters can aim by sound, and there is a device for people with weak arms.",
         "link": "https://www.challengealaska.org/precisionshooting",
         "about": [
-          "A six-week archery season. Blind archers can aim by sound, and there is a device for people with weak arms."
+          "A six-week season of archery, rifle and pistol. Blind shooters can aim by sound, and there is a device for people with weak arms."
         ],
         "facts": [
           {
@@ -690,7 +690,7 @@
           },
           {
             "name": "Equipment",
-            "value": "Bows provided"
+            "value": "Bows, rifles and pistols provided"
           },
           {
             "name": "Who can come",
@@ -8969,6 +8969,19 @@
             "name": "Equipment",
             "value": "Provided"
           }
+        ],
+        "programs": [
+          {
+            "name": "Shooting",
+            "about": ["Adaptive shooting clinics at the Apple Valley Gun Club."],
+            "facts": [
+              {
+                "name": "Where",
+                "value": "Apple Valley Gun Club, Victorville"
+              }
+            ],
+            "link": "https://triumph-foundation.org/adaptive-recreation/"
+          }
         ]
       }
     },
@@ -13242,9 +13255,9 @@
         ]
       },
       "shooting": {
-        "note": "One-to-one archery lessons.",
+        "note": "One-to-one archery and air rifle lessons.",
         "link": "https://nscd.org/programs/shooting-sports-winter/",
-        "about": ["One-to-one archery lessons."],
+        "about": ["One-to-one archery and air rifle lessons."],
         "facts": [
           {
             "name": "When",
@@ -13297,7 +13310,7 @@
   },
   "ORG-129": {
     "about": [
-      "Volunteers in Colorado who take people with mobility disabilities, and young people, on fishing and camping trips, with track chairs to use."
+      "Volunteers in Colorado who take people with mobility disabilities, and young people, on hunting, fishing and camping trips, with track chairs to use."
     ],
     "phone": "720-773-7717",
     "email": "info@outdoorbuddies.org",
@@ -13357,6 +13370,25 @@
             "name": "Sign up",
             "value": "720-773-7717",
             "link": "https://outdoorbuddies.org/fishing/"
+          }
+        ],
+        "programs": [
+          {
+            "name": "Hunting",
+            "about": [
+              "Hunts for deer, elk, pronghorn, turkey, birds and waterfowl, mostly on private land, with experienced volunteers."
+            ],
+            "facts": [
+              {
+                "name": "Who can come",
+                "value": "People with mobility disabilities"
+              },
+              {
+                "name": "Sign up",
+                "value": "Send the hunt request form on the website, or call 720-773-7717"
+              }
+            ],
+            "link": "https://outdoorbuddies.org/hunting/"
           }
         ]
       }
@@ -15466,6 +15498,24 @@
             "link": "https://woundedwarriorsabilitiesranch.org/activities/"
           }
         ]
+      },
+      "shooting": {
+        "note": "Hunting and shooting. Offered with partner groups. No dates are on the page, so ask first.",
+        "link": "https://woundedwarriorsabilitiesranch.org/activities/",
+        "about": [
+          "Hunting and shooting. Offered with partner groups. No dates are on the page, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Veterans, and others with a disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 727-234-5709",
+            "link": "https://woundedwarriorsabilitiesranch.org/activities/"
+          }
+        ]
       }
     },
     "contact": "https://woundedwarriorsabilitiesranch.org/adaptive-sports/ir8/"
@@ -15783,7 +15833,7 @@
       "shooting": {
         "note": "Archery and air rifle for veterans.",
         "link": "https://blazesports.org/veteran/archery/",
-        "about": ["Archery for veterans."],
+        "about": ["Archery and air rifle for veterans."],
         "programs": [
           {
             "name": "Archery",
@@ -15812,6 +15862,34 @@
               }
             ],
             "link": "https://blazesports.org/veteran/archery/"
+          },
+          {
+            "name": "Air rifle",
+            "about": ["Indoor target shooting with a coach."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Mondays, 10 am to noon, to February 22, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Arc Marksmanship Academy, 4300 Buford Drive, Buford"
+              },
+              {
+                "name": "Cost",
+                "value": "Free"
+              },
+              {
+                "name": "Who can come",
+                "value": "Veterans with a disability; free membership first"
+              },
+              {
+                "name": "Sign up",
+                "value": "Online; new members wait for a first call",
+                "link": "https://blazesports.org/veteran/air-rifle/"
+              }
+            ],
+            "link": "https://blazesports.org/veteran/air-rifle/"
           }
         ]
       },
@@ -16522,9 +16600,11 @@
         ]
       },
       "shooting": {
-        "note": "Archery at the Adventure Skills Workshop, a yearly weekend of sports.",
+        "note": "Archery and rifle shooting at the Adventure Skills Workshop, a yearly weekend of sports.",
         "link": "https://shepherd.org/treatment/services-clinics/recreation-therapy/adventure-skills-workshop/",
-        "about": ["Archery at the Adventure Skills Workshop, a yearly weekend of sports."],
+        "about": [
+          "Archery and rifle shooting at the Adventure Skills Workshop, a yearly weekend of sports."
+        ],
         "facts": [
           {
             "name": "When",
@@ -16542,6 +16622,32 @@
             "name": "Sign up",
             "value": "Opens March 17, 2027",
             "link": "https://shepherd.org/treatment/services-clinics/recreation-therapy/adventure-skills-workshop/"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "A guided hunt for deer and boar, on a farm with stocked fishing ponds and all-terrain vehicles.",
+        "link": "https://shepherd.org/event/january-adaptive-hunting-clinic/",
+        "about": [
+          "A guided hunt for deer and boar, on a farm with stocked fishing ponds and all-terrain vehicles."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "January 7 and 8, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Morrow Farms, Reynolds, Georgia"
+          },
+          {
+            "name": "Cost",
+            "value": "$30, with instruction, meals and equipment"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online on CampDoc, from six weeks before",
+            "link": "https://shepherd.org/event/january-adaptive-hunting-clinic/"
           }
         ]
       }
@@ -16823,6 +16929,34 @@
           {
             "name": "Who can come",
             "value": "Middle and high school students"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Air rifle and air pistol, made for veterans but open to others.",
+        "link": "https://www.adaptivesportsiowa.org/events-programs/national-veteran-airgun-program/",
+        "about": ["Air rifle and air pistol, made for veterans but open to others."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mondays, 4 to 6 pm in spring; ask for the 2027 dates"
+          },
+          {
+            "name": "Where",
+            "value": "Jester Park, Granger"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Not needed",
+            "link": "https://www.adaptivesportsiowa.org/events-programs/national-veteran-airgun-program/"
           }
         ]
       }
@@ -17960,9 +18094,9 @@
         "about": ["Sailing is on its list of sports. No dates are listed now, so ask first."]
       },
       "shooting": {
-        "note": "Archery and shooting.",
+        "note": "Archery and air rifle.",
         "link": "https://glasa.org/sports-programs/",
-        "about": ["Archery."],
+        "about": ["Archery and air rifle."],
         "programs": [
           {
             "name": "Archery",
@@ -17979,6 +18113,25 @@
               {
                 "name": "Equipment",
                 "value": "Bows, arrows and adaptive equipment provided"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 8 and up"
+              }
+            ],
+            "link": "https://glasa.org/sports-programs/"
+          },
+          {
+            "name": "Air rifle",
+            "about": ["Learn to shoot at targets, with stands to hold the rifle if you need one."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "See the calendar"
+              },
+              {
+                "name": "Equipment",
+                "value": "Provided"
               },
               {
                 "name": "Who can come",
@@ -19077,13 +19230,13 @@
         ]
       },
       "shooting": {
-        "note": "Archery and air rifle.",
+        "note": "Archery and air rifle indoors, for new and experienced shooters.",
         "link": "https://sasc.spauldingrehab.org/activitydescription.aspx?event=27249",
-        "about": ["Archery indoors, for new and experienced archers."],
+        "about": ["Archery and air rifle indoors, for new and experienced shooters."],
         "facts": [
           {
             "name": "When",
-            "value": "Wednesdays, 1:30 to 3 pm, January 2027"
+            "value": "Wednesdays, 1:30 to 3 pm: archery in January, air rifle in February 2027"
           },
           {
             "name": "Where",
@@ -19922,6 +20075,23 @@
             "link": "https://moveunitedsport.org/sports/adaptive-sports/"
           }
         ]
+      },
+      "shooting": {
+        "note": "The Adaptive Shooting League: air rifle and air pistol matches that local groups shoot on their own range.",
+        "link": "https://moveunitedsport.org/mu-adaptive-shooting-league/",
+        "about": [
+          "The Adaptive Shooting League: air rifle and air pistol matches that local groups shoot on their own range."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "More than 20 places across the United States"
+          },
+          {
+            "name": "How it works",
+            "value": "Each group shoots at home and sends in its scores"
+          }
+        ]
       }
     },
     "contact": "https://moveunitedsport.org/contact-us/"
@@ -20467,7 +20637,7 @@
   },
   "ORG-171": {
     "about": [
-      "A farm in Maine with public trails, cross-country skiing and tennis courts. Its VAST program is free for veterans with disabilities, with cycling, archery and fishing."
+      "A farm in Maine with public trails, cross-country skiing and tennis courts. Its VAST program is free for veterans with disabilities, with cycling, archery, laser rifle and fishing."
     ],
     "photos": [
       {
@@ -20655,13 +20825,45 @@
         ]
       },
       "shooting": {
-        "note": "Archery and laser rifle for veterans.",
+        "note": "Target archery and laser rifle for veterans.",
         "link": "https://pinelandfarms.org/recreation/vast/",
-        "about": ["Target archery for veterans."],
+        "about": ["Target archery and laser rifle for veterans."],
         "programs": [
           {
             "name": "Archery",
             "about": ["Target archery."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Wednesdays, 9 am to noon"
+              },
+              {
+                "name": "Where",
+                "value": "New Gloucester, Maine"
+              },
+              {
+                "name": "Cost",
+                "value": "Free"
+              },
+              {
+                "name": "Equipment",
+                "value": "Provided"
+              },
+              {
+                "name": "Who can come",
+                "value": "Veterans with a disability who can get VA support"
+              },
+              {
+                "name": "Sign up",
+                "value": "207-688-4539",
+                "link": "https://pinelandfarms.org/recreation/vast/"
+              }
+            ],
+            "link": "https://pinelandfarms.org/recreation/vast/"
+          },
+          {
+            "name": "Laser rifle",
+            "about": ["Shooting at a target with a laser, without bullets."],
             "facts": [
               {
                 "name": "When",
@@ -22431,9 +22633,9 @@
         ]
       },
       "shooting": {
-        "note": "Archery and air rifle.",
+        "note": "Archery and air rifle, seated or standing, with supports if you need them.",
         "link": "https://www.dasasports.org/competition-programs",
-        "about": ["Archery, seated or standing, with supports if you need them."],
+        "about": ["Archery and air rifle, seated or standing, with supports if you need them."],
         "facts": [
           {
             "name": "When",
@@ -22445,7 +22647,7 @@
           },
           {
             "name": "Who can come",
-            "value": "8 and up"
+            "value": "Archery 8 and up, air rifle 12 and up"
           },
           {
             "name": "Sign up",
@@ -25112,6 +25314,11 @@
               }
             ],
             "link": "https://www.gounlimited.org/programs/water-recreation/"
+          },
+          {
+            "name": "Hunting",
+            "about": ["An adaptive elk hunt in New Mexico."],
+            "link": "https://www.gounlimited.org/hunting/"
           }
         ]
       },
@@ -26836,10 +27043,14 @@
         ]
       },
       "shooting": {
-        "note": "Archery and air rifle.",
+        "note": "Air rifle every week. Archery is also on the list of sports.",
         "link": "https://www.tulsacenter.org/service/adaptive-sports/",
-        "about": ["Archery is on their list of sports. No days are given, so ask first."],
+        "about": ["Air rifle every week. Archery is also on the list of sports."],
         "facts": [
+          {
+            "name": "When",
+            "value": "Thursdays, 1 to 2:30 pm"
+          },
           {
             "name": "Where",
             "value": "The Center, 815 S. Utica Ave., Tulsa"
@@ -26875,7 +27086,7 @@
   },
   "ORG-204": {
     "about": [
-      "Yearly games for people with physical disabilities, in Edmond, Oklahoma: track and field, swimming, cycling, wheelchair basketball, softball, archery and powerlifting."
+      "Yearly games for people with physical disabilities, in Edmond, Oklahoma: track and field, swimming, cycling, wheelchair basketball, softball, archery, air rifle and powerlifting."
     ],
     "address": "100 North University Drive, Edmond, OK",
     "phone": "405-974-3160",
@@ -27032,13 +27243,41 @@
         ]
       },
       "shooting": {
-        "note": "Archery and air rifle at the yearly games.",
+        "note": "Archery at the yearly games.",
         "link": "https://news.uco.edu/register-volunteer-for-27th-annual-uco-endeavor-games-june-11-14",
         "about": ["Archery at the yearly games."],
         "programs": [
           {
             "name": "Archery",
             "about": ["Outdoor and indoor contests."],
+            "facts": [
+              {
+                "name": "Where",
+                "value": "University of Central Oklahoma, Edmond"
+              },
+              {
+                "name": "When",
+                "value": "June 11 to 14 (2026 dates)"
+              },
+              {
+                "name": "Cost",
+                "value": "$40, or $55 in the last weeks"
+              },
+              {
+                "name": "Who can come",
+                "value": "People with physical disabilities, all ages"
+              },
+              {
+                "name": "Sign up",
+                "value": "Online, or 405-974-3160",
+                "link": "https://news.uco.edu/register-volunteer-for-27th-annual-uco-endeavor-games-june-11-14"
+              }
+            ],
+            "link": "https://news.uco.edu/register-volunteer-for-27th-annual-uco-endeavor-games-june-11-14"
+          },
+          {
+            "name": "Air rifle",
+            "about": ["A contest through the second day."],
             "facts": [
               {
                 "name": "Where",
@@ -31064,6 +31303,20 @@
             "name": "Sign up",
             "value": "Online calendar, or 801-581-2526",
             "link": "https://www.utrails.us/watersports"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Recoil shooting is on the list of sports. No dates or details are on the website, so ask first.",
+        "link": "https://www.utrails.us/",
+        "about": [
+          "Recoil shooting is on the list of sports. No dates or details are on the website, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "801-581-2526",
+            "link": "https://www.utrails.us/"
           }
         ]
       }
@@ -35474,6 +35727,11 @@
             "value": "Gymnase Aliénor d'Aquitaine, Poitiers"
           }
         ]
+      },
+      "shooting": {
+        "note": "Shooting.",
+        "link": "https://extranet.handisport.org/public/structures/1324",
+        "about": ["Shooting."]
       }
     }
   },
@@ -39876,6 +40134,17 @@
             "link": "https://www.disabilitysportauckland.co.nz/swimming"
           }
         ]
+      },
+      "shooting": {
+        "note": "A shooting club with 10-meter air rifle and air pistol, seated or standing.",
+        "link": "https://www.disabilitysportauckland.co.nz/clubs-activities/shootingparasport-p59k2",
+        "about": ["A shooting club with 10-meter air rifle and air pistol, seated or standing."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Mount Eden, Auckland"
+          }
+        ]
       }
     }
   },
@@ -43966,7 +44235,40 @@
       }
     ],
     "email": "codegard@calwaterfowl.org",
-    "contact": "https://calwaterfowl.org/contact"
+    "contact": "https://calwaterfowl.org/contact",
+    "sports": {
+      "fishing": {
+        "note": "Waterfowl hunts from accessible blinds, for three hunters at a time.",
+        "link": "https://calwaterfowl.org/mobility-impaired-veteran-blinds-hunt-program",
+        "about": ["Waterfowl hunts from accessible blinds, for three hunters at a time."],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "People with a mobility disability, and veterans"
+          },
+          {
+            "name": "Where",
+            "value": "Denverton and Grizzly Ranch in Suisun Marsh, and Goose Lake near Lost Hills"
+          },
+          {
+            "name": "Cost",
+            "value": "$6 to apply and $25 to hunt"
+          },
+          {
+            "name": "Equipment",
+            "value": "Floating blinds you can roll onto, decoys and stools"
+          },
+          {
+            "name": "Sign up",
+            "value": "By draw, on the website"
+          },
+          {
+            "name": "Also",
+            "value": "At Denverton and Grizzly Ranch, somebody has to push the blind"
+          }
+        ]
+      }
+    }
   },
   "ORG-582": {
     "about": [
@@ -50668,9 +50970,11 @@
         ]
       },
       "shooting": {
-        "note": "Archery with certified instructors.",
+        "note": "Archery with certified instructors, indoors and outdoors. Veterans also have air rifle days.",
         "link": "https://www.nepassage.org/archery",
-        "about": ["Archery with certified instructors, indoors and outdoors."],
+        "about": [
+          "Archery with certified instructors, indoors and outdoors. Veterans also have air rifle days."
+        ],
         "facts": [
           {
             "name": "When",
@@ -51540,7 +51844,14 @@
       }
     ],
     "email": "handisport.stperay@free.fr",
-    "phone": "+33 475402756"
+    "phone": "+33 475402756",
+    "sports": {
+      "shooting": {
+        "note": "Blowgun.",
+        "link": "https://extranet.handisport.org/public/structures/1330",
+        "about": ["Blowgun."]
+      }
+    }
   },
   "ORG-QX388": {
     "about": [
@@ -56906,6 +57217,19 @@
             "value": "904-345-7314",
             "link": "https://brooksadaptivesports.org/our-events/"
           }
+        ],
+        "programs": [
+          {
+            "name": "Trap shooting",
+            "about": ["Trap shooting, with separate days for veterans."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "January 13, 2027, 1 to 3:15 pm; for veterans, January 27. More dates are in the calendar"
+              }
+            ],
+            "link": "https://brooksadaptivesports.org/our-events/"
+          }
         ]
       },
       "fitness": {
@@ -57147,6 +57471,13 @@
           {
             "name": "Sign up",
             "value": "Through the website",
+            "link": "https://pvacf.org/"
+          }
+        ],
+        "programs": [
+          {
+            "name": "Air rifle",
+            "about": ["Air rifle for members. Ask for the dates."],
             "link": "https://pvacf.org/"
           }
         ]
@@ -62792,6 +63123,35 @@
             "name": "Sign up",
             "value": "260-483-2100",
             "link": "https://turnstone.org/services/sports-recreation"
+          }
+        ],
+        "programs": [
+          {
+            "name": "Air rifle",
+            "about": ["For beginners and experienced shooters, with or without a disability."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Wednesdays, 4 to 6 pm, from January to April and from late August to late November"
+              },
+              {
+                "name": "Where",
+                "value": "The X Count, 5301 Merchandise Drive, Fort Wayne"
+              },
+              {
+                "name": "Cost",
+                "value": "Free"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 13 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Online, at least a day before"
+              }
+            ],
+            "link": "https://turnstone.org/sports-rec/air-rifle"
           }
         ]
       },
@@ -69719,6 +70079,13 @@
             "name": "Sign up",
             "value": "Online",
             "link": "http://www.bridge2sports.org/"
+          }
+        ],
+        "programs": [
+          {
+            "name": "Air rifle",
+            "about": ["Adaptive air rifle. Ask for the dates."],
+            "link": "https://www.bridge2sports.org/adaptive-sports/air-rifle"
           }
         ]
       },
@@ -78712,6 +79079,11 @@
       "ORG-1048-4": {
         "notes": {
           "": "Reserve at 605-362-2777; comes with a trailer"
+        }
+      },
+      "ORG-1048-5": {
+        "notes": {
+          "": "Reserve at 605-556-5961"
         }
       }
     },
@@ -90450,7 +90822,32 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/modisabledsportsmen"
       }
-    ]
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Deer, turkey, pheasant and waterfowl hunts, and fishing, across Missouri.",
+        "link": "https://www.missouridisabledsportsmen.org/events-calendar",
+        "about": [
+          "Deer, turkey, pheasant and waterfowl hunts, and fishing, across Missouri.",
+          "The deer hunt is every year, in the antlerless season."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "People with a mobility disability, and young people who are terminally ill"
+          },
+          {
+            "name": "Sign up",
+            "value": "Each hunt has an application on the website"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Shooting sports and 3D shoots.",
+        "link": "https://www.missouridisabledsportsmen.org/events-calendar",
+        "about": ["Shooting sports and 3D shoots."]
+      }
+    }
   },
   "ORG-1239": {
     "about": [
@@ -95712,7 +96109,30 @@
     "about": [
       "Free accessible outdoor activities for people with disabilities and seniors, with adaptive kayaking on summer Sundays. Kayaking is on Lake Neshonoc in West Salem."
     ],
-    "phone": "608-817-5405"
+    "phone": "608-817-5405",
+    "sports": {
+      "fishing": {
+        "note": "Free fishing, pontoon rides and hunting, with volunteers and adaptive equipment.",
+        "link": "https://www.nasasquirrel.org/",
+        "about": [
+          "Free fishing, pontoon rides and hunting, with volunteers and adaptive equipment."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with a physical disability, and seniors"
+          },
+          {
+            "name": "Sign up",
+            "value": "Ask through the form on the website"
+          }
+        ]
+      }
+    }
   },
   "ORG-1497": {
     "about": [
@@ -96147,5 +96567,123 @@
   },
   "ORG-1531": {
     "about": ["Weekly one-to-one adaptive water sessions. Ask which YMCA branch has openings."]
+  },
+  "ORG-1480": {
+    "about": [
+      "Free weekends in West Michigan for people with a physical disability: deer and turkey hunting, fishing and family camps.",
+      "Guests stay in a barrier-free lodge on 640 acres of its own land."
+    ],
+    "address": "2402 W 15 Mile Road, Bitely, MI",
+    "offers": ["Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/hunt2heal/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/hunt2heal/"
+      }
+    ],
+    "sports": {
+      "fishing": {
+        "note": "Deer and turkey hunts and fishing weekends, with a barrier-free lodge and accessible blinds.",
+        "link": "https://www.hunt2heal.com/apply-for-hunt",
+        "about": [
+          "Deer and turkey hunts and fishing weekends, with a barrier-free lodge and accessible blinds."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a physical disability or limited mobility"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply on the website. Applications for 2027 are open"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/hunt-2-heal-0.webp",
+        "from": "hunt2heal.com",
+        "page": "https://www.hunt2heal.com/",
+        "description": "The sign at the entrance to the land",
+        "sport": "fishing"
+      }
+    ],
+    "phone": "616-610-0252",
+    "contact": "https://www.hunt2heal.com/contact-us"
+  },
+  "ORG-1489": {
+    "about": [
+      "A 450-acre ranch in East Texas where injured, ill or disabled veterans and first responders, Gold Star families and families of people with special needs hunt, fish and camp together."
+    ],
+    "address": "3812 N FM 14, Quitman, TX",
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Hunting, fishing and camping on the ranch, with several lakes.",
+        "link": "https://www.helpingheroeshunt.org/",
+        "about": ["Hunting, fishing and camping on the ranch, with several lakes."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Veterans, first responders and special needs families"
+          },
+          {
+            "name": "Sign up",
+            "value": "Each group has its own application on the website"
+          }
+        ]
+      }
+    },
+    "phone": "214-892-8520",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/heroesranchtx"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/heroesranchtx"
+      }
+    ]
+  },
+  "ORG-1520": {
+    "about": [
+      "Guided antelope, deer and elk hunts around Cody for people with a disability, with volunteers who help. It has hosted 373 hunters since 2009."
+    ],
+    "offers": ["Events"],
+    "sports": {
+      "fishing": {
+        "note": "Guided antelope, deer and elk hunts in fall.",
+        "link": "https://wyomingdisabledhunters.org/",
+        "about": ["Guided antelope, deer and elk hunts in fall."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People who have a Wyoming Disabled Hunter Permit"
+          },
+          {
+            "name": "When",
+            "value": "Fall"
+          },
+          {
+            "name": "Sign up",
+            "value": "December 1 to January 25, for hunts that fall"
+          },
+          {
+            "name": "Also",
+            "value": "Get the state permit first. Some hunters are given a game tag"
+          }
+        ]
+      }
+    }
   }
 }

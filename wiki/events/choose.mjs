@@ -6,12 +6,9 @@ const FOR_US =
 /** What is on a calendar but is nothing to go to. */
 const NOT_FOR_VISITORS =
   /\b(?:closed|closure|cancel+ed|postponed|board (?:of \w+ )?meeting|board mtg|committee|council meeting|commission meeting|staff|private|no (?:class|practice|program|lesson|session|school|ski)\w*|out of office|office hours|vacation|deadline|registration (?:opens|closes)|placeholder|reg(?:istration)? opens|meeting of the board|vorstand\w*|réunion comité|comité directeur|test event|b-?day|birthday|wedding|rental|reserved|daylight saving\w*|tax day|ressortleitersitzung|incorporated with|tbd|tba|fermé|geschlossen|gesloten|annulé)\b/iu;
-/** Kept off the wiki, as its organizations' programs of this kind are. */
 /** A day of the year by itself, or nothing on that day. */
 const JUST_A_DAY =
   /^(?:happy |observed |no .*|week \d+ of \d{4}|(?:new year['’]?s(?: day| eve)?|christmas(?: day| eve)?|martin luther king.*|mlk.*|president['’]?s['’]? day|valentine['’]?s day|easter.*|good friday|memorial day|labor day|independence day|juneteenth|thanksgiving.*|veterans day|mother['’]?s day|father['’]?s day|columbus day.*|st\.? patrick['’]?s day|(?:oudejaars|kerst)\w*|\w+ (?:kerstdag|paasdag|pinksterdag)|(?:nieuwjaars|valentijns|konings|bevrijdings|hemelvaarts|moeder|vader)dag|cinco de mayo|goede vrijdag|pasen|vacances.*|jour de l['’]an|la saint-sylvestre|pâques)(?: \(.*\)| observed)?)$/iu;
-const HELD_BACK =
-  /\bhunt(?:s|ing|ers?)?\b|\bshoot(?:s|ing)?\b|firearm|\bgun\b|\brifle|\btrap (?:&|and) skeet/iu;
 
 const MOST = 12;
 const DATES = 6;
@@ -53,7 +50,7 @@ export function fitting(events, { only = false, from = '', checked, onNew } = {}
       const place = SECRET.test(event.place ?? '')
         ? ''
         : cut(tidy(event.place).replace(/, (?:USA|United States)$/, ''), 90);
-      if (title.length < 4 || NOT_FOR_VISITORS.test(title) || HELD_BACK.test(title)) return [];
+      if (title.length < 4 || NOT_FOR_VISITORS.test(title)) return [];
       if (JUST_A_DAY.test(title) || (end ?? day) < from) return [];
       if (only && !FOR_US.test(`${title} ${place}`)) return [];
       const key = `${title.toLowerCase()} ${time ?? ''} ${day}`;

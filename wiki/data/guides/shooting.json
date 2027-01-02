@@ -9,11 +9,13 @@
     "start": [
       "Find an archery club or range with an adaptive program.",
       "Ask for an instructor and tell them what your hands can do.",
-      "Start close to the target with a light bow."
+      "Archery: start close to the target with a light bow.",
+      "Shooting: start with an air rifle at a table."
     ],
     "safety": [
       "Take the range’s safety course first.",
       "Lock your brakes, and sit across a firm surface.",
+      "Point only at the target. Load only on the line.",
       "Stop if your shoulder hurts."
     ]
   },
@@ -95,6 +97,83 @@
       "detail": "USA Archery has videos on making one and shooting with it.",
       "sources": ["wa", "wt"],
       "group": "archery"
+    },
+    {
+      "id": "air-rifle",
+      "name": "Air rifle or pistol at a table",
+      "about": "You sit at a table and shoot at a paper or electronic target 10 meters away.",
+      "good": "Learning on a quiet indoor range",
+      "mind": "Not every range has room for a wheelchair",
+      "pros": [
+        "Little recoil and noise",
+        "Seated shooters compete with each other",
+        "A table takes the weight"
+      ],
+      "cons": ["Clubs with adaptive gear are few", "Range rules differ"],
+      "suits": "Paraplegics, amputees and, with a stand, people with weak arms.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A spring stand holds the rifle up, and the trigger can be changed."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "There are two groups in competition. SH1 is for people who can’t stand but can hold the gun: pistol or rifle. SH2 is for those who can’t hold up a rifle, so it rests on a spring stand. Such a stand costs about $100.\n\nBlind shooters aim with a laser and somebody who tells them where it points.",
+      "sources": ["ss", "nc"],
+      "group": "guns",
+      "picture": {
+        "src": "/guide/759d18c742a5a4a2.webp",
+        "from": "Shooting Sports USA",
+        "page": "https://www.ssusa.org/content/adaptive-shooting-competition-for-everyone",
+        "alt": "Seated shooter aiming an air rifle over a table",
+        "fills": true
+      }
+    },
+    {
+      "id": "mount",
+      "name": "Powered mount",
+      "about": "Holds a gun or crossbow on your power chair. You aim with a joystick.",
+      "good": "No use of arms and hands",
+      "mind": "Needs a power chair and a helper",
+      "pros": [
+        "Aim with your chin or hand",
+        "Fire by sipping, biting or a button",
+        "Takes up the recoil"
+      ],
+      "cons": ["Expensive", "Somebody else has to load and unload"],
+      "suits": "Quadriplegics with a high injury.",
+      "quad": {
+        "ok": "yes",
+        "how": "Made for no arm or hand movement."
+      },
+      "price": {
+        "from": 1650,
+        "to": null,
+        "currency": "USD",
+        "note": "one maker, listed in 2024.",
+        "sources": ["ag"]
+      },
+      "examples": [
+        {
+          "name": "Wheelchair gun mount",
+          "maker": "Be Adaptive",
+          "url": "https://www.agrability.org/new-toolbox/1678/",
+          "price": 1650
+        },
+        {
+          "name": "HQ100",
+          "maker": "Be Adaptive",
+          "url": "https://askjan.org/products/HQ100-High-Quad-Shooting-Mount.cfm",
+          "price": null
+        }
+      ],
+      "detail": "It fits into a tube under the seat and runs on the chair’s 12 volt battery. A second safety switch for a helper is an option on one model.",
+      "sources": ["ag", "hq"],
+      "group": "guns",
+      "picture": {
+        "src": "/guide/6534c60adc1d5cb2.webp",
+        "from": "beadaptive.com",
+        "page": "https://beadaptive.com/product/high-quad-shooting-mount/"
+      }
     }
   ],
   "groups": [
@@ -102,6 +181,11 @@
       "id": "archery",
       "name": "Archery",
       "about": "Outdoors or in a hall, at any age."
+    },
+    {
+      "id": "guns",
+      "name": "Target shooting",
+      "about": "Mostly on an indoor range."
     }
   ],
   "accessories": [
@@ -124,6 +208,15 @@
       "sources": ["ua", "wt"]
     },
     {
+      "id": "spring",
+      "name": "Spring stand",
+      "about": "Holds up the rifle on the table.",
+      "quad": true,
+      "url": "https://www.ssusa.org/content/adaptive-shooting-competition-for-everyone",
+      "price": 100,
+      "sources": ["ss"]
+    },
+    {
       "id": "chest",
       "name": "Chest strap",
       "about": "Keeps you upright while you draw.",
@@ -131,13 +224,37 @@
       "url": "https://wheelchairtraveling.com/adaptive-archery-equipment-tools-for-wheelchair-users/",
       "price": null,
       "sources": ["wt"]
+    },
+    {
+      "id": "sip",
+      "name": "Sip-and-puff trigger",
+      "about": "Fires with your breath, for bows and guns.",
+      "quad": true,
+      "url": "https://wheelchairtraveling.com/adaptive-archery-equipment-tools-for-wheelchair-users/",
+      "price": null,
+      "sources": ["nc", "wt"]
     }
   ],
   "who": [
     {
+      "who": "Paraplegics",
+      "text": "Any bow from your chair, and air rifle or pistol at a table.",
+      "sources": ["wa", "ss"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "A compound bow strapped to your hand with a release, a rifle on a spring stand, or a powered mount.",
+      "sources": ["ua", "ss", "ag"]
+    },
+    {
       "who": "Amputees",
       "text": "A stool, a prosthesis or a mouth tab, depending on the limb.",
       "sources": ["wa"]
+    },
+    {
+      "who": "Blind and low-vision people",
+      "text": "A laser on the gun and a spotter beside you.",
+      "sources": ["nc"]
     }
   ],
   "detail": [
@@ -187,6 +304,22 @@
       "about": "And how to use it.",
       "checked": true,
       "poster": "/guide/d9a265ed8869f9be.webp"
+    },
+    {
+      "title": "All You Need To Know About Shooting Para Sport",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=xn14ZbBd7Ks",
+      "about": "The sport and its classes.",
+      "checked": true,
+      "poster": "/guide/6c5429f3455bd0d0.webp"
+    },
+    {
+      "title": "Shooting Bolt-Action Rifle Without Finger Function",
+      "by": "Mason Ellis",
+      "url": "https://www.youtube.com/watch?v=gHOJBjkSKUY",
+      "about": "A quadriplegic shows his setup.",
+      "checked": true,
+      "poster": "/guide/f929fd4bff8ce44c.webp"
     }
   ],
   "links": [
@@ -201,6 +334,12 @@
       "by": "USA Archery",
       "url": "https://www.usarchery.org/resources/adaptive-archery-manual-220319172814.pdf",
       "about": "Every kind of strap and release, for coaches."
+    },
+    {
+      "title": "Adaptive shooting",
+      "by": "Shooting Sports USA",
+      "url": "https://www.ssusa.org/content/adaptive-shooting-competition-for-everyone",
+      "about": "How to get into competition."
     }
   ],
   "sources": [
@@ -223,6 +362,35 @@
       "title": "Adaptive archery manual",
       "by": "USA Archery",
       "url": "https://www.usarchery.org/resources/adaptive-archery-manual-220319172814.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nc",
+      "title": "Target shooting",
+      "by": "NCHPAD",
+      "url": "https://www.nchpad.org/1059/5445/Target~Shooting",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "ss",
+      "title": "Adaptive shooting: competition for everyone",
+      "by": "Shooting Sports USA",
+      "url": "https://www.ssusa.org/content/adaptive-shooting-competition-for-everyone",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ag",
+      "title": "Wheelchair gun mount for quadriplegics",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/1678/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hq",
+      "title": "HQ100 shooting mount",
+      "by": "Job Accommodation Network",
+      "url": "https://askjan.org/products/HQ100-High-Quad-Shooting-Mount.cfm",
       "read": "2026-12-23"
     }
   ]

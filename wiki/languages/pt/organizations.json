@@ -2862,7 +2862,6 @@
   "Handisport swimming. Ask for times.": "Natação Handisport. Pergunte os horários.",
   "A tennis club in Chevigny-Saint-Sauveur, near Dijon, with wheelchair tennis.": "Um clube de ténis de Chevigny-Saint-Sauveur, perto de Dijon, com ténis em cadeira de rodas.",
   "Wheelchair tennis. The club has hosted national wheelchair tournaments.": "Ténis em cadeira de rodas. O clube já acolheu torneios nacionais em cadeira de rodas.",
-  "An archery club in Fontaine, near Grenoble, for archers with and without a disability.": "Um clube de tiro com arco de Fontaine, perto de Grenoble, para arqueiros com e sem deficiência.",
   "Archery for fun or competition.": "Tiro com arco por diversão ou em competição.",
   "From age 11": "A partir dos 11 anos",
   "A riding center in Tarbes for people with a physical, mental or social difficulty, in a green setting.": "Um centro hípico de Tarbes para pessoas com dificuldades físicas, mentais ou sociais, num ambiente verde.",
@@ -3746,5 +3745,13 @@
   "Lends track chairs free of charge, at home and at South Carolina beaches and parks. Chairs can be reserved at Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms and Myrtle Beach.": "Empresta grátis cadeiras de lagartas, em casa e em praias e parques de South Carolina. Podem ser reservadas em Beachwalker, Edisto Beach, Folly Beach, Huntington Beach, Hunting Island, Isle of Palms e Myrtle Beach.",
   "Wheelchair fitness classes and personal training, in person, at home and online.": "Aulas de fitness em cadeira de rodas e treino pessoal, em pessoa, em casa e online.",
   "How to borrow": "Como pedir emprestado",
-  "Call first": "Ligue antes"
+  "Call first": "Ligue antes",
+  "shooting sports": "tiro desportivo",
+  "Shooting.": "Tiro.",
+  "Blowgun.": "Zarabatana.",
+  "Blowgun and shooting.": "Zarabatana e tiro.",
+  "Also blowgun.": "Também zarabatana.",
+  "Also shooting.": "Também tiro.",
+  "Archery and shooting.": "Tiro com arco e tiro.",
+  "An archery club in Fontaine, near Grenoble, for archers with and without a disability. It also has blowgun.": "Um clube de tiro com arco de Fontaine, perto de Grenoble, para arqueiros com e sem deficiência. Também tem zarabatana."
 }

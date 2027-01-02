@@ -788,6 +788,20 @@
         "page": "https://mdc.mo.gov/magazines/conservationist/2017-05/ready-willing-empowered",
         "alt": "A woman in a power wheelchair fishes from a dock with low rails.",
         "fills": true
+      },
+      "powered-mount": {
+        "src": "/guide/b8b0c00dfa049a0c.webp",
+        "from": "Bowhunting.com",
+        "page": "https://www.bowhunting.com/news/2018/04/11/be-adaptive-equipment-helps-disabled-hunters-return-to-the-field/",
+        "alt": "A man in a power wheelchair with a shotgun held by a mount on his chair.",
+        "fills": true
+      },
+      "accessible-blind": {
+        "src": "/guide/c657223b0e93d3f9.webp",
+        "from": "Savannah District, U.S. Army Corps of Engineers on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/savannahcorps/10539005895/",
+        "alt": "A hunter in a wheelchair inside an accessible blind.",
+        "fills": true
       }
     },
     "sailing": {
@@ -1111,6 +1125,21 @@
         "slug": "fishing-accessible-pier",
         "id": "accessible-pier",
         "name": "Accessible pier or boat"
+      },
+      {
+        "slug": "fishing-shooting-rest",
+        "id": "shooting-rest",
+        "name": "Balanced shooting rest"
+      },
+      {
+        "slug": "fishing-powered-mount",
+        "id": "powered-mount",
+        "name": "Powered shooting mount"
+      },
+      {
+        "slug": "fishing-accessible-blind",
+        "id": "accessible-blind",
+        "name": "Accessible blind"
       }
     ],
     "fitness": [
@@ -1347,6 +1376,16 @@
         "slug": "shooting-mouth-tab",
         "id": "mouth-tab",
         "name": "Mouth tab"
+      },
+      {
+        "slug": "shooting-air-rifle",
+        "id": "air-rifle",
+        "name": "Air rifle or pistol at a table"
+      },
+      {
+        "slug": "shooting-mount",
+        "id": "mount",
+        "name": "Powered mount"
       }
     ],
     "snow": [
@@ -1874,6 +1913,17 @@
     "ikan-bowler": "IKAN Bowler",
     "volt-hockey-chair": "Volt Hockey Chair",
     "invacare-tdx2-sprint": "Invacare TDX2 Sprint",
-    "silver-spring-ez-bowler": "Silver Spring EZ-Bowler"
+    "silver-spring-ez-bowler": "Silver Spring EZ-Bowler",
+    "growler-huntmaster-wheelchair-accessible-hunting-blind": "Growler Huntmaster wheelchair-accessible hunting blind",
+    "be-adaptive-equipment-hq100-high-quad-shooting-mount": "Be Adaptive Equipment HQ100 High Quad Shooting Mount",
+    "inclusive-powershooter-powered-gun-mount": "Inclusive Powershooter powered gun mount",
+    "be-adaptive-equipment-ae100-aimeasy-shooting-stick": "Be Adaptive Equipment AE100 AimEasy Shooting Stick",
+    "be-adaptive-equipment-cb100-compound-bow-mount": "Be Adaptive Equipment CB100 Compound Bow Mount",
+    "be-adaptive-equipment-lm100-limited-mobility-shooting-mount": "Be Adaptive Equipment LM100 Limited Mobility Shooting Mount",
+    "inclusive-compound-bow-crossbow-wheelchair-mount": "Inclusive Compound bow / crossbow wheelchair mount",
+    "inclusive-sharpshooter-limited-arm-gun-mount": "Inclusive Sharpshooter limited-arm gun mount",
+    "be-adaptive-equipment-bt100-mechanical-bite-trigger": "Be Adaptive Equipment BT100 Mechanical Bite Trigger",
+    "be-adaptive-equipment-scopemate-ii": "Be Adaptive Equipment Scopemate II",
+    "be-adaptive-equipment-tm100-trigger-mechanism": "Be Adaptive Equipment TM100 Trigger Mechanism"
   }
 }

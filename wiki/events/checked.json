@@ -89,6 +89,8 @@
     "ORG-081": [
       "usarc desert days",
       "usarc ski a thon",
+      "usarc socal tetraski express",
+      "usarc socal tetraski express practice",
       "usarc training new adaptive instructors",
       "usarc training returning adaptive instructors"
     ],
@@ -136,6 +138,10 @@
       "good shepherd home powerhockey demo"
     ],
     "ORG-1050": [
+      "achilles international weekly run",
+      "adaptive climbing at climb murfreesboro",
+      "adaptive climbing at climb nashville west",
+      "adaptive climbing at the crag",
       "big peach wheelchair basketball tournament",
       "independence camp series around the house edition",
       "king of the bluegrass wheelchair basketball tournament",
@@ -147,12 +153,15 @@
     ],
     "ORG-1054": ["fort loudoun stroke support group"],
     "ORG-1066": [
+      "adaptive and inclusive egg hunt",
       "adaptive and inclusive family winter ball",
       "adaptive and inclusive spring fling dance"
     ],
     "ORG-1072": ["th annual lone star classic", "th annual walk n roll"],
     "ORG-1089": [
       "adaptive rec talks",
+      "caregiver connection",
+      "community game night",
       "connect with the paralysis community here and now project meeting",
       "partners and spouses social hour",
       "rolling through parenthood",
@@ -183,6 +192,7 @@
     "ORG-1410": ["para fencing class"],
     "ORG-145": [
       "adaptive fitness",
+      "air rifle",
       "archery",
       "big peach slam jam",
       "blazetots hot shot and play day",
@@ -209,16 +219,22 @@
       "adult competitive tennis",
       "archery",
       "boccia",
+      "conditioning live or virtual",
       "para track field",
       "pickleball ages",
       "power soccer",
+      "powerlifting",
+      "roller workout virtual",
       "sled hockey",
       "sleds are coming",
+      "swim",
       "volt hockey",
       "wheelchair basketball",
       "youth tennis"
     ],
     "ORG-177": [
+      "air rifle open house",
+      "air rifle practice",
       "archery open house",
       "archery practice",
       "boccia practice",
@@ -364,7 +380,14 @@
       "wooster power soccer practice recreational",
       "youngstown power soccer practice"
     ],
-    "ORG-205": ["power soccer team practice", "recreational power soccer"],
+    "ORG-205": [
+      "adaptive archery",
+      "drop in adaptive sports basketball and pickleball",
+      "power soccer team practice",
+      "recreational power soccer",
+      "sit volleyball practice",
+      "swimming practice"
+    ],
     "ORG-206": [
       "campah",
       "community nordic",
@@ -502,7 +525,10 @@
       "spv forum recht nottwil",
       "spv präsidententreffen nottwil"
     ],
-    "ORG-3511": ["usłysz siebie czas na rozmowę i wzajemne wsparcie"],
+    "ORG-3511": [
+      "usłysz siebie czas na rozmowę i wzajemne wsparcie",
+      "wielkie emocje mały człowiek jak pomóc dziecku neuroatypowemu radzić sobie z emocjami"
+    ],
     "ORG-3697": [
       "club bbq",
       "club bowling",
@@ -666,10 +692,15 @@
     ],
     "ORG-502": [
       "bike mechanics",
+      "community saturday training session",
+      "community wednesday training session",
       "pcfs pre development training",
       "pcfs training session",
       "pre development training ride at seletar mandai",
-      "strength and conditioning training with ncsf gym"
+      "pre development training session",
+      "strength and conditioning training with ncsf gym",
+      "tandem snec outreach event",
+      "uci paracycling road world cup round thailand"
     ],
     "ORG-604": [
       "adult hockey game against bc",
@@ -757,6 +788,7 @@
       "read to a horse march is reading month"
     ],
     "ORG-6417": [
+      "book event and cocoa bar with ponies",
       "horsin around at the derby",
       "march is reading month at equest",
       "moose on bikes black and blue ball to benefit equest",
@@ -1002,13 +1034,16 @@
     "ORG-795": ["charlie long wdsra golf classic", "the bash supporting participants families"],
     "ORG-080": [
       "abilities expo",
+      "adaptive shooting clinic",
       "cheers to a triumph year end celebration",
       "handcycle clinic buellton",
       "handcycle clinic triumph headquarters",
       "north county santa barbara sci life series new year outreach party",
       "perfect step sci life series new year outreach party",
       "push to the pier long beach",
-      "rugby clinic more every sunday"
+      "roll rally sports blast",
+      "rugby clinic more every sunday",
+      "wheelchair sports festival"
     ],
     "ORG-6867": [
       "h e a l basketball program",
@@ -1021,7 +1056,16 @@
       "uc davis sci monthly meetup"
     ],
     "ORG-694": ["sensory hike"],
-    "ORG-6798": ["reining in anxiety"]
+    "ORG-6798": ["reining in anxiety"],
+    "ORG-6930": [
+      "air guns sa",
+      "archery",
+      "ball table tennis",
+      "boccia sa",
+      "bowling sa",
+      "coffee days",
+      "trap sporting clays practice"
+    ]
   },
   "leftOut": {
     "ORG-081": ["usarc volunteer party"],
@@ -1075,7 +1119,13 @@
       "webinar understanding adhd autism audhd booking required",
       "webinar understanding developmental language disorder dld booking required"
     ],
-    "ORG-502": ["training for caregivers volunteers with fire city gym"],
+    "ORG-502": [
+      "coaches retreat jb",
+      "pcfs management meeting",
+      "pcfs volunteer appreciation day",
+      "training for caregivers volunteers with fire city gym",
+      "upcyclist bicycle servicing"
+    ],
     "ORG-6178": ["volunteer appreciation event"],
     "ORG-6453": ["volunteer training"],
     "ORG-6574": ["volunteer training zoom"],
@@ -1092,6 +1142,13 @@
       "spring season ends",
       "winter season begins",
       "winter season ends"
-    ]
+    ],
+    "ORG-1089": ["gun violence survivors with sci"],
+    "ORG-1177": ["disabilities and special needs board"],
+    "ORG-200": [
+      "cloverleaf colts vs centerville elks game",
+      "wadsworth grizzlies vs centerville elks game"
+    ],
+    "ORG-6930": ["houston membership meeting", "member meeting sa"]
   }
 }

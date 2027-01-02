@@ -26,7 +26,8 @@ import { type Ride, type SentPhoto, sentFor } from './sent';
 import { HEADING, LINK, PageLink, photosIn, suggestFor, WIDTH } from './shell';
 import { SportBox } from './sport-box';
 import { Checks, SportPart } from './sport-part';
-import { isOpen, SPORTS, type SportId, sportName } from './sports';
+import { nameThere } from './sport-there';
+import { isOpen, SPORTS, type SportId } from './sports';
 import { Upcoming } from './upcoming';
 import { Videos } from './video';
 
@@ -358,6 +359,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
             sports={sports}
             told={parts.length > 0}
             details={details.sports}
+            about={details.about}
           />
           <div className="mt-6 flex flex-wrap gap-3">
             {website && (
@@ -494,11 +496,11 @@ export function OrganizationPage({ organization, day }: PageProps) {
                             part="#map"
                             className="flex min-h-11 items-center rounded-full bg-tint px-4 font-bold text-emphasis hover:underline"
                           >
-                            {sportName(sport)}
+                            {nameThere(sport, undefined, details.about)}
                           </PageLink>
                         ) : (
                           <span className="flex min-h-11 items-center rounded-full bg-tint px-4">
-                            {sportName(sport)}
+                            {nameThere(sport, undefined, details.about)}
                           </span>
                         )}
                       </li>
