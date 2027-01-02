@@ -353,7 +353,12 @@ export function OrganizationPage({ organization, day }: PageProps) {
           </h1>
           {where.length > 0 && <p className="mt-2 text-white/85">{where.join(' · ')}</p>}
           {lead && <p className="mt-4 max-w-[38rem] text-[1.125rem]">{lead}</p>}
-          <SportBox organization={slug} sports={sports} told={parts.length > 0} />
+          <SportBox
+            organization={slug}
+            sports={sports}
+            told={parts.length > 0}
+            details={details.sports}
+          />
           <div className="mt-6 flex flex-wrap gap-3">
             {website && (
               <a

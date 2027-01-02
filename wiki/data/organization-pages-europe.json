@@ -85243,5 +85243,58 @@
       }
     ],
     "phone": "360-773-5038"
+  },
+  "ORG-6869": {
+    "about": [
+      "Adaptive shooting clinics in Victorville, with one-on-one instruction for people with a spinal cord injury, limb loss or limited mobility.",
+      "The club has pistol, rifle, trap, indoor and archery ranges. Classes and matches are open to everybody; shooting on your own is for members and their guests."
+    ],
+    "address": "16699 Stoddard Wells Road, Victorville, CA",
+    "offers": ["Lessons", "Events"],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/AppleValleyGunClub"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/applevalleygunclub"
+      }
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Clinics and classes with an instructor of your own, and adaptive equipment to shoot with whatever your hands can do.",
+        "link": "https://applevalleygunclub.com/programs/adaptive/",
+        "about": [
+          "Clinics and classes with an instructor of your own, and adaptive equipment to shoot with whatever your hands can do."
+        ],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "People with a spinal cord injury, limb loss or limited mobility"
+          },
+          {
+            "name": "When",
+            "value": "No clinic was on the calendar in early January 2027, so check it or call"
+          },
+          {
+            "name": "Also",
+            "value": "An archery range with a monthly open clinic"
+          }
+        ],
+        "called": "Adaptive shooting"
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/apple-valley-gun-club-50.webp",
+        "from": "applevalleygunclub.com",
+        "page": "https://applevalleygunclub.com/",
+        "description": "The archery range below the rocks",
+        "sport": "shooting"
+      }
+    ],
+    "phone": "760-245-8702",
+    "contact": "https://applevalleygunclub.com/contact-us/"
   }
 }
